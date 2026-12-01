@@ -1,5 +1,6 @@
 import { soloDigitos, type DatosCliente, type TipoDocumento } from "./datosCliente";
 import type { LineaResumen, ResumenCotizacion } from "@/cotizacion/resolver";
+import type { Ubicacion } from "./ubigeo";
 
 // una linea por item elegido
 function lineaDe(l: LineaResumen): string {
@@ -13,15 +14,15 @@ function lineaDe(l: LineaResumen): string {
 // documento
 const NOMBRE_DOCUMENTO: Record<TipoDocumento, string> = {
   dni: "DNI",
-  ruc: "RUC",
   ce: "Carné de extranjería",
 }
 
 // mensaje que se envía al asesor
-export function armarMensaje(r: ResumenCotizacion, d: DatosCliente): string {
+export function armarMensaje(r: ResumenCotizacion, d: DatosCliente, ubicacion?: Ubicacion): string {
   const celular = soloDigitos(d.celular).replace(/^(\d{3})(\d{3})(\d{3})$/, "$1 $2 $3");
   const correo = d.correo.trim();
   const comentario = d.comentario.trim();
+  const ciudad = d.ciudadPuerto.trim();
 
   const partes = [
     "Hola GUIROSE, quiero una cotización.",
@@ -41,11 +42,28 @@ export function armarMensaje(r: ResumenCotizacion, d: DatosCliente): string {
         ]),
     "",
     "*Mis datos:*",
-    `Nombre: ${d.nombre.trim()}`,
+    `Nombre: ${d.nombres.trim()} ${d.apellidos.trim()}`,
     `Celular: ${celular}`,
-    `${NOMBRE_DOCUMENTO[d.tipoDocumento]}: ${d.documento.trim()}`, // ← NUEVO (temporal hasta el Bloque 4)
+    `${NOMBRE_DOCUMENTO[d.tipoDocumento]}: ${d.documento.trim()}`,
   ];
   if (correo) partes.push(`Correo: ${correo}`);
+  if (ciudad) partes.push(`Ciudad o puerto: ${ciudad}`);
+  if (d.comoEmpresa) {
+    partes.push(
+      "",
+      "*Empresa:*",
+      `Razón social: ${d.empresaRazonSocial.trim()}`,
+      `RUC: ${d.empresaRuc.trim()}`,
+    );
+    if (d.empresaTelefono.trim())
+      partes.push(`Teléfono: ${d.empresaTelefono.trim()}`);
+    if (d.empresaDireccion.trim())
+      partes.push(`Dirección: ${d.empresaDireccion.trim()}`);
+    if (ubicacion)
+      partes.push(
+        `Ubicación: ${ubicacion.departamento} / ${ubicacion.provincia} / ${ubicacion.distrito}`,
+      );
+  }
   if (comentario) partes.push("", "*Comentario:*", comentario);
 
   return partes.join("\n");

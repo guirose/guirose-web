@@ -1,14 +1,26 @@
 import emailSpellChecker from "@zootools/email-spell-checker";
 
 // Datos que deja el cliente y reglas de validacion
-export type TipoDocumento = "dni" | "ruc" | "ce";
+export type TipoDocumento = "dni" | "ce";
 
 export type DatosCliente = {
-  nombre: string;
+  nombres: string;
+  apellidos: string;
   celular: string;
   tipoDocumento: TipoDocumento;
   documento: string;
   correo: string;
+  ciudadPuerto: string;
+  // datos de la empresa
+  comoEmpresa: boolean;
+  empresaRuc: string;
+  empresaRazonSocial: string;
+  empresaTelefono: string;
+  empresaDireccion: string;
+  // codigos de ubigeo elegidos
+  departamento: string;
+  provincia: string;
+  distrito: string;
   comentario: string;
   acepta: boolean;
 };
@@ -35,14 +47,6 @@ export const DOCUMENTOS: Record<
     soloNumeros: true,
     ayuda: "Lo usamos solo para preparar tu cotización.",
   },
-  ruc: {
-    nombre: "RUC",
-    corto: "RUC",
-    largo: 11,
-    ejemplo: "11 dígitos",
-    soloNumeros: true,
-    ayuda: "Elige RUC si necesitas factura a nombre de tu empresa.",
-  },
   ce: {
     nombre: "Carné ext.",
     corto: "CE",
@@ -54,11 +58,21 @@ export const DOCUMENTOS: Record<
 };
 
 export const datosVacios: DatosCliente = {
-  nombre: "",
+  nombres: "",
+  apellidos: "",
   celular: "",
   tipoDocumento: "dni",
   documento: "",
   correo: "",
+  ciudadPuerto: "",
+  comoEmpresa: false,
+  empresaRuc: "",
+  empresaRazonSocial: "",
+  empresaTelefono: "",
+  empresaDireccion: "",
+  departamento: "",
+  provincia: "",
+  distrito: "",
   comentario: "",
   acepta: false,
 };
@@ -106,10 +120,17 @@ export function sugerirCorreo(correo: string): string | undefined {
 
 // orden en pantalla
 export const ORDEN: Campo[] = [
-  "nombre",
+  "nombres",
+  "apellidos",
   "celular",
   "documento",
   "correo",
+  "ciudadPuerto",
+  "empresaRuc",
+  "empresaRazonSocial",
+  "empresaTelefono",
+  "empresaDireccion",
+  "departamento",
   "acepta",
 ];
 
@@ -118,7 +139,8 @@ export function validar(d: DatosCliente): Errores {
   const documento = d.documento.trim();
   const correo = d.correo.trim();
 
-  if (d.nombre.trim().length < 3) e.nombre = "Escribe tu nombre completo.";
+  if (d.nombres.trim().length < 3) e.nombres = "Escribe tus nombres.";
+  if (d.apellidos.trim().length < 3) e.apellidos = "Escribe tus apellidos.";
 
   if (!/^9\d{8}$/.test(soloDigitos(d.celular)))
     e.celular = "Escribe un celular de 9 dígitos que empiece con 9.";
@@ -128,17 +150,33 @@ export function validar(d: DatosCliente): Errores {
     else if (/^(\d)\1{7}$/.test(documento))
       e.documento = "Revisa tu DNI: no puede tener todos los dígitos iguales.";
   }
-  if (d.tipoDocumento === "ruc") {
-    if (!/^(10|15|16|17|20)\d{9}$/.test(documento))
-      e.documento = "El RUC tiene 11 dígitos y empieza con 10 o 20.";
-    else if (!rucValido(documento))
-      e.documento = "Revisa el RUC: tiene 11 dígitos y alguno no coincide.";
-  }
   if (d.tipoDocumento === "ce" && !/^[A-Z0-9]{8,12}$/i.test(documento))
     e.documento = "El carné tiene entre 8 y 12 letras o números.";
 
   if (correo && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(correo))
     e.correo = "Revisa el correo, por ejemplo: nombre@gmail.com.";
+
+  if (d.ciudadPuerto.trim().length > 60)
+    e.ciudadPuerto = "Escribe un máximo de 60 letras.";
+
+  if (d.comoEmpresa) {
+    const ruc = d.empresaRuc.trim();
+    if (!/^(10|15|16|17|20)\d{9}$/.test(ruc))
+      e.empresaRuc = "El RUC tiene 11 dígitos y empieza con 10 o 20.";
+    else if (!rucValido(ruc))
+      e.empresaRuc = "Revisa el RUC: tiene 11 dígitos y alguno no coincide.";
+
+    if (d.empresaRazonSocial.trim().length < 3)
+      e.empresaRazonSocial = "Escribe la razón social.";
+
+    const telefono = d.empresaTelefono.trim();
+    if (telefono && !/^\d{6,12}$/.test(telefono))
+      e.empresaTelefono = "Escribe entre 6 y 12 números, sin espacios.";
+
+    // la ubicación es opcional
+    if ((d.departamento || d.provincia || d.distrito) && !d.distrito)
+      e.departamento = "Elige departamento, provincia y distrito, o deja los tres vacíos.";
+  }
 
   if (!d.acepta) e.acepta = "Marca la casilla para continuar.";
 

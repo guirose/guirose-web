@@ -25,43 +25,30 @@ import { guardarEnvio } from "@/cotizacion/envio";
 import { guardarCotizacion } from "@/cotizacion/guardar";
 import { armarMensaje, enlaceWhatsApp } from "@/cotizacion/mensaje";
 import { resolverCotizacion } from "@/cotizacion/resolver";
+import {
+  cargarUbigeo,
+  ubicacionDe,
+  type Departamento,
+} from "@/cotizacion/ubigeo";
 import { useCotizacion } from "@/cotizacion/useCotizacion";
 import { ruta } from "@/ruta";
 import Aparecer from "@/ui/Aparecer";
+import BloqueEmpresa from "./BloqueEmpresa";
 import IndicadorPasos from "./IndicadorPasos";
+import MensajeError from "./MensajeError";
 import PanelCotizacion, { textoCorto } from "./PanelCotizacion";
 import Vacio from "./Vacio";
-import { botonPrincipal, enlace } from "./estilos";
-
-// borde rojo si tiene error
-const caja = (error?: string) =>
-  `h-14 w-full rounded-xl border-[1.5px] bg-white px-4 text-[17px] text-guirose-marino outline-none transition-colors duration-150 placeholder:text-[#6B8299] focus:border-guirose-accion focus:ring-3 focus:ring-guirose-azul/25 ${
-    error ? "border-[#C62828]" : "border-[#B9CBDD]"
-  }`;
-
-const cajaCompuesta = (error?: string) =>
-  `flex h-14 w-full items-stretch overflow-hidden rounded-xl border-[1.5px] bg-white transition-colors duration-150 focus-within:border-guirose-accion focus-within:ring-3 focus-within:ring-guirose-azul/25 ${
-    error ? "border-[#C62828]" : "border-[#B9CBDD]"
-  }`;
+import {
+  ayuda,
+  botonPrincipal,
+  caja,
+  cajaCompuesta,
+  enlace,
+  etiqueta,
+  opcional,
+} from "./estilos";
 
 const TIEMPO_MINIMO_MS = 3000;
-
-const etiqueta =
-  "mb-2 block text-[17px] leading-snug font-semibold text-guirose-marino";
-const opcional = "ml-1.5 text-[15px] font-medium text-[#4B5D70]";
-const ayuda = "mt-2 text-[15px] leading-snug text-guirose-texto";
-
-function MensajeError({ id, texto }: { id: string; texto?: string }) {
-  if (!texto) return null;
-  return (
-    <p
-      id={id}
-      className="mt-2 text-[15px] leading-snug font-semibold text-[#B3261E]"
-    >
-      {texto}
-    </p>
-  );
-}
 
 const CONFIANZA = [
   {
@@ -92,7 +79,10 @@ export default function FormularioDatos() {
   const [intento, setIntento] = useState(false);
   const [aviso, setAviso] = useState<string | null>(null);
   const [idCotizacion] = useState(() => crypto.randomUUID());
-  const [ enviando, setEnviando] = useState(false);
+  const [enviando, setEnviando] = useState(false);
+  // lista de departamentos, provincias y distritos: se descarga al marcar "empresa"
+  const [ubigeo, setUbigeo] = useState<Departamento[] | null>(null);
+  const [falloUbigeo, setFalloUbigeo] = useState(false);
   const trampa = useRef<HTMLInputElement>(null);
   const abiertoEn = useRef(0);
   useEffect(() => {
@@ -102,6 +92,20 @@ export default function FormularioDatos() {
     window.addEventListener("pageshow", alRestaurar);
     return () => window.removeEventListener("pageshow", alRestaurar);
   }, []);
+  useEffect(() => {
+    if (!datos.comoEmpresa || ubigeo) return;
+    let vigente = true;
+    cargarUbigeo()
+      .then((lista) => {
+        if (vigente) setUbigeo(lista);
+      })
+      .catch(() => {
+        if (vigente) setFalloUbigeo(true);
+      });
+    return () => {
+      vigente = false;
+    };
+  }, [datos.comoEmpresa, ubigeo]);
   const campos = useRef<Partial<Record<Campo, HTMLElement | null>>>({});
 
   if (!listo) return <div aria-hidden="true" className="min-h-[70vh]" />;
@@ -113,6 +117,11 @@ export default function FormularioDatos() {
 
   const cambiar = <K extends Campo>(campo: K, valor: DatosCliente[K]) =>
     setDatos((actual) => ({ ...actual, [campo]: valor }));
+
+  // guarda cada campo para poder enfocar el primero que tenga error
+  const registrar = (campo: Campo) => (el: HTMLElement | null) => {
+    campos.current[campo] = el;
+  };
 
   const describir = (campo: Campo, conAyuda = false) =>
     [conAyuda ? `ayuda-${campo}` : "", errores[campo] ? `error-${campo}` : ""]
@@ -136,13 +145,20 @@ export default function FormularioDatos() {
       return;
     }
     setEnviando(true);
-    const pareceBot = Boolean(trampa.current?.value) || Date.now() - abiertoEn.current < TIEMPO_MINIMO_MS;
+    const pareceBot =
+      Boolean(trampa.current?.value) ||
+      Date.now() - abiertoEn.current < TIEMPO_MINIMO_MS;
     if (pareceBot) {
       vaciar();
       window.location.assign(ruta("/cotizacion/gracias"));
       return;
     }
-    const mensaje = armarMensaje(resumen, datos);
+    // código y nombres del distrito elegido para la empresa
+    const ubicacion =
+      datos.comoEmpresa && ubigeo && datos.distrito
+        ? ubicacionDe(ubigeo, datos.distrito)
+        : undefined;
+    const mensaje = armarMensaje(resumen, datos, ubicacion);
     const enlaceWa = enlaceWhatsApp(WHATSAPP_ASESOR, mensaje);
     const ventana = window.open(enlaceWa, "_blank");
     if (ventana) ventana.opener = null;
@@ -158,6 +174,7 @@ export default function FormularioDatos() {
       seleccion,
       sinEquipamiento: resumen.sinEquipamiento,
       mensaje,
+      ubicacion,
     });
     window.location.assign(ruta("/cotizacion/gracias"));
   };
@@ -225,27 +242,53 @@ export default function FormularioDatos() {
                 Tus datos
               </h2>
               <div className="mt-5 grid grid-cols-1 gap-x-5 gap-y-6 sm:grid-cols-2">
-                {/* nombre */}
+                {/* nombres */}
                 <div>
-                  <label htmlFor="nombre" className={etiqueta}>
-                    Nombre completo
+                  <label htmlFor="nombres" className={etiqueta}>
+                    Nombres
                   </label>
                   <input
-                    id="nombre"
+                    id="nombres"
                     ref={(el) => {
-                      campos.current.nombre = el;
+                      campos.current.nombres = el;
                     }}
                     type="text"
-                    autoComplete="name"
+                    autoComplete="given-name"
                     maxLength={100}
                     enterKeyHint="next"
-                    value={datos.nombre}
-                    onChange={(e) => cambiar("nombre", e.target.value)}
-                    aria-invalid={Boolean(errores.nombre)}
-                    aria-describedby={describir("nombre")}
-                    className={caja(errores.nombre)}
+                    value={datos.nombres}
+                    onChange={(e) => cambiar("nombres", e.target.value)}
+                    aria-invalid={Boolean(errores.nombres)}
+                    aria-describedby={describir("nombres")}
+                    className={caja(errores.nombres)}
                   />
-                  <MensajeError id="error-nombre" texto={errores.nombre} />
+                  <MensajeError id="error-nombres" texto={errores.nombres} />
+                </div>
+
+                {/* apellidos */}
+                <div>
+                  <label htmlFor="apellidos" className={etiqueta}>
+                    Apellidos
+                  </label>
+                  <input
+                    id="apellidos"
+                    ref={(el) => {
+                      campos.current.apellidos = el;
+                    }}
+                    type="text"
+                    autoComplete="family-name"
+                    maxLength={100}
+                    enterKeyHint="next"
+                    value={datos.apellidos}
+                    onChange={(e) => cambiar("apellidos", e.target.value)}
+                    aria-invalid={Boolean(errores.apellidos)}
+                    aria-describedby={describir("apellidos")}
+                    className={caja(errores.apellidos)}
+                  />
+                  <MensajeError
+                    id="error-apellidos"
+                    texto={errores.apellidos}
+                  />
                 </div>
 
                 {/* celular */}
@@ -410,6 +453,74 @@ export default function FormularioDatos() {
                   <MensajeError id="error-correo" texto={errores.correo} />
                 </div>
 
+                {/* ciudad o puerto */}
+                <div>
+                  <label htmlFor="ciudad" className={etiqueta}>
+                    Ciudad o puerto<span className={opcional}>(opcional)</span>
+                  </label>
+                  <input
+                    id="ciudad"
+                    ref={(el) => {
+                      campos.current.ciudadPuerto = el;
+                    }}
+                    type="text"
+                    autoComplete="off"
+                    maxLength={60}
+                    enterKeyHint="next"
+                    placeholder="Por ejemplo: Paita, Ilo, Chimbote"
+                    value={datos.ciudadPuerto}
+                    onChange={(e) => cambiar("ciudadPuerto", e.target.value)}
+                    aria-invalid={Boolean(errores.ciudadPuerto)}
+                    aria-describedby={describir("ciudadPuerto", true)}
+                    className={caja(errores.ciudadPuerto)}
+                  />
+                  <p id="ayuda-ciudadPuerto" className={ayuda}>
+                    ¿Dónde usarás el motor? Así el asesor llega con la
+                    información de tu zona.
+                  </p>
+                  <MensajeError
+                    id="error-ciudadPuerto"
+                    texto={errores.ciudadPuerto}
+                  />
+                </div>
+
+                {/* casilla: cotizar a nombre de una empresa */}
+                <label
+                  className={`flex cursor-pointer items-start gap-3.5 rounded-xl border-2 p-4 text-[17px] leading-snug text-guirose-marino transition-colors duration-150 sm:col-span-2 ${
+                    datos.comoEmpresa
+                      ? "border-guirose-accion bg-guirose-espuma"
+                      : "border-transparent bg-[#F5FAFF]"
+                  }`}
+                >
+                  <input
+                    type="checkbox"
+                    checked={datos.comoEmpresa}
+                    onChange={(e) => cambiar("comoEmpresa", e.target.checked)}
+                    aria-controls="bloque-empresa"
+                    className="mt-0.5 h-6 w-6 shrink-0 cursor-pointer accent-guirose-accion"
+                  />
+                  <span>
+                    <span className="block font-semibold">
+                      Quiero la cotización a nombre de una empresa
+                    </span>
+                    <span className="mt-0.5 block text-[15px] text-guirose-texto">
+                      Te pediremos el RUC para la factura.
+                    </span>
+                  </span>
+                </label>
+
+                {datos.comoEmpresa && (
+                  <BloqueEmpresa
+                    datos={datos}
+                    errores={errores}
+                    cambiar={cambiar}
+                    describir={describir}
+                    registrar={registrar}
+                    ubigeo={ubigeo}
+                    falloUbigeo={falloUbigeo}
+                  />
+                )}
+
                 {/* comentario */}
                 <div className="sm:col-span-2">
                   <label htmlFor="comentario" className={etiqueta}>
@@ -456,9 +567,15 @@ export default function FormularioDatos() {
                         className="font-semibold text-guirose-accion underline underline-offset-2"
                       >
                         Política de privacidad
-                        <span className="sr-only"> (se abre en otra pestaña)</span>
+                        <span className="sr-only">
+                          {" "}
+                          (se abre en otra pestaña)
+                        </span>
                       </a>{" "}
-                      de GUIROSE. Usamos tus datos solo para esta cotización.
+                      de GUIROSE. Usamos tus datos solo para esta cotización
+                      {datos.comoEmpresa
+                        ? " y para emitir la factura de tu empresa."
+                        : "."}
                     </span>
                   </label>
                   <MensajeError id="error-acepta" texto={errores.acepta} />
@@ -468,7 +585,7 @@ export default function FormularioDatos() {
                   <button
                     type="submit"
                     disabled={enviando}
-                    className={`${botonPrincipal} disable:cursor-wait disabled:opacity-70`}
+                    className={`${botonPrincipal} disabled:cursor-wait disabled:opacity-70`}
                   >
                     <WhatsappLogoIcon aria-hidden="true" className="h-6 w-6" />
                     {enviando ? (

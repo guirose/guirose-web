@@ -1,6 +1,7 @@
 import { createClient, type SupabaseClient } from "@supabase/supabase-js";
 import { soloDigitos, type DatosCliente } from "./datosCliente";
 import type { Seleccion } from "./seleccion";
+import type { Ubicacion } from "./ubigeo";
 
 const URL_SUPABASE = process.env.NEXT_PUBLIC_SUPABASE_URL ?? "";
 const CLAVE_PUBLICABLE = process.env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY ?? "";
@@ -24,6 +25,7 @@ export type Registro = {
   seleccion: Seleccion;
   sinEquipamiento: boolean;
   mensaje: string;
+  ubicacion?: Ubicacion;
 };
 
 export type Resultado = "guardada" | "sin-configurar" | "fallo";
@@ -33,13 +35,27 @@ export async function guardarCotizacion(r: Registro): Promise<Resultado> {
   if (!supabase) return "sin-configurar";
 
   const documento = r.datos.documento.trim();
+  // los datos de empresa solo se guardan si marcó la casilla
+  const empresa = r.datos.comoEmpresa;
+  const ubicacion = empresa ? r.ubicacion : undefined;
   const fila = {
     id: r.id,
-    nombre: r.datos.nombre.trim(),
+    nombre: r.datos.nombres.trim(),
+    apellido: r.datos.apellidos.trim(),
     celular: soloDigitos(r.datos.celular),
     tipo_documento: r.datos.tipoDocumento,
     documento: r.datos.tipoDocumento === "ce" ? documento.toUpperCase() : documento,
     correo: r.datos.correo.trim() || null,
+    ciudad_puerto: r.datos.ciudadPuerto.trim() || null,
+    cotiza_como_empresa: empresa,
+    empresa_ruc: empresa ? r.datos.empresaRuc.trim() : null,
+    empresa_razon_social: empresa ? r.datos.empresaRazonSocial.trim() : null,
+    empresa_telefono: empresa ? r.datos.empresaTelefono.trim() || null : null,
+    empresa_direccion: empresa ? r.datos.empresaDireccion.trim() || null : null,
+    empresa_ubigeo: ubicacion?.ubigeo ?? null,
+    empresa_departamento: ubicacion?.departamento ?? null,
+    empresa_provincia: ubicacion?.provincia ?? null,
+    empresa_distrito: ubicacion?.distrito ?? null,
     comentario: r.datos.comentario.trim() || null,
     acepta_privacidad: r.datos.acepta,
     tipo_motor: r.seleccion.tipo,
