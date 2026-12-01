@@ -6,11 +6,21 @@ type Seleccion = {
 type Cotizacion = {
   id: string;
   nombre: string;
+  apellidos: string | null;
   celular: string;
   tipo_documento: "dni" | "ruc" | "ce";
   documento: string;
   correo: string | null;
   comentario: string | null;
+  ciudad_puerto: string | null;
+  cotiza_como_empresa: boolean;
+  empresa_ruc: string | null;
+  empresa_razon_social: string | null;
+  empresa_telefono: string | null;
+  empresa_direccion: string | null;
+  empresa_distrito: string | null;
+  empresa_provincia: string | null;
+  empresa_departamento: string | null;
   tipo_motor: string;
   modelo: string;
   mensaje: string;
@@ -130,7 +140,13 @@ const formatoKommo = (celular: string) =>
   `+51 ${celular.replace(/(\d{3})(?=\d)/g, "$1 ")}`;
 
 type ValorSistema = { value: string; enum_code?: string };
-type ContactoKommo = { id: number; correos: ValorSistema[]; leads: number[] };
+type ContactoKommo = { 
+  id: number; 
+  correos: ValorSistema[]; 
+  leads: number[];
+  empresaId?: number;
+  camposLlenos: Set<number>;
+};
 
 // busca contacto
 async function buscarContacto(
@@ -154,9 +170,9 @@ async function buscarPor(
   const contactos: {
     id: number;
     custom_fields_values?:
-      | { field_code?: string; values: ValorSistema[] }[]
+      | { field_id?: number; field_code?: string; values: ValorSistema[] }[]
       | null;
-    _embedded?: { leads?: { id: number }[] };
+    _embedded?: { leads?: { id: number }[]; companies?: { id: number }[] };
   }[] = (await r.json())?._embedded?.contacts ?? [];
   const deTipo = (c: (typeof contactos)[number], codigo: string) =>
     (c.custom_fields_values ?? [])
@@ -170,6 +186,16 @@ async function buscarPor(
     id: coincide.id,
     correos: deTipo(coincide, "EMAIL"),
     leads: (coincide._embedded?.leads ?? []).map((l) => l.id),
+    empresaId: coincide._embedded?.companies?.[0]?.id,
+    camposLlenos: new Set(
+      (coincide.custom_fields_values ?? [])
+        .filter(
+          (f) =>
+            f.field_id !== undefined &&
+            f.values.some((v) => String(v.value ?? "").trim() !== ""),
+        )
+        .map((f) => f.field_id as number),
+    ),
   };
 }
 
@@ -215,6 +241,7 @@ type LeadKommo = {
   updated_at: number;
   responsible_user_id?: number;
   custom_fields_values?: CampoConValor[] | null;
+  _embedded?: { companies?: { id: number }[] };
 };
 
 async function leadAbierto(
@@ -244,16 +271,24 @@ type CampoKommo = {
   type: string;
   enums?: OpcionKommo[] | null;
 };
-type Definiciones = { leads: CampoKommo[]; contactos: CampoKommo[] };
+type Definiciones = {
+  leads: CampoKommo[];
+  contactos: CampoKommo[];
+  // undefined si no se pudieron leer (la empresa se crea igual, sin esos campos)
+  empresas: CampoKommo[] | undefined;
+};
 type Valor = string | number | boolean | Date;
 type Especificacion = {
   etiqueta: string;
   nombres: string[];
   valor: Valor | null | undefined;
   opciones?: string[];
+  // si el contacto o la empresa ya tienen ese campo lleno, no se pisa
+  soloSiVacio?: boolean;
 };
 type Entrada = {
   etiqueta: string;
+  soloSiVacio?: boolean;
   dato: { field_id: number; values: Record<string, unknown>[] };
 };
 
@@ -268,7 +303,7 @@ const normalizar = (t: string) =>
     .trim();
 
 async function leerCampos(
-  entidad: "leads" | "contacts",
+  entidad: "leads" | "contacts" | "companies",
 ): Promise<CampoKommo[]> {
   const todos: CampoKommo[] = [];
   for (let pagina = 1; pagina <= 5; pagina++) {
@@ -282,11 +317,12 @@ async function leerCampos(
 }
 
 async function cargarDefiniciones(): Promise<Definiciones> {
-  const [leads, contactos] = await Promise.all([
+  const [leads, contactos, empresas] = await Promise.all([
     leerCampos("leads"),
     leerCampos("contacts"),
+    leerCampos("companies").catch(() => undefined),
   ]);
-  return { leads, contactos };
+  return { leads, contactos, empresas };
 }
 
 function buscarCampo(
@@ -331,6 +367,7 @@ function entradaDe(campo: CampoKommo, esp: Especificacion): Entrada | string {
   const valor = esp.valor as Valor;
   const entrada = (values: Record<string, unknown>[]): Entrada => ({
     etiqueta: esp.etiqueta,
+    soloSiVacio: esp.soloSiVacio,
     dato: { field_id: campo.id, values },
   });
   switch (campo.type) {
@@ -346,6 +383,11 @@ function entradaDe(campo: CampoKommo, esp: Especificacion): Entrada | string {
       const n = Number(valor);
       return Number.isFinite(n) ? entrada([{ value: n }]) : "valor no numérico";
     }
+    case "multitext":
+      // teléfono o correo de la empresa: Kommo pide el tipo (WORK = oficina)
+      return entrada([
+        { value: String(valor).slice(0, 250), enum_code: "WORK" },
+      ]);
     case "checkbox":
       return entrada([{ value: Boolean(valor) }]);
     case "date":
@@ -461,8 +503,12 @@ function camposDelContacto(c: Cotizacion): Especificacion[] {
       etiqueta: "Tipo de documento",
       nombres: ["tipo de documento"],
       valor: NOMBRE_DOCUMENTO[tipo],
-      // por ahora RUC se clasifica como "Otro" en Kommo
-      opciones: tipo === "ce" ? ["Carné de extranjería"]: tipo === "dni" ? ["DNI"]: ["RUC", "Otro"]
+      opciones:
+        tipo === "ce"
+          ? ["Carné de extranjería"]
+          : tipo === "dni"
+            ? ["DNI"]
+            : ["Otro"],
     },
     {
       etiqueta: "Número de documento",
@@ -474,6 +520,51 @@ function camposDelContacto(c: Cotizacion): Especificacion[] {
       nombres: ["terminos y condiciones", "terminos"],
       valor: true,
       opciones: ["Sí", "Si", "Acepta", "Aceptado", "Acepto"],
+    },
+    {
+      // el RUC de la empresa también queda en el contacto
+      etiqueta: "RUC",
+      nombres: ["ruc"],
+      valor: c.cotiza_como_empresa ? c.empresa_ruc : null,
+      soloSiVacio: true,
+    },
+    {
+      // texto libre: aquí va lo que el cliente escribió en "Ciudad o puerto"
+      etiqueta: "Ubicación",
+      nombres: ["ubicacion"],
+      valor: c.ciudad_puerto,
+      soloSiVacio: true,
+    },
+  ];
+}
+
+const ubicacionEmpresa = (c: Cotizacion) =>
+  [c.empresa_distrito, c.empresa_provincia, c.empresa_departamento]
+    .filter(Boolean)
+    .join(", ");
+
+// campos de la empresa en Kommo (si ya existía, solo se llenan los que estén vacíos)
+function camposDeEmpresa(c: Cotizacion): Especificacion[] {
+  return [
+    {
+      etiqueta: "RUC de la empresa",
+      nombres: ["ruc"],
+      valor: c.empresa_ruc,
+      soloSiVacio: true,
+    },
+    {
+      etiqueta: "Teléfono de la empresa",
+      nombres: ["telefono oficina", "telefono"],
+      valor: c.empresa_telefono ? `+51 ${c.empresa_telefono}` : null,
+      soloSiVacio: true,
+    },
+    {
+      etiqueta: "Dirección de la empresa",
+      nombres: ["direccion"],
+      valor: [c.empresa_direccion, ubicacionEmpresa(c)]
+        .filter(Boolean)
+        .join(", "),
+      soloSiVacio: true,
     },
   ];
 }
@@ -552,6 +643,11 @@ function camposDelLead(c: Cotizacion, alternativas?: string): Especificacion[] {
       valor: new Date(),
     },
     { etiqueta: "Comentario", nombres: ["comentario"], valor: c.comentario },
+    {
+      etiqueta: "Ciudad / Puerto",
+      nombres: ["ciudad puerto"],
+      valor: c.ciudad_puerto,
+    },
   ];
 }
 
@@ -560,8 +656,13 @@ type Modo = "nuevo" | "actualizado" | "avanzado";
 
 const codigoDe = (id: string) => `GR-${id.slice(0, 6).toUpperCase()}`;
 
+const nombreCompleto = (c: Cotizacion) =>
+  [c.nombre, c.apellidos].filter(Boolean).join(" ");
+
 const nombreLead = (c: Cotizacion) =>
-  `${c.nombre.toUpperCase()} - ${c.modelo} · ${codigoDe(c.id)}`;
+  `${nombreCompleto(c).toUpperCase()} - ${c.modelo}${
+    c.ciudad_puerto ? ` - ${c.ciudad_puerto.toUpperCase()}` : ""
+  } · ${codigoDe(c.id)}`;
 
 const venceEn = (minutos: number) =>
   Math.floor(Date.now() / 1000) + minutos * 60;
@@ -575,14 +676,19 @@ function textoNota(c: Cotizacion, modo: Modo, avisos: string[]): string {
   return [
     titulo,
     `Motor: ${c.tipo_motor} ${c.modelo}`,
+    `Cliente: ${nombreCompleto(c)}`,
     `${NOMBRE_DOCUMENTO[c.tipo_documento]}: ${c.documento}`,
     c.correo ? `Correo: ${c.correo}` : null,
+    c.ciudad_puerto ? `Ciudad o puerto: ${c.ciudad_puerto}` : null,
+    c.cotiza_como_empresa
+      ? `Cotiza a nombre de la empresa: ${c.empresa_razon_social} (RUC ${c.empresa_ruc})`
+      : null,
     c.comentario ? `Comentario del cliente: ${c.comentario}` : null,
     "",
     "Mensaje preparado para WhatsApp:",
     c.mensaje,
     avisos.length
-      ? `\nCampos de Kommo sin rellenar (revisar nombres u opciones):\n- ${avisos.join("\n- ")}`
+      ? `\nAvisos de la integración (campos sin rellenar o datos distintos):\n- ${avisos.join("\n- ")}`
       : null,
   ]
     .filter((linea) => linea !== null)
@@ -656,7 +762,7 @@ async function crearLead(
   camposLead: Entrada[],
   camposContacto: Entrada[],
   avisos: string[],
-): Promise<number> {
+): Promise<{ leadId: number; contactoId?: number }> {
   return await enviarSeguro(
     camposLead,
     camposContacto,
@@ -681,7 +787,10 @@ async function crearLead(
             },
           ]),
         });
-        return (await r.json())._embedded.leads[0].id;
+        return {
+          leadId: (await r.json())._embedded.leads[0].id as number,
+          contactoId: contacto.id,
+        };
       }
       // cliente nuevo: lead y contacto en una sola petición (los campos propios van primero)
       const delContacto: Record<string, unknown>[] = [
@@ -703,12 +812,22 @@ async function crearLead(
             ...lead,
             _embedded: {
               tags: etiquetas,
-              contacts: [{ name: c.nombre, custom_fields_values: delContacto }],
+              contacts: [
+                {
+                  first_name: c.nombre,
+                  ...(c.apellidos ? { last_name: c.apellidos } : {}),
+                  custom_fields_values: delContacto,
+                },
+              ],
             },
           },
         ]),
       });
-      return (await r.json())[0].id;
+      const creado = (await r.json())[0];
+      return {
+        leadId: creado.id as number,
+        contactoId: creado.contact_id as number | undefined,
+      };
     },
   );
 }
@@ -762,6 +881,130 @@ async function completarContacto(
   } catch (error) {
     avisos.push(
       `No se pudo actualizar el contacto: ${mensajeDe(error).slice(0, 200)}`,
+    );
+  }
+}
+
+// Empresa: se reutiliza la que ya exista con ese RUC. si no, se crea
+type EmpresaKommo = {
+  id: number;
+  name: string;
+  valores: { field_id: number; values: { value?: unknown }[] }[];
+};
+
+async function buscarEmpresa(ruc: string): Promise<EmpresaKommo | undefined> {
+  const r = await kommo(`/companies?query=${encodeURIComponent(ruc)}&limit=10`);
+  if (r.status === 204) return undefined;
+  const lista: {
+    id: number;
+    name: string;
+    custom_fields_values?: EmpresaKommo["valores"] | null;
+  }[] = (await r.json())?._embedded?.companies ?? [];
+  // la búsqueda de Kommo es por texto: se confirma que algún campo sea justo ese RUC
+  const e = lista.find((x) =>
+    (x.custom_fields_values ?? []).some((f) =>
+      f.values.some((v) => soloDigitos(String(v.value ?? "")) === ruc),
+    ),
+  );
+  return e
+    ? { id: e.id, name: e.name, valores: e.custom_fields_values ?? [] }
+    : undefined;
+}
+
+const textoDeCampo = (e: EmpresaKommo, campoId: number) =>
+  e.valores
+    .filter((f) => f.field_id === campoId)
+    .flatMap((f) => f.values.map((v) => String(v.value ?? "").trim()))
+    .filter(Boolean)
+    .join(" / ");
+
+// devuelve el id de la empresa en Kommo (existente o recién creada)
+async function prepararEmpresa(
+  c: Cotizacion,
+  defs: Definiciones | undefined,
+  avisos: string[],
+): Promise<number | undefined> {
+  if (!c.cotiza_como_empresa || !c.empresa_ruc || !c.empresa_razon_social)
+    return undefined;
+  const ruc = c.empresa_ruc;
+  const razon = c.empresa_razon_social.trim().toUpperCase();
+  const delaEmpresa = construirCampos(defs?.empresas, camposDeEmpresa(c));
+  if (!defs?.empresas)
+    avisos.push("Empresa: no se pudieron leer los campos de empresa de Kommo");
+  else avisos.push(...delaEmpresa.faltan.map((t) => `Empresa: ${t}`));
+
+  const existente = await buscarEmpresa(ruc);
+  if (!existente) {
+    const id = await enviarSeguro(
+      delaEmpresa.valores,
+      [],
+      "lead",
+      avisos,
+      async (l) => {
+        const r = await kommo("/companies", {
+          method: "POST",
+          body: JSON.stringify([{ name: razon, custom_fields_values: datos(l) }]),
+        });
+        return (await r.json())._embedded.companies[0].id as number;
+      },
+    );
+    return id;
+  }
+
+  // ya existía: solo se llenan los campos vacíos y las diferencias se avisan al asesor
+  if (normalizar(existente.name) !== normalizar(razon))
+    avisos.push(
+      `Empresa: en Kommo se llama "${existente.name}" y en la web "${razon}" (no se cambió)`,
+    );
+  const nuevos: Entrada[] = [];
+  for (const e of delaEmpresa.valores) {
+    const actual = textoDeCampo(existente, e.dato.field_id);
+    if (!actual) nuevos.push(e);
+    else {
+      const enviado = String(e.dato.values[0]?.value ?? "");
+      if (normalizar(actual) !== normalizar(enviado))
+        avisos.push(
+          `Empresa: ${e.etiqueta} en Kommo "${actual}" y en la web "${enviado}" (no se cambió)`,
+        );
+    }
+  }
+  if (nuevos.length)
+    await enviarSeguro(nuevos, [], "lead", avisos, (l) =>
+      kommo("/companies", {
+        method: "PATCH",
+        body: JSON.stringify([
+          { id: existente.id, custom_fields_values: datos(l) },
+        ]),
+      }),
+    );
+  return existente.id;
+}
+
+// une la empresa al contacto y al lead (sin cambiar una empresa que ya tenían)
+async function vincularEmpresa(
+  c: Cotizacion,
+  empresaId: number,
+  contacto: { id?: number; empresaId?: number },
+  lead: { id: number; empresas: number[]; tocar: boolean },
+  avisos: string[],
+) {
+  const unir = (ruta: string, id: number) =>
+    kommo(ruta, {
+      method: "PATCH",
+      body: JSON.stringify([{ id, _embedded: { companies: [{ id: empresaId }] } }]),
+    });
+  try {
+    if (contacto.id !== undefined) {
+      if (!contacto.empresaId) await unir("/contacts", contacto.id);
+      else if (contacto.empresaId !== empresaId)
+        avisos.push(
+          `Empresa: el contacto ya pertenece a otra empresa de Kommo; no se cambió. En esta cotización: ${c.empresa_razon_social} (RUC ${c.empresa_ruc})`,
+        );
+    }
+    if (lead.tocar && lead.empresas.length === 0) await unir("/leads", lead.id);
+  } catch (error) {
+    avisos.push(
+      `Empresa: no se pudo unir a Kommo (${mensajeDe(error).slice(0, 200)})`,
     );
   }
 }
@@ -823,6 +1066,7 @@ async function enviarCotizacion(
   avisos.push(...delContacto.faltan);
 
   let leadId: number;
+  let contactoId: number | undefined = contacto?.id;
   if (modo === "avanzado") {
     leadId = abierto!.id;
   } else {
@@ -838,7 +1082,7 @@ async function enviarCotizacion(
       leadId = abierto.id;
       await actualizarLead(c, abierto, delLead.valores, avisos);
     } else {
-      leadId = await crearLead(
+      const creado = await crearLead(
         c,
         d,
         contacto,
@@ -846,11 +1090,44 @@ async function enviarCotizacion(
         contacto ? [] : delContacto.valores,
         avisos,
       );
+      leadId = creado.leadId;
+      contactoId = creado.contactoId;
+    }
+  }
+
+  if (c.cotiza_como_empresa) {
+    // un fallo con la empresa no impide que el asesor reciba la cotización
+    try {
+      const empresaId = await prepararEmpresa(c, defs, avisos);
+      if (empresaId)
+        await vincularEmpresa(
+          c,
+          empresaId,
+          { id: contactoId, empresaId: contacto?.empresaId },
+          {
+            id: leadId,
+            empresas: abierto?._embedded?.companies?.map((e) => e.id) ?? [],
+            tocar: modo !== "avanzado",
+          },
+          avisos,
+        );
+    } catch (error) {
+      avisos.push(
+        `Empresa: no se pudo preparar (${mensajeDe(error).slice(0, 200)})`,
+      );
     }
   }
 
   if (contacto)
-    await completarContacto(c, contacto, delContacto.valores, avisos);
+    await completarContacto(
+      c,
+      contacto,
+      // lo que el contacto ya tiene (RUC, ubicación) no se pisa
+      delContacto.valores.filter(
+        (e) => !(e.soloSiVacio && contacto.camposLlenos.has(e.dato.field_id)),
+      ),
+      avisos,
+    );
   await crearTarea(c, leadId, modo, abierto?.responsible_user_id, avisos);
   await kommo("/leads/notes", {
     method: "POST",
