@@ -41,7 +41,7 @@ export async function guardarCotizacion(r: Registro): Promise<Resultado> {
   const fila = {
     id: r.id,
     nombre: r.datos.nombres.trim(),
-    apellido: r.datos.apellidos.trim(),
+    apellidos: r.datos.apellidos.trim(),
     celular: soloDigitos(r.datos.celular),
     tipo_documento: r.datos.tipoDocumento,
     documento: r.datos.tipoDocumento === "ce" ? documento.toUpperCase() : documento,
@@ -74,7 +74,7 @@ export async function guardarCotizacion(r: Registro): Promise<Resultado> {
     const respuesta = await Promise.race([insertar, limite]);
     if (respuesta === "tiempo") return "fallo";
     if (!respuesta.error || respuesta.error.code === YA_EXISTE) return "guardada";
-    console.error("No se pudo guardar la cotización:", respuesta.error.message);
+    console.error("No se pudo guardar la cotización:", respuesta.error);
     return "fallo";
   } catch (error) {
     console.error("No se pudo guardar la cotización:", error);
