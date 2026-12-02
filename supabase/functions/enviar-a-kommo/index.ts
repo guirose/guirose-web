@@ -642,7 +642,10 @@ function camposDelLead(c: Cotizacion, alternativas?: string): Especificacion[] {
       nombres: ["fecha de ultima cotizacion"],
       valor: new Date(),
     },
-    { etiqueta: "Comentario", nombres: ["comentario"], valor: c.comentario },
+    { etiqueta: "Comentario del cliente", 
+      nombres: ["comentario del cliente"], 
+      valor: c.comentario 
+    },
     {
       etiqueta: "Ciudad / Puerto",
       nombres: ["ciudad puerto"],
