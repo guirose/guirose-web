@@ -555,7 +555,7 @@ function camposDeEmpresa(c: Cotizacion): Especificacion[] {
     {
       etiqueta: "Teléfono de la empresa",
       nombres: ["telefono oficina", "telefono"],
-      valor: c.empresa_telefono ? `+51 ${c.empresa_telefono}` : null,
+      valor: c.empresa_telefono ? formatoKommo(c.empresa_telefono) : null,
       soloSiVacio: true,
     },
     {
