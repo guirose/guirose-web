@@ -169,9 +169,9 @@ export function validar(d: DatosCliente): Errores {
     if (d.empresaRazonSocial.trim().length < 3)
       e.empresaRazonSocial = "Escribe la razón social.";
 
-    const telefono = d.empresaTelefono.trim();
-    if (telefono && !/^\d{6,12}$/.test(telefono))
-      e.empresaTelefono = "Escribe entre 6 y 12 números, sin espacios.";
+    const telefono = soloDigitos(d.empresaTelefono);
+    if (telefono && !/^\d{6,9}$/.test(telefono))
+      e.empresaTelefono = "Escribe un teléfono de 6 a 9 números. Si es fijo, incluye el código de tu ciudad.";
 
     // la ubicación es opcional
     if ((d.departamento || d.provincia || d.distrito) && !d.distrito)

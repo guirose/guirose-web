@@ -2,6 +2,7 @@
 
 import { BuildingsIcon, CaretDownIcon } from "@phosphor-icons/react/ssr";
 import {
+  formatearCelular,
   soloDigitos,
   type Campo,
   type DatosCliente,
@@ -36,7 +37,7 @@ function Lista({
   deshabilitada: boolean;
   invalida: boolean;
   descrita?: string;
-  refCampo?: (el:HTMLSelectElement | null) => void;
+  refCampo?: (el: HTMLSelectElement | null) => void;
   alCambiar: (codigo: string) => void;
 }) {
   return (
@@ -182,10 +183,11 @@ export default function BloqueEmpresa({
               inputMode="numeric"
               autoComplete="off"
               enterKeyHint="next"
-              maxLength={12}
+              placeholder="987 654 321"
+              maxLength={11}
               value={datos.empresaTelefono}
               onChange={(e) =>
-                cambiar("empresaTelefono", soloDigitos(e.target.value))
+                cambiar("empresaTelefono", formatearCelular(e.target.value))
               }
               aria-invalid={Boolean(errores.empresaTelefono)}
               aria-describedby={describir("empresaTelefono", true)}
@@ -193,7 +195,7 @@ export default function BloqueEmpresa({
             />
           </div>
           <p id="ayuda-empresaTelefono" className={ayuda}>
-            Para que el asesor llame a la oficina, si prefieres.
+            Celular o fijo. Si es fijo, incluye el código de tu ciudad (ej. 054 123 456).
           </p>
           <MensajeError
             id="error-empresaTelefono"
