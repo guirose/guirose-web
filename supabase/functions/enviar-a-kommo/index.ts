@@ -145,6 +145,7 @@ type ContactoKommo = {
   correos: ValorSistema[]; 
   leads: number[];
   empresaId?: number;
+  apellido?: string;
   camposLlenos: Set<number>;
 };
 
@@ -169,6 +170,8 @@ async function buscarPor(
   if (r.status === 204) return undefined;
   const contactos: {
     id: number;
+    first_name?: string;
+    last_name?: string;
     custom_fields_values?:
       | { field_id?: number; field_code?: string; values: ValorSistema[] }[]
       | null;
@@ -187,6 +190,7 @@ async function buscarPor(
     correos: deTipo(coincide, "EMAIL"),
     leads: (coincide._embedded?.leads ?? []).map((l) => l.id),
     empresaId: coincide._embedded?.companies?.[0]?.id,
+    apellido: coincide.last_name?.trim() || undefined,
     camposLlenos: new Set(
       (coincide.custom_fields_values ?? [])
         .filter(
@@ -863,7 +867,9 @@ async function completarContacto(
     !contacto.correos.some(
       (v) => v.value.trim().toLowerCase() === c.correo!.trim().toLowerCase(),
     );
-  if (!campos.length && !correoNuevo) return;
+  // si el contacto no tiene apellido (típico nombre de WhatsApp), se pone el de la web
+  const nombreNuevo = !contacto.apellido && !!c.apellidos;
+  if (!campos.length && !correoNuevo && !nombreNuevo) return;
   try {
     await enviarSeguro([], campos, "contacto", avisos, (_, co) => {
       const cambios: Record<string, unknown>[] = [...datos(co)];
@@ -877,7 +883,13 @@ async function completarContacto(
       return kommo("/contacts", {
         method: "PATCH",
         body: JSON.stringify([
-          { id: contacto.id, custom_fields_values: cambios },
+          {
+            id: contacto.id,
+            ...(nombreNuevo
+              ? { first_name: c.nombre, last_name: c.apellidos }
+              : {}),
+            custom_fields_values: cambios,
+          },
         ]),
       });
     });
