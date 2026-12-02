@@ -50,7 +50,7 @@ export async function guardarCotizacion(r: Registro): Promise<Resultado> {
     cotiza_como_empresa: empresa,
     empresa_ruc: empresa ? r.datos.empresaRuc.trim() : null,
     empresa_razon_social: empresa ? r.datos.empresaRazonSocial.trim() : null,
-    empresa_telefono: empresa ? r.datos.empresaTelefono.trim() || null : null,
+    empresa_telefono: empresa ? soloDigitos(r.datos.empresaTelefono) || null : null,
     empresa_direccion: empresa ? r.datos.empresaDireccion.trim() || null : null,
     empresa_ubigeo: ubicacion?.ubigeo ?? null,
     empresa_departamento: ubicacion?.departamento ?? null,
