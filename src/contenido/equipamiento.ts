@@ -1,8 +1,13 @@
-import datos from "./equipamiento.json";
+import catalogo from "./catalogo.json";
 import { esTipoMotor, type TipoMotor } from "./motores";
 
 // Tipos
-export const CATEGORIAS = ["incluido", "obligatorio", "medida", "opcional"] as const;
+export const CATEGORIAS = [
+  "incluido",
+  "obligatorio",
+  "medida",
+  "opcional",
+] as const;
 export type Categoria = (typeof CATEGORIAS)[number];
 
 export const GRUPOS = ["helice", "cable", "llave", "extension"] as const;
@@ -11,12 +16,21 @@ export type GrupoMedida = (typeof GRUPOS)[number];
 // cantidad que decide el cliente
 export type Cantidad = number | "elige";
 
+export const MATERIALES = ["aluminio", "acero-inox"] as const;
+export type Material = (typeof MATERIALES)[number];
+
 export type ItemEquipamiento = {
   clave: string;
   descripcion: string;
   categoria: Categoria;
   cantidad: Cantidad;
   grupo?: GrupoMedida;
+  // datos ordenados del accesorio (los llena el asesor en la base)
+  familia?: string; // helice, cable-aceleracion, chapa, tacometro…
+  nombre?: string; // nombre para la web ("Hélice de acero inoxidable")
+  variante?: string; // 3X15.6X13, SC1000, Con sensor…
+  material?: Material; // solo hélices
+  pies?: number;
 };
 
 export type EquipamientoModelo = {
@@ -51,19 +65,31 @@ type ItemCrudo = {
   categoria: string;
   cantidad: number | string;
   grupo?: string;
+  familia?: string;
+  nombre?: string;
+  variante?: string;
+  material?: string;
+  pies?: number;
 };
 type ModeloCrudo = { tipo: string; modelo: string; items: ItemCrudo[] };
 
-function esUno<T extends string>(lista: readonly T[], valor: unknown): valor is T {
-  return typeof valor === "string" && (lista as readonly string[]).includes(valor);
+function esUno<T extends string>(
+  lista: readonly T[],
+  valor: unknown,
+): valor is T {
+  return (
+    typeof valor === "string" && (lista as readonly string[]).includes(valor)
+  );
 }
 
 function leerItem(item: ItemCrudo, modelo: string): ItemEquipamiento {
   const error = (detalle: string) =>
-    new Error(`equipamiento.json, ${modelo}, "${item.descripcion}": ${detalle}`);
+    new Error(`catalogo.json, ${modelo}, "${item.descripcion}": ${detalle}`);
 
-  if(!item.clave) throw error("falta la clave (vuelve a correr npm run equipamiento)");
-  if (!esUno(CATEGORIAS, item.categoria)) throw error(`categoria "${item.categoria}" desconocida`);
+  if (!item.clave)
+    throw error("falta la clave (vuelve a correr npm run catalogo)");
+  if (!esUno(CATEGORIAS, item.categoria))
+    throw error(`categoria "${item.categoria}" desconocida`);
 
   let cantidad: Cantidad;
   if (item.cantidad === "elige") cantidad = "elige";
@@ -78,19 +104,36 @@ function leerItem(item: ItemCrudo, modelo: string): ItemEquipamiento {
   };
 
   if (item.categoria === "medida") {
-    if (!esUno(GRUPOS, item.grupo)) throw error(`grupo "${item.grupo}" desconocido`);
+    if (!esUno(GRUPOS, item.grupo))
+      throw error(`grupo "${item.grupo}" desconocido`);
     leido.grupo = item.grupo;
+  }
+  if (item.familia) leido.familia = item.familia;
+  if (item.nombre) leido.nombre = item.nombre;
+  if (item.variante) leido.variante = item.variante;
+  if (item.pies !== undefined) leido.pies = item.pies;
+  if (item.material !== undefined) {
+    if (!esUno(MATERIALES, item.material))
+      throw error(`material "${item.material}" desconocido`);
+    leido.material = item.material;
   }
   return leido;
 }
 
 function leerModelo(m: ModeloCrudo): EquipamientoModelo {
-  if (!esTipoMotor(m.tipo)) throw new Error(`equipamiento.json: tipo "${m.tipo}" desconocido`);
-  return { tipo: m.tipo, modelo: m.modelo, items: m.items.map((i) => leerItem(i, m.modelo)) };
+  if (!esTipoMotor(m.tipo))
+    throw new Error(`catalogo.json: tipo "${m.tipo}" desconocido`);
+  return {
+    tipo: m.tipo,
+    modelo: m.modelo,
+    items: m.items.map((i) => leerItem(i, m.modelo)),
+  };
 }
 
 // se valida una sola vez, si pasa algo raro falla aquí
-export const equipamientos: EquipamientoModelo[] = (datos as ModeloCrudo[]).map(leerModelo);
+export const equipamientos: EquipamientoModelo[] = (
+  catalogo.equipamiento as ModeloCrudo[]
+).map(leerModelo);
 
 // grupo de medidas
 const INFO_GRUPO: Record<
@@ -108,22 +151,32 @@ const INFO_GRUPO: Record<
 };
 
 // búsqueda
-export const equipamientoDe = (tipo: TipoMotor, codigo: string): Equipamiento | undefined => {
+export const equipamientoDe = (
+  tipo: TipoMotor,
+  codigo: string,
+): Equipamiento | undefined => {
   const m = equipamientos.find((e) => e.tipo === tipo && e.modelo === codigo);
   if (!m) return undefined;
 
-  const de = (categoria: Categoria) => m.items.filter((i) => i.categoria ===categoria);
+  const de = (categoria: Categoria) =>
+    m.items.filter((i) => i.categoria === categoria);
 
   const medidas: GrupoDeMedidas[] = GRUPOS.map((grupo) => ({
     grupo,
     ...INFO_GRUPO[grupo],
-    opciones: m.items.filter((i) => i.categoria === "medida" && i.grupo === grupo),
+    opciones: m.items.filter(
+      (i) => i.categoria === "medida" && i.grupo === grupo,
+    ),
   })).filter((g) => g.opciones.length > 0);
 
   return {
     tipo: m.tipo,
     modelo: m.modelo,
-    ofrece: { incluido: de("incluido"), obligatorio: de("obligatorio"), medidas },
+    ofrece: {
+      incluido: de("incluido"),
+      obligatorio: de("obligatorio"),
+      medidas,
+    },
     agregar: de("opcional"),
   };
 };

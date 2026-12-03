@@ -1,0 +1,164 @@
+import { createClient } from "@supabase/supabase-js";
+import { writeFile } from "node:fs/promises";
+import { pathToFileURL } from "node:url";
+
+const SALIDA = "src/contenido/catalogo.json";
+
+const CONSULTA = `
+  tipo, hp, linea, descripcion, datos_tipo, cilindros, valvulas, cilindrada,
+  rango_rpm, relacion, aceite, orden, foto,
+  modelos (
+    codigo, arranque, cola, mando, elevacion, peso_kg, disponibilidad, orden, foto,
+    modelo_accesorios (
+      categoria, grupo, cantidad, orden,
+      accesorios ( descripcion, nombre, foto, familia, pies, material, variante )
+    )
+  )`;
+
+// Valores de la base -> textos que ya usa la web
+const CONTROL = { popero: "Mando popero", remoto: "Control remoto" };
+const INCLINACION = { manual: "Manual", electrica: "Eléctrica", gas: "Gas Asistido" };
+const ARRANQUE = { M: "Manual", E: "Eléctrico" };
+
+const normal = (t) => t.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toUpperCase();
+const claveDe = (descripcion) =>
+  normal(descripcion).toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
+
+const porOrden = (a, b) => a.orden - b.orden;
+
+// Arma el catálogo a partir de lo que devuelve Supabase y lanza un error si falta algo
+export function armarCatalogo(filas) {
+  const errores = [];
+  const avisos = [];
+  const motores = [];
+  const equipamiento = [];
+
+  for (const mo of [...filas].sort(
+    (a, b) => a.tipo.localeCompare(b.tipo) || porOrden(a, b),
+  )) {
+    const nombre = `${mo.tipo} ${mo.hp} HP`;
+    const modelos = [...mo.modelos].sort(porOrden);
+
+    // un motor sin modelos ofrecidos no se muestra
+    if (modelos.length === 0) {
+      avisos.push(`${nombre}: no tiene modelos ofrecidos, no se muestra`);
+      continue;
+    }
+
+    const arranques = new Set(modelos.map((m) => m.arranque));
+    if (arranques.size > 1)
+      errores.push(`${nombre}: sus modelos tienen arranques distintos`);
+
+    const variantes = modelos.map((m) => {
+      if (m.peso_kg == null)
+        errores.push(`${mo.tipo} ${m.codigo}: falta el peso`);
+      return {
+        codigo: m.codigo,
+        altura: m.cola,
+        peso: Number(m.peso_kg),
+        control: CONTROL[m.mando],
+        inclinacion: INCLINACION[m.elevacion],
+        ...(m.foto ? { foto: m.foto } : {}),
+      };
+    });
+    motores.push({
+      tipo: mo.tipo,
+      hp: mo.hp,
+      linea: mo.linea,
+      descripcion: mo.descripcion,
+      datos: {
+        tipoMotor: mo.datos_tipo,
+        cilindros: mo.cilindros,
+        ...(mo.valvulas ? { valvulas: mo.valvulas } : {}),
+        cilindrada: mo.cilindrada,
+        arranque: ARRANQUE[modelos[0].arranque],
+        rango: mo.rango_rpm,
+        relacion: mo.relacion,
+        ...(mo.aceite ? { aceite: mo.aceite } : {}),
+      },
+      ...(mo.foto ? { foto: mo.foto } : {}),
+      variantes,
+    });
+
+    for (const m of modelos) {
+      if (m.modelo_accesorios.length === 0) continue;
+      const vistas = new Set();
+      const items = [...m.modelo_accesorios].sort(porOrden).map((ma) => {
+        const a = ma.accesorios;
+        const clave = claveDe(a.descripcion);
+        if (vistas.has(clave))
+          errores.push(
+            `${mo.tipo} ${m.codigo}: "${a.descripcion}" está repetido`,
+          );
+        vistas.add(clave);
+        return {
+          clave,
+          descripcion: a.descripcion,
+          categoria: ma.categoria,
+          cantidad: ma.cantidad ?? "elige",
+          ...(ma.grupo ? { grupo: ma.grupo } : {}),
+          familia: a.familia,
+          ...(a.nombre ? { nombre: a.nombre } : {}),
+          ...(a.variante ? { variante: a.variante } : {}),
+          ...(a.material ? { material: a.material } : {}),
+          ...(a.pies != null ? { pies: Number(a.pies) } : {}),
+        };
+      });
+      equipamiento.push({ tipo: mo.tipo, modelo: m.codigo, items });
+    }
+  }
+
+  const direcciones = new Set();
+  for (const m of motores) {
+    const d = `${m.tipo}/${m.hp}-hp`;
+    if (direcciones.has(d))
+      errores.push(`Hay dos motores con la dirección ${d} (distinta línea)`);
+    direcciones.add(d);
+  }
+
+  if (motores.length === 0)
+    errores.push("No llegó ningún motor: revisa la URL y la clave de Supabase");
+  if (errores.length > 0) {
+    throw new Error(`El catálogo tiene errores:\n- ${errores.join("\n- ")}`);
+  }
+  return { motores, equipamiento, avisos };
+}
+
+async function principal() {
+  const url = process.env.NEXT_PUBLIC_SUPABASE_URL;
+  const clave = process.env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY;
+  if (!url || !clave) {
+    throw new Error(
+      "Faltan NEXT_PUBLIC_SUPABASE_URL o NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY",
+    );
+  }
+
+  const supabase = createClient(url, clave, {
+    auth: { persistSession: false },
+  });
+  const { data, error } = await supabase.from("motores").select(CONSULTA);
+  if (error) throw new Error(`Supabase respondió: ${error.message}`);
+
+  const { motores, equipamiento, avisos } = armarCatalogo(data);
+  await writeFile(
+    SALIDA,
+    JSON.stringify({ motores, equipamiento }, null, 2) + "\n",
+    "utf8",
+  );
+
+  const modelos = motores.reduce((n, m) => n + m.variantes.length, 0);
+  console.log(
+    `Catálogo: ${motores.length} motores, ${modelos} modelos, ${equipamiento.length} con equipamiento -> ${SALIDA}`,
+  );
+  avisos.forEach((a) => console.warn("Aviso:", a));
+}
+
+if (
+  process.argv[1] &&
+  import.meta.url === pathToFileURL(process.argv[1]).href
+) {
+  principal().catch((e) => {
+    console.error(e.message);
+    process.exit(1);
+  });
+}

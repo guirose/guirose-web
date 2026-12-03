@@ -12,6 +12,7 @@ import type {
   GrupoDeMedidas,
   GrupoMedida,
   ItemEquipamiento,
+  Material,
 } from "@/contenido/equipamiento";
 import {
   describirItem,
@@ -54,13 +55,18 @@ const textoOpcion = (o: ItemEquipamiento) => {
   return marca ? `${marca} - ${etiquetaOpcion(o)}` : etiquetaOpcion(o);
 };
 
+const NOMBRE_MATERIAL: Record<Material, string> = {
+  aluminio: "Aluminio",
+  "acero-inox": "Acero inoxidable",
+}
+
 function detalleCorto(grupo: GrupoMedida, o: ItemEquipamiento) {
   const metros = metrosOpcion(o);
   if (grupo === "cable") return metros ? `Largo: ${metros}` : undefined;
   if (grupo === "llave") return metros ? `Arnés de ${metros}` : undefined;
   if (grupo === "helice") {
-    const aspas = o.descripcion.match(/\((\d+)X\d+X\d+\)/);
-    const material = /ALUMINIO/.test(o.descripcion) ? "Aluminio" : undefined;
+    const aspas = o.descripcion.match(/\((\d+)X[\d.]+X[\d.]+\)/);
+    const material = o.material ? NOMBRE_MATERIAL[o.material] : undefined;
     return [material, aspas ? `${aspas[1]} aspas` : undefined]
       .filter(Boolean)
       .join(", ");

@@ -165,11 +165,12 @@ const aTitulo = (texto: string) =>
 export function describirItem(item: ItemEquipamiento): DatosAccesorio {
   const regla = REGLAS.find((r) => r.patron.test(item.descripcion));
   if (!regla) {
-    // Ítem nuevo sin regla, se mostrará su descripción tal cual sin foto
-    return { nombre: aTitulo(item.descripcion), conocido: false };
+    // Ítem nuevo sin regla, se mostrará su nombre (o su descripción) sin foto
+    return { nombre: item.nombre ?? aTitulo(item.descripcion), conocido: false };
   }
   return {
-    nombre: regla.nombre,
+    // el nombre que puso el asesor en la base manda sobre el de la regla
+    nombre: item.nombre ?? regla.nombre,
     foto: regla.foto
       ? `/imagenes/accesorios/${regla.foto}.${EXTENSION_FOTOS}`
       : undefined,
@@ -180,8 +181,9 @@ export function describirItem(item: ItemEquipamiento): DatosAccesorio {
 // Opciones de medida
 export function etiquetaOpcion(item: ItemEquipamiento): string {
   const d = item.descripcion;
-  const paso = d.match(/\((\d+)X(\d+)X(\d+)\)/);
-  if (paso) return `${paso[1]} x ${paso[2]} x ${paso[3]}`;
+  // medidas de hélice, también con decimales: 3X15.6X13 -> 3 x 15,6 x 13
+  const paso = d.match(/\(([\d.]+)X([\d.]+)X([\d.]+)\)/);
+  if (paso) return paso.slice(1, 4).map((n) => n.replace(".", ",")).join(" x ");
   const largo = d.match(/(\d+)\s?FT/);
   if (largo) return `${largo[1]} ft`;
   return aTitulo(d);
@@ -202,7 +204,7 @@ export function detalleBateria(item: ItemEquipamiento): string | undefined {
 
 export function tamanoOpcion(item: ItemEquipamiento): number {
   const d = item.descripcion;
-  const paso = d.match(/\((\d+)X(\d+)X(\d+)\)/);
+  const paso = d.match(/\(([\d.]+)X([\d.]+)X([\d.]+)\)/);
   if (paso) return Number(paso[2]) * 100 + Number(paso[3]);
   const largo = d.match(/(\d+)\s?FT/);
   return largo ? Number(largo[1]) : 0;

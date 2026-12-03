@@ -1,0 +1,2979 @@
+{
+  "motores": [
+    {
+      "tipo": "2-tiempos",
+      "hp": 15,
+      "linea": "TwoStroke",
+      "descripcion": "Motor de 2 tiempos liviano, pensado para el trabajo diario en río o mar. Su sistema carburado responde rápido y no depende de electrónica complicada, por lo que es fácil de reparar en zonas alejadas. Buen equilibrio entre peso y potencia para pesca y transporte.",
+      "datos": {
+        "tipoMotor": "2T / carburado",
+        "cilindros": "2 en línea",
+        "cilindrada": "262 cc",
+        "arranque": "Manual",
+        "rango": "5,000 - 6,000 rpm",
+        "relacion": "2.00:1"
+      },
+      "variantes": [
+        {
+          "codigo": "15MXLH",
+          "altura": 25,
+          "peso": 38,
+          "control": "Mando popero",
+          "inclinacion": "Manual"
+        }
+      ]
+    },
+    {
+      "tipo": "2-tiempos",
+      "hp": 25,
+      "linea": "SeaPro",
+      "descripcion": "Motor de 2 tiempos de diseño sencillo, con buena fuerza de empuje y rendimiento de combustible. Su tecnología convencional, probada en el trabajo, facilita el uso y el mantenimiento: una buena opción si navegas lejos de la ciudad.",
+      "datos": {
+        "tipoMotor": "2T / carburado",
+        "cilindros": "2 en línea",
+        "cilindrada": "430 cc",
+        "arranque": "Manual",
+        "rango": "5,000 - 5,850 rpm",
+        "relacion": "1.92:1"
+      },
+      "variantes": [
+        {
+          "codigo": "25MLH",
+          "altura": 20,
+          "peso": 48,
+          "control": "Mando popero",
+          "inclinacion": "Manual"
+        }
+      ]
+    },
+    {
+      "tipo": "2-tiempos",
+      "hp": 40,
+      "linea": "TwoStroke",
+      "descripcion": "Motor de 2 tiempos con tres carburadores, que le dan una respuesta firme para trabajar contra la corriente y avanzar con buena velocidad en mar abierto. Mantiene una buena relación peso/potencia y es fácil de montar, desmontar y reparar.",
+      "datos": {
+        "tipoMotor": "2T / carburado",
+        "cilindros": "3 en línea",
+        "cilindrada": "697 cc",
+        "arranque": "Manual",
+        "rango": "5,000 - 5,700 rpm",
+        "relacion": "1.85:1"
+      },
+      "variantes": [
+        {
+          "codigo": "40MXLH",
+          "altura": 25,
+          "peso": 75,
+          "control": "Mando popero",
+          "inclinacion": "Manual"
+        }
+      ]
+    },
+    {
+      "tipo": "4-tiempos",
+      "hp": 15,
+      "linea": "SeaPro",
+      "descripcion": "Motor de 4 tiempos calibrado para el trabajo comercial. Sus 333 cc de cilindrada dan buen torque a bajas revoluciones para mover carga sin exigirlo. Es liviano y fácil de instalar, con manubrio ergonómico y cambio en el timón para jornadas largas.",
+      "datos": {
+        "tipoMotor": "4T / carburado",
+        "cilindros": "2 en línea",
+        "cilindrada": "333 cc",
+        "arranque": "Manual",
+        "rango": "4,500 - 5,500 rpm",
+        "relacion": "2.15:1",
+        "aceite": "1,0 L"
+      },
+      "variantes": [
+        {
+          "codigo": "15MLH",
+          "altura": 20,
+          "peso": 48.5,
+          "control": "Mando popero",
+          "inclinacion": "Manual"
+        }
+      ]
+    },
+    {
+      "tipo": "4-tiempos",
+      "hp": 25,
+      "linea": "SeaPro",
+      "descripcion": "Motor comercial compacto de 4 tiempos para trabajar todos los días. Su relación de transmisión 2.17:1 mejora la tracción y la respuesta con carga, y su construcción resiste la corrosión del agua salada con poco mantenimiento.",
+      "datos": {
+        "tipoMotor": "4T / inyección / SOHC",
+        "cilindros": "3 en línea",
+        "valvulas": "6",
+        "cilindrada": "500 cc",
+        "arranque": "Manual",
+        "rango": "5,400 - 5,800 rpm",
+        "relacion": "2.17:1",
+        "aceite": "1,4 L"
+      },
+      "variantes": [
+        {
+          "codigo": "25MXLH",
+          "altura": 25,
+          "peso": 60.3,
+          "control": "Mando popero",
+          "inclinacion": "Manual"
+        }
+      ]
+    },
+    {
+      "tipo": "4-tiempos",
+      "hp": 60,
+      "linea": "SeaPro",
+      "descripcion": "Motor de 4 cilindros y 995 cc sobre una plataforma comercial pensada para durar en uso continuo. Su caja Command Thrust mueve hélices de mayor diámetro y ayuda a levantar embarcaciones pesadas, con un peso desde 118 kg.",
+      "datos": {
+        "tipoMotor": "4T / inyección / SOHC",
+        "cilindros": "4 en línea",
+        "valvulas": "8",
+        "cilindrada": "995 cc",
+        "arranque": "Eléctrico",
+        "rango": "4,500 - 5,500 rpm",
+        "relacion": "2.33:1",
+        "aceite": "3,0 L"
+      },
+      "variantes": [
+        {
+          "codigo": "60EXLPT",
+          "altura": 25,
+          "peso": 122,
+          "control": "Control remoto",
+          "inclinacion": "Eléctrica"
+        },
+        {
+          "codigo": "60EXLHPT",
+          "altura": 25,
+          "peso": 124,
+          "control": "Mando popero",
+          "inclinacion": "Eléctrica"
+        }
+      ]
+    },
+    {
+      "tipo": "4-tiempos",
+      "hp": 75,
+      "linea": "SeaPro",
+      "descripcion": "Motor de 2.1 litros, compacto y liviano, con buen torque desde bajas revoluciones y mejor planeo con carga. Su caja Command Thrust admite hélices de mayor diámetro para el trabajo pesado, y su diseño mejora la distribución del peso y la maniobrabilidad.",
+      "datos": {
+        "tipoMotor": "4T / inyección / SOHC",
+        "cilindros": "4 en línea",
+        "valvulas": "8",
+        "cilindrada": "2,100 cc",
+        "arranque": "Eléctrico",
+        "rango": "5,000 - 5,500 rpm",
+        "relacion": "2.38:1",
+        "aceite": "5,2 L"
+      },
+      "variantes": [
+        {
+          "codigo": "75ELPT",
+          "altura": 20,
+          "peso": 165,
+          "control": "Control remoto",
+          "inclinacion": "Eléctrica"
+        },
+        {
+          "codigo": "75ELHPT",
+          "altura": 20,
+          "peso": 167,
+          "control": "Mando popero",
+          "inclinacion": "Eléctrica"
+        }
+      ]
+    },
+    {
+      "tipo": "4-tiempos",
+      "hp": 90,
+      "linea": "SeaPro",
+      "descripcion": "Motor de 4 tiempos de 2.1 litros y 4 cilindros, con inyección electrónica. Su caja Command Thrust mueve hélices de mayor diámetro para trabajar con carga, y se ubica entre el 75 y el 115 HP para quien necesita un punto intermedio.",
+      "datos": {
+        "tipoMotor": "4T / inyección",
+        "cilindros": "4 en línea",
+        "cilindrada": "2,100 cc",
+        "arranque": "Eléctrico",
+        "rango": "Por confirmar",
+        "relacion": "2.38:1",
+        "aceite": "5,2 L"
+      },
+      "variantes": [
+        {
+          "codigo": "90EXLPT",
+          "altura": 25,
+          "peso": 173,
+          "control": "Control remoto",
+          "inclinacion": "Eléctrica"
+        },
+        {
+          "codigo": "90EXLHPT",
+          "altura": 25,
+          "peso": 175,
+          "control": "Mando popero",
+          "inclinacion": "Eléctrica"
+        }
+      ]
+    },
+    {
+      "tipo": "4-tiempos",
+      "hp": 115,
+      "linea": "SeaPro",
+      "descripcion": "Motor de 2.1 litros, compacto y liviano, con buen torque desde bajas revoluciones y mejor planeo con carga. Su caja Command Thrust admite hélices de mayor diámetro para el trabajo pesado, y su diseño mejora la distribución del peso y la maniobrabilidad.",
+      "datos": {
+        "tipoMotor": "4T / inyección / SOHC",
+        "cilindros": "4 en línea",
+        "valvulas": "8",
+        "cilindrada": "2,100 cc",
+        "arranque": "Eléctrico",
+        "rango": "5,000 - 5,500 rpm",
+        "relacion": "2.38:1",
+        "aceite": "5,2 L"
+      },
+      "variantes": [
+        {
+          "codigo": "115EXLPT",
+          "altura": 25,
+          "peso": 173,
+          "control": "Control remoto",
+          "inclinacion": "Eléctrica"
+        },
+        {
+          "codigo": "115EXLHPT",
+          "altura": 25,
+          "peso": 175,
+          "control": "Mando popero",
+          "inclinacion": "Eléctrica"
+        }
+      ]
+    },
+    {
+      "tipo": "4-tiempos",
+      "hp": 150,
+      "linea": "SeaPro",
+      "descripcion": "Motor de 3.0 litros con caja de engranajes comercial reforzada, pensado para jornadas largas y trabajo pesado. Su alternador de 60 A mantiene estable la carga eléctrica, y su peso en seco desde 206 kg ayuda a repartir mejor la carga en popa.",
+      "datos": {
+        "tipoMotor": "4T / inyección / SOHC",
+        "cilindros": "4 en línea",
+        "valvulas": "8",
+        "cilindrada": "3,000 cc",
+        "arranque": "Eléctrico",
+        "rango": "4,800 - 5,300 rpm",
+        "relacion": "2.08:1",
+        "aceite": "6,0 L"
+      },
+      "variantes": [
+        {
+          "codigo": "150EXLPT",
+          "altura": 25,
+          "peso": 210,
+          "control": "Control remoto",
+          "inclinacion": "Eléctrica"
+        },
+        {
+          "codigo": "150EXLHPT",
+          "altura": 25,
+          "peso": 213,
+          "control": "Mando popero",
+          "inclinacion": "Eléctrica"
+        }
+      ]
+    },
+    {
+      "tipo": "4-tiempos",
+      "hp": 200,
+      "linea": "SeaPro",
+      "descripcion": "Motor V6 de 3.4 litros con calibración comercial, que entrega torque desde bajas revoluciones para empujar con fuerza en jornadas continuas. Incluye transmisión Heavy Duty y tecnología SmartCraft, con control adaptativo de revoluciones.",
+      "datos": {
+        "tipoMotor": "4T / inyección / SOHC",
+        "cilindros": "6 en V",
+        "valvulas": "24",
+        "cilindrada": "3,400 cc",
+        "arranque": "Eléctrico",
+        "rango": "4,600 - 5,400 rpm",
+        "relacion": "1.85:1",
+        "aceite": "6,6 L"
+      },
+      "variantes": [
+        {
+          "codigo": "200EXLPT",
+          "altura": 25,
+          "peso": 220,
+          "control": "Control remoto",
+          "inclinacion": "Eléctrica"
+        }
+      ]
+    }
+  ],
+  "equipamiento": [
+    {
+      "tipo": "2-tiempos",
+      "modelo": "15MXLH",
+      "items": [
+        {
+          "clave": "kit-de-manguera-de-combustible",
+          "descripcion": "KIT DE MANGUERA DE COMBUSTIBLE",
+          "categoria": "incluido",
+          "cantidad": 1,
+          "familia": "manguera-combustible",
+          "nombre": "Kit de manguera de combustible",
+          "variante": "Kit"
+        },
+        {
+          "clave": "tanque-de-combustible-6-6-gal-25-l",
+          "descripcion": "TANQUE DE COMBUSTIBLE (6.6 GAL / 25 L)",
+          "categoria": "incluido",
+          "cantidad": 1,
+          "familia": "tanque",
+          "nombre": "Tanque de combustible",
+          "variante": "6.6 gal / 25 L"
+        },
+        {
+          "clave": "helice-3x9-3x9-aluminio",
+          "descripcion": "HELICE (3X9.3X9) ALUMINIO",
+          "categoria": "incluido",
+          "cantidad": 1,
+          "familia": "helice",
+          "nombre": "Hélice de aluminio",
+          "variante": "3X9.3X9",
+          "material": "aluminio"
+        },
+        {
+          "clave": "tacometro-horometro-tiny-tacho",
+          "descripcion": "TACOMETRO / HOROMETRO [Tiny Tacho]",
+          "categoria": "opcional",
+          "cantidad": 1,
+          "familia": "tacometro",
+          "nombre": "Tiny Tacho (tacómetro y horómetro)",
+          "variante": "Tiny Tacho"
+        }
+      ]
+    },
+    {
+      "tipo": "2-tiempos",
+      "modelo": "25MLH",
+      "items": [
+        {
+          "clave": "kit-de-manguera-de-combustible",
+          "descripcion": "KIT DE MANGUERA DE COMBUSTIBLE",
+          "categoria": "incluido",
+          "cantidad": 1,
+          "familia": "manguera-combustible",
+          "nombre": "Kit de manguera de combustible",
+          "variante": "Kit"
+        },
+        {
+          "clave": "tanque-de-combustible-6-6-gal-25-l",
+          "descripcion": "TANQUE DE COMBUSTIBLE (6.6 GAL / 25 L)",
+          "categoria": "incluido",
+          "cantidad": 1,
+          "familia": "tanque",
+          "nombre": "Tanque de combustible",
+          "variante": "6.6 gal / 25 L"
+        },
+        {
+          "clave": "helice-3x9-9x11-aluminio",
+          "descripcion": "HELICE (3X9.9X11) ALUMINIO",
+          "categoria": "incluido",
+          "cantidad": 1,
+          "familia": "helice",
+          "nombre": "Hélice de aluminio",
+          "variante": "3X9.9X11",
+          "material": "aluminio"
+        },
+        {
+          "clave": "tacometro-horometro-tiny-tacho",
+          "descripcion": "TACOMETRO / HOROMETRO [Tiny Tacho]",
+          "categoria": "incluido",
+          "cantidad": 1,
+          "familia": "tacometro",
+          "nombre": "Tiny Tacho (tacómetro y horómetro)",
+          "variante": "Tiny Tacho"
+        }
+      ]
+    },
+    {
+      "tipo": "2-tiempos",
+      "modelo": "40MXLH",
+      "items": [
+        {
+          "clave": "kit-de-manguera-de-combustible",
+          "descripcion": "KIT DE MANGUERA DE COMBUSTIBLE",
+          "categoria": "incluido",
+          "cantidad": 1,
+          "familia": "manguera-combustible",
+          "nombre": "Kit de manguera de combustible",
+          "variante": "Kit"
+        },
+        {
+          "clave": "tanque-de-combustible-6-6-gal-25-l",
+          "descripcion": "TANQUE DE COMBUSTIBLE (6.6 GAL / 25 L)",
+          "categoria": "incluido",
+          "cantidad": 1,
+          "familia": "tanque",
+          "nombre": "Tanque de combustible",
+          "variante": "6.6 gal / 25 L"
+        },
+        {
+          "clave": "helice-3x9-9x11-aluminio",
+          "descripcion": "HELICE (3X9.9X11) ALUMINIO",
+          "categoria": "incluido",
+          "cantidad": 1,
+          "familia": "helice",
+          "nombre": "Hélice de aluminio",
+          "variante": "3X9.9X11",
+          "material": "aluminio"
+        },
+        {
+          "clave": "tacometro-horometro-tiny-tacho",
+          "descripcion": "TACOMETRO / HOROMETRO [Tiny Tacho]",
+          "categoria": "incluido",
+          "cantidad": 1,
+          "familia": "tacometro",
+          "nombre": "Tiny Tacho (tacómetro y horómetro)",
+          "variante": "Tiny Tacho"
+        }
+      ]
+    },
+    {
+      "tipo": "4-tiempos",
+      "modelo": "15MLH",
+      "items": [
+        {
+          "clave": "kit-de-manguera-de-combustible",
+          "descripcion": "KIT DE MANGUERA DE COMBUSTIBLE",
+          "categoria": "incluido",
+          "cantidad": 1,
+          "familia": "manguera-combustible",
+          "nombre": "Kit de manguera de combustible",
+          "variante": "Kit"
+        },
+        {
+          "clave": "tanque-de-combustible-3-gal-12-l",
+          "descripcion": "TANQUE DE COMBUSTIBLE (3 GAL / 12 L)",
+          "categoria": "incluido",
+          "cantidad": 1,
+          "familia": "tanque",
+          "nombre": "Tanque de combustible",
+          "variante": "3 gal / 12 L"
+        },
+        {
+          "clave": "helice-3x9-3x9-aluminio",
+          "descripcion": "HELICE (3X9.3X9) ALUMINIO",
+          "categoria": "incluido",
+          "cantidad": 1,
+          "familia": "helice",
+          "nombre": "Hélice de aluminio",
+          "variante": "3X9.3X9",
+          "material": "aluminio"
+        },
+        {
+          "clave": "tacometro-horometro-tiny-tacho",
+          "descripcion": "TACOMETRO / HOROMETRO [Tiny Tacho]",
+          "categoria": "opcional",
+          "cantidad": 1,
+          "familia": "tacometro",
+          "nombre": "Tiny Tacho (tacómetro y horómetro)",
+          "variante": "Tiny Tacho"
+        }
+      ]
+    },
+    {
+      "tipo": "4-tiempos",
+      "modelo": "60EXLPT",
+      "items": [
+        {
+          "clave": "manual-de-usuario-y-guia-de-referencia-rapida",
+          "descripcion": "MANUAL DE USUARIO Y GUÍA DE REFERENCIA RÁPIDA",
+          "categoria": "incluido",
+          "cantidad": 1,
+          "familia": "manual",
+          "nombre": "Manual de usuario y guía rápida"
+        },
+        {
+          "clave": "kit-de-tacometro-smartcraft-sc1000-fondo-negro-7k",
+          "descripcion": "KIT DE TACÓMETRO SMARTCRAFT® SC1000 FONDO NEGRO 7K",
+          "categoria": "incluido",
+          "cantidad": 1,
+          "familia": "tacometro",
+          "nombre": "Tacómetro SmartCraft SC1000",
+          "variante": "SC1000"
+        },
+        {
+          "clave": "barra-de-union-de-sistema-de-direccion-mecanica",
+          "descripcion": "BARRA DE UNIÓN DE SISTEMA DE DIRECCIÓN MECÁNICA",
+          "categoria": "incluido",
+          "cantidad": 1,
+          "familia": "barra-union",
+          "nombre": "Barra de unión de dirección mecánica"
+        },
+        {
+          "clave": "set-de-cables-de-alimentacion-positivo-y-negativo",
+          "descripcion": "SET DE CABLES DE ALIMENTACIÓN POSITIVO Y NEGATIVO",
+          "categoria": "incluido",
+          "cantidad": 1,
+          "familia": "cable-bateria",
+          "nombre": "Cables de batería (+ y −)"
+        },
+        {
+          "clave": "filtro-de-combustible-separador-de-agua-externo-de-10-micrones",
+          "descripcion": "FILTRO DE COMBUSTIBLE SEPARADOR DE AGUA EXTERNO DE 10 MICRONES",
+          "categoria": "incluido",
+          "cantidad": 1,
+          "familia": "filtro",
+          "nombre": "Filtro separador de agua",
+          "variante": "Sin sensor"
+        },
+        {
+          "clave": "set-de-pernos-de-anclaje-de-4-5-de-longitud-x-1-2-de-espesor-pernos-tuercas-y-arandelas-pack-4-unid",
+          "descripcion": "SET DE PERNOS DE ANCLAJE DE 4.5'' DE LONGITUD X 1/2'' DE ESPESOR (PERNOS, TUERCAS Y ARANDELAS) (PACK 4 UNID.)",
+          "categoria": "incluido",
+          "cantidad": 1,
+          "familia": "pernos",
+          "nombre": "Pernos de anclaje",
+          "variante": "4.5\" x 1/2\""
+        },
+        {
+          "clave": "kit-de-manguera-de-combustible",
+          "descripcion": "KIT DE MANGUERA DE COMBUSTIBLE",
+          "categoria": "incluido",
+          "cantidad": 1,
+          "familia": "manguera-combustible",
+          "nombre": "Kit de manguera de combustible",
+          "variante": "Kit"
+        },
+        {
+          "clave": "control-remoto-tipo-consola-gen-ii",
+          "descripcion": "CONTROL REMOTO TIPO CONSOLA [GEN II]",
+          "categoria": "obligatorio",
+          "cantidad": 1,
+          "familia": "control-remoto",
+          "nombre": "Control remoto tipo consola Gen II",
+          "variante": "Gen II"
+        },
+        {
+          "clave": "base-p-interruptor-de-encendido-de-motor",
+          "descripcion": "BASE P/INTERRUPTOR DE ENCENDIDO DE MOTOR",
+          "categoria": "obligatorio",
+          "cantidad": 1,
+          "familia": "base-interruptor",
+          "nombre": "Base del interruptor de encendido"
+        },
+        {
+          "clave": "interruptor-de-parada-de-emergencia",
+          "descripcion": "INTERRUPTOR DE PARADA DE EMERGENCIA",
+          "categoria": "obligatorio",
+          "cantidad": 1,
+          "familia": "interruptor-parada",
+          "nombre": "Interruptor de parada de emergencia"
+        },
+        {
+          "clave": "caja-de-empalmes-5-entradas",
+          "descripcion": "CAJA DE EMPALMES (5 ENTRADAS)",
+          "categoria": "obligatorio",
+          "cantidad": 1,
+          "familia": "caja-empalmes",
+          "nombre": "Caja de empalmes de 5 entradas",
+          "variante": "5 entradas"
+        },
+        {
+          "clave": "interruptor-de-bateria-on-off",
+          "descripcion": "INTERRUPTOR DE BATERIA (ON/OFF)",
+          "categoria": "obligatorio",
+          "cantidad": 1,
+          "familia": "interruptor-bateria",
+          "nombre": "Interruptor de batería"
+        },
+        {
+          "clave": "set-de-bornes-para-bateria-pack-x-2-unid",
+          "descripcion": "SET DE BORNES PARA BATERIA (Pack x 2 unid.)",
+          "categoria": "obligatorio",
+          "cantidad": 1,
+          "familia": "bornes",
+          "nombre": "Bornes de batería"
+        },
+        {
+          "clave": "protector-de-terminal-de-bateria-pack-x-2-unid",
+          "descripcion": "PROTECTOR DE TERMINAL DE BATERIA (Pack x 2 unid.)",
+          "categoria": "obligatorio",
+          "cantidad": 1,
+          "familia": "protector-terminal",
+          "nombre": "Protector de terminal de batería"
+        },
+        {
+          "clave": "bateria-70a-13-placas-600-cca-bosch",
+          "descripcion": "BATERIA [70A/13 PLACAS/600 CCA] -BOSCH-",
+          "categoria": "opcional",
+          "cantidad": 1,
+          "familia": "bateria",
+          "nombre": "Batería Bosch",
+          "variante": "70A / 13 placas / 600 CCA"
+        },
+        {
+          "clave": "helice-3x14x11-aluminio",
+          "descripcion": "HELICE (3X14X11) ALUMINIO",
+          "categoria": "medida",
+          "cantidad": 1,
+          "grupo": "helice",
+          "familia": "helice",
+          "nombre": "Hélice de aluminio",
+          "variante": "3X14X11",
+          "material": "aluminio"
+        },
+        {
+          "clave": "helice-3x14x13-aluminio",
+          "descripcion": "HELICE (3X14X13) ALUMINIO",
+          "categoria": "medida",
+          "cantidad": 1,
+          "grupo": "helice",
+          "familia": "helice",
+          "nombre": "Hélice de aluminio",
+          "variante": "3X14X13",
+          "material": "aluminio"
+        },
+        {
+          "clave": "cable-de-aceleracion-cambios-mercury-32ft-9-8m",
+          "descripcion": "CABLE DE ACELERACION/CAMBIOS MERCURY (32FT / 9.8M)",
+          "categoria": "medida",
+          "cantidad": 2,
+          "grupo": "cable",
+          "familia": "cable-aceleracion",
+          "nombre": "Cable de aceleración y cambios Mercury",
+          "variante": "Mercury",
+          "pies": 32
+        },
+        {
+          "clave": "cable-de-aceleracion-cambios-mercury-36ft-10-9m",
+          "descripcion": "CABLE DE ACELERACION/CAMBIOS MERCURY (36FT / 10.9M)",
+          "categoria": "medida",
+          "cantidad": 2,
+          "grupo": "cable",
+          "familia": "cable-aceleracion",
+          "nombre": "Cable de aceleración y cambios Mercury",
+          "variante": "Mercury",
+          "pies": 36
+        },
+        {
+          "clave": "cable-de-aceleracion-cambios-mercury-40ft-12-2m",
+          "descripcion": "CABLE DE ACELERACION/CAMBIOS MERCURY (40FT / 12.2M)",
+          "categoria": "medida",
+          "cantidad": 2,
+          "grupo": "cable",
+          "familia": "cable-aceleracion",
+          "nombre": "Cable de aceleración y cambios Mercury",
+          "variante": "Mercury",
+          "pies": 40
+        },
+        {
+          "clave": "cable-de-aceleracion-cambios-uflex-42ft-12-8m",
+          "descripcion": "CABLE DE ACELERACION/CAMBIOS UFLEX (42FT / 12.8M)",
+          "categoria": "medida",
+          "cantidad": 2,
+          "grupo": "cable",
+          "familia": "cable-aceleracion",
+          "nombre": "Cable de aceleración y cambios Uflex",
+          "variante": "Uflex",
+          "pies": 42
+        },
+        {
+          "clave": "cable-de-aceleracion-cambios-uflex-44ft-13-4m",
+          "descripcion": "CABLE DE ACELERACION/CAMBIOS UFLEX (44FT / 13.4M)",
+          "categoria": "medida",
+          "cantidad": 2,
+          "grupo": "cable",
+          "familia": "cable-aceleracion",
+          "nombre": "Cable de aceleración y cambios Uflex",
+          "variante": "Uflex",
+          "pies": 44
+        },
+        {
+          "clave": "cable-de-aceleracion-cambios-uflex-46ft-14-0m",
+          "descripcion": "CABLE DE ACELERACION/CAMBIOS UFLEX (46FT / 14.0M)",
+          "categoria": "medida",
+          "cantidad": 2,
+          "grupo": "cable",
+          "familia": "cable-aceleracion",
+          "nombre": "Cable de aceleración y cambios Uflex",
+          "variante": "Uflex",
+          "pies": 46
+        },
+        {
+          "clave": "cable-de-aceleracion-cambios-uflex-48ft-14-6m",
+          "descripcion": "CABLE DE ACELERACION/CAMBIOS UFLEX (48FT / 14.6M)",
+          "categoria": "medida",
+          "cantidad": 2,
+          "grupo": "cable",
+          "familia": "cable-aceleracion",
+          "nombre": "Cable de aceleración y cambios Uflex",
+          "variante": "Uflex",
+          "pies": 48
+        },
+        {
+          "clave": "interruptores-de-encendido-de-motor-con-llave-p-instalacion-con-arnes-electrico-de-30ft-9-1m",
+          "descripcion": "INTERRUPTORES DE ENCENDIDO DE MOTOR CON LLAVE P/INSTALACIÓN CON ARNÉS ELECTRICO DE (30FT/9.1M)",
+          "categoria": "medida",
+          "cantidad": 1,
+          "grupo": "llave",
+          "familia": "chapa",
+          "nombre": "Interruptor de encendido con llave",
+          "pies": 30
+        },
+        {
+          "clave": "interruptores-de-encendido-de-motor-con-llave-p-instalacion-con-arnes-electrico-de-40ft-12-1m",
+          "descripcion": "INTERRUPTORES DE ENCENDIDO DE MOTOR CON LLAVE P/INSTALACIÓN CON ARNÉS ELECTRICO DE (40FT/12.1M)",
+          "categoria": "medida",
+          "cantidad": 1,
+          "grupo": "llave",
+          "familia": "chapa",
+          "nombre": "Interruptor de encendido con llave",
+          "pies": 40
+        },
+        {
+          "clave": "extension-de-arnes-6ft-1-80m",
+          "descripcion": "EXTENSIÓN DE ARNES (6FT / 1.80M)",
+          "categoria": "medida",
+          "cantidad": "elige",
+          "grupo": "extension",
+          "familia": "extension",
+          "nombre": "Extensión de arnés",
+          "pies": 6
+        },
+        {
+          "clave": "extension-de-arnes-10ft-3-05m",
+          "descripcion": "EXTENSIÓN DE ARNES (10FT / 3.05M)",
+          "categoria": "medida",
+          "cantidad": "elige",
+          "grupo": "extension",
+          "familia": "extension",
+          "nombre": "Extensión de arnés",
+          "pies": 10
+        },
+        {
+          "clave": "extension-de-arnes-15ft-4-60m",
+          "descripcion": "EXTENSIÓN DE ARNES (15FT / 4.60M)",
+          "categoria": "medida",
+          "cantidad": "elige",
+          "grupo": "extension",
+          "familia": "extension",
+          "nombre": "Extensión de arnés",
+          "pies": 15
+        },
+        {
+          "clave": "extension-de-arnes-20ft-6-1m",
+          "descripcion": "EXTENSIÓN DE ARNES (20FT / 6.1M)",
+          "categoria": "medida",
+          "cantidad": "elige",
+          "grupo": "extension",
+          "familia": "extension",
+          "nombre": "Extensión de arnés",
+          "pies": 20
+        },
+        {
+          "clave": "extension-de-arnes-25ft-7-6m",
+          "descripcion": "EXTENSIÓN DE ARNES (25FT / 7.6M)",
+          "categoria": "medida",
+          "cantidad": "elige",
+          "grupo": "extension",
+          "familia": "extension",
+          "nombre": "Extensión de arnés",
+          "pies": 25
+        },
+        {
+          "clave": "extension-de-arnes-30ft-9-1m",
+          "descripcion": "EXTENSIÓN DE ARNES (30FT / 9.1M)",
+          "categoria": "medida",
+          "cantidad": "elige",
+          "grupo": "extension",
+          "familia": "extension",
+          "nombre": "Extensión de arnés",
+          "pies": 30
+        }
+      ]
+    },
+    {
+      "tipo": "4-tiempos",
+      "modelo": "60EXLHPT",
+      "items": [
+        {
+          "clave": "manual-de-usuario-y-guia-de-referencia-rapida",
+          "descripcion": "MANUAL DE USUARIO Y GUÍA DE REFERENCIA RÁPIDA",
+          "categoria": "incluido",
+          "cantidad": 1,
+          "familia": "manual",
+          "nombre": "Manual de usuario y guía rápida"
+        },
+        {
+          "clave": "kit-de-tacometro-smartcraft-sc1000-fondo-negro-7k",
+          "descripcion": "KIT DE TACÓMETRO SMARTCRAFT® SC1000 FONDO NEGRO 7K",
+          "categoria": "incluido",
+          "cantidad": 1,
+          "familia": "tacometro",
+          "nombre": "Tacómetro SmartCraft SC1000",
+          "variante": "SC1000"
+        },
+        {
+          "clave": "barra-de-union-de-sistema-de-direccion-mecanica",
+          "descripcion": "BARRA DE UNIÓN DE SISTEMA DE DIRECCIÓN MECÁNICA",
+          "categoria": "incluido",
+          "cantidad": 1,
+          "familia": "barra-union",
+          "nombre": "Barra de unión de dirección mecánica"
+        },
+        {
+          "clave": "set-de-cables-de-alimentacion-positivo-y-negativo",
+          "descripcion": "SET DE CABLES DE ALIMENTACIÓN POSITIVO Y NEGATIVO",
+          "categoria": "incluido",
+          "cantidad": 1,
+          "familia": "cable-bateria",
+          "nombre": "Cables de batería (+ y −)"
+        },
+        {
+          "clave": "filtro-de-combustible-separador-de-agua-externo-de-10-micrones",
+          "descripcion": "FILTRO DE COMBUSTIBLE SEPARADOR DE AGUA EXTERNO DE 10 MICRONES",
+          "categoria": "incluido",
+          "cantidad": 1,
+          "familia": "filtro",
+          "nombre": "Filtro separador de agua",
+          "variante": "Sin sensor"
+        },
+        {
+          "clave": "set-de-pernos-de-anclaje-de-4-5-de-longitud-x-1-2-de-espesor-pernos-tuercas-y-arandelas-pack-4-unid",
+          "descripcion": "SET DE PERNOS DE ANCLAJE DE 4.5'' DE LONGITUD X 1/2'' DE ESPESOR (PERNOS, TUERCAS Y ARANDELAS) (PACK 4 UNID.)",
+          "categoria": "incluido",
+          "cantidad": 1,
+          "familia": "pernos",
+          "nombre": "Pernos de anclaje",
+          "variante": "4.5\" x 1/2\""
+        },
+        {
+          "clave": "kit-de-manguera-de-combustible",
+          "descripcion": "KIT DE MANGUERA DE COMBUSTIBLE",
+          "categoria": "incluido",
+          "cantidad": 1,
+          "familia": "manguera-combustible",
+          "nombre": "Kit de manguera de combustible",
+          "variante": "Kit"
+        },
+        {
+          "clave": "set-de-bornes-para-bateria-pack-x-2-unid",
+          "descripcion": "SET DE BORNES PARA BATERIA (Pack x 2 unid.)",
+          "categoria": "obligatorio",
+          "cantidad": 1,
+          "familia": "bornes",
+          "nombre": "Bornes de batería"
+        },
+        {
+          "clave": "protector-de-terminal-de-bateria-pack-x-2-unid",
+          "descripcion": "PROTECTOR DE TERMINAL DE BATERIA (Pack x 2 unid.)",
+          "categoria": "obligatorio",
+          "cantidad": 1,
+          "familia": "protector-terminal",
+          "nombre": "Protector de terminal de batería"
+        },
+        {
+          "clave": "bateria-70a-13-placas-600-cca-bosch",
+          "descripcion": "BATERIA [70A/13 PLACAS/600 CCA] -BOSCH-",
+          "categoria": "opcional",
+          "cantidad": 1,
+          "familia": "bateria",
+          "nombre": "Batería Bosch",
+          "variante": "70A / 13 placas / 600 CCA"
+        },
+        {
+          "clave": "helice-3x14x11-aluminio",
+          "descripcion": "HELICE (3X14X11) ALUMINIO",
+          "categoria": "medida",
+          "cantidad": 1,
+          "grupo": "helice",
+          "familia": "helice",
+          "nombre": "Hélice de aluminio",
+          "variante": "3X14X11",
+          "material": "aluminio"
+        },
+        {
+          "clave": "helice-3x14x13-aluminio",
+          "descripcion": "HELICE (3X14X13) ALUMINIO",
+          "categoria": "medida",
+          "cantidad": 1,
+          "grupo": "helice",
+          "familia": "helice",
+          "nombre": "Hélice de aluminio",
+          "variante": "3X14X13",
+          "material": "aluminio"
+        }
+      ]
+    },
+    {
+      "tipo": "4-tiempos",
+      "modelo": "75ELPT",
+      "items": [
+        {
+          "clave": "manual-de-usuario-y-guia-de-referencia-rapida",
+          "descripcion": "MANUAL DE USUARIO Y GUÍA DE REFERENCIA RÁPIDA",
+          "categoria": "incluido",
+          "cantidad": 1,
+          "familia": "manual",
+          "nombre": "Manual de usuario y guía rápida"
+        },
+        {
+          "clave": "kit-de-tacometro-smartcraft-sc1000-fondo-negro-7k",
+          "descripcion": "KIT DE TACÓMETRO SMARTCRAFT® SC1000 FONDO NEGRO 7K",
+          "categoria": "incluido",
+          "cantidad": 1,
+          "familia": "tacometro",
+          "nombre": "Tacómetro SmartCraft SC1000",
+          "variante": "SC1000"
+        },
+        {
+          "clave": "barra-de-union-de-sistema-de-direccion-mecanica",
+          "descripcion": "BARRA DE UNIÓN DE SISTEMA DE DIRECCIÓN MECÁNICA",
+          "categoria": "incluido",
+          "cantidad": 1,
+          "familia": "barra-union",
+          "nombre": "Barra de unión de dirección mecánica"
+        },
+        {
+          "clave": "set-de-cables-de-alimentacion-positivo-y-negativo",
+          "descripcion": "SET DE CABLES DE ALIMENTACIÓN POSITIVO Y NEGATIVO",
+          "categoria": "incluido",
+          "cantidad": 1,
+          "familia": "cable-bateria",
+          "nombre": "Cables de batería (+ y −)"
+        },
+        {
+          "clave": "filtro-de-combustible-separador-de-agua-externo-de-10-micrones",
+          "descripcion": "FILTRO DE COMBUSTIBLE SEPARADOR DE AGUA EXTERNO DE 10 MICRONES",
+          "categoria": "incluido",
+          "cantidad": 1,
+          "familia": "filtro",
+          "nombre": "Filtro separador de agua",
+          "variante": "Sin sensor"
+        },
+        {
+          "clave": "set-de-pernos-de-anclaje-de-4-5-de-longitud-x-1-2-de-espesor-pernos-tuercas-y-arandelas-pack-4-unid",
+          "descripcion": "SET DE PERNOS DE ANCLAJE DE 4.5'' DE LONGITUD X 1/2'' DE ESPESOR (PERNOS, TUERCAS Y ARANDELAS) (PACK 4 UNID.)",
+          "categoria": "incluido",
+          "cantidad": 1,
+          "familia": "pernos",
+          "nombre": "Pernos de anclaje",
+          "variante": "4.5\" x 1/2\""
+        },
+        {
+          "clave": "control-remoto-tipo-consola-gen-ii",
+          "descripcion": "CONTROL REMOTO TIPO CONSOLA [GEN II]",
+          "categoria": "obligatorio",
+          "cantidad": 1,
+          "familia": "control-remoto",
+          "nombre": "Control remoto tipo consola Gen II",
+          "variante": "Gen II"
+        },
+        {
+          "clave": "base-p-interruptor-de-encendido-de-motor",
+          "descripcion": "BASE P/INTERRUPTOR DE ENCENDIDO DE MOTOR",
+          "categoria": "obligatorio",
+          "cantidad": 1,
+          "familia": "base-interruptor",
+          "nombre": "Base del interruptor de encendido"
+        },
+        {
+          "clave": "interruptor-de-parada-de-emergencia",
+          "descripcion": "INTERRUPTOR DE PARADA DE EMERGENCIA",
+          "categoria": "obligatorio",
+          "cantidad": 1,
+          "familia": "interruptor-parada",
+          "nombre": "Interruptor de parada de emergencia"
+        },
+        {
+          "clave": "sensor-de-presion-de-agua",
+          "descripcion": "SENSOR DE PRESIÓN DE AGUA",
+          "categoria": "obligatorio",
+          "cantidad": 1,
+          "familia": "sensor-presion",
+          "nombre": "Sensor de presión de agua"
+        },
+        {
+          "clave": "caja-de-empalmes-5-entradas",
+          "descripcion": "CAJA DE EMPALMES (5 ENTRADAS)",
+          "categoria": "obligatorio",
+          "cantidad": 1,
+          "familia": "caja-empalmes",
+          "nombre": "Caja de empalmes de 5 entradas",
+          "variante": "5 entradas"
+        },
+        {
+          "clave": "interruptor-de-bateria-on-off",
+          "descripcion": "INTERRUPTOR DE BATERIA (ON/OFF)",
+          "categoria": "obligatorio",
+          "cantidad": 1,
+          "familia": "interruptor-bateria",
+          "nombre": "Interruptor de batería"
+        },
+        {
+          "clave": "set-de-bornes-para-bateria-pack-x-2-unid",
+          "descripcion": "SET DE BORNES PARA BATERIA (Pack x 2 unid.)",
+          "categoria": "obligatorio",
+          "cantidad": 1,
+          "familia": "bornes",
+          "nombre": "Bornes de batería"
+        },
+        {
+          "clave": "protector-de-terminal-de-bateria-pack-x-2-unid",
+          "descripcion": "PROTECTOR DE TERMINAL DE BATERIA (Pack x 2 unid.)",
+          "categoria": "obligatorio",
+          "cantidad": 1,
+          "familia": "protector-terminal",
+          "nombre": "Protector de terminal de batería"
+        },
+        {
+          "clave": "bateria-105a-17-placas-570-cca-bosch",
+          "descripcion": "BATERIA [105A/17 PLACAS/570 CCA] -BOSCH-",
+          "categoria": "opcional",
+          "cantidad": 1,
+          "familia": "bateria",
+          "nombre": "Batería Bosch",
+          "variante": "105A / 17 placas / 570 CCA"
+        },
+        {
+          "clave": "manguera-de-combustible-3-8-12-ft",
+          "descripcion": "MANGUERA DE COMBUSTIBLE 3/8\" (12 FT)",
+          "categoria": "obligatorio",
+          "cantidad": 1,
+          "familia": "manguera-combustible",
+          "nombre": "Manguera de combustible 3/8″ (12 ft)",
+          "variante": "3/8\"",
+          "pies": 12
+        },
+        {
+          "clave": "abrazadera-de-3-8-para-manguera-de-combustible-pack-x-2-unid",
+          "descripcion": "ABRAZADERA DE 3/8\" PARA MANGUERA DE COMBUSTIBLE (Pack x 2 unid.)",
+          "categoria": "obligatorio",
+          "cantidad": 1,
+          "familia": "abrazadera",
+          "nombre": "Abrazaderas",
+          "variante": "3/8\""
+        },
+        {
+          "clave": "set-de-manguera-corrugada",
+          "descripcion": "SET DE MANGUERA CORRUGADA",
+          "categoria": "obligatorio",
+          "cantidad": 1,
+          "familia": "manguera-corrugada",
+          "nombre": "Set de manguera corrugada"
+        },
+        {
+          "clave": "helice-3x16x11-aluminio",
+          "descripcion": "HELICE (3X16X11) ALUMINIO",
+          "categoria": "medida",
+          "cantidad": 1,
+          "grupo": "helice",
+          "familia": "helice",
+          "nombre": "Hélice de aluminio",
+          "variante": "3X16X11",
+          "material": "aluminio"
+        },
+        {
+          "clave": "helice-3x16x13-aluminio",
+          "descripcion": "HELICE (3X16X13) ALUMINIO",
+          "categoria": "medida",
+          "cantidad": 1,
+          "grupo": "helice",
+          "familia": "helice",
+          "nombre": "Hélice de aluminio",
+          "variante": "3X16X13",
+          "material": "aluminio"
+        },
+        {
+          "clave": "cable-de-aceleracion-cambios-mercury-32ft-9-8m",
+          "descripcion": "CABLE DE ACELERACION/CAMBIOS MERCURY (32FT / 9.8M)",
+          "categoria": "medida",
+          "cantidad": 2,
+          "grupo": "cable",
+          "familia": "cable-aceleracion",
+          "nombre": "Cable de aceleración y cambios Mercury",
+          "variante": "Mercury",
+          "pies": 32
+        },
+        {
+          "clave": "cable-de-aceleracion-cambios-mercury-36ft-10-9m",
+          "descripcion": "CABLE DE ACELERACION/CAMBIOS MERCURY (36FT / 10.9M)",
+          "categoria": "medida",
+          "cantidad": 2,
+          "grupo": "cable",
+          "familia": "cable-aceleracion",
+          "nombre": "Cable de aceleración y cambios Mercury",
+          "variante": "Mercury",
+          "pies": 36
+        },
+        {
+          "clave": "cable-de-aceleracion-cambios-mercury-40ft-12-2m",
+          "descripcion": "CABLE DE ACELERACION/CAMBIOS MERCURY (40FT / 12.2M)",
+          "categoria": "medida",
+          "cantidad": 2,
+          "grupo": "cable",
+          "familia": "cable-aceleracion",
+          "nombre": "Cable de aceleración y cambios Mercury",
+          "variante": "Mercury",
+          "pies": 40
+        },
+        {
+          "clave": "cable-de-aceleracion-cambios-uflex-42ft-12-8m",
+          "descripcion": "CABLE DE ACELERACION/CAMBIOS UFLEX (42FT / 12.8M)",
+          "categoria": "medida",
+          "cantidad": 2,
+          "grupo": "cable",
+          "familia": "cable-aceleracion",
+          "nombre": "Cable de aceleración y cambios Uflex",
+          "variante": "Uflex",
+          "pies": 42
+        },
+        {
+          "clave": "cable-de-aceleracion-cambios-uflex-44ft-13-4m",
+          "descripcion": "CABLE DE ACELERACION/CAMBIOS UFLEX (44FT / 13.4M)",
+          "categoria": "medida",
+          "cantidad": 2,
+          "grupo": "cable",
+          "familia": "cable-aceleracion",
+          "nombre": "Cable de aceleración y cambios Uflex",
+          "variante": "Uflex",
+          "pies": 44
+        },
+        {
+          "clave": "cable-de-aceleracion-cambios-uflex-46ft-14-0m",
+          "descripcion": "CABLE DE ACELERACION/CAMBIOS UFLEX (46FT / 14.0M)",
+          "categoria": "medida",
+          "cantidad": 2,
+          "grupo": "cable",
+          "familia": "cable-aceleracion",
+          "nombre": "Cable de aceleración y cambios Uflex",
+          "variante": "Uflex",
+          "pies": 46
+        },
+        {
+          "clave": "cable-de-aceleracion-cambios-uflex-48ft-14-6m",
+          "descripcion": "CABLE DE ACELERACION/CAMBIOS UFLEX (48FT / 14.6M)",
+          "categoria": "medida",
+          "cantidad": 2,
+          "grupo": "cable",
+          "familia": "cable-aceleracion",
+          "nombre": "Cable de aceleración y cambios Uflex",
+          "variante": "Uflex",
+          "pies": 48
+        },
+        {
+          "clave": "interruptores-de-encendido-de-motor-con-llave-p-instalacion-con-arnes-electrico-de-30ft-9-1m",
+          "descripcion": "INTERRUPTORES DE ENCENDIDO DE MOTOR CON LLAVE P/INSTALACIÓN CON ARNÉS ELECTRICO DE (30FT/9.1M)",
+          "categoria": "medida",
+          "cantidad": 1,
+          "grupo": "llave",
+          "familia": "chapa",
+          "nombre": "Interruptor de encendido con llave",
+          "pies": 30
+        },
+        {
+          "clave": "interruptores-de-encendido-de-motor-con-llave-p-instalacion-con-arnes-electrico-de-40ft-12-1m",
+          "descripcion": "INTERRUPTORES DE ENCENDIDO DE MOTOR CON LLAVE P/INSTALACIÓN CON ARNÉS ELECTRICO DE (40FT/12.1M)",
+          "categoria": "medida",
+          "cantidad": 1,
+          "grupo": "llave",
+          "familia": "chapa",
+          "nombre": "Interruptor de encendido con llave",
+          "pies": 40
+        },
+        {
+          "clave": "extension-de-arnes-6ft-1-80m",
+          "descripcion": "EXTENSIÓN DE ARNES (6FT / 1.80M)",
+          "categoria": "medida",
+          "cantidad": "elige",
+          "grupo": "extension",
+          "familia": "extension",
+          "nombre": "Extensión de arnés",
+          "pies": 6
+        },
+        {
+          "clave": "extension-de-arnes-10ft-3-05m",
+          "descripcion": "EXTENSIÓN DE ARNES (10FT / 3.05M)",
+          "categoria": "medida",
+          "cantidad": "elige",
+          "grupo": "extension",
+          "familia": "extension",
+          "nombre": "Extensión de arnés",
+          "pies": 10
+        },
+        {
+          "clave": "extension-de-arnes-15ft-4-60m",
+          "descripcion": "EXTENSIÓN DE ARNES (15FT / 4.60M)",
+          "categoria": "medida",
+          "cantidad": "elige",
+          "grupo": "extension",
+          "familia": "extension",
+          "nombre": "Extensión de arnés",
+          "pies": 15
+        },
+        {
+          "clave": "extension-de-arnes-20ft-6-1m",
+          "descripcion": "EXTENSIÓN DE ARNES (20FT / 6.1M)",
+          "categoria": "medida",
+          "cantidad": "elige",
+          "grupo": "extension",
+          "familia": "extension",
+          "nombre": "Extensión de arnés",
+          "pies": 20
+        },
+        {
+          "clave": "extension-de-arnes-25ft-7-6m",
+          "descripcion": "EXTENSIÓN DE ARNES (25FT / 7.6M)",
+          "categoria": "medida",
+          "cantidad": "elige",
+          "grupo": "extension",
+          "familia": "extension",
+          "nombre": "Extensión de arnés",
+          "pies": 25
+        },
+        {
+          "clave": "extension-de-arnes-30ft-9-1m",
+          "descripcion": "EXTENSIÓN DE ARNES (30FT / 9.1M)",
+          "categoria": "medida",
+          "cantidad": "elige",
+          "grupo": "extension",
+          "familia": "extension",
+          "nombre": "Extensión de arnés",
+          "pies": 30
+        }
+      ]
+    },
+    {
+      "tipo": "4-tiempos",
+      "modelo": "75ELHPT",
+      "items": [
+        {
+          "clave": "manual-de-usuario-y-guia-de-referencia-rapida",
+          "descripcion": "MANUAL DE USUARIO Y GUÍA DE REFERENCIA RÁPIDA",
+          "categoria": "incluido",
+          "cantidad": 1,
+          "familia": "manual",
+          "nombre": "Manual de usuario y guía rápida"
+        },
+        {
+          "clave": "kit-de-tacometro-smartcraft-sc1000-fondo-negro-7k",
+          "descripcion": "KIT DE TACÓMETRO SMARTCRAFT® SC1000 FONDO NEGRO 7K",
+          "categoria": "incluido",
+          "cantidad": 1,
+          "familia": "tacometro",
+          "nombre": "Tacómetro SmartCraft SC1000",
+          "variante": "SC1000"
+        },
+        {
+          "clave": "barra-de-union-de-sistema-de-direccion-mecanica",
+          "descripcion": "BARRA DE UNIÓN DE SISTEMA DE DIRECCIÓN MECÁNICA",
+          "categoria": "incluido",
+          "cantidad": 1,
+          "familia": "barra-union",
+          "nombre": "Barra de unión de dirección mecánica"
+        },
+        {
+          "clave": "set-de-cables-de-alimentacion-positivo-y-negativo",
+          "descripcion": "SET DE CABLES DE ALIMENTACIÓN POSITIVO Y NEGATIVO",
+          "categoria": "incluido",
+          "cantidad": 1,
+          "familia": "cable-bateria",
+          "nombre": "Cables de batería (+ y −)"
+        },
+        {
+          "clave": "filtro-de-combustible-separador-de-agua-externo-de-10-micrones",
+          "descripcion": "FILTRO DE COMBUSTIBLE SEPARADOR DE AGUA EXTERNO DE 10 MICRONES",
+          "categoria": "incluido",
+          "cantidad": 1,
+          "familia": "filtro",
+          "nombre": "Filtro separador de agua",
+          "variante": "Sin sensor"
+        },
+        {
+          "clave": "set-de-pernos-de-anclaje-de-4-5-de-longitud-x-1-2-de-espesor-pernos-tuercas-y-arandelas-pack-4-unid",
+          "descripcion": "SET DE PERNOS DE ANCLAJE DE 4.5'' DE LONGITUD X 1/2'' DE ESPESOR (PERNOS, TUERCAS Y ARANDELAS) (PACK 4 UNID.)",
+          "categoria": "incluido",
+          "cantidad": 1,
+          "familia": "pernos",
+          "nombre": "Pernos de anclaje",
+          "variante": "4.5\" x 1/2\""
+        },
+        {
+          "clave": "sensor-de-presion-de-agua",
+          "descripcion": "SENSOR DE PRESIÓN DE AGUA",
+          "categoria": "obligatorio",
+          "cantidad": 1,
+          "familia": "sensor-presion",
+          "nombre": "Sensor de presión de agua"
+        },
+        {
+          "clave": "set-de-bornes-para-bateria-pack-x-2-unid",
+          "descripcion": "SET DE BORNES PARA BATERIA (Pack x 2 unid.)",
+          "categoria": "obligatorio",
+          "cantidad": 1,
+          "familia": "bornes",
+          "nombre": "Bornes de batería"
+        },
+        {
+          "clave": "protector-de-terminal-de-bateria-pack-x-2-unid",
+          "descripcion": "PROTECTOR DE TERMINAL DE BATERIA (Pack x 2 unid.)",
+          "categoria": "obligatorio",
+          "cantidad": 1,
+          "familia": "protector-terminal",
+          "nombre": "Protector de terminal de batería"
+        },
+        {
+          "clave": "bateria-105a-17-placas-570-cca-bosch",
+          "descripcion": "BATERIA [105A/17 PLACAS/570 CCA] -BOSCH-",
+          "categoria": "opcional",
+          "cantidad": 1,
+          "familia": "bateria",
+          "nombre": "Batería Bosch",
+          "variante": "105A / 17 placas / 570 CCA"
+        },
+        {
+          "clave": "manguera-de-combustible-3-8-12-ft",
+          "descripcion": "MANGUERA DE COMBUSTIBLE 3/8\" (12 FT)",
+          "categoria": "obligatorio",
+          "cantidad": 1,
+          "familia": "manguera-combustible",
+          "nombre": "Manguera de combustible 3/8″ (12 ft)",
+          "variante": "3/8\"",
+          "pies": 12
+        },
+        {
+          "clave": "abrazadera-de-3-8-para-manguera-de-combustible-pack-x-2-unid",
+          "descripcion": "ABRAZADERA DE 3/8\" PARA MANGUERA DE COMBUSTIBLE (Pack x 2 unid.)",
+          "categoria": "obligatorio",
+          "cantidad": 1,
+          "familia": "abrazadera",
+          "nombre": "Abrazaderas",
+          "variante": "3/8\""
+        },
+        {
+          "clave": "helice-3x16x11-aluminio",
+          "descripcion": "HELICE (3X16X11) ALUMINIO",
+          "categoria": "medida",
+          "cantidad": 1,
+          "grupo": "helice",
+          "familia": "helice",
+          "nombre": "Hélice de aluminio",
+          "variante": "3X16X11",
+          "material": "aluminio"
+        },
+        {
+          "clave": "helice-3x16x13-aluminio",
+          "descripcion": "HELICE (3X16X13) ALUMINIO",
+          "categoria": "medida",
+          "cantidad": 1,
+          "grupo": "helice",
+          "familia": "helice",
+          "nombre": "Hélice de aluminio",
+          "variante": "3X16X13",
+          "material": "aluminio"
+        }
+      ]
+    },
+    {
+      "tipo": "4-tiempos",
+      "modelo": "90EXLPT",
+      "items": [
+        {
+          "clave": "manual-de-usuario-y-guia-de-referencia-rapida",
+          "descripcion": "MANUAL DE USUARIO Y GUÍA DE REFERENCIA RÁPIDA",
+          "categoria": "incluido",
+          "cantidad": 1,
+          "familia": "manual",
+          "nombre": "Manual de usuario y guía rápida"
+        },
+        {
+          "clave": "kit-de-tacometro-smartcraft-sc1000-fondo-negro-7k",
+          "descripcion": "KIT DE TACÓMETRO SMARTCRAFT® SC1000 FONDO NEGRO 7K",
+          "categoria": "incluido",
+          "cantidad": 1,
+          "familia": "tacometro",
+          "nombre": "Tacómetro SmartCraft SC1000",
+          "variante": "SC1000"
+        },
+        {
+          "clave": "barra-de-union-de-sistema-de-direccion-mecanica",
+          "descripcion": "BARRA DE UNIÓN DE SISTEMA DE DIRECCIÓN MECÁNICA",
+          "categoria": "incluido",
+          "cantidad": 1,
+          "familia": "barra-union",
+          "nombre": "Barra de unión de dirección mecánica"
+        },
+        {
+          "clave": "set-de-cables-de-alimentacion-positivo-y-negativo",
+          "descripcion": "SET DE CABLES DE ALIMENTACIÓN POSITIVO Y NEGATIVO",
+          "categoria": "incluido",
+          "cantidad": 1,
+          "familia": "cable-bateria",
+          "nombre": "Cables de batería (+ y −)"
+        },
+        {
+          "clave": "filtro-de-combustible-separador-de-agua-externo-de-10-micrones",
+          "descripcion": "FILTRO DE COMBUSTIBLE SEPARADOR DE AGUA EXTERNO DE 10 MICRONES",
+          "categoria": "incluido",
+          "cantidad": 1,
+          "familia": "filtro",
+          "nombre": "Filtro separador de agua",
+          "variante": "Sin sensor"
+        },
+        {
+          "clave": "set-de-pernos-de-anclaje-de-4-5-de-longitud-x-1-2-de-espesor-pernos-tuercas-y-arandelas-pack-4-unid",
+          "descripcion": "SET DE PERNOS DE ANCLAJE DE 4.5'' DE LONGITUD X 1/2'' DE ESPESOR (PERNOS, TUERCAS Y ARANDELAS) (PACK 4 UNID.)",
+          "categoria": "incluido",
+          "cantidad": 1,
+          "familia": "pernos",
+          "nombre": "Pernos de anclaje",
+          "variante": "4.5\" x 1/2\""
+        },
+        {
+          "clave": "control-remoto-tipo-consola-gen-ii",
+          "descripcion": "CONTROL REMOTO TIPO CONSOLA [GEN II]",
+          "categoria": "obligatorio",
+          "cantidad": 1,
+          "familia": "control-remoto",
+          "nombre": "Control remoto tipo consola Gen II",
+          "variante": "Gen II"
+        },
+        {
+          "clave": "base-p-interruptor-de-encendido-de-motor",
+          "descripcion": "BASE P/INTERRUPTOR DE ENCENDIDO DE MOTOR",
+          "categoria": "obligatorio",
+          "cantidad": 1,
+          "familia": "base-interruptor",
+          "nombre": "Base del interruptor de encendido"
+        },
+        {
+          "clave": "interruptor-de-parada-de-emergencia",
+          "descripcion": "INTERRUPTOR DE PARADA DE EMERGENCIA",
+          "categoria": "obligatorio",
+          "cantidad": 1,
+          "familia": "interruptor-parada",
+          "nombre": "Interruptor de parada de emergencia"
+        },
+        {
+          "clave": "sensor-de-presion-de-agua",
+          "descripcion": "SENSOR DE PRESIÓN DE AGUA",
+          "categoria": "obligatorio",
+          "cantidad": 1,
+          "familia": "sensor-presion",
+          "nombre": "Sensor de presión de agua"
+        },
+        {
+          "clave": "caja-de-empalmes-5-entradas",
+          "descripcion": "CAJA DE EMPALMES (5 ENTRADAS)",
+          "categoria": "obligatorio",
+          "cantidad": 1,
+          "familia": "caja-empalmes",
+          "nombre": "Caja de empalmes de 5 entradas",
+          "variante": "5 entradas"
+        },
+        {
+          "clave": "interruptor-de-bateria-on-off",
+          "descripcion": "INTERRUPTOR DE BATERIA (ON/OFF)",
+          "categoria": "obligatorio",
+          "cantidad": 1,
+          "familia": "interruptor-bateria",
+          "nombre": "Interruptor de batería"
+        },
+        {
+          "clave": "set-de-bornes-para-bateria-pack-x-2-unid",
+          "descripcion": "SET DE BORNES PARA BATERIA (Pack x 2 unid.)",
+          "categoria": "obligatorio",
+          "cantidad": 1,
+          "familia": "bornes",
+          "nombre": "Bornes de batería"
+        },
+        {
+          "clave": "protector-de-terminal-de-bateria-pack-x-2-unid",
+          "descripcion": "PROTECTOR DE TERMINAL DE BATERIA (Pack x 2 unid.)",
+          "categoria": "obligatorio",
+          "cantidad": 1,
+          "familia": "protector-terminal",
+          "nombre": "Protector de terminal de batería"
+        },
+        {
+          "clave": "bateria-105a-17-placas-570-cca-bosch",
+          "descripcion": "BATERIA [105A/17 PLACAS/570 CCA] -BOSCH-",
+          "categoria": "opcional",
+          "cantidad": 1,
+          "familia": "bateria",
+          "nombre": "Batería Bosch",
+          "variante": "105A / 17 placas / 570 CCA"
+        },
+        {
+          "clave": "manguera-de-combustible-3-8-12-ft",
+          "descripcion": "MANGUERA DE COMBUSTIBLE 3/8\" (12 FT)",
+          "categoria": "obligatorio",
+          "cantidad": 1,
+          "familia": "manguera-combustible",
+          "nombre": "Manguera de combustible 3/8″ (12 ft)",
+          "variante": "3/8\"",
+          "pies": 12
+        },
+        {
+          "clave": "abrazadera-de-3-8-para-manguera-de-combustible-pack-x-2-unid",
+          "descripcion": "ABRAZADERA DE 3/8\" PARA MANGUERA DE COMBUSTIBLE (Pack x 2 unid.)",
+          "categoria": "obligatorio",
+          "cantidad": 1,
+          "familia": "abrazadera",
+          "nombre": "Abrazaderas",
+          "variante": "3/8\""
+        },
+        {
+          "clave": "set-de-manguera-corrugada",
+          "descripcion": "SET DE MANGUERA CORRUGADA",
+          "categoria": "obligatorio",
+          "cantidad": 1,
+          "familia": "manguera-corrugada",
+          "nombre": "Set de manguera corrugada"
+        },
+        {
+          "clave": "helice-3x16x11-aluminio",
+          "descripcion": "HELICE (3X16X11) ALUMINIO",
+          "categoria": "medida",
+          "cantidad": 1,
+          "grupo": "helice",
+          "familia": "helice",
+          "nombre": "Hélice de aluminio",
+          "variante": "3X16X11",
+          "material": "aluminio"
+        },
+        {
+          "clave": "helice-3x16x13-aluminio",
+          "descripcion": "HELICE (3X16X13) ALUMINIO",
+          "categoria": "medida",
+          "cantidad": 1,
+          "grupo": "helice",
+          "familia": "helice",
+          "nombre": "Hélice de aluminio",
+          "variante": "3X16X13",
+          "material": "aluminio"
+        },
+        {
+          "clave": "cable-de-aceleracion-cambios-mercury-32ft-9-8m",
+          "descripcion": "CABLE DE ACELERACION/CAMBIOS MERCURY (32FT / 9.8M)",
+          "categoria": "medida",
+          "cantidad": 2,
+          "grupo": "cable",
+          "familia": "cable-aceleracion",
+          "nombre": "Cable de aceleración y cambios Mercury",
+          "variante": "Mercury",
+          "pies": 32
+        },
+        {
+          "clave": "cable-de-aceleracion-cambios-mercury-36ft-10-9m",
+          "descripcion": "CABLE DE ACELERACION/CAMBIOS MERCURY (36FT / 10.9M)",
+          "categoria": "medida",
+          "cantidad": 2,
+          "grupo": "cable",
+          "familia": "cable-aceleracion",
+          "nombre": "Cable de aceleración y cambios Mercury",
+          "variante": "Mercury",
+          "pies": 36
+        },
+        {
+          "clave": "cable-de-aceleracion-cambios-mercury-40ft-12-2m",
+          "descripcion": "CABLE DE ACELERACION/CAMBIOS MERCURY (40FT / 12.2M)",
+          "categoria": "medida",
+          "cantidad": 2,
+          "grupo": "cable",
+          "familia": "cable-aceleracion",
+          "nombre": "Cable de aceleración y cambios Mercury",
+          "variante": "Mercury",
+          "pies": 40
+        },
+        {
+          "clave": "cable-de-aceleracion-cambios-uflex-42ft-12-8m",
+          "descripcion": "CABLE DE ACELERACION/CAMBIOS UFLEX (42FT / 12.8M)",
+          "categoria": "medida",
+          "cantidad": 2,
+          "grupo": "cable",
+          "familia": "cable-aceleracion",
+          "nombre": "Cable de aceleración y cambios Uflex",
+          "variante": "Uflex",
+          "pies": 42
+        },
+        {
+          "clave": "cable-de-aceleracion-cambios-uflex-44ft-13-4m",
+          "descripcion": "CABLE DE ACELERACION/CAMBIOS UFLEX (44FT / 13.4M)",
+          "categoria": "medida",
+          "cantidad": 2,
+          "grupo": "cable",
+          "familia": "cable-aceleracion",
+          "nombre": "Cable de aceleración y cambios Uflex",
+          "variante": "Uflex",
+          "pies": 44
+        },
+        {
+          "clave": "cable-de-aceleracion-cambios-uflex-46ft-14-0m",
+          "descripcion": "CABLE DE ACELERACION/CAMBIOS UFLEX (46FT / 14.0M)",
+          "categoria": "medida",
+          "cantidad": 2,
+          "grupo": "cable",
+          "familia": "cable-aceleracion",
+          "nombre": "Cable de aceleración y cambios Uflex",
+          "variante": "Uflex",
+          "pies": 46
+        },
+        {
+          "clave": "cable-de-aceleracion-cambios-uflex-48ft-14-6m",
+          "descripcion": "CABLE DE ACELERACION/CAMBIOS UFLEX (48FT / 14.6M)",
+          "categoria": "medida",
+          "cantidad": 2,
+          "grupo": "cable",
+          "familia": "cable-aceleracion",
+          "nombre": "Cable de aceleración y cambios Uflex",
+          "variante": "Uflex",
+          "pies": 48
+        },
+        {
+          "clave": "interruptores-de-encendido-de-motor-con-llave-p-instalacion-con-arnes-electrico-de-30ft-9-1m",
+          "descripcion": "INTERRUPTORES DE ENCENDIDO DE MOTOR CON LLAVE P/INSTALACIÓN CON ARNÉS ELECTRICO DE (30FT/9.1M)",
+          "categoria": "medida",
+          "cantidad": 1,
+          "grupo": "llave",
+          "familia": "chapa",
+          "nombre": "Interruptor de encendido con llave",
+          "pies": 30
+        },
+        {
+          "clave": "interruptores-de-encendido-de-motor-con-llave-p-instalacion-con-arnes-electrico-de-40ft-12-1m",
+          "descripcion": "INTERRUPTORES DE ENCENDIDO DE MOTOR CON LLAVE P/INSTALACIÓN CON ARNÉS ELECTRICO DE (40FT/12.1M)",
+          "categoria": "medida",
+          "cantidad": 1,
+          "grupo": "llave",
+          "familia": "chapa",
+          "nombre": "Interruptor de encendido con llave",
+          "pies": 40
+        },
+        {
+          "clave": "extension-de-arnes-6ft-1-80m",
+          "descripcion": "EXTENSIÓN DE ARNES (6FT / 1.80M)",
+          "categoria": "medida",
+          "cantidad": "elige",
+          "grupo": "extension",
+          "familia": "extension",
+          "nombre": "Extensión de arnés",
+          "pies": 6
+        },
+        {
+          "clave": "extension-de-arnes-10ft-3-05m",
+          "descripcion": "EXTENSIÓN DE ARNES (10FT / 3.05M)",
+          "categoria": "medida",
+          "cantidad": "elige",
+          "grupo": "extension",
+          "familia": "extension",
+          "nombre": "Extensión de arnés",
+          "pies": 10
+        },
+        {
+          "clave": "extension-de-arnes-15ft-4-60m",
+          "descripcion": "EXTENSIÓN DE ARNES (15FT / 4.60M)",
+          "categoria": "medida",
+          "cantidad": "elige",
+          "grupo": "extension",
+          "familia": "extension",
+          "nombre": "Extensión de arnés",
+          "pies": 15
+        },
+        {
+          "clave": "extension-de-arnes-20ft-6-1m",
+          "descripcion": "EXTENSIÓN DE ARNES (20FT / 6.1M)",
+          "categoria": "medida",
+          "cantidad": "elige",
+          "grupo": "extension",
+          "familia": "extension",
+          "nombre": "Extensión de arnés",
+          "pies": 20
+        },
+        {
+          "clave": "extension-de-arnes-25ft-7-6m",
+          "descripcion": "EXTENSIÓN DE ARNES (25FT / 7.6M)",
+          "categoria": "medida",
+          "cantidad": "elige",
+          "grupo": "extension",
+          "familia": "extension",
+          "nombre": "Extensión de arnés",
+          "pies": 25
+        },
+        {
+          "clave": "extension-de-arnes-30ft-9-1m",
+          "descripcion": "EXTENSIÓN DE ARNES (30FT / 9.1M)",
+          "categoria": "medida",
+          "cantidad": "elige",
+          "grupo": "extension",
+          "familia": "extension",
+          "nombre": "Extensión de arnés",
+          "pies": 30
+        }
+      ]
+    },
+    {
+      "tipo": "4-tiempos",
+      "modelo": "90EXLHPT",
+      "items": [
+        {
+          "clave": "manual-de-usuario-y-guia-de-referencia-rapida",
+          "descripcion": "MANUAL DE USUARIO Y GUÍA DE REFERENCIA RÁPIDA",
+          "categoria": "incluido",
+          "cantidad": 1,
+          "familia": "manual",
+          "nombre": "Manual de usuario y guía rápida"
+        },
+        {
+          "clave": "kit-de-tacometro-smartcraft-sc1000-fondo-negro-7k",
+          "descripcion": "KIT DE TACÓMETRO SMARTCRAFT® SC1000 FONDO NEGRO 7K",
+          "categoria": "incluido",
+          "cantidad": 1,
+          "familia": "tacometro",
+          "nombre": "Tacómetro SmartCraft SC1000",
+          "variante": "SC1000"
+        },
+        {
+          "clave": "barra-de-union-de-sistema-de-direccion-mecanica",
+          "descripcion": "BARRA DE UNIÓN DE SISTEMA DE DIRECCIÓN MECÁNICA",
+          "categoria": "incluido",
+          "cantidad": 1,
+          "familia": "barra-union",
+          "nombre": "Barra de unión de dirección mecánica"
+        },
+        {
+          "clave": "set-de-cables-de-alimentacion-positivo-y-negativo",
+          "descripcion": "SET DE CABLES DE ALIMENTACIÓN POSITIVO Y NEGATIVO",
+          "categoria": "incluido",
+          "cantidad": 1,
+          "familia": "cable-bateria",
+          "nombre": "Cables de batería (+ y −)"
+        },
+        {
+          "clave": "filtro-de-combustible-separador-de-agua-externo-de-10-micrones",
+          "descripcion": "FILTRO DE COMBUSTIBLE SEPARADOR DE AGUA EXTERNO DE 10 MICRONES",
+          "categoria": "incluido",
+          "cantidad": 1,
+          "familia": "filtro",
+          "nombre": "Filtro separador de agua",
+          "variante": "Sin sensor"
+        },
+        {
+          "clave": "set-de-pernos-de-anclaje-de-4-5-de-longitud-x-1-2-de-espesor-pernos-tuercas-y-arandelas-pack-4-unid",
+          "descripcion": "SET DE PERNOS DE ANCLAJE DE 4.5'' DE LONGITUD X 1/2'' DE ESPESOR (PERNOS, TUERCAS Y ARANDELAS) (PACK 4 UNID.)",
+          "categoria": "incluido",
+          "cantidad": 1,
+          "familia": "pernos",
+          "nombre": "Pernos de anclaje",
+          "variante": "4.5\" x 1/2\""
+        },
+        {
+          "clave": "sensor-de-presion-de-agua",
+          "descripcion": "SENSOR DE PRESIÓN DE AGUA",
+          "categoria": "obligatorio",
+          "cantidad": 1,
+          "familia": "sensor-presion",
+          "nombre": "Sensor de presión de agua"
+        },
+        {
+          "clave": "set-de-bornes-para-bateria-pack-x-2-unid",
+          "descripcion": "SET DE BORNES PARA BATERIA (Pack x 2 unid.)",
+          "categoria": "obligatorio",
+          "cantidad": 1,
+          "familia": "bornes",
+          "nombre": "Bornes de batería"
+        },
+        {
+          "clave": "protector-de-terminal-de-bateria-pack-x-2-unid",
+          "descripcion": "PROTECTOR DE TERMINAL DE BATERIA (Pack x 2 unid.)",
+          "categoria": "obligatorio",
+          "cantidad": 1,
+          "familia": "protector-terminal",
+          "nombre": "Protector de terminal de batería"
+        },
+        {
+          "clave": "bateria-105a-17-placas-570-cca-bosch",
+          "descripcion": "BATERIA [105A/17 PLACAS/570 CCA] -BOSCH-",
+          "categoria": "opcional",
+          "cantidad": 1,
+          "familia": "bateria",
+          "nombre": "Batería Bosch",
+          "variante": "105A / 17 placas / 570 CCA"
+        },
+        {
+          "clave": "manguera-de-combustible-3-8-12-ft",
+          "descripcion": "MANGUERA DE COMBUSTIBLE 3/8\" (12 FT)",
+          "categoria": "obligatorio",
+          "cantidad": 1,
+          "familia": "manguera-combustible",
+          "nombre": "Manguera de combustible 3/8″ (12 ft)",
+          "variante": "3/8\"",
+          "pies": 12
+        },
+        {
+          "clave": "abrazadera-de-3-8-para-manguera-de-combustible-pack-x-2-unid",
+          "descripcion": "ABRAZADERA DE 3/8\" PARA MANGUERA DE COMBUSTIBLE (Pack x 2 unid.)",
+          "categoria": "obligatorio",
+          "cantidad": 1,
+          "familia": "abrazadera",
+          "nombre": "Abrazaderas",
+          "variante": "3/8\""
+        },
+        {
+          "clave": "helice-3x16x11-aluminio",
+          "descripcion": "HELICE (3X16X11) ALUMINIO",
+          "categoria": "medida",
+          "cantidad": 1,
+          "grupo": "helice",
+          "familia": "helice",
+          "nombre": "Hélice de aluminio",
+          "variante": "3X16X11",
+          "material": "aluminio"
+        },
+        {
+          "clave": "helice-3x16x13-aluminio",
+          "descripcion": "HELICE (3X16X13) ALUMINIO",
+          "categoria": "medida",
+          "cantidad": 1,
+          "grupo": "helice",
+          "familia": "helice",
+          "nombre": "Hélice de aluminio",
+          "variante": "3X16X13",
+          "material": "aluminio"
+        }
+      ]
+    },
+    {
+      "tipo": "4-tiempos",
+      "modelo": "115EXLPT",
+      "items": [
+        {
+          "clave": "manual-de-usuario-y-guia-de-referencia-rapida",
+          "descripcion": "MANUAL DE USUARIO Y GUÍA DE REFERENCIA RÁPIDA",
+          "categoria": "incluido",
+          "cantidad": 1,
+          "familia": "manual",
+          "nombre": "Manual de usuario y guía rápida"
+        },
+        {
+          "clave": "kit-de-tacometro-smartcraft-sc1000-fondo-negro-7k",
+          "descripcion": "KIT DE TACÓMETRO SMARTCRAFT® SC1000 FONDO NEGRO 7K",
+          "categoria": "incluido",
+          "cantidad": 1,
+          "familia": "tacometro",
+          "nombre": "Tacómetro SmartCraft SC1000",
+          "variante": "SC1000"
+        },
+        {
+          "clave": "barra-de-union-de-sistema-de-direccion-mecanica",
+          "descripcion": "BARRA DE UNIÓN DE SISTEMA DE DIRECCIÓN MECÁNICA",
+          "categoria": "incluido",
+          "cantidad": 1,
+          "familia": "barra-union",
+          "nombre": "Barra de unión de dirección mecánica"
+        },
+        {
+          "clave": "set-de-cables-de-alimentacion-positivo-y-negativo",
+          "descripcion": "SET DE CABLES DE ALIMENTACIÓN POSITIVO Y NEGATIVO",
+          "categoria": "incluido",
+          "cantidad": 1,
+          "familia": "cable-bateria",
+          "nombre": "Cables de batería (+ y −)"
+        },
+        {
+          "clave": "filtro-de-combustible-separador-de-agua-externo-de-10-micrones",
+          "descripcion": "FILTRO DE COMBUSTIBLE SEPARADOR DE AGUA EXTERNO DE 10 MICRONES",
+          "categoria": "incluido",
+          "cantidad": 1,
+          "familia": "filtro",
+          "nombre": "Filtro separador de agua",
+          "variante": "Sin sensor"
+        },
+        {
+          "clave": "set-de-pernos-de-anclaje-de-4-5-de-longitud-x-1-2-de-espesor-pernos-tuercas-y-arandelas-pack-4-unid",
+          "descripcion": "SET DE PERNOS DE ANCLAJE DE 4.5'' DE LONGITUD X 1/2'' DE ESPESOR (PERNOS, TUERCAS Y ARANDELAS) (PACK 4 UNID.)",
+          "categoria": "incluido",
+          "cantidad": 1,
+          "familia": "pernos",
+          "nombre": "Pernos de anclaje",
+          "variante": "4.5\" x 1/2\""
+        },
+        {
+          "clave": "control-remoto-tipo-consola-gen-ii",
+          "descripcion": "CONTROL REMOTO TIPO CONSOLA [GEN II]",
+          "categoria": "obligatorio",
+          "cantidad": 1,
+          "familia": "control-remoto",
+          "nombre": "Control remoto tipo consola Gen II",
+          "variante": "Gen II"
+        },
+        {
+          "clave": "base-p-interruptor-de-encendido-de-motor",
+          "descripcion": "BASE P/INTERRUPTOR DE ENCENDIDO DE MOTOR",
+          "categoria": "obligatorio",
+          "cantidad": 1,
+          "familia": "base-interruptor",
+          "nombre": "Base del interruptor de encendido"
+        },
+        {
+          "clave": "interruptor-de-parada-de-emergencia",
+          "descripcion": "INTERRUPTOR DE PARADA DE EMERGENCIA",
+          "categoria": "obligatorio",
+          "cantidad": 1,
+          "familia": "interruptor-parada",
+          "nombre": "Interruptor de parada de emergencia"
+        },
+        {
+          "clave": "sensor-de-presion-de-agua",
+          "descripcion": "SENSOR DE PRESIÓN DE AGUA",
+          "categoria": "obligatorio",
+          "cantidad": 1,
+          "familia": "sensor-presion",
+          "nombre": "Sensor de presión de agua"
+        },
+        {
+          "clave": "caja-de-empalmes-5-entradas",
+          "descripcion": "CAJA DE EMPALMES (5 ENTRADAS)",
+          "categoria": "obligatorio",
+          "cantidad": 1,
+          "familia": "caja-empalmes",
+          "nombre": "Caja de empalmes de 5 entradas",
+          "variante": "5 entradas"
+        },
+        {
+          "clave": "interruptor-de-bateria-on-off",
+          "descripcion": "INTERRUPTOR DE BATERIA (ON/OFF)",
+          "categoria": "obligatorio",
+          "cantidad": 1,
+          "familia": "interruptor-bateria",
+          "nombre": "Interruptor de batería"
+        },
+        {
+          "clave": "set-de-bornes-para-bateria-pack-x-2-unid",
+          "descripcion": "SET DE BORNES PARA BATERIA (Pack x 2 unid.)",
+          "categoria": "obligatorio",
+          "cantidad": 1,
+          "familia": "bornes",
+          "nombre": "Bornes de batería"
+        },
+        {
+          "clave": "protector-de-terminal-de-bateria-pack-x-2-unid",
+          "descripcion": "PROTECTOR DE TERMINAL DE BATERIA (Pack x 2 unid.)",
+          "categoria": "obligatorio",
+          "cantidad": 1,
+          "familia": "protector-terminal",
+          "nombre": "Protector de terminal de batería"
+        },
+        {
+          "clave": "bateria-105a-17-placas-570-cca-bosch",
+          "descripcion": "BATERIA [105A/17 PLACAS/570 CCA] -BOSCH-",
+          "categoria": "opcional",
+          "cantidad": 1,
+          "familia": "bateria",
+          "nombre": "Batería Bosch",
+          "variante": "105A / 17 placas / 570 CCA"
+        },
+        {
+          "clave": "manguera-de-combustible-3-8-12-ft",
+          "descripcion": "MANGUERA DE COMBUSTIBLE 3/8\" (12 FT)",
+          "categoria": "obligatorio",
+          "cantidad": 1,
+          "familia": "manguera-combustible",
+          "nombre": "Manguera de combustible 3/8″ (12 ft)",
+          "variante": "3/8\"",
+          "pies": 12
+        },
+        {
+          "clave": "abrazadera-de-3-8-para-manguera-de-combustible-pack-x-2-unid",
+          "descripcion": "ABRAZADERA DE 3/8\" PARA MANGUERA DE COMBUSTIBLE (Pack x 2 unid.)",
+          "categoria": "obligatorio",
+          "cantidad": 1,
+          "familia": "abrazadera",
+          "nombre": "Abrazaderas",
+          "variante": "3/8\""
+        },
+        {
+          "clave": "set-de-manguera-corrugada",
+          "descripcion": "SET DE MANGUERA CORRUGADA",
+          "categoria": "obligatorio",
+          "cantidad": 1,
+          "familia": "manguera-corrugada",
+          "nombre": "Set de manguera corrugada"
+        },
+        {
+          "clave": "helice-3x16x11-aluminio",
+          "descripcion": "HELICE (3X16X11) ALUMINIO",
+          "categoria": "medida",
+          "cantidad": 1,
+          "grupo": "helice",
+          "familia": "helice",
+          "nombre": "Hélice de aluminio",
+          "variante": "3X16X11",
+          "material": "aluminio"
+        },
+        {
+          "clave": "helice-3x16x13-aluminio",
+          "descripcion": "HELICE (3X16X13) ALUMINIO",
+          "categoria": "medida",
+          "cantidad": 1,
+          "grupo": "helice",
+          "familia": "helice",
+          "nombre": "Hélice de aluminio",
+          "variante": "3X16X13",
+          "material": "aluminio"
+        },
+        {
+          "clave": "cable-de-aceleracion-cambios-mercury-32ft-9-8m",
+          "descripcion": "CABLE DE ACELERACION/CAMBIOS MERCURY (32FT / 9.8M)",
+          "categoria": "medida",
+          "cantidad": 2,
+          "grupo": "cable",
+          "familia": "cable-aceleracion",
+          "nombre": "Cable de aceleración y cambios Mercury",
+          "variante": "Mercury",
+          "pies": 32
+        },
+        {
+          "clave": "cable-de-aceleracion-cambios-mercury-36ft-10-9m",
+          "descripcion": "CABLE DE ACELERACION/CAMBIOS MERCURY (36FT / 10.9M)",
+          "categoria": "medida",
+          "cantidad": 2,
+          "grupo": "cable",
+          "familia": "cable-aceleracion",
+          "nombre": "Cable de aceleración y cambios Mercury",
+          "variante": "Mercury",
+          "pies": 36
+        },
+        {
+          "clave": "cable-de-aceleracion-cambios-mercury-40ft-12-2m",
+          "descripcion": "CABLE DE ACELERACION/CAMBIOS MERCURY (40FT / 12.2M)",
+          "categoria": "medida",
+          "cantidad": 2,
+          "grupo": "cable",
+          "familia": "cable-aceleracion",
+          "nombre": "Cable de aceleración y cambios Mercury",
+          "variante": "Mercury",
+          "pies": 40
+        },
+        {
+          "clave": "cable-de-aceleracion-cambios-uflex-42ft-12-8m",
+          "descripcion": "CABLE DE ACELERACION/CAMBIOS UFLEX (42FT / 12.8M)",
+          "categoria": "medida",
+          "cantidad": 2,
+          "grupo": "cable",
+          "familia": "cable-aceleracion",
+          "nombre": "Cable de aceleración y cambios Uflex",
+          "variante": "Uflex",
+          "pies": 42
+        },
+        {
+          "clave": "cable-de-aceleracion-cambios-uflex-44ft-13-4m",
+          "descripcion": "CABLE DE ACELERACION/CAMBIOS UFLEX (44FT / 13.4M)",
+          "categoria": "medida",
+          "cantidad": 2,
+          "grupo": "cable",
+          "familia": "cable-aceleracion",
+          "nombre": "Cable de aceleración y cambios Uflex",
+          "variante": "Uflex",
+          "pies": 44
+        },
+        {
+          "clave": "cable-de-aceleracion-cambios-uflex-46ft-14-0m",
+          "descripcion": "CABLE DE ACELERACION/CAMBIOS UFLEX (46FT / 14.0M)",
+          "categoria": "medida",
+          "cantidad": 2,
+          "grupo": "cable",
+          "familia": "cable-aceleracion",
+          "nombre": "Cable de aceleración y cambios Uflex",
+          "variante": "Uflex",
+          "pies": 46
+        },
+        {
+          "clave": "cable-de-aceleracion-cambios-uflex-48ft-14-6m",
+          "descripcion": "CABLE DE ACELERACION/CAMBIOS UFLEX (48FT / 14.6M)",
+          "categoria": "medida",
+          "cantidad": 2,
+          "grupo": "cable",
+          "familia": "cable-aceleracion",
+          "nombre": "Cable de aceleración y cambios Uflex",
+          "variante": "Uflex",
+          "pies": 48
+        },
+        {
+          "clave": "interruptores-de-encendido-de-motor-con-llave-p-instalacion-con-arnes-electrico-de-30ft-9-1m",
+          "descripcion": "INTERRUPTORES DE ENCENDIDO DE MOTOR CON LLAVE P/INSTALACIÓN CON ARNÉS ELECTRICO DE (30FT/9.1M)",
+          "categoria": "medida",
+          "cantidad": 1,
+          "grupo": "llave",
+          "familia": "chapa",
+          "nombre": "Interruptor de encendido con llave",
+          "pies": 30
+        },
+        {
+          "clave": "interruptores-de-encendido-de-motor-con-llave-p-instalacion-con-arnes-electrico-de-40ft-12-1m",
+          "descripcion": "INTERRUPTORES DE ENCENDIDO DE MOTOR CON LLAVE P/INSTALACIÓN CON ARNÉS ELECTRICO DE (40FT/12.1M)",
+          "categoria": "medida",
+          "cantidad": 1,
+          "grupo": "llave",
+          "familia": "chapa",
+          "nombre": "Interruptor de encendido con llave",
+          "pies": 40
+        },
+        {
+          "clave": "extension-de-arnes-6ft-1-80m",
+          "descripcion": "EXTENSIÓN DE ARNES (6FT / 1.80M)",
+          "categoria": "medida",
+          "cantidad": "elige",
+          "grupo": "extension",
+          "familia": "extension",
+          "nombre": "Extensión de arnés",
+          "pies": 6
+        },
+        {
+          "clave": "extension-de-arnes-10ft-3-05m",
+          "descripcion": "EXTENSIÓN DE ARNES (10FT / 3.05M)",
+          "categoria": "medida",
+          "cantidad": "elige",
+          "grupo": "extension",
+          "familia": "extension",
+          "nombre": "Extensión de arnés",
+          "pies": 10
+        },
+        {
+          "clave": "extension-de-arnes-15ft-4-60m",
+          "descripcion": "EXTENSIÓN DE ARNES (15FT / 4.60M)",
+          "categoria": "medida",
+          "cantidad": "elige",
+          "grupo": "extension",
+          "familia": "extension",
+          "nombre": "Extensión de arnés",
+          "pies": 15
+        },
+        {
+          "clave": "extension-de-arnes-20ft-6-1m",
+          "descripcion": "EXTENSIÓN DE ARNES (20FT / 6.1M)",
+          "categoria": "medida",
+          "cantidad": "elige",
+          "grupo": "extension",
+          "familia": "extension",
+          "nombre": "Extensión de arnés",
+          "pies": 20
+        },
+        {
+          "clave": "extension-de-arnes-25ft-7-6m",
+          "descripcion": "EXTENSIÓN DE ARNES (25FT / 7.6M)",
+          "categoria": "medida",
+          "cantidad": "elige",
+          "grupo": "extension",
+          "familia": "extension",
+          "nombre": "Extensión de arnés",
+          "pies": 25
+        },
+        {
+          "clave": "extension-de-arnes-30ft-9-1m",
+          "descripcion": "EXTENSIÓN DE ARNES (30FT / 9.1M)",
+          "categoria": "medida",
+          "cantidad": "elige",
+          "grupo": "extension",
+          "familia": "extension",
+          "nombre": "Extensión de arnés",
+          "pies": 30
+        }
+      ]
+    },
+    {
+      "tipo": "4-tiempos",
+      "modelo": "115EXLHPT",
+      "items": [
+        {
+          "clave": "manual-de-usuario-y-guia-de-referencia-rapida",
+          "descripcion": "MANUAL DE USUARIO Y GUÍA DE REFERENCIA RÁPIDA",
+          "categoria": "incluido",
+          "cantidad": 1,
+          "familia": "manual",
+          "nombre": "Manual de usuario y guía rápida"
+        },
+        {
+          "clave": "kit-de-tacometro-smartcraft-sc1000-fondo-negro-7k",
+          "descripcion": "KIT DE TACÓMETRO SMARTCRAFT® SC1000 FONDO NEGRO 7K",
+          "categoria": "incluido",
+          "cantidad": 1,
+          "familia": "tacometro",
+          "nombre": "Tacómetro SmartCraft SC1000",
+          "variante": "SC1000"
+        },
+        {
+          "clave": "barra-de-union-de-sistema-de-direccion-mecanica",
+          "descripcion": "BARRA DE UNIÓN DE SISTEMA DE DIRECCIÓN MECÁNICA",
+          "categoria": "incluido",
+          "cantidad": 1,
+          "familia": "barra-union",
+          "nombre": "Barra de unión de dirección mecánica"
+        },
+        {
+          "clave": "set-de-cables-de-alimentacion-positivo-y-negativo",
+          "descripcion": "SET DE CABLES DE ALIMENTACIÓN POSITIVO Y NEGATIVO",
+          "categoria": "incluido",
+          "cantidad": 1,
+          "familia": "cable-bateria",
+          "nombre": "Cables de batería (+ y −)"
+        },
+        {
+          "clave": "filtro-de-combustible-separador-de-agua-externo-de-10-micrones",
+          "descripcion": "FILTRO DE COMBUSTIBLE SEPARADOR DE AGUA EXTERNO DE 10 MICRONES",
+          "categoria": "incluido",
+          "cantidad": 1,
+          "familia": "filtro",
+          "nombre": "Filtro separador de agua",
+          "variante": "Sin sensor"
+        },
+        {
+          "clave": "set-de-pernos-de-anclaje-de-4-5-de-longitud-x-1-2-de-espesor-pernos-tuercas-y-arandelas-pack-4-unid",
+          "descripcion": "SET DE PERNOS DE ANCLAJE DE 4.5'' DE LONGITUD X 1/2'' DE ESPESOR (PERNOS, TUERCAS Y ARANDELAS) (PACK 4 UNID.)",
+          "categoria": "incluido",
+          "cantidad": 1,
+          "familia": "pernos",
+          "nombre": "Pernos de anclaje",
+          "variante": "4.5\" x 1/2\""
+        },
+        {
+          "clave": "sensor-de-presion-de-agua",
+          "descripcion": "SENSOR DE PRESIÓN DE AGUA",
+          "categoria": "obligatorio",
+          "cantidad": 1,
+          "familia": "sensor-presion",
+          "nombre": "Sensor de presión de agua"
+        },
+        {
+          "clave": "set-de-bornes-para-bateria-pack-x-2-unid",
+          "descripcion": "SET DE BORNES PARA BATERIA (Pack x 2 unid.)",
+          "categoria": "obligatorio",
+          "cantidad": 1,
+          "familia": "bornes",
+          "nombre": "Bornes de batería"
+        },
+        {
+          "clave": "protector-de-terminal-de-bateria-pack-x-2-unid",
+          "descripcion": "PROTECTOR DE TERMINAL DE BATERIA (Pack x 2 unid.)",
+          "categoria": "obligatorio",
+          "cantidad": 1,
+          "familia": "protector-terminal",
+          "nombre": "Protector de terminal de batería"
+        },
+        {
+          "clave": "bateria-105a-17-placas-570-cca-bosch",
+          "descripcion": "BATERIA [105A/17 PLACAS/570 CCA] -BOSCH-",
+          "categoria": "opcional",
+          "cantidad": 1,
+          "familia": "bateria",
+          "nombre": "Batería Bosch",
+          "variante": "105A / 17 placas / 570 CCA"
+        },
+        {
+          "clave": "manguera-de-combustible-3-8-12-ft",
+          "descripcion": "MANGUERA DE COMBUSTIBLE 3/8\" (12 FT)",
+          "categoria": "obligatorio",
+          "cantidad": 1,
+          "familia": "manguera-combustible",
+          "nombre": "Manguera de combustible 3/8″ (12 ft)",
+          "variante": "3/8\"",
+          "pies": 12
+        },
+        {
+          "clave": "abrazadera-de-3-8-para-manguera-de-combustible-pack-x-2-unid",
+          "descripcion": "ABRAZADERA DE 3/8\" PARA MANGUERA DE COMBUSTIBLE (Pack x 2 unid.)",
+          "categoria": "obligatorio",
+          "cantidad": 1,
+          "familia": "abrazadera",
+          "nombre": "Abrazaderas",
+          "variante": "3/8\""
+        },
+        {
+          "clave": "helice-3x16x11-aluminio",
+          "descripcion": "HELICE (3X16X11) ALUMINIO",
+          "categoria": "medida",
+          "cantidad": 1,
+          "grupo": "helice",
+          "familia": "helice",
+          "nombre": "Hélice de aluminio",
+          "variante": "3X16X11",
+          "material": "aluminio"
+        },
+        {
+          "clave": "helice-3x16x13-aluminio",
+          "descripcion": "HELICE (3X16X13) ALUMINIO",
+          "categoria": "medida",
+          "cantidad": 1,
+          "grupo": "helice",
+          "familia": "helice",
+          "nombre": "Hélice de aluminio",
+          "variante": "3X16X13",
+          "material": "aluminio"
+        }
+      ]
+    },
+    {
+      "tipo": "4-tiempos",
+      "modelo": "150EXLPT",
+      "items": [
+        {
+          "clave": "manual-de-usuario-y-guia-de-referencia-rapida",
+          "descripcion": "MANUAL DE USUARIO Y GUÍA DE REFERENCIA RÁPIDA",
+          "categoria": "incluido",
+          "cantidad": 1,
+          "familia": "manual",
+          "nombre": "Manual de usuario y guía rápida"
+        },
+        {
+          "clave": "kit-de-tacometro-smartcraft-sc1000-fondo-negro-7k",
+          "descripcion": "KIT DE TACÓMETRO SMARTCRAFT® SC1000 FONDO NEGRO 7K",
+          "categoria": "incluido",
+          "cantidad": 1,
+          "familia": "tacometro",
+          "nombre": "Tacómetro SmartCraft SC1000",
+          "variante": "SC1000"
+        },
+        {
+          "clave": "barra-de-union-de-sistema-de-direccion-mecanica",
+          "descripcion": "BARRA DE UNIÓN DE SISTEMA DE DIRECCIÓN MECÁNICA",
+          "categoria": "incluido",
+          "cantidad": 1,
+          "familia": "barra-union",
+          "nombre": "Barra de unión de dirección mecánica"
+        },
+        {
+          "clave": "set-de-cables-de-alimentacion-positivo-y-negativo",
+          "descripcion": "SET DE CABLES DE ALIMENTACIÓN POSITIVO Y NEGATIVO",
+          "categoria": "incluido",
+          "cantidad": 1,
+          "familia": "cable-bateria",
+          "nombre": "Cables de batería (+ y −)"
+        },
+        {
+          "clave": "filtro-de-combustible-separador-de-agua-externo-de-10-micrones",
+          "descripcion": "FILTRO DE COMBUSTIBLE SEPARADOR DE AGUA EXTERNO DE 10 MICRONES",
+          "categoria": "incluido",
+          "cantidad": 1,
+          "familia": "filtro",
+          "nombre": "Filtro separador de agua",
+          "variante": "Sin sensor"
+        },
+        {
+          "clave": "set-de-pernos-de-anclaje-de-4-5-de-longitud-x-1-2-de-espesor-pernos-tuercas-y-arandelas-pack-4-unid",
+          "descripcion": "SET DE PERNOS DE ANCLAJE DE 4.5'' DE LONGITUD X 1/2'' DE ESPESOR (PERNOS, TUERCAS Y ARANDELAS) (PACK 4 UNID.)",
+          "categoria": "incluido",
+          "cantidad": 1,
+          "familia": "pernos",
+          "nombre": "Pernos de anclaje",
+          "variante": "4.5\" x 1/2\""
+        },
+        {
+          "clave": "control-remoto-tipo-consola-gen-ii",
+          "descripcion": "CONTROL REMOTO TIPO CONSOLA [GEN II]",
+          "categoria": "obligatorio",
+          "cantidad": 1,
+          "familia": "control-remoto",
+          "nombre": "Control remoto tipo consola Gen II",
+          "variante": "Gen II"
+        },
+        {
+          "clave": "base-p-interruptor-de-encendido-de-motor",
+          "descripcion": "BASE P/INTERRUPTOR DE ENCENDIDO DE MOTOR",
+          "categoria": "obligatorio",
+          "cantidad": 1,
+          "familia": "base-interruptor",
+          "nombre": "Base del interruptor de encendido"
+        },
+        {
+          "clave": "interruptor-de-parada-de-emergencia",
+          "descripcion": "INTERRUPTOR DE PARADA DE EMERGENCIA",
+          "categoria": "obligatorio",
+          "cantidad": 1,
+          "familia": "interruptor-parada",
+          "nombre": "Interruptor de parada de emergencia"
+        },
+        {
+          "clave": "sensor-de-presion-de-agua",
+          "descripcion": "SENSOR DE PRESIÓN DE AGUA",
+          "categoria": "obligatorio",
+          "cantidad": 1,
+          "familia": "sensor-presion",
+          "nombre": "Sensor de presión de agua"
+        },
+        {
+          "clave": "caja-de-empalmes-5-entradas",
+          "descripcion": "CAJA DE EMPALMES (5 ENTRADAS)",
+          "categoria": "obligatorio",
+          "cantidad": 1,
+          "familia": "caja-empalmes",
+          "nombre": "Caja de empalmes de 5 entradas",
+          "variante": "5 entradas"
+        },
+        {
+          "clave": "interruptor-de-bateria-on-off",
+          "descripcion": "INTERRUPTOR DE BATERIA (ON/OFF)",
+          "categoria": "obligatorio",
+          "cantidad": 1,
+          "familia": "interruptor-bateria",
+          "nombre": "Interruptor de batería"
+        },
+        {
+          "clave": "set-de-bornes-para-bateria-pack-x-2-unid",
+          "descripcion": "SET DE BORNES PARA BATERIA (Pack x 2 unid.)",
+          "categoria": "obligatorio",
+          "cantidad": 1,
+          "familia": "bornes",
+          "nombre": "Bornes de batería"
+        },
+        {
+          "clave": "protector-de-terminal-de-bateria-pack-x-2-unid",
+          "descripcion": "PROTECTOR DE TERMINAL DE BATERIA (Pack x 2 unid.)",
+          "categoria": "obligatorio",
+          "cantidad": 1,
+          "familia": "protector-terminal",
+          "nombre": "Protector de terminal de batería"
+        },
+        {
+          "clave": "bateria-105a-17-placas-570-cca-bosch",
+          "descripcion": "BATERIA [105A/17 PLACAS/570 CCA] -BOSCH-",
+          "categoria": "opcional",
+          "cantidad": 1,
+          "familia": "bateria",
+          "nombre": "Batería Bosch",
+          "variante": "105A / 17 placas / 570 CCA"
+        },
+        {
+          "clave": "manguera-de-combustible-3-8-12-ft",
+          "descripcion": "MANGUERA DE COMBUSTIBLE 3/8\" (12 FT)",
+          "categoria": "obligatorio",
+          "cantidad": 1,
+          "familia": "manguera-combustible",
+          "nombre": "Manguera de combustible 3/8″ (12 ft)",
+          "variante": "3/8\"",
+          "pies": 12
+        },
+        {
+          "clave": "abrazadera-de-3-8-para-manguera-de-combustible-pack-x-2-unid",
+          "descripcion": "ABRAZADERA DE 3/8\" PARA MANGUERA DE COMBUSTIBLE (Pack x 2 unid.)",
+          "categoria": "obligatorio",
+          "cantidad": 1,
+          "familia": "abrazadera",
+          "nombre": "Abrazaderas",
+          "variante": "3/8\""
+        },
+        {
+          "clave": "set-de-manguera-corrugada",
+          "descripcion": "SET DE MANGUERA CORRUGADA",
+          "categoria": "obligatorio",
+          "cantidad": 1,
+          "familia": "manguera-corrugada",
+          "nombre": "Set de manguera corrugada"
+        },
+        {
+          "clave": "helice-3x16x11-aluminio",
+          "descripcion": "HELICE (3X16X11) ALUMINIO",
+          "categoria": "medida",
+          "cantidad": 1,
+          "grupo": "helice",
+          "familia": "helice",
+          "nombre": "Hélice de aluminio",
+          "variante": "3X16X11",
+          "material": "aluminio"
+        },
+        {
+          "clave": "helice-3x16x13-aluminio",
+          "descripcion": "HELICE (3X16X13) ALUMINIO",
+          "categoria": "medida",
+          "cantidad": 1,
+          "grupo": "helice",
+          "familia": "helice",
+          "nombre": "Hélice de aluminio",
+          "variante": "3X16X13",
+          "material": "aluminio"
+        },
+        {
+          "clave": "cable-de-aceleracion-cambios-mercury-32ft-9-8m",
+          "descripcion": "CABLE DE ACELERACION/CAMBIOS MERCURY (32FT / 9.8M)",
+          "categoria": "medida",
+          "cantidad": 2,
+          "grupo": "cable",
+          "familia": "cable-aceleracion",
+          "nombre": "Cable de aceleración y cambios Mercury",
+          "variante": "Mercury",
+          "pies": 32
+        },
+        {
+          "clave": "cable-de-aceleracion-cambios-mercury-36ft-10-9m",
+          "descripcion": "CABLE DE ACELERACION/CAMBIOS MERCURY (36FT / 10.9M)",
+          "categoria": "medida",
+          "cantidad": 2,
+          "grupo": "cable",
+          "familia": "cable-aceleracion",
+          "nombre": "Cable de aceleración y cambios Mercury",
+          "variante": "Mercury",
+          "pies": 36
+        },
+        {
+          "clave": "cable-de-aceleracion-cambios-mercury-40ft-12-2m",
+          "descripcion": "CABLE DE ACELERACION/CAMBIOS MERCURY (40FT / 12.2M)",
+          "categoria": "medida",
+          "cantidad": 2,
+          "grupo": "cable",
+          "familia": "cable-aceleracion",
+          "nombre": "Cable de aceleración y cambios Mercury",
+          "variante": "Mercury",
+          "pies": 40
+        },
+        {
+          "clave": "cable-de-aceleracion-cambios-uflex-42ft-12-8m",
+          "descripcion": "CABLE DE ACELERACION/CAMBIOS UFLEX (42FT / 12.8M)",
+          "categoria": "medida",
+          "cantidad": 2,
+          "grupo": "cable",
+          "familia": "cable-aceleracion",
+          "nombre": "Cable de aceleración y cambios Uflex",
+          "variante": "Uflex",
+          "pies": 42
+        },
+        {
+          "clave": "cable-de-aceleracion-cambios-uflex-44ft-13-4m",
+          "descripcion": "CABLE DE ACELERACION/CAMBIOS UFLEX (44FT / 13.4M)",
+          "categoria": "medida",
+          "cantidad": 2,
+          "grupo": "cable",
+          "familia": "cable-aceleracion",
+          "nombre": "Cable de aceleración y cambios Uflex",
+          "variante": "Uflex",
+          "pies": 44
+        },
+        {
+          "clave": "cable-de-aceleracion-cambios-uflex-46ft-14-0m",
+          "descripcion": "CABLE DE ACELERACION/CAMBIOS UFLEX (46FT / 14.0M)",
+          "categoria": "medida",
+          "cantidad": 2,
+          "grupo": "cable",
+          "familia": "cable-aceleracion",
+          "nombre": "Cable de aceleración y cambios Uflex",
+          "variante": "Uflex",
+          "pies": 46
+        },
+        {
+          "clave": "cable-de-aceleracion-cambios-uflex-48ft-14-6m",
+          "descripcion": "CABLE DE ACELERACION/CAMBIOS UFLEX (48FT / 14.6M)",
+          "categoria": "medida",
+          "cantidad": 2,
+          "grupo": "cable",
+          "familia": "cable-aceleracion",
+          "nombre": "Cable de aceleración y cambios Uflex",
+          "variante": "Uflex",
+          "pies": 48
+        },
+        {
+          "clave": "interruptores-de-encendido-de-motor-con-llave-p-instalacion-con-arnes-electrico-de-30ft-9-1m",
+          "descripcion": "INTERRUPTORES DE ENCENDIDO DE MOTOR CON LLAVE P/INSTALACIÓN CON ARNÉS ELECTRICO DE (30FT/9.1M)",
+          "categoria": "medida",
+          "cantidad": 1,
+          "grupo": "llave",
+          "familia": "chapa",
+          "nombre": "Interruptor de encendido con llave",
+          "pies": 30
+        },
+        {
+          "clave": "interruptores-de-encendido-de-motor-con-llave-p-instalacion-con-arnes-electrico-de-40ft-12-1m",
+          "descripcion": "INTERRUPTORES DE ENCENDIDO DE MOTOR CON LLAVE P/INSTALACIÓN CON ARNÉS ELECTRICO DE (40FT/12.1M)",
+          "categoria": "medida",
+          "cantidad": 1,
+          "grupo": "llave",
+          "familia": "chapa",
+          "nombre": "Interruptor de encendido con llave",
+          "pies": 40
+        },
+        {
+          "clave": "extension-de-arnes-6ft-1-80m",
+          "descripcion": "EXTENSIÓN DE ARNES (6FT / 1.80M)",
+          "categoria": "medida",
+          "cantidad": "elige",
+          "grupo": "extension",
+          "familia": "extension",
+          "nombre": "Extensión de arnés",
+          "pies": 6
+        },
+        {
+          "clave": "extension-de-arnes-10ft-3-05m",
+          "descripcion": "EXTENSIÓN DE ARNES (10FT / 3.05M)",
+          "categoria": "medida",
+          "cantidad": "elige",
+          "grupo": "extension",
+          "familia": "extension",
+          "nombre": "Extensión de arnés",
+          "pies": 10
+        },
+        {
+          "clave": "extension-de-arnes-15ft-4-60m",
+          "descripcion": "EXTENSIÓN DE ARNES (15FT / 4.60M)",
+          "categoria": "medida",
+          "cantidad": "elige",
+          "grupo": "extension",
+          "familia": "extension",
+          "nombre": "Extensión de arnés",
+          "pies": 15
+        },
+        {
+          "clave": "extension-de-arnes-20ft-6-1m",
+          "descripcion": "EXTENSIÓN DE ARNES (20FT / 6.1M)",
+          "categoria": "medida",
+          "cantidad": "elige",
+          "grupo": "extension",
+          "familia": "extension",
+          "nombre": "Extensión de arnés",
+          "pies": 20
+        },
+        {
+          "clave": "extension-de-arnes-25ft-7-6m",
+          "descripcion": "EXTENSIÓN DE ARNES (25FT / 7.6M)",
+          "categoria": "medida",
+          "cantidad": "elige",
+          "grupo": "extension",
+          "familia": "extension",
+          "nombre": "Extensión de arnés",
+          "pies": 25
+        },
+        {
+          "clave": "extension-de-arnes-30ft-9-1m",
+          "descripcion": "EXTENSIÓN DE ARNES (30FT / 9.1M)",
+          "categoria": "medida",
+          "cantidad": "elige",
+          "grupo": "extension",
+          "familia": "extension",
+          "nombre": "Extensión de arnés",
+          "pies": 30
+        }
+      ]
+    },
+    {
+      "tipo": "4-tiempos",
+      "modelo": "200EXLPT",
+      "items": [
+        {
+          "clave": "manual-de-usuario-y-guia-de-referencia-rapida",
+          "descripcion": "MANUAL DE USUARIO Y GUÍA DE REFERENCIA RÁPIDA",
+          "categoria": "incluido",
+          "cantidad": 1,
+          "familia": "manual",
+          "nombre": "Manual de usuario y guía rápida"
+        },
+        {
+          "clave": "control-remoto-tipo-consola-gen-ii",
+          "descripcion": "CONTROL REMOTO TIPO CONSOLA [GEN II]",
+          "categoria": "obligatorio",
+          "cantidad": 1,
+          "familia": "control-remoto",
+          "nombre": "Control remoto tipo consola Gen II",
+          "variante": "Gen II"
+        },
+        {
+          "clave": "base-p-interruptor-de-encendido-de-motor",
+          "descripcion": "BASE P/INTERRUPTOR DE ENCENDIDO DE MOTOR",
+          "categoria": "obligatorio",
+          "cantidad": 1,
+          "familia": "base-interruptor",
+          "nombre": "Base del interruptor de encendido"
+        },
+        {
+          "clave": "interruptor-de-parada-de-emergencia",
+          "descripcion": "INTERRUPTOR DE PARADA DE EMERGENCIA",
+          "categoria": "obligatorio",
+          "cantidad": 1,
+          "familia": "interruptor-parada",
+          "nombre": "Interruptor de parada de emergencia"
+        },
+        {
+          "clave": "sensor-de-presion-de-agua",
+          "descripcion": "SENSOR DE PRESIÓN DE AGUA",
+          "categoria": "obligatorio",
+          "cantidad": 1,
+          "familia": "sensor-presion",
+          "nombre": "Sensor de presión de agua"
+        },
+        {
+          "clave": "caja-de-empalmes-5-entradas",
+          "descripcion": "CAJA DE EMPALMES (5 ENTRADAS)",
+          "categoria": "obligatorio",
+          "cantidad": 1,
+          "familia": "caja-empalmes",
+          "nombre": "Caja de empalmes de 5 entradas",
+          "variante": "5 entradas"
+        },
+        {
+          "clave": "interruptor-de-bateria-on-off",
+          "descripcion": "INTERRUPTOR DE BATERIA (ON/OFF)",
+          "categoria": "obligatorio",
+          "cantidad": 1,
+          "familia": "interruptor-bateria",
+          "nombre": "Interruptor de batería"
+        },
+        {
+          "clave": "set-de-bornes-para-bateria-pack-x-2-unid",
+          "descripcion": "SET DE BORNES PARA BATERIA (Pack x 2 unid.)",
+          "categoria": "obligatorio",
+          "cantidad": 1,
+          "familia": "bornes",
+          "nombre": "Bornes de batería"
+        },
+        {
+          "clave": "protector-de-terminal-de-bateria-pack-x-2-unid",
+          "descripcion": "PROTECTOR DE TERMINAL DE BATERIA (Pack x 2 unid.)",
+          "categoria": "obligatorio",
+          "cantidad": 1,
+          "familia": "protector-terminal",
+          "nombre": "Protector de terminal de batería"
+        },
+        {
+          "clave": "bateria-105a-17-placas-570-cca-bosch",
+          "descripcion": "BATERIA [105A/17 PLACAS/570 CCA] -BOSCH-",
+          "categoria": "opcional",
+          "cantidad": 1,
+          "familia": "bateria",
+          "nombre": "Batería Bosch",
+          "variante": "105A / 17 placas / 570 CCA"
+        },
+        {
+          "clave": "manguera-de-combustible-3-8-12-ft",
+          "descripcion": "MANGUERA DE COMBUSTIBLE 3/8\" (12 FT)",
+          "categoria": "obligatorio",
+          "cantidad": 1,
+          "familia": "manguera-combustible",
+          "nombre": "Manguera de combustible 3/8″ (12 ft)",
+          "variante": "3/8\"",
+          "pies": 12
+        },
+        {
+          "clave": "abrazadera-de-3-8-para-manguera-de-combustible-pack-x-2-unid",
+          "descripcion": "ABRAZADERA DE 3/8\" PARA MANGUERA DE COMBUSTIBLE (Pack x 2 unid.)",
+          "categoria": "obligatorio",
+          "cantidad": 1,
+          "familia": "abrazadera",
+          "nombre": "Abrazaderas",
+          "variante": "3/8\""
+        },
+        {
+          "clave": "set-de-manguera-corrugada",
+          "descripcion": "SET DE MANGUERA CORRUGADA",
+          "categoria": "obligatorio",
+          "cantidad": 1,
+          "familia": "manguera-corrugada",
+          "nombre": "Set de manguera corrugada"
+        },
+        {
+          "clave": "tacometro-sc1000",
+          "descripcion": "TACOMETRO SC1000",
+          "categoria": "obligatorio",
+          "cantidad": 1,
+          "familia": "tacometro",
+          "nombre": "Tacómetro SmartCraft SC1000",
+          "variante": "SC1000"
+        },
+        {
+          "clave": "bisel-negro-85mm",
+          "descripcion": "BISEL NEGRO (85MM)",
+          "categoria": "obligatorio",
+          "cantidad": 1,
+          "familia": "bisel",
+          "nombre": "Bisel negro del tacómetro",
+          "variante": "85 mm"
+        },
+        {
+          "clave": "mazo-clean-power-con-dts-15ft-4-6m",
+          "descripcion": "MAZO CLEAN POWER CON DTS (15FT/4.6M)",
+          "categoria": "obligatorio",
+          "cantidad": 1,
+          "familia": "mazo",
+          "nombre": "Mazo Clean Power con DTS",
+          "pies": 15
+        },
+        {
+          "clave": "flo-torq-ssr-hd-de-trabajo-pesado-de-1-25",
+          "descripcion": "FLO-TORQ SSR-HD DE TRABAJO PESADO DE 1.25\"",
+          "categoria": "obligatorio",
+          "cantidad": 1,
+          "familia": "flo-torq",
+          "nombre": "Flo-Torq SSR-HD (cubo de hélice)",
+          "variante": "SSR-HD 1.25\""
+        },
+        {
+          "clave": "filtro-separador-de-agua-con-sensor-quicksilver",
+          "descripcion": "FILTRO SEPARADOR DE AGUA CON SENSOR [QUICKSILVER]",
+          "categoria": "obligatorio",
+          "cantidad": 1,
+          "familia": "filtro",
+          "nombre": "Filtro separador de agua con sensor",
+          "variante": "Con sensor"
+        },
+        {
+          "clave": "helice-3x15-6x13-acero-inox",
+          "descripcion": "HELICE (3X15.6X13) ACERO INOX",
+          "categoria": "medida",
+          "cantidad": 1,
+          "grupo": "helice",
+          "familia": "helice",
+          "nombre": "Hélice de acero inoxidable",
+          "variante": "3X15.6X13",
+          "material": "acero-inox"
+        },
+        {
+          "clave": "cable-de-aceleracion-cambios-mercury-32ft-9-8m",
+          "descripcion": "CABLE DE ACELERACION/CAMBIOS MERCURY (32FT / 9.8M)",
+          "categoria": "medida",
+          "cantidad": 2,
+          "grupo": "cable",
+          "familia": "cable-aceleracion",
+          "nombre": "Cable de aceleración y cambios Mercury",
+          "variante": "Mercury",
+          "pies": 32
+        },
+        {
+          "clave": "cable-de-aceleracion-cambios-mercury-36ft-10-9m",
+          "descripcion": "CABLE DE ACELERACION/CAMBIOS MERCURY (36FT / 10.9M)",
+          "categoria": "medida",
+          "cantidad": 2,
+          "grupo": "cable",
+          "familia": "cable-aceleracion",
+          "nombre": "Cable de aceleración y cambios Mercury",
+          "variante": "Mercury",
+          "pies": 36
+        },
+        {
+          "clave": "cable-de-aceleracion-cambios-mercury-40ft-12-2m",
+          "descripcion": "CABLE DE ACELERACION/CAMBIOS MERCURY (40FT / 12.2M)",
+          "categoria": "medida",
+          "cantidad": 2,
+          "grupo": "cable",
+          "familia": "cable-aceleracion",
+          "nombre": "Cable de aceleración y cambios Mercury",
+          "variante": "Mercury",
+          "pies": 40
+        },
+        {
+          "clave": "cable-de-aceleracion-cambios-uflex-42ft-12-8m",
+          "descripcion": "CABLE DE ACELERACION/CAMBIOS UFLEX (42FT / 12.8M)",
+          "categoria": "medida",
+          "cantidad": 2,
+          "grupo": "cable",
+          "familia": "cable-aceleracion",
+          "nombre": "Cable de aceleración y cambios Uflex",
+          "variante": "Uflex",
+          "pies": 42
+        },
+        {
+          "clave": "cable-de-aceleracion-cambios-uflex-44ft-13-4m",
+          "descripcion": "CABLE DE ACELERACION/CAMBIOS UFLEX (44FT / 13.4M)",
+          "categoria": "medida",
+          "cantidad": 2,
+          "grupo": "cable",
+          "familia": "cable-aceleracion",
+          "nombre": "Cable de aceleración y cambios Uflex",
+          "variante": "Uflex",
+          "pies": 44
+        },
+        {
+          "clave": "cable-de-aceleracion-cambios-uflex-46ft-14-0m",
+          "descripcion": "CABLE DE ACELERACION/CAMBIOS UFLEX (46FT / 14.0M)",
+          "categoria": "medida",
+          "cantidad": 2,
+          "grupo": "cable",
+          "familia": "cable-aceleracion",
+          "nombre": "Cable de aceleración y cambios Uflex",
+          "variante": "Uflex",
+          "pies": 46
+        },
+        {
+          "clave": "cable-de-aceleracion-cambios-uflex-48ft-14-6m",
+          "descripcion": "CABLE DE ACELERACION/CAMBIOS UFLEX (48FT / 14.6M)",
+          "categoria": "medida",
+          "cantidad": 2,
+          "grupo": "cable",
+          "familia": "cable-aceleracion",
+          "nombre": "Cable de aceleración y cambios Uflex",
+          "variante": "Uflex",
+          "pies": 48
+        },
+        {
+          "clave": "interruptores-de-encendido-de-motor-con-llave-p-instalacion-con-arnes-electrico-de-30ft-9-1m",
+          "descripcion": "INTERRUPTORES DE ENCENDIDO DE MOTOR CON LLAVE P/INSTALACIÓN CON ARNÉS ELECTRICO DE (30FT/9.1M)",
+          "categoria": "medida",
+          "cantidad": 1,
+          "grupo": "llave",
+          "familia": "chapa",
+          "nombre": "Interruptor de encendido con llave",
+          "pies": 30
+        },
+        {
+          "clave": "interruptores-de-encendido-de-motor-con-llave-p-instalacion-con-arnes-electrico-de-40ft-12-1m",
+          "descripcion": "INTERRUPTORES DE ENCENDIDO DE MOTOR CON LLAVE P/INSTALACIÓN CON ARNÉS ELECTRICO DE (40FT/12.1M)",
+          "categoria": "medida",
+          "cantidad": 1,
+          "grupo": "llave",
+          "familia": "chapa",
+          "nombre": "Interruptor de encendido con llave",
+          "pies": 40
+        },
+        {
+          "clave": "extension-de-arnes-6ft-1-80m",
+          "descripcion": "EXTENSIÓN DE ARNES (6FT / 1.80M)",
+          "categoria": "medida",
+          "cantidad": "elige",
+          "grupo": "extension",
+          "familia": "extension",
+          "nombre": "Extensión de arnés",
+          "pies": 6
+        },
+        {
+          "clave": "extension-de-arnes-10ft-3-05m",
+          "descripcion": "EXTENSIÓN DE ARNES (10FT / 3.05M)",
+          "categoria": "medida",
+          "cantidad": "elige",
+          "grupo": "extension",
+          "familia": "extension",
+          "nombre": "Extensión de arnés",
+          "pies": 10
+        },
+        {
+          "clave": "extension-de-arnes-15ft-4-60m",
+          "descripcion": "EXTENSIÓN DE ARNES (15FT / 4.60M)",
+          "categoria": "medida",
+          "cantidad": "elige",
+          "grupo": "extension",
+          "familia": "extension",
+          "nombre": "Extensión de arnés",
+          "pies": 15
+        },
+        {
+          "clave": "extension-de-arnes-20ft-6-1m",
+          "descripcion": "EXTENSIÓN DE ARNES (20FT / 6.1M)",
+          "categoria": "medida",
+          "cantidad": "elige",
+          "grupo": "extension",
+          "familia": "extension",
+          "nombre": "Extensión de arnés",
+          "pies": 20
+        },
+        {
+          "clave": "extension-de-arnes-25ft-7-6m",
+          "descripcion": "EXTENSIÓN DE ARNES (25FT / 7.6M)",
+          "categoria": "medida",
+          "cantidad": "elige",
+          "grupo": "extension",
+          "familia": "extension",
+          "nombre": "Extensión de arnés",
+          "pies": 25
+        },
+        {
+          "clave": "extension-de-arnes-30ft-9-1m",
+          "descripcion": "EXTENSIÓN DE ARNES (30FT / 9.1M)",
+          "categoria": "medida",
+          "cantidad": "elige",
+          "grupo": "extension",
+          "familia": "extension",
+          "nombre": "Extensión de arnés",
+          "pies": 30
+        }
+      ]
+    }
+  ]
+}

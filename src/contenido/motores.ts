@@ -1,6 +1,8 @@
+import catalogo from "./catalogo.json";
+
 export type TipoMotor = "2-tiempos" | "4-tiempos";
 
-export type Linea = "SeaPro";
+export type Linea = "SeaPro" | "FourStroke" | "TwoStroke";
 
 export type Control = "Mando popero" | "Control remoto";
 export type Inclinacion = "Manual" | "Eléctrica" | "Gas Asistido";
@@ -42,250 +44,67 @@ export type Motor = {
   variantes: Variante[];
 };
 
-// Convierte lista de códigos en la lista de variantes
-const v = (
-  codigo: string,
-  altura: Altura,
-  peso: number,
-  control: Control,
-  inclinacion: Inclinacion,
-): Variante => ({ codigo, altura, peso, control, inclinacion });
+export const TIPOS_MOTOR: TipoMotor[] = ["2-tiempos", "4-tiempos"];
 
-// La guía describe juntos al 75 y al 115
-const DESCRIPCION_75_115 =
-  "Motor de 2.1 litros, compacto y liviano, con buen torque desde bajas revoluciones y mejor planeo con carga. Su caja Command Thrust admite hélices de mayor diámetro para el trabajo pesado, y su diseño mejora la distribución del peso y la maniobrabilidad.";
+export const esTipoMotor = (valor: string): valor is TipoMotor =>
+  TIPOS_MOTOR.some((tipo) => tipo === valor);
 
-export const motores: Motor[] = [
-  // 2 tiempos
-  {
-    tipo: "2-tiempos",
-    hp: 15,
-    linea: "SeaPro",
-    descripcion:
-      "Motor de 2 tiempos liviano, pensado para el trabajo diario en río o mar. Su sistema carburado responde rápido y no depende de electrónica complicada, por lo que es fácil de reparar en zonas alejadas. Buen equilibrio entre peso y potencia para pesca y transporte.",
-    datos: {
-      tipoMotor: "2T / carburado",
-      cilindros: "2 en línea",
-      cilindrada: "262 cc",
-      arranque: "Manual",
-      rango: "5,000 - 6,000 rpm",
-      relacion: "2.00:1",
-    },
-    variantes: [
-      v("15MH", 15, 35, "Mando popero", "Manual"),
-      v("15MLH", 20, 35, "Mando popero", "Manual"),
-      v("15MXLH", 25, 38, "Mando popero", "Manual"),
-    ],
-  },
-  {
-    tipo: "2-tiempos",
-    hp: 25,
-    linea: "SeaPro",
-    descripcion:
-      "Motor de 2 tiempos de diseño sencillo, con buena fuerza de empuje y rendimiento de combustible. Su tecnología convencional, probada en el trabajo, facilita el uso y el mantenimiento: una buena opción si navegas lejos de la ciudad.",
-    datos: {
-      tipoMotor: "2T / carburado",
-      cilindros: "2 en línea",
-      cilindrada: "430 cc",
-      arranque: "Manual",
-      rango: "5,000 - 5,850 rpm",
-      relacion: "1.92:1",
-    },
-    variantes: [
-      v("25MH", 15, 48, "Mando popero", "Manual"),
-      v("25MLH", 20, 48, "Mando popero", "Manual"),
-    ],
-  },
-  {
-    tipo: "2-tiempos",
-    hp: 40,
-    linea: "SeaPro",
-    descripcion:
-      "Motor de 2 tiempos con tres carburadores, que le dan una respuesta firme para trabajar contra la corriente y avanzar con buena velocidad en mar abierto. Mantiene una buena relación peso/potencia y es fácil de montar, desmontar y reparar.",
-    datos: {
-      tipoMotor: "2T / carburado",
-      cilindros: "3 en línea",
-      cilindrada: "697 cc",
-      arranque: "Manual",
-      rango: "5,000 - 5,700 rpm",
-      relacion: "1.85:1",
-    },
-    variantes: [
-      v("40MH", 15, 75, "Mando popero", "Manual"),
-      v("40MLH", 20, 75, "Mando popero", "Manual"),
-      v("40MXLH", 25, 75, "Mando popero", "Manual"),
-    ],
-  },
-
-  // 4 tiempos
-  {
-    tipo: "4-tiempos",
-    hp: 15,
-    linea: "SeaPro",
-    descripcion:
-      "Motor de 4 tiempos calibrado para el trabajo comercial. Sus 333 cc de cilindrada dan buen torque a bajas revoluciones para mover carga sin exigirlo. Es liviano y fácil de instalar, con manubrio ergonómico y cambio en el timón para jornadas largas.",
-    datos: {
-      tipoMotor: "4T / carburado",
-      cilindros: "2 en línea",
-      cilindrada: "333 cc",
-      arranque: "Manual",
-      rango: "4,500 - 5,500 rpm",
-      relacion: "2.15:1",
-      aceite: "1,0 L",
-    },
-    variantes: [
-      v("15MH", 15, 46.7, "Mando popero", "Manual"),
-      v("15MLH", 20, 48.5, "Mando popero", "Manual"),
-    ],
-  },
-  {
-    tipo: "4-tiempos",
-    hp: 25,
-    linea: "SeaPro",
-    descripcion:
-      "Motor comercial compacto de 4 tiempos para trabajar todos los días. Su relación de transmisión 2.17:1 mejora la tracción y la respuesta con carga, y su construcción resiste la corrosión del agua salada con poco mantenimiento.",
-    datos: {
-      tipoMotor: "4T / inyección / SOHC",
-      cilindros: "3 en línea",
-      valvulas: "6",
-      cilindrada: "500 cc",
-      arranque: "Manual",
-      rango: "5,400 - 5,800 rpm",
-      relacion: "2.17:1",
-      aceite: "1,4 L",
-    },
-    variantes: [
-      v("25MH", 15, 59.9, "Mando popero", "Manual"),
-      v("25MLH", 20, 60.3, "Mando popero", "Manual"),
-      v("25MXLH", 25, 60.3, "Mando popero", "Manual"),
-    ],
-  },
-  {
-    tipo: "4-tiempos",
-    hp: 60,
-    linea: "SeaPro",
-    descripcion:
-      "Motor de 4 cilindros y 995 cc sobre una plataforma comercial pensada para durar en uso continuo. Su caja Command Thrust mueve hélices de mayor diámetro y ayuda a levantar embarcaciones pesadas, con un peso desde 118 kg.",
-    datos: {
-      tipoMotor: "4T / inyección / SOHC",
-      cilindros: "4 en línea",
-      valvulas: "8",
-      cilindrada: "995 cc",
-      arranque: "Eléctrico",
-      rango: "4,500 - 5,500 rpm",
-      relacion: "2.33:1",
-      aceite: "3.0 L",
-    },
-    variantes: [
-      v("60ELPT", 20, 118, "Control remoto", "Eléctrica"),
-      v("60EXLPT", 25, 118, "Control remoto", "Eléctrica"),
-      v("60EXLHPT", 25, 118, "Mando popero", "Eléctrica"),
-      v("60ELHGA", 20, 118, "Mando popero", "Gas Asistido"),
-    ],
-  },
-  {
-    tipo: "4-tiempos",
-    hp: 75,
-    linea: "SeaPro",
-    descripcion: DESCRIPCION_75_115,
-    datos: {
-      tipoMotor: "4T / inyección / SOHC",
-      cilindros: "4 en línea",
-      valvulas: "8",
-      cilindrada: "2,100 cc",
-      arranque: "Eléctrico",
-      rango: "5,000 - 5,500 rpm",
-      relacion: "2.38:1",
-      aceite: "5,2 L",
-    },
-    variantes: [
-      v("75ELPT", 20, 163, "Control remoto", "Eléctrica"),
-      v("75ELHPT", 20, 163, "Mando popero", "Eléctrica"),
-    ],
-  },
-  {
-    tipo: "4-tiempos",
-    hp: 90,
-    linea: "SeaPro",
-    descripcion:
-      "Motor de 4 tiempos de 2.1 litros y 4 cilindros, con inyección electrónica. Su caja Command Thrust mueve hélices de mayor diámetro para trabajar con carga, y se ubica entre el 75 y el 115 HP para quien necesita un punto intermedio.",
-    datos: {
-      tipoMotor: "4T / inyección",
-      cilindros: "4 en línea",
-      cilindrada: "2,100 cc",
-      arranque: "Eléctrico",
-      rango: "Por confirmar",
-      relacion: "2.38:1",
-      aceite: "5,2 L",
-    },
-    variantes: [
-      v("90EXLPT", 25, 173, "Control remoto", "Eléctrica"),
-      v("90EXLHPT", 25, 175, "Mando popero", "Eléctrica"),
-    ],
-  },
-  {
-    tipo: "4-tiempos",
-    hp: 115,
-    linea: "SeaPro",
-    descripcion: DESCRIPCION_75_115,
-    datos: {
-      tipoMotor: "4T / inyección / SOHC",
-      cilindros: "4 en línea",
-      valvulas: "8",
-      cilindrada: "2,100 cc",
-      arranque: "Eléctrico",
-      rango: "5,000 - 5,500 rpm",
-      relacion: "2.38:1",
-      aceite: "5,2 L",
-    },
-    variantes: [
-      v("115ELPT", 20, 165, "Control remoto", "Eléctrica"),
-      v("115EXLPT", 25, 165, "Control remoto", "Eléctrica"),
-      v("115ELHPT", 20, 172, "Mando popero", "Eléctrica"),
-      v("115EXLHPT", 25, 172, "Mando popero", "Eléctrica"),
-    ],
-  },
-  {
-    tipo: "4-tiempos",
-    hp: 150,
-    linea: "SeaPro",
-    descripcion:
-      "Motor de 3.0 litros con caja de engranajes comercial reforzada, pensado para jornadas largas y trabajo pesado. Su alternador de 60 A mantiene estable la carga eléctrica, y su peso en seco desde 206 kg ayuda a repartir mejor la carga en popa.",
-    datos: {
-      tipoMotor: "4T / inyección / SOHC",
-      cilindros: "4 en línea",
-      valvulas: "8",
-      cilindrada: "3,000 cc",
-      arranque: "Eléctrico",
-      rango: "4,800 - 5,300 rpm",
-      relacion: "2.08:1",
-      aceite: "6,0 L",
-    },
-    variantes: [
-      v("150ELPT", 20, 213, "Control remoto", "Eléctrica"),
-      v("150EXLPT", 25, 213, "Control remoto", "Eléctrica"),
-      v("150EXLHPT", 25, 213, "Mando popero", "Eléctrica"),
-    ],
-  },
-  {
-    tipo: "4-tiempos",
-    hp: 200,
-    linea: "SeaPro",
-    descripcion:
-      "Motor V6 de 3.4 litros con calibración comercial, que entrega torque desde bajas revoluciones para empujar con fuerza en jornadas continuas. Incluye transmisión Heavy Duty y tecnología SmartCraft, con control adaptativo de revoluciones.",
-    datos: {
-      tipoMotor: "4T / inyección / SOHC",
-      cilindros: "6 en V",
-      valvulas: "24",
-      cilindrada: "3,400 cc",
-      arranque: "Eléctrico",
-      rango: "4,600 - 5,400 rpm",
-      relacion: "1.85:1",
-      aceite: "6,6 L",
-    },
-    variantes: [v("200EXLPT", 25, 225, "Control remoto", "Eléctrica")],
-  },
+const LINEAS: readonly Linea[] = ["SeaPro", "FourStroke", "TwoStroke"];
+const CONTROLES: readonly Control[] = ["Mando popero", "Control remoto"];
+const INCLINACIONES: readonly Inclinacion[] = [
+  "Manual",
+  "Eléctrica",
+  "Gas Asistido",
 ];
+const ALTURAS: readonly Altura[] = [15, 20, 25];
+const ARRANQUES: readonly Arranque[] = ["Manual", "Eléctrico"];
+
+function esUno<T>(lista: readonly T[], valor: unknown): valor is T {
+  return lista.includes(valor as T);
+}
+
+type MotorCrudo = (typeof catalogo.motores)[number];
+
+function leerMotor(m: MotorCrudo): Motor {
+  const error = (detalle: string) =>
+    new Error(
+      `catalogo.json, ${m.tipo} ${m.hp} HP: ${detalle} (vuelve a correr npm run catalogo)`,
+    );
+
+  if (!esTipoMotor(m.tipo)) throw error(`tipo "${m.tipo}" desconocido`);
+  if (!esUno(LINEAS, m.linea)) throw error(`línea "${m.linea}" desconocida`);
+  if (!esUno(ARRANQUES, m.datos.arranque))
+    throw error(`arranque "${m.datos.arranque}" desconocido`);
+  if (m.variantes.length === 0) throw error("no tiene modelos");
+
+  const variantes = m.variantes.map((x): Variante => {
+    if (!esUno(ALTURAS, x.altura))
+      throw error(`${x.codigo}: cola ${x.altura} no válida`);
+    if (!esUno(CONTROLES, x.control))
+      throw error(`${x.codigo}: mando "${x.control}" desconocido`);
+    if (!esUno(INCLINACIONES, x.inclinacion))
+      throw error(`${x.codigo}: elevación "${x.inclinacion}" desconocida`);
+    return {
+      codigo: x.codigo,
+      altura: x.altura,
+      peso: x.peso,
+      control: x.control,
+      inclinacion: x.inclinacion,
+    };
+  });
+
+  return {
+    tipo: m.tipo,
+    hp: m.hp,
+    linea: m.linea,
+    descripcion: m.descripcion,
+    datos: { ...m.datos, arranque: m.datos.arranque },
+    variantes,
+  };
+}
+
+// Solo están los motores activos y sus modelos ofrecidos
+export const motores: Motor[] = catalogo.motores.map(leerMotor);
 
 // Búsquedas
 
@@ -299,11 +118,6 @@ export const motoresDe = (tipo: TipoMotor): Motor[] =>
 
 export const buscarMotor = (tipo: TipoMotor, slug: string): Motor | undefined =>
   motores.find((m) => m.tipo === tipo && slugDe(m) === slug);
-
-export const TIPOS_MOTOR: TipoMotor[] = ["2-tiempos", "4-tiempos"];
-
-export const esTipoMotor = (valor: string): valor is TipoMotor =>
-  TIPOS_MOTOR.some((tipo) => tipo === valor);
 
 export const infoTipo: Record<
   TipoMotor,
@@ -394,14 +208,7 @@ export const buscarVariante = (
   return undefined;
 };
 
-// Por el momento se ofrecen modelos para el sector de pesca artesanal|
-// Para este caso por cada potencia se mantiene la cola mas larga y la potencia
-export const ofrecidas = (motor: Motor): Variante[] => {
-  const masLarga = Math.max(...motor.variantes.map((x) => x.altura));
-  const largas = motor.variantes.filter((x) => x.altura === masLarga);
-  const electricas = largas.filter((x) => x.inclinacion === "Eléctrica");
-  return electricas.length > 0 ? electricas : largas;
-};
+export const ofrecidas = (motor: Motor): Variante[] => motor.variantes;
 
 // Modelos que se ofrecen actualmente
 export const seOfrece = (motor: Motor, variante: Variante): boolean =>
@@ -411,7 +218,7 @@ export const seOfrece = (motor: Motor, variante: Variante): boolean =>
 export const variantesOfrecidas = (): { tipo: TipoMotor; codigo: string }[] =>
   motores.flatMap((m) =>
     ofrecidas(m).map((x) => ({ tipo: m.tipo, codigo: x.codigo })),
-);
+  );
 
 // una página por modelo ofrecido
 export const slugModelo = (variante: Variante): string =>
