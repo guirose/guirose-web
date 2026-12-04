@@ -53,7 +53,7 @@ const env = (nombre: string): string => {
 const mensajeDe = (error: unknown) =>
   error instanceof Error ? error.message : String(error);
 
-// Supabase con clave secreta que existe ne el servidor
+// Supabase con la clave secreta, que solo existe en el servidor
 function claveSecreta(): string {
   const nuevas = Deno.env.get("SUPABASE_SECRET_KEYS");
   if (nuevas) return JSON.parse(nuevas).default;
@@ -136,7 +136,7 @@ async function kommo(
 
 const soloDigitos = (t: string) => t.replace(/\D/g, "");
 
-// formato que llega a kommo +51 999 999 999
+// formato que usa Kommo: +51 999 999 999
 const formatoKommo = (celular: string) =>
   `+51 ${celular.replace(/(\d{3})(?=\d)/g, "$1 ")}`;
 
@@ -144,13 +144,12 @@ type ValorSistema = { value: string; enum_code?: string };
 type ContactoKommo = {
   id: number;
   correos: ValorSistema[];
-  leads: number[];
   empresaId?: number;
   apellido?: string;
   camposLlenos: Set<number>;
 };
 
-// busca contacto
+// busca el contacto por celular (primero solo dígitos, luego con el formato de Kommo)
 async function buscarContacto(
   celular: string,
 ): Promise<ContactoKommo | undefined> {
@@ -176,7 +175,7 @@ async function buscarPor(
     custom_fields_values?:
       | { field_id?: number; field_code?: string; values: ValorSistema[] }[]
       | null;
-    _embedded?: { leads?: { id: number }[]; companies?: { id: number }[] };
+    _embedded?: { companies?: { id: number }[] };
   }[] = (await r.json())?._embedded?.contacts ?? [];
   const deTipo = (c: (typeof contactos)[number], codigo: string) =>
     (c.custom_fields_values ?? [])
@@ -189,7 +188,6 @@ async function buscarPor(
   return {
     id: coincide.id,
     correos: deTipo(coincide, "EMAIL"),
-    leads: (coincide._embedded?.leads ?? []).map((l) => l.id),
     empresaId: coincide._embedded?.companies?.[0]?.id,
     apellido: coincide.last_name?.trim() || undefined,
     camposLlenos: new Set(
@@ -204,11 +202,7 @@ async function buscarPor(
   };
 }
 
-type Destino = {
-  pipeline_id: number;
-  status_id: number;
-  abiertas: Set<number>;
-};
+type Destino = { pipeline_id: number; status_id: number };
 
 async function destino(): Promise<Destino> {
   const datos = await (await kommo("/leads/pipelines")).json();
@@ -231,41 +225,7 @@ async function destino(): Promise<Destino> {
     : [...etapas].sort((a, b) => a.sort - b.sort)[0];
   if (!etapa)
     throw new Error(`No existe la etapa "${ETAPA}" en el embudo "${EMBUDO}"`);
-  return {
-    pipeline_id: embudo.id,
-    status_id: etapa.id,
-    abiertas: new Set(etapas.map((s) => s.id)),
-  };
-}
-
-type CampoConValor = { field_id: number; values: { value?: unknown }[] };
-type LeadKommo = {
-  id: number;
-  pipeline_id: number;
-  status_id: number;
-  updated_at: number;
-  responsible_user_id?: number;
-  custom_fields_values?: CampoConValor[] | null;
-  _embedded?: { companies?: { id: number }[] };
-};
-
-async function leadAbierto(
-  contacto: ContactoKommo,
-  d: Destino,
-): Promise<LeadKommo | undefined> {
-  if (!contacto.leads.length) return undefined;
-  const filtro = contacto.leads
-    .slice(0, 50)
-    .map((id) => `filter[id][]=${id}`)
-    .join("&");
-  const r = await kommo(`/leads?${filtro}&limit=50`);
-  if (r.status === 204) return undefined;
-  const leads: LeadKommo[] = (await r.json())?._embedded?.leads ?? [];
-  return leads
-    .filter(
-      (l) => l.pipeline_id === d.pipeline_id && d.abiertas.has(l.status_id),
-    )
-    .sort((a, b) => b.updated_at - a.updated_at)[0];
+  return { pipeline_id: embudo.id, status_id: etapa.id };
 }
 
 // Campos personalizados de Kommo
@@ -290,14 +250,11 @@ type Especificacion = {
   opciones?: string[];
   // si el contacto o la empresa ya tienen ese campo lleno, no se pisa
   soloSiVacio?: boolean;
-  // al actualizar un lead, si no hay valor, el campo se vacía (equipamiento del modelo anterior)
-  limpiable?: boolean;
 };
 type Entrada = {
   etiqueta: string;
   soloSiVacio?: boolean;
-  // values: null = vaciar el campo en Kommo
-  dato: { field_id: number; values: Record<string, unknown>[] | null };
+  dato: { field_id: number; values: Record<string, unknown>[] };
 };
 
 const datos = (entradas: Entrada[]) => entradas.map((e) => e.dato);
@@ -305,7 +262,7 @@ const datos = (entradas: Entrada[]) => entradas.map((e) => e.dato);
 const normalizar = (t: string) =>
   t
     .normalize("NFD")
-    .replace(/[\u0300-\u036f]/g, "")
+    .replace(/[̀-ͯ]/g, "")
     .toLowerCase()
     .replace(/[^a-z0-9]+/g, " ")
     .trim();
@@ -418,27 +375,16 @@ function entradaDe(campo: CampoKommo, esp: Especificacion): Entrada | string {
   }
 }
 
+// los campos sin valor se saltan: el lead es nuevo, no hay nada que vaciar
 function construirCampos(
   campos: CampoKommo[] | undefined,
   especificaciones: Especificacion[],
-  limpiar = false,
 ): { valores: Entrada[]; faltan: string[] } {
   const valores: Entrada[] = [];
   const faltan: string[] = [];
   for (const esp of especificaciones) {
-    if (esp.valor === null || esp.valor === undefined || esp.valor === "") {
-      // al actualizar un lead se vacía lo que el modelo nuevo ya no lleva
-      const campo =
-        limpiar && esp.limpiable && campos
-          ? buscarCampo(campos, esp.nombres)
-          : undefined;
-      if (campo)
-        valores.push({
-          etiqueta: esp.etiqueta,
-          dato: { field_id: campo.id, values: null },
-        });
+    if (esp.valor === null || esp.valor === undefined || esp.valor === "")
       continue;
-    }
     const campo = campos ? buscarCampo(campos, esp.nombres) : undefined;
     if (!campo) {
       faltan.push(`${esp.etiqueta} (no se encontró el campo)`);
@@ -452,30 +398,6 @@ function construirCampos(
   return { valores, faltan };
 }
 
-const valoresDe = (lead: LeadKommo, campo: CampoKommo | undefined): string[] =>
-  campo
-    ? (lead.custom_fields_values ?? [])
-        .filter((f) => f.field_id === campo.id)
-        .flatMap((f) => f.values.map((v) => String(v.value ?? "")))
-        .filter(Boolean)
-    : [];
-
-// Dato que va en cada campo
-const NOMBRES_POTENCIA = [
-  "potencia objetivo principal hp",
-  "potencia objetivo principal",
-  "potencia objetivo",
-];
-const NOMBRES_ALTERNATIVAS = [
-  "potencias alternativas evaluadas",
-  "potencias alternativas",
-];
-
-const pies = (clave: string | undefined): number | undefined => {
-  const m = clave?.match(/(\d+)ft/);
-  return m ? Number(m[1]) : undefined;
-};
-
 // 115EXLPT → 115 HP, cola XL = 25", L = 20", sin L = 15"; con H = mando popero
 function datosDelModelo(modelo: string) {
   const m = modelo.toUpperCase().match(/^(\d+)([A-Z]*)$/);
@@ -484,36 +406,6 @@ function datosDelModelo(modelo: string) {
   const cola = letras.includes("XL") ? 25 : letras.includes("L") ? 20 : 15;
   const control = letras.includes("H") ? "Mando popero" : "Control remoto";
   return { hp, cola, control };
-}
-
-// arnés = interruptor con llave (30 o 40 pies) + extensiones × cantidad
-function largoArnes(s: Seleccion | null): number | undefined {
-  const base = pies(s?.medidas?.llave);
-  if (base === undefined) return undefined;
-  const extra = Object.entries(s?.extensiones ?? {}).reduce(
-    (t, [clave, cantidad]) => t + (pies(clave) ?? 0) * cantidad,
-    0,
-  );
-  return base + extra;
-}
-
-// si el lead ya tenía otra potencia, pasa a "Potencias alternativas evaluadas"
-function alternativasDe(
-  lead: LeadKommo,
-  campos: CampoKommo[],
-  hpNuevo: number | undefined,
-): string | undefined {
-  const anteriores = valoresDe(lead, buscarCampo(campos, NOMBRES_POTENCIA));
-  const existentes = valoresDe(lead, buscarCampo(campos, NOMBRES_ALTERNATIVAS))
-    .flatMap((t) => t.split(/[,;]/))
-    .map((t) => t.trim())
-    .filter(Boolean);
-  const lista = [
-    ...existentes,
-    ...anteriores.map((v) => `${soloDigitos(v)} HP`),
-  ];
-  const sinRepetir = [...new Set(lista)].filter((t) => t !== `${hpNuevo} HP`);
-  return sinRepetir.length ? sinRepetir.join(", ") : undefined;
 }
 
 function camposDelContacto(c: Cotizacion): Especificacion[] {
@@ -609,7 +501,7 @@ type Equipo = {
 const claveDe = (descripcion: string) =>
   descripcion
     .normalize("NFD")
-    .replace(/[\u0300-\u036f]/g, "")
+    .replace(/[̀-ͯ]/g, "")
     .toLowerCase()
     .replace(/[^a-z0-9]+/g, "-")
     .replace(/^-|-$/g, "");
@@ -677,7 +569,7 @@ function equipoCotizado(
   return { items, extensiones };
 }
 
-// si no se puede leer el catálogo, no se llena ni se vacía ningún campo de equipamiento
+// si no se puede leer el catálogo, no se llena ningún campo de equipamiento
 async function prepararEquipo(
   c: Cotizacion,
   avisos: string[],
@@ -708,43 +600,43 @@ const MATERIAL_HELICE: Record<string, string> = {
   "acero-inox": "Acero inoxidable",
 };
 
+// los campos con "(pies)" llevan solo el número; la extensión, "1 × 20" o "2 × 25 + 1 × 6"
 function camposDeEquipamiento(e: Equipo): Especificacion[] {
   const de = (familia: string) => e.items.find((i) => i.familia === familia);
   const marca = (familia: string) => (de(familia) ? true : null);
-  const cable = de("cable-aceleracion");
-  const chapa = de("chapa");
   const helice = de("helice");
   const bateria = de("bateria");
-  const tacometro = de("tacometro");
-  const filtro = de("filtro");
-  const manguera = de("manguera-combustible");
+  const chapa = de("chapa")?.pies;
+  const extension = e.extensiones.reduce((t, x) => t + x.cantidad * x.pies, 0);
   const campo = (
     etiqueta: string,
     nombres: string[],
     valor: Valor | null | undefined,
     opciones?: string[],
-  ): Especificacion => ({
-    etiqueta,
-    nombres,
-    valor,
-    opciones,
-    limpiable: true,
-  });
+  ): Especificacion => ({ etiqueta, nombres, valor, opciones });
   return [
     campo(
-      "Cables AC/CAM",
-      ["cables ac cam"],
-      cable?.pies ? `${cable.pies} pies` : null,
+      "Longitud total de arnés (pies)",
+      ["longitud total de arnes pies", "longitud total de arnes"],
+      chapa ? chapa + extension : null,
     ),
     campo(
-      "Chapa de contacto y arnés (pies)",
-      ["chapa de contacto y arnes pies", "chapa de contacto y arnes"],
-      chapa?.pies ? String(chapa.pies) : null,
+      "Extensión de arnés (pies)",
+      ["extension de arnes pies", "extension de arnes"],
+      e.extensiones.map((x) => `${x.cantidad} × ${x.pies}`).join(" + "),
     ),
     campo(
-      "Extensión de arnés",
-      ["extension de arnes"],
-      e.extensiones.map((x) => `${x.cantidad} × ${x.pies} pies`).join(" + "),
+      "Longitud arnés eléctrico (pies)",
+      ["longitud arnes electrico pies", "longitud arnes electrico"],
+      chapa,
+    ),
+    campo(
+      "Longitud cables aceleración/cambios (pies)",
+      [
+        "longitud cables aceleracion cambios pies",
+        "longitud cables aceleracion cambios",
+      ],
+      de("cable-aceleracion")?.pies,
     ),
     campo("Medida de hélice", ["medida de helice"], helice?.variante),
     campo(
@@ -775,30 +667,34 @@ function camposDeEquipamiento(e: Equipo): Especificacion[] {
       ["set de bornes de bateria"],
       marca("bornes"),
     ),
-    campo("Tacómetro", ["tacometro"], tacometro?.variante),
+    campo("Tacómetro", ["tacometro"], de("tacometro")?.variante),
     campo(
       "Caja de empalmes de 5 entradas",
       ["caja de empalmes de 5 entradas", "caja de empalmes"],
       marca("caja-empalmes"),
     ),
     campo(
-      "COD Sensor de presión de agua",
-      ["cod sensor de presion de agua"],
-      de("sensor-presion")?.erp_id,
+      "Sensor de presión de agua",
+      ["sensor de presion de agua"],
+      marca("sensor-presion"),
     ),
     campo(
-      "Manguera de combustible (pies)",
-      ["manguera de combustible pies", "manguera de combustible"],
-      !manguera
-        ? null
-        : manguera.variante === "Kit"
-          ? "Kit"
-          : `${manguera.variante} ${manguera.pies} pies`,
+      "Longitud manguera de combustible (pies)",
+      [
+        "longitud manguera de combustible pies",
+        "longitud manguera de combustible",
+      ],
+      de("manguera-combustible")?.pies,
     ),
     campo(
       "Filtro separador de agua",
       ["filtro separador de agua"],
-      filtro?.variante,
+      de("filtro")?.variante,
+    ),
+    campo(
+      "Medida de manguera corrugada",
+      ["medida de manguera corrugada"],
+      marca("manguera-corrugada"),
     ),
     campo(
       "Mazo Clean Power con DTS",
@@ -808,11 +704,7 @@ function camposDeEquipamiento(e: Equipo): Especificacion[] {
   ];
 }
 
-function camposDelLead(
-  c: Cotizacion,
-  alternativas?: string,
-  equipo?: Equipo,
-): Especificacion[] {
+function camposDelLead(c: Cotizacion, equipo?: Equipo): Especificacion[] {
   const { hp, cola, control } = datosDelModelo(c.modelo);
   const dosTiempos = c.tipo_motor.startsWith("2");
   const ciclo = dosTiempos ? "2 tiempos" : "4 tiempos";
@@ -828,6 +720,11 @@ function camposDelLead(
       nombres: ["medio de contacto"],
       valor: "WhatsApp",
       opciones: ["WhatsApp"],
+    },
+    {
+      etiqueta: "Modelo de motor",
+      nombres: ["modelo de motor"],
+      valor: c.modelo,
     },
     {
       etiqueta: "Marca",
@@ -851,6 +748,7 @@ function camposDelLead(
       opciones: control === "Mando popero" ? ["Popero"] : ["Remoto mecánico"],
     },
     {
+      // popero: se deja vacío
       etiqueta: "Configuración del control",
       nombres: [
         "configuracion del control objetivo principal",
@@ -858,30 +756,20 @@ function camposDelLead(
       ],
       valor: control === "Mando popero" ? null : "Consola simple",
       opciones: ["Consola simple"],
-      limpiable: true,
     },
-    { etiqueta: "Potencia (HP)", nombres: NOMBRES_POTENCIA, valor: hp },
     {
-      etiqueta: "Potencias alternativas",
-      nombres: NOMBRES_ALTERNATIVAS,
-      valor: alternativas,
+      etiqueta: "Potencia (HP)",
+      nombres: [
+        "potencia objetivo principal hp",
+        "potencia objetivo principal",
+        "potencia objetivo",
+      ],
+      valor: hp,
     },
     {
       etiqueta: "Longitud de transmisión (pulg)",
       nombres: ["longitud transmision oem objetivo", "longitud transmision"],
       valor: cola,
-    },
-    {
-      etiqueta: "Longitud de cables (pies)",
-      nombres: ["longitud cables aceleracion cambios", "longitud cables"],
-      valor: pies(c.seleccion?.medidas?.cable),
-      limpiable: true,
-    },
-    {
-      etiqueta: "Longitud de arnés (pies)",
-      nombres: ["longitud arnes electrico", "longitud arnes"],
-      valor: largoArnes(c.seleccion),
-      limpiable: true,
     },
     {
       etiqueta: "Fecha de última cotización",
@@ -902,9 +790,7 @@ function camposDelLead(
   ];
 }
 
-// codigo, nombre, nota, tarea
-type Modo = "nuevo" | "actualizado" | "avanzado";
-
+// código, nombre, nota y tarea
 const codigoDe = (id: string) => `GR-${id.slice(0, 6).toUpperCase()}`;
 
 const nombreCompleto = (c: Cotizacion) =>
@@ -918,14 +804,9 @@ const nombreLead = (c: Cotizacion) =>
 const venceEn = (minutos: number) =>
   Math.floor(Date.now() / 1000) + minutos * 60;
 
-function textoNota(c: Cotizacion, modo: Modo, avisos: string[]): string {
-  const titulo = {
-    nuevo: `Cotización web ${codigoDe(c.id)}`,
-    actualizado: `Nueva cotización web ${codigoDe(c.id)} (se actualizaron los campos del lead)`,
-    avanzado: `Nueva cotización web ${codigoDe(c.id)} (el lead ya estaba en otra etapa: no se cambiaron sus campos)`,
-  }[modo];
+function textoNota(c: Cotizacion, avisos: string[]): string {
   return [
-    titulo,
+    `Cotización web ${codigoDe(c.id)}`,
     `Motor: ${c.tipo_motor} ${c.modelo}`,
     `Cliente: ${nombreCompleto(c)}`,
     `${NOMBRE_DOCUMENTO[c.tipo_documento]}: ${c.documento}`,
@@ -946,12 +827,7 @@ function textoNota(c: Cotizacion, modo: Modo, avisos: string[]): string {
     .join("\n");
 }
 
-const textoTarea = (c: Cotizacion, modo: Modo) =>
-  modo === "avanzado"
-    ? `El cliente envió una nueva cotización web ${codigoDe(c.id)} (${c.modelo}). Revisar la nota.`
-    : `Responder cotización web ${codigoDe(c.id)} (${c.modelo})`;
-
-// envío seguro
+// envío seguro: si Kommo rechaza un campo, se quita solo ese y se reintenta
 function camposRechazados(cuerpo: string, principal: "lead" | "contacto") {
   const lead = new Set<number>();
   const contacto = new Set<number>();
@@ -1005,7 +881,7 @@ async function enviarSeguro<T>(
   return await enviar(l, co);
 }
 
-// crear o actualizar el lead
+// cada cotización crea su propio lead
 async function crearLead(
   c: Cotizacion,
   d: Destino,
@@ -1083,22 +959,6 @@ async function crearLead(
   );
 }
 
-async function actualizarLead(
-  c: Cotizacion,
-  lead: LeadKommo,
-  campos: Entrada[],
-  avisos: string[],
-): Promise<void> {
-  await enviarSeguro(campos, [], "lead", avisos, (l) =>
-    kommo("/leads", {
-      method: "PATCH",
-      body: JSON.stringify([
-        { id: lead.id, name: nombreLead(c), custom_fields_values: datos(l) },
-      ]),
-    }),
-  );
-}
-
 // a un contacto que ya existía: documento, términos y el correo si no lo tenía
 async function completarContacto(
   c: Cotizacion,
@@ -1144,7 +1004,7 @@ async function completarContacto(
   }
 }
 
-// Empresa: se reutiliza la que ya exista con ese RUC. si no, se crea
+// Empresa: se reutiliza la que ya exista con ese RUC, si no, se crea
 type EmpresaKommo = {
   id: number;
   name: string;
@@ -1222,7 +1082,7 @@ async function prepararEmpresa(
     const actual = textoDeCampo(existente, e.dato.field_id);
     if (!actual) nuevos.push(e);
     else {
-      const enviado = String(e.dato.values?.[0]?.value ?? "");
+      const enviado = String(e.dato.values[0]?.value ?? "");
       if (normalizar(actual) !== normalizar(enviado))
         avisos.push(
           `Empresa: ${e.etiqueta} en Kommo "${actual}" y en la web "${enviado}" (no se cambió)`,
@@ -1241,12 +1101,12 @@ async function prepararEmpresa(
   return existente.id;
 }
 
-// une la empresa al contacto y al lead (sin cambiar una empresa que ya tenían)
+// une la empresa al contacto (si no tenía otra) y al lead nuevo
 async function vincularEmpresa(
   c: Cotizacion,
   empresaId: number,
   contacto: { id?: number; empresaId?: number },
-  lead: { id: number; empresas: number[]; tocar: boolean },
+  leadId: number,
   avisos: string[],
 ) {
   const unir = (ruta: string, id: number) =>
@@ -1264,7 +1124,7 @@ async function vincularEmpresa(
           `Empresa: el contacto ya pertenece a otra empresa de Kommo; no se cambió. En esta cotización: ${c.empresa_razon_social} (RUC ${c.empresa_ruc})`,
         );
     }
-    if (lead.tocar && lead.empresas.length === 0) await unir("/leads", lead.id);
+    await unir("/leads", leadId);
   } catch (error) {
     avisos.push(
       `Empresa: no se pudo unir a Kommo (${mensajeDe(error).slice(0, 200)})`,
@@ -1272,37 +1132,18 @@ async function vincularEmpresa(
   }
 }
 
-async function tieneTareaWeb(leadId: number): Promise<boolean> {
-  const r = await kommo(
-    `/tasks?filter[entity_type]=leads&filter[entity_id][]=${leadId}&filter[is_completed]=0`,
-  );
-  if (r.status === 204) return false;
-  const tareas: { text?: string }[] = (await r.json())?._embedded?.tasks ?? [];
-  return tareas.some((t) =>
-    normalizar(t.text ?? "").includes("cotizacion web"),
-  );
-}
-
-async function crearTarea(
-  c: Cotizacion,
-  leadId: number,
-  modo: Modo,
-  responsable: number | undefined,
-  avisos: string[],
-) {
+async function crearTarea(c: Cotizacion, leadId: number, avisos: string[]) {
   if (!CREAR_TAREA) return;
   try {
-    if (modo === "actualizado" && (await tieneTareaWeb(leadId))) return;
     await kommo("/tasks", {
       method: "POST",
       body: JSON.stringify([
         {
-          text: textoTarea(c, modo),
+          text: `Responder cotización web ${codigoDe(c.id)} (${c.modelo})`,
           complete_till: venceEn(PLAZO_TAREA_MINUTOS),
           entity_id: leadId,
           entity_type: "leads",
           task_type_id: TIPO_TAREA,
-          ...(responsable ? { responsible_user_id: responsable } : {}),
         },
       ]),
     });
@@ -1318,48 +1159,23 @@ async function enviarCotizacion(
 ): Promise<number> {
   const d = await destino();
   const contacto = await buscarContacto(c.celular);
-  const abierto = contacto ? await leadAbierto(contacto, d) : undefined;
-  const modo: Modo = !abierto
-    ? "nuevo"
-    : abierto.status_id === d.status_id
-      ? "actualizado"
-      : "avanzado";
 
   const delContacto = construirCampos(defs?.contactos, camposDelContacto(c));
   avisos.push(...delContacto.faltan);
 
-  let leadId: number;
-  let contactoId: number | undefined = contacto?.id;
-  if (modo === "avanzado") {
-    leadId = abierto!.id;
-  } else {
-    const hp = datosDelModelo(c.modelo).hp;
-    const alternativas =
-      abierto && defs ? alternativasDe(abierto, defs.leads, hp) : undefined;
-    const equipo = await prepararEquipo(c, avisos);
-    const delLead = construirCampos(
-      defs?.leads,
-      camposDelLead(c, alternativas, equipo),
-      // solo al actualizar un lead: se vacía el equipamiento del modelo anterior
-      !!abierto,
-    );
-    avisos.push(...delLead.faltan);
-    if (abierto) {
-      leadId = abierto.id;
-      await actualizarLead(c, abierto, delLead.valores, avisos);
-    } else {
-      const creado = await crearLead(
-        c,
-        d,
-        contacto,
-        delLead.valores,
-        contacto ? [] : delContacto.valores,
-        avisos,
-      );
-      leadId = creado.leadId;
-      contactoId = creado.contactoId;
-    }
-  }
+  const equipo = await prepararEquipo(c, avisos);
+  const delLead = construirCampos(defs?.leads, camposDelLead(c, equipo));
+  avisos.push(...delLead.faltan);
+
+  const creado = await crearLead(
+    c,
+    d,
+    contacto,
+    delLead.valores,
+    contacto ? [] : delContacto.valores,
+    avisos,
+  );
+  const leadId = creado.leadId;
 
   if (c.cotiza_como_empresa) {
     // un fallo con la empresa no impide que el asesor reciba la cotización
@@ -1369,12 +1185,8 @@ async function enviarCotizacion(
         await vincularEmpresa(
           c,
           empresaId,
-          { id: contactoId, empresaId: contacto?.empresaId },
-          {
-            id: leadId,
-            empresas: abierto?._embedded?.companies?.map((e) => e.id) ?? [],
-            tocar: modo !== "avanzado",
-          },
+          { id: creado.contactoId, empresaId: contacto?.empresaId },
+          leadId,
           avisos,
         );
     } catch (error) {
@@ -1394,21 +1206,21 @@ async function enviarCotizacion(
       ),
       avisos,
     );
-  await crearTarea(c, leadId, modo, abierto?.responsible_user_id, avisos);
+  await crearTarea(c, leadId, avisos);
   await kommo("/leads/notes", {
     method: "POST",
     body: JSON.stringify([
       {
         entity_id: leadId,
         note_type: "common",
-        params: { text: textoNota(c, modo, avisos) },
+        params: { text: textoNota(c, avisos) },
       },
     ]),
   });
   return leadId;
 }
 
-// procesar cada cotizacion
+// procesar cada cotización
 async function procesar(
   c: Cotizacion,
   definiciones: () => Promise<Definiciones | undefined>,
