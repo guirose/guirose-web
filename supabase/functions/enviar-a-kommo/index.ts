@@ -858,6 +858,7 @@ function camposDelLead(
       ],
       valor: control === "Mando popero" ? null : "Consola simple",
       opciones: ["Consola simple"],
+      limpiable: true,
     },
     { etiqueta: "Potencia (HP)", nombres: NOMBRES_POTENCIA, valor: hp },
     {
