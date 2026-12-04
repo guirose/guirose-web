@@ -1,5 +1,6 @@
 type Seleccion = {
   medidas?: Record<string, string>;
+  agregados?: string[];
   extensiones?: Record<string, number>;
 };
 
@@ -140,9 +141,9 @@ const formatoKommo = (celular: string) =>
   `+51 ${celular.replace(/(\d{3})(?=\d)/g, "$1 ")}`;
 
 type ValorSistema = { value: string; enum_code?: string };
-type ContactoKommo = { 
-  id: number; 
-  correos: ValorSistema[]; 
+type ContactoKommo = {
+  id: number;
+  correos: ValorSistema[];
   leads: number[];
   empresaId?: number;
   apellido?: string;
@@ -289,11 +290,14 @@ type Especificacion = {
   opciones?: string[];
   // si el contacto o la empresa ya tienen ese campo lleno, no se pisa
   soloSiVacio?: boolean;
+  // al actualizar un lead, si no hay valor, el campo se vacía (equipamiento del modelo anterior)
+  limpiable?: boolean;
 };
 type Entrada = {
   etiqueta: string;
   soloSiVacio?: boolean;
-  dato: { field_id: number; values: Record<string, unknown>[] };
+  // values: null = vaciar el campo en Kommo
+  dato: { field_id: number; values: Record<string, unknown>[] | null };
 };
 
 const datos = (entradas: Entrada[]) => entradas.map((e) => e.dato);
@@ -417,12 +421,24 @@ function entradaDe(campo: CampoKommo, esp: Especificacion): Entrada | string {
 function construirCampos(
   campos: CampoKommo[] | undefined,
   especificaciones: Especificacion[],
+  limpiar = false,
 ): { valores: Entrada[]; faltan: string[] } {
   const valores: Entrada[] = [];
   const faltan: string[] = [];
   for (const esp of especificaciones) {
-    if (esp.valor === null || esp.valor === undefined || esp.valor === "")
+    if (esp.valor === null || esp.valor === undefined || esp.valor === "") {
+      // al actualizar un lead se vacía lo que el modelo nuevo ya no lleva
+      const campo =
+        limpiar && esp.limpiable && campos
+          ? buscarCampo(campos, esp.nombres)
+          : undefined;
+      if (campo)
+        valores.push({
+          etiqueta: esp.etiqueta,
+          dato: { field_id: campo.id, values: null },
+        });
       continue;
+    }
     const campo = campos ? buscarCampo(campos, esp.nombres) : undefined;
     if (!campo) {
       faltan.push(`${esp.etiqueta} (no se encontró el campo)`);
@@ -573,7 +589,230 @@ function camposDeEmpresa(c: Cotizacion): Especificacion[] {
   ];
 }
 
-function camposDelLead(c: Cotizacion, alternativas?: string): Especificacion[] {
+// Equipamiento del modelo: se lee del catálogo en Supabase
+type Categoria = "incluido" | "obligatorio" | "medida" | "opcional";
+type ItemCatalogo = {
+  clave: string;
+  categoria: Categoria;
+  familia: string;
+  pies: number | null;
+  material: string | null;
+  variante: string | null;
+  erp_id: string | null;
+};
+type Equipo = {
+  // lo incluido y obligatorio del modelo + lo que el cliente eligió o agregó
+  items: ItemCatalogo[];
+  extensiones: { cantidad: number; pies: number }[];
+};
+
+const claveDe = (descripcion: string) =>
+  descripcion
+    .normalize("NFD")
+    .replace(/[\u0300-\u036f]/g, "")
+    .toLowerCase()
+    .replace(/[^a-z0-9]+/g, "-")
+    .replace(/^-|-$/g, "");
+
+async function leerEquipamiento(
+  c: Cotizacion,
+): Promise<ItemCatalogo[] | undefined> {
+  const consulta =
+    "select=codigo,motores!inner(tipo),modelo_accesorios(categoria,accesorios(erp_id,descripcion,familia,pies,material,variante))" +
+    `&codigo=eq.${encodeURIComponent(c.modelo)}` +
+    `&motores.tipo=eq.${encodeURIComponent(c.tipo_motor)}`;
+  const filas: {
+    modelo_accesorios: {
+      categoria: Categoria;
+      accesorios: Omit<ItemCatalogo, "clave" | "categoria"> & {
+        descripcion: string;
+      };
+    }[];
+  }[] = await (await supabase(`modelos?${consulta}`)).json();
+  if (!filas.length) return undefined;
+  return filas[0].modelo_accesorios.map(({ categoria, accesorios: a }) => ({
+    clave: claveDe(a.descripcion),
+    categoria,
+    familia: a.familia,
+    pies: a.pies === null ? null : Number(a.pies),
+    material: a.material,
+    variante: a.variante,
+    erp_id: a.erp_id,
+  }));
+}
+
+function equipoCotizado(
+  todos: ItemCatalogo[],
+  s: Seleccion | null,
+  avisos: string[],
+): Equipo {
+  const elegidas = [
+    ...Object.values(s?.medidas ?? {}),
+    ...(s?.agregados ?? []),
+  ];
+  const conocidas = new Set(todos.map((i) => i.clave));
+  const desconocidas = [
+    ...elegidas,
+    ...Object.keys(s?.extensiones ?? {}),
+  ].filter((clave) => !conocidas.has(clave));
+  if (desconocidas.length)
+    avisos.push(
+      `Equipamiento: no está en el catálogo del modelo (no se llenó su campo): ${desconocidas.join(", ")}`,
+    );
+  const elegidasSet = new Set(elegidas);
+  const items = todos.filter(
+    (i) =>
+      i.categoria === "incluido" ||
+      i.categoria === "obligatorio" ||
+      elegidasSet.has(i.clave),
+  );
+  const extensiones = Object.entries(s?.extensiones ?? {})
+    .flatMap(([clave, cantidad]) => {
+      const i = todos.find(
+        (x) => x.clave === clave && x.familia === "extension",
+      );
+      return i?.pies && cantidad > 0 ? [{ cantidad, pies: i.pies }] : [];
+    })
+    .sort((a, b) => b.pies - a.pies);
+  return { items, extensiones };
+}
+
+// si no se puede leer el catálogo, no se llena ni se vacía ningún campo de equipamiento
+async function prepararEquipo(
+  c: Cotizacion,
+  avisos: string[],
+): Promise<Equipo | undefined> {
+  try {
+    const todos = await leerEquipamiento(c);
+    if (!todos) {
+      avisos.push(
+        `Equipamiento: el modelo ${c.tipo_motor} ${c.modelo} no está en el catálogo (no se llenaron sus campos)`,
+      );
+      return undefined;
+    }
+    return equipoCotizado(todos, c.seleccion, avisos);
+  } catch (error) {
+    avisos.push(
+      `Equipamiento: no se pudo leer el catálogo (${mensajeDe(error).slice(0, 200)})`,
+    );
+    return undefined;
+  }
+}
+
+const BATERIA_KOMMO: Record<string, string> = {
+  "105A / 17 placas / 570 CCA": "17PLACAS-570CCA-105A",
+  "70A / 13 placas / 600 CCA": "13PLACAS-600CCA-70A",
+};
+const MATERIAL_HELICE: Record<string, string> = {
+  aluminio: "Aluminio",
+  "acero-inox": "Acero inoxidable",
+};
+
+function camposDeEquipamiento(e: Equipo): Especificacion[] {
+  const de = (familia: string) => e.items.find((i) => i.familia === familia);
+  const marca = (familia: string) => (de(familia) ? true : null);
+  const cable = de("cable-aceleracion");
+  const chapa = de("chapa");
+  const helice = de("helice");
+  const bateria = de("bateria");
+  const tacometro = de("tacometro");
+  const filtro = de("filtro");
+  const manguera = de("manguera-combustible");
+  const campo = (
+    etiqueta: string,
+    nombres: string[],
+    valor: Valor | null | undefined,
+    opciones?: string[],
+  ): Especificacion => ({
+    etiqueta,
+    nombres,
+    valor,
+    opciones,
+    limpiable: true,
+  });
+  return [
+    campo(
+      "Cables AC/CAM",
+      ["cables ac cam"],
+      cable?.pies ? `${cable.pies} pies` : null,
+    ),
+    campo(
+      "Chapa de contacto y arnés (pies)",
+      ["chapa de contacto y arnes pies", "chapa de contacto y arnes"],
+      chapa?.pies ? String(chapa.pies) : null,
+    ),
+    campo(
+      "Extensión de arnés",
+      ["extension de arnes"],
+      e.extensiones.map((x) => `${x.cantidad} × ${x.pies} pies`).join(" + "),
+    ),
+    campo("Medida de hélice", ["medida de helice"], helice?.variante),
+    campo(
+      "Material de la hélice",
+      ["material de la helice"],
+      helice?.material ? MATERIAL_HELICE[helice.material] : null,
+    ),
+    campo(
+      "Batería Bosch",
+      ["bateria bosch"],
+      bateria?.variante,
+      bateria?.variante
+        ? [BATERIA_KOMMO[bateria.variante] ?? bateria.variante]
+        : undefined,
+    ),
+    campo(
+      "Protector de terminal de batería",
+      ["protector de terminal de bateria"],
+      marca("protector-terminal"),
+    ),
+    campo(
+      "Interruptor de batería",
+      ["interruptor de bateria"],
+      marca("interruptor-bateria"),
+    ),
+    campo(
+      "Set de bornes de batería",
+      ["set de bornes de bateria"],
+      marca("bornes"),
+    ),
+    campo("Tacómetro", ["tacometro"], tacometro?.variante),
+    campo(
+      "Caja de empalmes de 5 entradas",
+      ["caja de empalmes de 5 entradas", "caja de empalmes"],
+      marca("caja-empalmes"),
+    ),
+    campo(
+      "COD Sensor de presión de agua",
+      ["cod sensor de presion de agua"],
+      de("sensor-presion")?.erp_id,
+    ),
+    campo(
+      "Manguera de combustible (pies)",
+      ["manguera de combustible pies", "manguera de combustible"],
+      !manguera
+        ? null
+        : manguera.variante === "Kit"
+          ? "Kit"
+          : `${manguera.variante} ${manguera.pies} pies`,
+    ),
+    campo(
+      "Filtro separador de agua",
+      ["filtro separador de agua"],
+      filtro?.variante,
+    ),
+    campo(
+      "Mazo Clean Power con DTS",
+      ["mazo clean power con dts"],
+      marca("mazo"),
+    ),
+  ];
+}
+
+function camposDelLead(
+  c: Cotizacion,
+  alternativas?: string,
+  equipo?: Equipo,
+): Especificacion[] {
   const { hp, cola, control } = datosDelModelo(c.modelo);
   const dosTiempos = c.tipo_motor.startsWith("2");
   const ciclo = dosTiempos ? "2 tiempos" : "4 tiempos";
@@ -635,26 +874,30 @@ function camposDelLead(c: Cotizacion, alternativas?: string): Especificacion[] {
       etiqueta: "Longitud de cables (pies)",
       nombres: ["longitud cables aceleracion cambios", "longitud cables"],
       valor: pies(c.seleccion?.medidas?.cable),
+      limpiable: true,
     },
     {
       etiqueta: "Longitud de arnés (pies)",
       nombres: ["longitud arnes electrico", "longitud arnes"],
       valor: largoArnes(c.seleccion),
+      limpiable: true,
     },
     {
       etiqueta: "Fecha de última cotización",
       nombres: ["fecha de ultima cotizacion"],
       valor: new Date(),
     },
-    { etiqueta: "Comentario del cliente", 
-      nombres: ["comentario del cliente"], 
-      valor: c.comentario 
+    {
+      etiqueta: "Comentario del cliente",
+      nombres: ["comentario del cliente"],
+      valor: c.comentario,
     },
     {
       etiqueta: "Ciudad / Puerto",
       nombres: ["ciudad puerto"],
       valor: c.ciudad_puerto,
     },
+    ...(equipo ? camposDeEquipamiento(equipo) : []),
   ];
 }
 
@@ -958,7 +1201,9 @@ async function prepararEmpresa(
       async (l) => {
         const r = await kommo("/companies", {
           method: "POST",
-          body: JSON.stringify([{ name: razon, custom_fields_values: datos(l) }]),
+          body: JSON.stringify([
+            { name: razon, custom_fields_values: datos(l) },
+          ]),
         });
         return (await r.json())._embedded.companies[0].id as number;
       },
@@ -976,7 +1221,7 @@ async function prepararEmpresa(
     const actual = textoDeCampo(existente, e.dato.field_id);
     if (!actual) nuevos.push(e);
     else {
-      const enviado = String(e.dato.values[0]?.value ?? "");
+      const enviado = String(e.dato.values?.[0]?.value ?? "");
       if (normalizar(actual) !== normalizar(enviado))
         avisos.push(
           `Empresa: ${e.etiqueta} en Kommo "${actual}" y en la web "${enviado}" (no se cambió)`,
@@ -1006,7 +1251,9 @@ async function vincularEmpresa(
   const unir = (ruta: string, id: number) =>
     kommo(ruta, {
       method: "PATCH",
-      body: JSON.stringify([{ id, _embedded: { companies: [{ id: empresaId }] } }]),
+      body: JSON.stringify([
+        { id, _embedded: { companies: [{ id: empresaId }] } },
+      ]),
     });
   try {
     if (contacto.id !== undefined) {
@@ -1088,9 +1335,12 @@ async function enviarCotizacion(
     const hp = datosDelModelo(c.modelo).hp;
     const alternativas =
       abierto && defs ? alternativasDe(abierto, defs.leads, hp) : undefined;
+    const equipo = await prepararEquipo(c, avisos);
     const delLead = construirCampos(
       defs?.leads,
-      camposDelLead(c, alternativas),
+      camposDelLead(c, alternativas, equipo),
+      // solo al actualizar un lead: se vacía el equipamiento del modelo anterior
+      !!abierto,
     );
     avisos.push(...delLead.faltan);
     if (abierto) {
@@ -1171,7 +1421,9 @@ async function procesar(
     // la fila sigue "pendiente" (se reintenta), pero queda escrito el motivo
     const motivo = `No se pudo pedir turno: ${mensajeDe(error)}`;
     console.error(`Cotización ${c.id}:`, motivo);
-    await actualizar(c.id, { kommo_error: motivo.slice(0, 500) }).catch(() => {});
+    await actualizar(c.id, { kommo_error: motivo.slice(0, 500) }).catch(
+      () => {},
+    );
     return `${c.id}: error (${motivo.slice(0, 300)})`;
   }
   if (!turno)
@@ -1214,7 +1466,10 @@ Deno.serve(async (req: Request) => {
   } catch (error) {
     // cualquier fallo inesperado queda en Logs y en la respuesta (net._http_response)
     console.error("Error general:", mensajeDe(error));
-    return Response.json({ error: mensajeDe(error).slice(0, 500) }, { status: 500 });
+    return Response.json(
+      { error: mensajeDe(error).slice(0, 500) },
+      { status: 500 },
+    );
   }
 });
 
