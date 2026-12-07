@@ -1,6 +1,5 @@
 "use client";
 
-import { useMemo, useEffect } from "react";
 import {
   CaretDownIcon,
   CheckIcon,
@@ -24,16 +23,8 @@ import {
 } from "@/contenido/accesorios";
 import FotoAccesorio from "./FotoAccesorio";
 import type { TipoMotor } from "@/contenido/motores";
-import {
-  ajustarSeleccion,
-  claveDe,
-  CONSULTAR,
-  MAX_CANTIDAD,
-  seleccionInicial,
-  type Seleccion,
-} from "@/cotizacion/seleccion";
-import { useCotizacion } from "@/cotizacion/useCotizacion";
-
+import { claveDe, CONSULTAR, MAX_CANTIDAD } from "@/cotizacion/seleccion";
+import { useSeleccionEquipo } from "./useSeleccionEquipo";
 type Props = {
   tipo: TipoMotor;
   modelo: string;
@@ -282,43 +273,14 @@ export default function SeccionMedidas({
   grupos,
   opcionales,
 }: Props) {
-  const { seleccion: guardada, listo, guardar } = useCotizacion();
-
-  const inicial = useMemo(
-    () => seleccionInicial(tipo, modelo, grupos),
-    [tipo, modelo, grupos],
-  );
-  const esDeEsteModelo = guardada?.tipo === tipo && guardada.modelo === modelo;
-  const sel = esDeEsteModelo ? ajustarSeleccion(guardada, inicial, grupos, opcionales) : inicial;
-
-  useEffect(() => {
-    if (listo && !esDeEsteModelo) guardar(inicial);
-  }, [listo, esDeEsteModelo, inicial, guardar]);
-
-  const cambiar = (cambios: Partial<Seleccion>) =>
-    guardar({ ...sel, ...cambios });
-
-  const cambiarExtension = (clave: string, cantidad: number) => {
-    const copia = { ...sel.extensiones };
-    if (cantidad <= 0) delete copia[clave];
-    else copia[clave] = Math.min(cantidad, MAX_CANTIDAD);
-    cambiar({ extensiones: copia });
-  };
-
-  const quitarTodasLasExtensiones = () => cambiar({ extensiones: {} });
-
-  const alternarConsultaExtension = () => 
-    cambiar({
-      extConsultar: !sel.extConsultar,
-      ...(sel.extConsultar ? {} : { extensiones: {} }),
-    });
-
-  const alternar = (clave: string) =>
-    cambiar({
-      agregados: sel.agregados.includes(clave)
-        ? sel.agregados.filter((c) => c !== clave)
-        : [...sel.agregados, clave],
-    });
+    const {
+      sel,
+      cambiarMedida,
+      cambiarExtension,
+      quitarTodasLasExtensiones,
+      alternarConsultaExtension,
+      alternarAgregado,
+    } = useSeleccionEquipo(tipo, modelo, grupos, opcionales);
 
   const conBarra = grupos.filter((g) => g.grupo !== "extension");
   const grupoExtension = grupos.find((g) => g.grupo === "extension");
@@ -369,11 +331,7 @@ export default function SeccionMedidas({
                   <select
                     aria-labelledby={idTitulo}
                     value={valor}
-                    onChange={(e) =>
-                      cambiar({
-                        medidas: { ...sel.medidas, [g.grupo]: e.target.value },
-                      })
-                    }
+                    onChange={(e) => cambiarMedida(g.grupo, e.target.value)}
                     className={barra}
                   >
                     {marcas.length > 1
@@ -439,7 +397,7 @@ export default function SeccionMedidas({
                   <button
                     type="button"
                     aria-pressed={agregado}
-                    onClick={() => alternar(claveDe(o))}
+                    onClick={() => alternarAgregado(claveDe(o))}
                     className={`flex h-13 w-full touch-manipulation select-none items-center justify-center gap-2 rounded-xl border-2 px-6 text-[17px] font-semibold transition duration-150 ease-out active:scale-[0.97] focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-guirose-azul ${
                       agregado
                         ? "border-guirose-marino bg-guirose-marino text-white"
