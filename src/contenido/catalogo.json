@@ -314,6 +314,8 @@
           "categoria": "incluido",
           "cantidad": 1,
           "familia": "manguera-combustible",
+          "sistema": "alimentacion",
+          "ordenFamilia": 10,
           "nombre": "Kit de manguera de combustible (8 ft)",
           "variante": "Kit",
           "pies": 8
@@ -324,6 +326,8 @@
           "categoria": "incluido",
           "cantidad": 1,
           "familia": "tanque",
+          "sistema": "alimentacion",
+          "ordenFamilia": 40,
           "nombre": "Tanque de combustible",
           "variante": "6.6 gal / 25 L"
         },
@@ -333,6 +337,7 @@
           "categoria": "incluido",
           "cantidad": 1,
           "familia": "helice",
+          "ordenFamilia": 10,
           "nombre": "Hélice de aluminio",
           "variante": "3X9.3X9",
           "material": "aluminio"
@@ -343,6 +348,8 @@
           "categoria": "opcional",
           "cantidad": 1,
           "familia": "tacometro",
+          "sistema": "electrico",
+          "ordenFamilia": 60,
           "nombre": "Tiny Tacho (tacómetro y horómetro)",
           "variante": "Tiny Tacho"
         }
@@ -358,6 +365,8 @@
           "categoria": "incluido",
           "cantidad": 1,
           "familia": "manguera-combustible",
+          "sistema": "alimentacion",
+          "ordenFamilia": 10,
           "nombre": "Kit de manguera de combustible (8 ft)",
           "variante": "Kit",
           "pies": 8
@@ -368,6 +377,8 @@
           "categoria": "incluido",
           "cantidad": 1,
           "familia": "tanque",
+          "sistema": "alimentacion",
+          "ordenFamilia": 40,
           "nombre": "Tanque de combustible",
           "variante": "6.6 gal / 25 L"
         },
@@ -377,6 +388,7 @@
           "categoria": "incluido",
           "cantidad": 1,
           "familia": "helice",
+          "ordenFamilia": 10,
           "nombre": "Hélice de aluminio",
           "variante": "3X9.9X11",
           "material": "aluminio"
@@ -387,6 +399,8 @@
           "categoria": "incluido",
           "cantidad": 1,
           "familia": "tacometro",
+          "sistema": "electrico",
+          "ordenFamilia": 60,
           "nombre": "Tiny Tacho (tacómetro y horómetro)",
           "variante": "Tiny Tacho"
         }
@@ -402,6 +416,8 @@
           "categoria": "incluido",
           "cantidad": 1,
           "familia": "manguera-combustible",
+          "sistema": "alimentacion",
+          "ordenFamilia": 10,
           "nombre": "Kit de manguera de combustible (8 ft)",
           "variante": "Kit",
           "pies": 8
@@ -412,6 +428,8 @@
           "categoria": "incluido",
           "cantidad": 1,
           "familia": "tanque",
+          "sistema": "alimentacion",
+          "ordenFamilia": 40,
           "nombre": "Tanque de combustible",
           "variante": "6.6 gal / 25 L"
         },
@@ -421,6 +439,7 @@
           "categoria": "incluido",
           "cantidad": 1,
           "familia": "helice",
+          "ordenFamilia": 10,
           "nombre": "Hélice de aluminio",
           "variante": "3X9.9X11",
           "material": "aluminio"
@@ -431,6 +450,8 @@
           "categoria": "incluido",
           "cantidad": 1,
           "familia": "tacometro",
+          "sistema": "electrico",
+          "ordenFamilia": 60,
           "nombre": "Tiny Tacho (tacómetro y horómetro)",
           "variante": "Tiny Tacho"
         }
@@ -446,6 +467,8 @@
           "categoria": "incluido",
           "cantidad": 1,
           "familia": "manguera-combustible",
+          "sistema": "alimentacion",
+          "ordenFamilia": 10,
           "nombre": "Kit de manguera de combustible (8 ft)",
           "variante": "Kit",
           "pies": 8
@@ -456,6 +479,8 @@
           "categoria": "incluido",
           "cantidad": 1,
           "familia": "tanque",
+          "sistema": "alimentacion",
+          "ordenFamilia": 40,
           "nombre": "Tanque de combustible",
           "variante": "3 gal / 12 L"
         },
@@ -465,6 +490,7 @@
           "categoria": "incluido",
           "cantidad": 1,
           "familia": "helice",
+          "ordenFamilia": 10,
           "nombre": "Hélice de aluminio",
           "variante": "3X9.3X9",
           "material": "aluminio"
@@ -475,6 +501,8 @@
           "categoria": "opcional",
           "cantidad": 1,
           "familia": "tacometro",
+          "sistema": "electrico",
+          "ordenFamilia": 60,
           "nombre": "Tiny Tacho (tacómetro y horómetro)",
           "variante": "Tiny Tacho"
         }
@@ -485,29 +513,15 @@
       "modelo": "60EXLPT",
       "items": [
         {
-          "clave": "manual-de-usuario-y-guia-de-referencia-rapida",
-          "descripcion": "MANUAL DE USUARIO Y GUÍA DE REFERENCIA RÁPIDA",
-          "categoria": "incluido",
-          "cantidad": 1,
-          "familia": "manual",
-          "nombre": "Manual de usuario y guía rápida"
-        },
-        {
           "clave": "kit-de-tacometro-smartcraft-sc1000-fondo-negro-7k",
           "descripcion": "KIT DE TACÓMETRO SMARTCRAFT® SC1000 FONDO NEGRO 7K",
           "categoria": "incluido",
           "cantidad": 1,
           "familia": "tacometro",
+          "sistema": "electrico",
+          "ordenFamilia": 60,
           "nombre": "Tacómetro SmartCraft SC1000",
           "variante": "SC1000"
-        },
-        {
-          "clave": "barra-de-union-de-sistema-de-direccion-mecanica",
-          "descripcion": "BARRA DE UNIÓN DE SISTEMA DE DIRECCIÓN MECÁNICA",
-          "categoria": "incluido",
-          "cantidad": 1,
-          "familia": "barra-union",
-          "nombre": "Barra de unión de dirección mecánica"
         },
         {
           "clave": "set-de-cables-de-alimentacion-positivo-y-negativo",
@@ -515,6 +529,8 @@
           "categoria": "incluido",
           "cantidad": 1,
           "familia": "cable-bateria",
+          "sistema": "electrico",
+          "ordenFamilia": 10,
           "nombre": "Cables de batería (+ y −)"
         },
         {
@@ -523,17 +539,10 @@
           "categoria": "incluido",
           "cantidad": 1,
           "familia": "filtro",
+          "sistema": "alimentacion",
+          "ordenFamilia": 20,
           "nombre": "Filtro separador de agua",
           "variante": "Sin sensor"
-        },
-        {
-          "clave": "set-de-pernos-de-anclaje-de-4-5-de-longitud-x-1-2-de-espesor-pernos-tuercas-y-arandelas-pack-4-unid",
-          "descripcion": "SET DE PERNOS DE ANCLAJE DE 4.5'' DE LONGITUD X 1/2'' DE ESPESOR (PERNOS, TUERCAS Y ARANDELAS) (PACK 4 UNID.)",
-          "categoria": "incluido",
-          "cantidad": 1,
-          "familia": "pernos",
-          "nombre": "Pernos de anclaje",
-          "variante": "4.5\" x 1/2\""
         },
         {
           "clave": "kit-de-manguera-de-combustible-8-ft",
@@ -541,6 +550,8 @@
           "categoria": "incluido",
           "cantidad": 1,
           "familia": "manguera-combustible",
+          "sistema": "alimentacion",
+          "ordenFamilia": 10,
           "nombre": "Kit de manguera de combustible (8 ft)",
           "variante": "Kit",
           "pies": 8
@@ -551,6 +562,8 @@
           "categoria": "obligatorio",
           "cantidad": 1,
           "familia": "control-remoto",
+          "sistema": "control",
+          "ordenFamilia": 10,
           "nombre": "Control remoto tipo consola Gen II",
           "variante": "Gen II"
         },
@@ -560,6 +573,8 @@
           "categoria": "obligatorio",
           "cantidad": 1,
           "familia": "base-interruptor",
+          "sistema": "control",
+          "ordenFamilia": 50,
           "nombre": "Base del interruptor de encendido"
         },
         {
@@ -568,6 +583,8 @@
           "categoria": "obligatorio",
           "cantidad": 1,
           "familia": "interruptor-parada",
+          "sistema": "control",
+          "ordenFamilia": 60,
           "nombre": "Interruptor de parada de emergencia"
         },
         {
@@ -576,6 +593,8 @@
           "categoria": "obligatorio",
           "cantidad": 1,
           "familia": "caja-empalmes",
+          "sistema": "electrico",
+          "ordenFamilia": 80,
           "nombre": "Caja de empalmes de 5 entradas",
           "variante": "5 entradas"
         },
@@ -585,6 +604,8 @@
           "categoria": "obligatorio",
           "cantidad": 1,
           "familia": "interruptor-bateria",
+          "sistema": "electrico",
+          "ordenFamilia": 40,
           "nombre": "Interruptor de batería"
         },
         {
@@ -593,6 +614,8 @@
           "categoria": "obligatorio",
           "cantidad": 1,
           "familia": "bornes",
+          "sistema": "electrico",
+          "ordenFamilia": 50,
           "nombre": "Bornes de batería"
         },
         {
@@ -601,6 +624,8 @@
           "categoria": "obligatorio",
           "cantidad": 1,
           "familia": "protector-terminal",
+          "sistema": "electrico",
+          "ordenFamilia": 30,
           "nombre": "Protector de terminal de batería"
         },
         {
@@ -609,6 +634,8 @@
           "categoria": "opcional",
           "cantidad": 1,
           "familia": "bateria",
+          "sistema": "electrico",
+          "ordenFamilia": 20,
           "nombre": "Batería Bosch",
           "variante": "70A / 13 placas / 600 CCA"
         },
@@ -619,6 +646,7 @@
           "cantidad": 1,
           "grupo": "helice",
           "familia": "helice",
+          "ordenFamilia": 10,
           "nombre": "Hélice de aluminio",
           "variante": "3X14X11",
           "material": "aluminio"
@@ -630,6 +658,7 @@
           "cantidad": 1,
           "grupo": "helice",
           "familia": "helice",
+          "ordenFamilia": 10,
           "nombre": "Hélice de aluminio",
           "variante": "3X14X13",
           "material": "aluminio"
@@ -641,6 +670,8 @@
           "cantidad": 2,
           "grupo": "cable",
           "familia": "cable-aceleracion",
+          "sistema": "control",
+          "ordenFamilia": 20,
           "nombre": "Cable de aceleración y cambios Mercury",
           "variante": "Mercury",
           "pies": 32
@@ -652,6 +683,8 @@
           "cantidad": 2,
           "grupo": "cable",
           "familia": "cable-aceleracion",
+          "sistema": "control",
+          "ordenFamilia": 20,
           "nombre": "Cable de aceleración y cambios Mercury",
           "variante": "Mercury",
           "pies": 36
@@ -663,6 +696,8 @@
           "cantidad": 2,
           "grupo": "cable",
           "familia": "cable-aceleracion",
+          "sistema": "control",
+          "ordenFamilia": 20,
           "nombre": "Cable de aceleración y cambios Mercury",
           "variante": "Mercury",
           "pies": 40
@@ -674,6 +709,8 @@
           "cantidad": 2,
           "grupo": "cable",
           "familia": "cable-aceleracion",
+          "sistema": "control",
+          "ordenFamilia": 20,
           "nombre": "Cable de aceleración y cambios Uflex",
           "variante": "Uflex",
           "pies": 42
@@ -685,6 +722,8 @@
           "cantidad": 2,
           "grupo": "cable",
           "familia": "cable-aceleracion",
+          "sistema": "control",
+          "ordenFamilia": 20,
           "nombre": "Cable de aceleración y cambios Uflex",
           "variante": "Uflex",
           "pies": 44
@@ -696,6 +735,8 @@
           "cantidad": 2,
           "grupo": "cable",
           "familia": "cable-aceleracion",
+          "sistema": "control",
+          "ordenFamilia": 20,
           "nombre": "Cable de aceleración y cambios Uflex",
           "variante": "Uflex",
           "pies": 46
@@ -707,6 +748,8 @@
           "cantidad": 2,
           "grupo": "cable",
           "familia": "cable-aceleracion",
+          "sistema": "control",
+          "ordenFamilia": 20,
           "nombre": "Cable de aceleración y cambios Uflex",
           "variante": "Uflex",
           "pies": 48
@@ -718,6 +761,8 @@
           "cantidad": 1,
           "grupo": "llave",
           "familia": "chapa",
+          "sistema": "control",
+          "ordenFamilia": 30,
           "nombre": "Interruptor de encendido con llave",
           "pies": 30
         },
@@ -728,6 +773,8 @@
           "cantidad": 1,
           "grupo": "llave",
           "familia": "chapa",
+          "sistema": "control",
+          "ordenFamilia": 30,
           "nombre": "Interruptor de encendido con llave",
           "pies": 40
         },
@@ -738,6 +785,8 @@
           "cantidad": "elige",
           "grupo": "extension",
           "familia": "extension",
+          "sistema": "control",
+          "ordenFamilia": 40,
           "nombre": "Extensión de arnés",
           "pies": 6
         },
@@ -748,6 +797,8 @@
           "cantidad": "elige",
           "grupo": "extension",
           "familia": "extension",
+          "sistema": "control",
+          "ordenFamilia": 40,
           "nombre": "Extensión de arnés",
           "pies": 10
         },
@@ -758,6 +809,8 @@
           "cantidad": "elige",
           "grupo": "extension",
           "familia": "extension",
+          "sistema": "control",
+          "ordenFamilia": 40,
           "nombre": "Extensión de arnés",
           "pies": 15
         },
@@ -768,6 +821,8 @@
           "cantidad": "elige",
           "grupo": "extension",
           "familia": "extension",
+          "sistema": "control",
+          "ordenFamilia": 40,
           "nombre": "Extensión de arnés",
           "pies": 20
         },
@@ -778,6 +833,8 @@
           "cantidad": "elige",
           "grupo": "extension",
           "familia": "extension",
+          "sistema": "control",
+          "ordenFamilia": 40,
           "nombre": "Extensión de arnés",
           "pies": 25
         },
@@ -788,6 +845,8 @@
           "cantidad": "elige",
           "grupo": "extension",
           "familia": "extension",
+          "sistema": "control",
+          "ordenFamilia": 40,
           "nombre": "Extensión de arnés",
           "pies": 30
         }
@@ -798,29 +857,15 @@
       "modelo": "60EXLHPT",
       "items": [
         {
-          "clave": "manual-de-usuario-y-guia-de-referencia-rapida",
-          "descripcion": "MANUAL DE USUARIO Y GUÍA DE REFERENCIA RÁPIDA",
-          "categoria": "incluido",
-          "cantidad": 1,
-          "familia": "manual",
-          "nombre": "Manual de usuario y guía rápida"
-        },
-        {
           "clave": "kit-de-tacometro-smartcraft-sc1000-fondo-negro-7k",
           "descripcion": "KIT DE TACÓMETRO SMARTCRAFT® SC1000 FONDO NEGRO 7K",
           "categoria": "incluido",
           "cantidad": 1,
           "familia": "tacometro",
+          "sistema": "electrico",
+          "ordenFamilia": 60,
           "nombre": "Tacómetro SmartCraft SC1000",
           "variante": "SC1000"
-        },
-        {
-          "clave": "barra-de-union-de-sistema-de-direccion-mecanica",
-          "descripcion": "BARRA DE UNIÓN DE SISTEMA DE DIRECCIÓN MECÁNICA",
-          "categoria": "incluido",
-          "cantidad": 1,
-          "familia": "barra-union",
-          "nombre": "Barra de unión de dirección mecánica"
         },
         {
           "clave": "set-de-cables-de-alimentacion-positivo-y-negativo",
@@ -828,6 +873,8 @@
           "categoria": "incluido",
           "cantidad": 1,
           "familia": "cable-bateria",
+          "sistema": "electrico",
+          "ordenFamilia": 10,
           "nombre": "Cables de batería (+ y −)"
         },
         {
@@ -836,17 +883,10 @@
           "categoria": "incluido",
           "cantidad": 1,
           "familia": "filtro",
+          "sistema": "alimentacion",
+          "ordenFamilia": 20,
           "nombre": "Filtro separador de agua",
           "variante": "Sin sensor"
-        },
-        {
-          "clave": "set-de-pernos-de-anclaje-de-4-5-de-longitud-x-1-2-de-espesor-pernos-tuercas-y-arandelas-pack-4-unid",
-          "descripcion": "SET DE PERNOS DE ANCLAJE DE 4.5'' DE LONGITUD X 1/2'' DE ESPESOR (PERNOS, TUERCAS Y ARANDELAS) (PACK 4 UNID.)",
-          "categoria": "incluido",
-          "cantidad": 1,
-          "familia": "pernos",
-          "nombre": "Pernos de anclaje",
-          "variante": "4.5\" x 1/2\""
         },
         {
           "clave": "kit-de-manguera-de-combustible-8-ft",
@@ -854,6 +894,8 @@
           "categoria": "incluido",
           "cantidad": 1,
           "familia": "manguera-combustible",
+          "sistema": "alimentacion",
+          "ordenFamilia": 10,
           "nombre": "Kit de manguera de combustible (8 ft)",
           "variante": "Kit",
           "pies": 8
@@ -864,6 +906,8 @@
           "categoria": "obligatorio",
           "cantidad": 1,
           "familia": "bornes",
+          "sistema": "electrico",
+          "ordenFamilia": 50,
           "nombre": "Bornes de batería"
         },
         {
@@ -872,6 +916,8 @@
           "categoria": "obligatorio",
           "cantidad": 1,
           "familia": "protector-terminal",
+          "sistema": "electrico",
+          "ordenFamilia": 30,
           "nombre": "Protector de terminal de batería"
         },
         {
@@ -880,6 +926,8 @@
           "categoria": "opcional",
           "cantidad": 1,
           "familia": "bateria",
+          "sistema": "electrico",
+          "ordenFamilia": 20,
           "nombre": "Batería Bosch",
           "variante": "70A / 13 placas / 600 CCA"
         },
@@ -890,6 +938,7 @@
           "cantidad": 1,
           "grupo": "helice",
           "familia": "helice",
+          "ordenFamilia": 10,
           "nombre": "Hélice de aluminio",
           "variante": "3X14X11",
           "material": "aluminio"
@@ -901,6 +950,7 @@
           "cantidad": 1,
           "grupo": "helice",
           "familia": "helice",
+          "ordenFamilia": 10,
           "nombre": "Hélice de aluminio",
           "variante": "3X14X13",
           "material": "aluminio"
@@ -912,29 +962,15 @@
       "modelo": "75ELPT",
       "items": [
         {
-          "clave": "manual-de-usuario-y-guia-de-referencia-rapida",
-          "descripcion": "MANUAL DE USUARIO Y GUÍA DE REFERENCIA RÁPIDA",
-          "categoria": "incluido",
-          "cantidad": 1,
-          "familia": "manual",
-          "nombre": "Manual de usuario y guía rápida"
-        },
-        {
           "clave": "kit-de-tacometro-smartcraft-sc1000-fondo-negro-7k",
           "descripcion": "KIT DE TACÓMETRO SMARTCRAFT® SC1000 FONDO NEGRO 7K",
           "categoria": "incluido",
           "cantidad": 1,
           "familia": "tacometro",
+          "sistema": "electrico",
+          "ordenFamilia": 60,
           "nombre": "Tacómetro SmartCraft SC1000",
           "variante": "SC1000"
-        },
-        {
-          "clave": "barra-de-union-de-sistema-de-direccion-mecanica",
-          "descripcion": "BARRA DE UNIÓN DE SISTEMA DE DIRECCIÓN MECÁNICA",
-          "categoria": "incluido",
-          "cantidad": 1,
-          "familia": "barra-union",
-          "nombre": "Barra de unión de dirección mecánica"
         },
         {
           "clave": "set-de-cables-de-alimentacion-positivo-y-negativo",
@@ -942,6 +978,8 @@
           "categoria": "incluido",
           "cantidad": 1,
           "familia": "cable-bateria",
+          "sistema": "electrico",
+          "ordenFamilia": 10,
           "nombre": "Cables de batería (+ y −)"
         },
         {
@@ -950,17 +988,10 @@
           "categoria": "incluido",
           "cantidad": 1,
           "familia": "filtro",
+          "sistema": "alimentacion",
+          "ordenFamilia": 20,
           "nombre": "Filtro separador de agua",
           "variante": "Sin sensor"
-        },
-        {
-          "clave": "set-de-pernos-de-anclaje-de-4-5-de-longitud-x-1-2-de-espesor-pernos-tuercas-y-arandelas-pack-4-unid",
-          "descripcion": "SET DE PERNOS DE ANCLAJE DE 4.5'' DE LONGITUD X 1/2'' DE ESPESOR (PERNOS, TUERCAS Y ARANDELAS) (PACK 4 UNID.)",
-          "categoria": "incluido",
-          "cantidad": 1,
-          "familia": "pernos",
-          "nombre": "Pernos de anclaje",
-          "variante": "4.5\" x 1/2\""
         },
         {
           "clave": "control-remoto-tipo-consola-gen-ii",
@@ -968,6 +999,8 @@
           "categoria": "obligatorio",
           "cantidad": 1,
           "familia": "control-remoto",
+          "sistema": "control",
+          "ordenFamilia": 10,
           "nombre": "Control remoto tipo consola Gen II",
           "variante": "Gen II"
         },
@@ -977,6 +1010,8 @@
           "categoria": "obligatorio",
           "cantidad": 1,
           "familia": "base-interruptor",
+          "sistema": "control",
+          "ordenFamilia": 50,
           "nombre": "Base del interruptor de encendido"
         },
         {
@@ -985,6 +1020,8 @@
           "categoria": "obligatorio",
           "cantidad": 1,
           "familia": "interruptor-parada",
+          "sistema": "control",
+          "ordenFamilia": 60,
           "nombre": "Interruptor de parada de emergencia"
         },
         {
@@ -993,6 +1030,8 @@
           "categoria": "obligatorio",
           "cantidad": 1,
           "familia": "sensor-presion",
+          "sistema": "electrico",
+          "ordenFamilia": 90,
           "nombre": "Sensor de presión de agua"
         },
         {
@@ -1001,6 +1040,8 @@
           "categoria": "obligatorio",
           "cantidad": 1,
           "familia": "caja-empalmes",
+          "sistema": "electrico",
+          "ordenFamilia": 80,
           "nombre": "Caja de empalmes de 5 entradas",
           "variante": "5 entradas"
         },
@@ -1010,6 +1051,8 @@
           "categoria": "obligatorio",
           "cantidad": 1,
           "familia": "interruptor-bateria",
+          "sistema": "electrico",
+          "ordenFamilia": 40,
           "nombre": "Interruptor de batería"
         },
         {
@@ -1018,6 +1061,8 @@
           "categoria": "obligatorio",
           "cantidad": 1,
           "familia": "bornes",
+          "sistema": "electrico",
+          "ordenFamilia": 50,
           "nombre": "Bornes de batería"
         },
         {
@@ -1026,6 +1071,8 @@
           "categoria": "obligatorio",
           "cantidad": 1,
           "familia": "protector-terminal",
+          "sistema": "electrico",
+          "ordenFamilia": 30,
           "nombre": "Protector de terminal de batería"
         },
         {
@@ -1034,6 +1081,8 @@
           "categoria": "opcional",
           "cantidad": 1,
           "familia": "bateria",
+          "sistema": "electrico",
+          "ordenFamilia": 20,
           "nombre": "Batería Bosch",
           "variante": "105A / 17 placas / 570 CCA"
         },
@@ -1043,18 +1092,11 @@
           "categoria": "obligatorio",
           "cantidad": 1,
           "familia": "manguera-combustible",
+          "sistema": "alimentacion",
+          "ordenFamilia": 10,
           "nombre": "Manguera de combustible 3/8″ (12 ft)",
           "variante": "3/8\"",
           "pies": 12
-        },
-        {
-          "clave": "abrazadera-de-3-8-para-manguera-de-combustible-pack-x-2-unid",
-          "descripcion": "ABRAZADERA DE 3/8\" PARA MANGUERA DE COMBUSTIBLE (Pack x 2 unid.)",
-          "categoria": "obligatorio",
-          "cantidad": 1,
-          "familia": "abrazadera",
-          "nombre": "Abrazaderas",
-          "variante": "3/8\""
         },
         {
           "clave": "set-de-manguera-corrugada",
@@ -1062,6 +1104,8 @@
           "categoria": "obligatorio",
           "cantidad": 1,
           "familia": "manguera-corrugada",
+          "sistema": "alimentacion",
+          "ordenFamilia": 30,
           "nombre": "Set de manguera corrugada"
         },
         {
@@ -1071,6 +1115,7 @@
           "cantidad": 1,
           "grupo": "helice",
           "familia": "helice",
+          "ordenFamilia": 10,
           "nombre": "Hélice de aluminio",
           "variante": "3X16X11",
           "material": "aluminio"
@@ -1082,6 +1127,7 @@
           "cantidad": 1,
           "grupo": "helice",
           "familia": "helice",
+          "ordenFamilia": 10,
           "nombre": "Hélice de aluminio",
           "variante": "3X16X13",
           "material": "aluminio"
@@ -1093,6 +1139,8 @@
           "cantidad": 2,
           "grupo": "cable",
           "familia": "cable-aceleracion",
+          "sistema": "control",
+          "ordenFamilia": 20,
           "nombre": "Cable de aceleración y cambios Mercury",
           "variante": "Mercury",
           "pies": 32
@@ -1104,6 +1152,8 @@
           "cantidad": 2,
           "grupo": "cable",
           "familia": "cable-aceleracion",
+          "sistema": "control",
+          "ordenFamilia": 20,
           "nombre": "Cable de aceleración y cambios Mercury",
           "variante": "Mercury",
           "pies": 36
@@ -1115,6 +1165,8 @@
           "cantidad": 2,
           "grupo": "cable",
           "familia": "cable-aceleracion",
+          "sistema": "control",
+          "ordenFamilia": 20,
           "nombre": "Cable de aceleración y cambios Mercury",
           "variante": "Mercury",
           "pies": 40
@@ -1126,6 +1178,8 @@
           "cantidad": 2,
           "grupo": "cable",
           "familia": "cable-aceleracion",
+          "sistema": "control",
+          "ordenFamilia": 20,
           "nombre": "Cable de aceleración y cambios Uflex",
           "variante": "Uflex",
           "pies": 42
@@ -1137,6 +1191,8 @@
           "cantidad": 2,
           "grupo": "cable",
           "familia": "cable-aceleracion",
+          "sistema": "control",
+          "ordenFamilia": 20,
           "nombre": "Cable de aceleración y cambios Uflex",
           "variante": "Uflex",
           "pies": 44
@@ -1148,6 +1204,8 @@
           "cantidad": 2,
           "grupo": "cable",
           "familia": "cable-aceleracion",
+          "sistema": "control",
+          "ordenFamilia": 20,
           "nombre": "Cable de aceleración y cambios Uflex",
           "variante": "Uflex",
           "pies": 46
@@ -1159,6 +1217,8 @@
           "cantidad": 2,
           "grupo": "cable",
           "familia": "cable-aceleracion",
+          "sistema": "control",
+          "ordenFamilia": 20,
           "nombre": "Cable de aceleración y cambios Uflex",
           "variante": "Uflex",
           "pies": 48
@@ -1170,6 +1230,8 @@
           "cantidad": 1,
           "grupo": "llave",
           "familia": "chapa",
+          "sistema": "control",
+          "ordenFamilia": 30,
           "nombre": "Interruptor de encendido con llave",
           "pies": 30
         },
@@ -1180,6 +1242,8 @@
           "cantidad": 1,
           "grupo": "llave",
           "familia": "chapa",
+          "sistema": "control",
+          "ordenFamilia": 30,
           "nombre": "Interruptor de encendido con llave",
           "pies": 40
         },
@@ -1190,6 +1254,8 @@
           "cantidad": "elige",
           "grupo": "extension",
           "familia": "extension",
+          "sistema": "control",
+          "ordenFamilia": 40,
           "nombre": "Extensión de arnés",
           "pies": 6
         },
@@ -1200,6 +1266,8 @@
           "cantidad": "elige",
           "grupo": "extension",
           "familia": "extension",
+          "sistema": "control",
+          "ordenFamilia": 40,
           "nombre": "Extensión de arnés",
           "pies": 10
         },
@@ -1210,6 +1278,8 @@
           "cantidad": "elige",
           "grupo": "extension",
           "familia": "extension",
+          "sistema": "control",
+          "ordenFamilia": 40,
           "nombre": "Extensión de arnés",
           "pies": 15
         },
@@ -1220,6 +1290,8 @@
           "cantidad": "elige",
           "grupo": "extension",
           "familia": "extension",
+          "sistema": "control",
+          "ordenFamilia": 40,
           "nombre": "Extensión de arnés",
           "pies": 20
         },
@@ -1230,6 +1302,8 @@
           "cantidad": "elige",
           "grupo": "extension",
           "familia": "extension",
+          "sistema": "control",
+          "ordenFamilia": 40,
           "nombre": "Extensión de arnés",
           "pies": 25
         },
@@ -1240,6 +1314,8 @@
           "cantidad": "elige",
           "grupo": "extension",
           "familia": "extension",
+          "sistema": "control",
+          "ordenFamilia": 40,
           "nombre": "Extensión de arnés",
           "pies": 30
         }
@@ -1250,29 +1326,15 @@
       "modelo": "75ELHPT",
       "items": [
         {
-          "clave": "manual-de-usuario-y-guia-de-referencia-rapida",
-          "descripcion": "MANUAL DE USUARIO Y GUÍA DE REFERENCIA RÁPIDA",
-          "categoria": "incluido",
-          "cantidad": 1,
-          "familia": "manual",
-          "nombre": "Manual de usuario y guía rápida"
-        },
-        {
           "clave": "kit-de-tacometro-smartcraft-sc1000-fondo-negro-7k",
           "descripcion": "KIT DE TACÓMETRO SMARTCRAFT® SC1000 FONDO NEGRO 7K",
           "categoria": "incluido",
           "cantidad": 1,
           "familia": "tacometro",
+          "sistema": "electrico",
+          "ordenFamilia": 60,
           "nombre": "Tacómetro SmartCraft SC1000",
           "variante": "SC1000"
-        },
-        {
-          "clave": "barra-de-union-de-sistema-de-direccion-mecanica",
-          "descripcion": "BARRA DE UNIÓN DE SISTEMA DE DIRECCIÓN MECÁNICA",
-          "categoria": "incluido",
-          "cantidad": 1,
-          "familia": "barra-union",
-          "nombre": "Barra de unión de dirección mecánica"
         },
         {
           "clave": "set-de-cables-de-alimentacion-positivo-y-negativo",
@@ -1280,6 +1342,8 @@
           "categoria": "incluido",
           "cantidad": 1,
           "familia": "cable-bateria",
+          "sistema": "electrico",
+          "ordenFamilia": 10,
           "nombre": "Cables de batería (+ y −)"
         },
         {
@@ -1288,17 +1352,10 @@
           "categoria": "incluido",
           "cantidad": 1,
           "familia": "filtro",
+          "sistema": "alimentacion",
+          "ordenFamilia": 20,
           "nombre": "Filtro separador de agua",
           "variante": "Sin sensor"
-        },
-        {
-          "clave": "set-de-pernos-de-anclaje-de-4-5-de-longitud-x-1-2-de-espesor-pernos-tuercas-y-arandelas-pack-4-unid",
-          "descripcion": "SET DE PERNOS DE ANCLAJE DE 4.5'' DE LONGITUD X 1/2'' DE ESPESOR (PERNOS, TUERCAS Y ARANDELAS) (PACK 4 UNID.)",
-          "categoria": "incluido",
-          "cantidad": 1,
-          "familia": "pernos",
-          "nombre": "Pernos de anclaje",
-          "variante": "4.5\" x 1/2\""
         },
         {
           "clave": "sensor-de-presion-de-agua",
@@ -1306,6 +1363,8 @@
           "categoria": "obligatorio",
           "cantidad": 1,
           "familia": "sensor-presion",
+          "sistema": "electrico",
+          "ordenFamilia": 90,
           "nombre": "Sensor de presión de agua"
         },
         {
@@ -1314,6 +1373,8 @@
           "categoria": "obligatorio",
           "cantidad": 1,
           "familia": "bornes",
+          "sistema": "electrico",
+          "ordenFamilia": 50,
           "nombre": "Bornes de batería"
         },
         {
@@ -1322,6 +1383,8 @@
           "categoria": "obligatorio",
           "cantidad": 1,
           "familia": "protector-terminal",
+          "sistema": "electrico",
+          "ordenFamilia": 30,
           "nombre": "Protector de terminal de batería"
         },
         {
@@ -1330,6 +1393,8 @@
           "categoria": "opcional",
           "cantidad": 1,
           "familia": "bateria",
+          "sistema": "electrico",
+          "ordenFamilia": 20,
           "nombre": "Batería Bosch",
           "variante": "105A / 17 placas / 570 CCA"
         },
@@ -1339,18 +1404,11 @@
           "categoria": "obligatorio",
           "cantidad": 1,
           "familia": "manguera-combustible",
+          "sistema": "alimentacion",
+          "ordenFamilia": 10,
           "nombre": "Manguera de combustible 3/8″ (12 ft)",
           "variante": "3/8\"",
           "pies": 12
-        },
-        {
-          "clave": "abrazadera-de-3-8-para-manguera-de-combustible-pack-x-2-unid",
-          "descripcion": "ABRAZADERA DE 3/8\" PARA MANGUERA DE COMBUSTIBLE (Pack x 2 unid.)",
-          "categoria": "obligatorio",
-          "cantidad": 1,
-          "familia": "abrazadera",
-          "nombre": "Abrazaderas",
-          "variante": "3/8\""
         },
         {
           "clave": "helice-3x16x11-aluminio",
@@ -1359,6 +1417,7 @@
           "cantidad": 1,
           "grupo": "helice",
           "familia": "helice",
+          "ordenFamilia": 10,
           "nombre": "Hélice de aluminio",
           "variante": "3X16X11",
           "material": "aluminio"
@@ -1370,6 +1429,7 @@
           "cantidad": 1,
           "grupo": "helice",
           "familia": "helice",
+          "ordenFamilia": 10,
           "nombre": "Hélice de aluminio",
           "variante": "3X16X13",
           "material": "aluminio"
@@ -1381,29 +1441,15 @@
       "modelo": "90EXLPT",
       "items": [
         {
-          "clave": "manual-de-usuario-y-guia-de-referencia-rapida",
-          "descripcion": "MANUAL DE USUARIO Y GUÍA DE REFERENCIA RÁPIDA",
-          "categoria": "incluido",
-          "cantidad": 1,
-          "familia": "manual",
-          "nombre": "Manual de usuario y guía rápida"
-        },
-        {
           "clave": "kit-de-tacometro-smartcraft-sc1000-fondo-negro-7k",
           "descripcion": "KIT DE TACÓMETRO SMARTCRAFT® SC1000 FONDO NEGRO 7K",
           "categoria": "incluido",
           "cantidad": 1,
           "familia": "tacometro",
+          "sistema": "electrico",
+          "ordenFamilia": 60,
           "nombre": "Tacómetro SmartCraft SC1000",
           "variante": "SC1000"
-        },
-        {
-          "clave": "barra-de-union-de-sistema-de-direccion-mecanica",
-          "descripcion": "BARRA DE UNIÓN DE SISTEMA DE DIRECCIÓN MECÁNICA",
-          "categoria": "incluido",
-          "cantidad": 1,
-          "familia": "barra-union",
-          "nombre": "Barra de unión de dirección mecánica"
         },
         {
           "clave": "set-de-cables-de-alimentacion-positivo-y-negativo",
@@ -1411,6 +1457,8 @@
           "categoria": "incluido",
           "cantidad": 1,
           "familia": "cable-bateria",
+          "sistema": "electrico",
+          "ordenFamilia": 10,
           "nombre": "Cables de batería (+ y −)"
         },
         {
@@ -1419,17 +1467,10 @@
           "categoria": "incluido",
           "cantidad": 1,
           "familia": "filtro",
+          "sistema": "alimentacion",
+          "ordenFamilia": 20,
           "nombre": "Filtro separador de agua",
           "variante": "Sin sensor"
-        },
-        {
-          "clave": "set-de-pernos-de-anclaje-de-4-5-de-longitud-x-1-2-de-espesor-pernos-tuercas-y-arandelas-pack-4-unid",
-          "descripcion": "SET DE PERNOS DE ANCLAJE DE 4.5'' DE LONGITUD X 1/2'' DE ESPESOR (PERNOS, TUERCAS Y ARANDELAS) (PACK 4 UNID.)",
-          "categoria": "incluido",
-          "cantidad": 1,
-          "familia": "pernos",
-          "nombre": "Pernos de anclaje",
-          "variante": "4.5\" x 1/2\""
         },
         {
           "clave": "control-remoto-tipo-consola-gen-ii",
@@ -1437,6 +1478,8 @@
           "categoria": "obligatorio",
           "cantidad": 1,
           "familia": "control-remoto",
+          "sistema": "control",
+          "ordenFamilia": 10,
           "nombre": "Control remoto tipo consola Gen II",
           "variante": "Gen II"
         },
@@ -1446,6 +1489,8 @@
           "categoria": "obligatorio",
           "cantidad": 1,
           "familia": "base-interruptor",
+          "sistema": "control",
+          "ordenFamilia": 50,
           "nombre": "Base del interruptor de encendido"
         },
         {
@@ -1454,6 +1499,8 @@
           "categoria": "obligatorio",
           "cantidad": 1,
           "familia": "interruptor-parada",
+          "sistema": "control",
+          "ordenFamilia": 60,
           "nombre": "Interruptor de parada de emergencia"
         },
         {
@@ -1462,6 +1509,8 @@
           "categoria": "obligatorio",
           "cantidad": 1,
           "familia": "sensor-presion",
+          "sistema": "electrico",
+          "ordenFamilia": 90,
           "nombre": "Sensor de presión de agua"
         },
         {
@@ -1470,6 +1519,8 @@
           "categoria": "obligatorio",
           "cantidad": 1,
           "familia": "caja-empalmes",
+          "sistema": "electrico",
+          "ordenFamilia": 80,
           "nombre": "Caja de empalmes de 5 entradas",
           "variante": "5 entradas"
         },
@@ -1479,6 +1530,8 @@
           "categoria": "obligatorio",
           "cantidad": 1,
           "familia": "interruptor-bateria",
+          "sistema": "electrico",
+          "ordenFamilia": 40,
           "nombre": "Interruptor de batería"
         },
         {
@@ -1487,6 +1540,8 @@
           "categoria": "obligatorio",
           "cantidad": 1,
           "familia": "bornes",
+          "sistema": "electrico",
+          "ordenFamilia": 50,
           "nombre": "Bornes de batería"
         },
         {
@@ -1495,6 +1550,8 @@
           "categoria": "obligatorio",
           "cantidad": 1,
           "familia": "protector-terminal",
+          "sistema": "electrico",
+          "ordenFamilia": 30,
           "nombre": "Protector de terminal de batería"
         },
         {
@@ -1503,6 +1560,8 @@
           "categoria": "opcional",
           "cantidad": 1,
           "familia": "bateria",
+          "sistema": "electrico",
+          "ordenFamilia": 20,
           "nombre": "Batería Bosch",
           "variante": "105A / 17 placas / 570 CCA"
         },
@@ -1512,18 +1571,11 @@
           "categoria": "obligatorio",
           "cantidad": 1,
           "familia": "manguera-combustible",
+          "sistema": "alimentacion",
+          "ordenFamilia": 10,
           "nombre": "Manguera de combustible 3/8″ (12 ft)",
           "variante": "3/8\"",
           "pies": 12
-        },
-        {
-          "clave": "abrazadera-de-3-8-para-manguera-de-combustible-pack-x-2-unid",
-          "descripcion": "ABRAZADERA DE 3/8\" PARA MANGUERA DE COMBUSTIBLE (Pack x 2 unid.)",
-          "categoria": "obligatorio",
-          "cantidad": 1,
-          "familia": "abrazadera",
-          "nombre": "Abrazaderas",
-          "variante": "3/8\""
         },
         {
           "clave": "set-de-manguera-corrugada",
@@ -1531,6 +1583,8 @@
           "categoria": "obligatorio",
           "cantidad": 1,
           "familia": "manguera-corrugada",
+          "sistema": "alimentacion",
+          "ordenFamilia": 30,
           "nombre": "Set de manguera corrugada"
         },
         {
@@ -1540,6 +1594,7 @@
           "cantidad": 1,
           "grupo": "helice",
           "familia": "helice",
+          "ordenFamilia": 10,
           "nombre": "Hélice de aluminio",
           "variante": "3X16X11",
           "material": "aluminio"
@@ -1551,6 +1606,7 @@
           "cantidad": 1,
           "grupo": "helice",
           "familia": "helice",
+          "ordenFamilia": 10,
           "nombre": "Hélice de aluminio",
           "variante": "3X16X13",
           "material": "aluminio"
@@ -1562,6 +1618,8 @@
           "cantidad": 2,
           "grupo": "cable",
           "familia": "cable-aceleracion",
+          "sistema": "control",
+          "ordenFamilia": 20,
           "nombre": "Cable de aceleración y cambios Mercury",
           "variante": "Mercury",
           "pies": 32
@@ -1573,6 +1631,8 @@
           "cantidad": 2,
           "grupo": "cable",
           "familia": "cable-aceleracion",
+          "sistema": "control",
+          "ordenFamilia": 20,
           "nombre": "Cable de aceleración y cambios Mercury",
           "variante": "Mercury",
           "pies": 36
@@ -1584,6 +1644,8 @@
           "cantidad": 2,
           "grupo": "cable",
           "familia": "cable-aceleracion",
+          "sistema": "control",
+          "ordenFamilia": 20,
           "nombre": "Cable de aceleración y cambios Mercury",
           "variante": "Mercury",
           "pies": 40
@@ -1595,6 +1657,8 @@
           "cantidad": 2,
           "grupo": "cable",
           "familia": "cable-aceleracion",
+          "sistema": "control",
+          "ordenFamilia": 20,
           "nombre": "Cable de aceleración y cambios Uflex",
           "variante": "Uflex",
           "pies": 42
@@ -1606,6 +1670,8 @@
           "cantidad": 2,
           "grupo": "cable",
           "familia": "cable-aceleracion",
+          "sistema": "control",
+          "ordenFamilia": 20,
           "nombre": "Cable de aceleración y cambios Uflex",
           "variante": "Uflex",
           "pies": 44
@@ -1617,6 +1683,8 @@
           "cantidad": 2,
           "grupo": "cable",
           "familia": "cable-aceleracion",
+          "sistema": "control",
+          "ordenFamilia": 20,
           "nombre": "Cable de aceleración y cambios Uflex",
           "variante": "Uflex",
           "pies": 46
@@ -1628,6 +1696,8 @@
           "cantidad": 2,
           "grupo": "cable",
           "familia": "cable-aceleracion",
+          "sistema": "control",
+          "ordenFamilia": 20,
           "nombre": "Cable de aceleración y cambios Uflex",
           "variante": "Uflex",
           "pies": 48
@@ -1639,6 +1709,8 @@
           "cantidad": 1,
           "grupo": "llave",
           "familia": "chapa",
+          "sistema": "control",
+          "ordenFamilia": 30,
           "nombre": "Interruptor de encendido con llave",
           "pies": 30
         },
@@ -1649,6 +1721,8 @@
           "cantidad": 1,
           "grupo": "llave",
           "familia": "chapa",
+          "sistema": "control",
+          "ordenFamilia": 30,
           "nombre": "Interruptor de encendido con llave",
           "pies": 40
         },
@@ -1659,6 +1733,8 @@
           "cantidad": "elige",
           "grupo": "extension",
           "familia": "extension",
+          "sistema": "control",
+          "ordenFamilia": 40,
           "nombre": "Extensión de arnés",
           "pies": 6
         },
@@ -1669,6 +1745,8 @@
           "cantidad": "elige",
           "grupo": "extension",
           "familia": "extension",
+          "sistema": "control",
+          "ordenFamilia": 40,
           "nombre": "Extensión de arnés",
           "pies": 10
         },
@@ -1679,6 +1757,8 @@
           "cantidad": "elige",
           "grupo": "extension",
           "familia": "extension",
+          "sistema": "control",
+          "ordenFamilia": 40,
           "nombre": "Extensión de arnés",
           "pies": 15
         },
@@ -1689,6 +1769,8 @@
           "cantidad": "elige",
           "grupo": "extension",
           "familia": "extension",
+          "sistema": "control",
+          "ordenFamilia": 40,
           "nombre": "Extensión de arnés",
           "pies": 20
         },
@@ -1699,6 +1781,8 @@
           "cantidad": "elige",
           "grupo": "extension",
           "familia": "extension",
+          "sistema": "control",
+          "ordenFamilia": 40,
           "nombre": "Extensión de arnés",
           "pies": 25
         },
@@ -1709,6 +1793,8 @@
           "cantidad": "elige",
           "grupo": "extension",
           "familia": "extension",
+          "sistema": "control",
+          "ordenFamilia": 40,
           "nombre": "Extensión de arnés",
           "pies": 30
         }
@@ -1719,29 +1805,15 @@
       "modelo": "90EXLHPT",
       "items": [
         {
-          "clave": "manual-de-usuario-y-guia-de-referencia-rapida",
-          "descripcion": "MANUAL DE USUARIO Y GUÍA DE REFERENCIA RÁPIDA",
-          "categoria": "incluido",
-          "cantidad": 1,
-          "familia": "manual",
-          "nombre": "Manual de usuario y guía rápida"
-        },
-        {
           "clave": "kit-de-tacometro-smartcraft-sc1000-fondo-negro-7k",
           "descripcion": "KIT DE TACÓMETRO SMARTCRAFT® SC1000 FONDO NEGRO 7K",
           "categoria": "incluido",
           "cantidad": 1,
           "familia": "tacometro",
+          "sistema": "electrico",
+          "ordenFamilia": 60,
           "nombre": "Tacómetro SmartCraft SC1000",
           "variante": "SC1000"
-        },
-        {
-          "clave": "barra-de-union-de-sistema-de-direccion-mecanica",
-          "descripcion": "BARRA DE UNIÓN DE SISTEMA DE DIRECCIÓN MECÁNICA",
-          "categoria": "incluido",
-          "cantidad": 1,
-          "familia": "barra-union",
-          "nombre": "Barra de unión de dirección mecánica"
         },
         {
           "clave": "set-de-cables-de-alimentacion-positivo-y-negativo",
@@ -1749,6 +1821,8 @@
           "categoria": "incluido",
           "cantidad": 1,
           "familia": "cable-bateria",
+          "sistema": "electrico",
+          "ordenFamilia": 10,
           "nombre": "Cables de batería (+ y −)"
         },
         {
@@ -1757,17 +1831,10 @@
           "categoria": "incluido",
           "cantidad": 1,
           "familia": "filtro",
+          "sistema": "alimentacion",
+          "ordenFamilia": 20,
           "nombre": "Filtro separador de agua",
           "variante": "Sin sensor"
-        },
-        {
-          "clave": "set-de-pernos-de-anclaje-de-4-5-de-longitud-x-1-2-de-espesor-pernos-tuercas-y-arandelas-pack-4-unid",
-          "descripcion": "SET DE PERNOS DE ANCLAJE DE 4.5'' DE LONGITUD X 1/2'' DE ESPESOR (PERNOS, TUERCAS Y ARANDELAS) (PACK 4 UNID.)",
-          "categoria": "incluido",
-          "cantidad": 1,
-          "familia": "pernos",
-          "nombre": "Pernos de anclaje",
-          "variante": "4.5\" x 1/2\""
         },
         {
           "clave": "sensor-de-presion-de-agua",
@@ -1775,6 +1842,8 @@
           "categoria": "obligatorio",
           "cantidad": 1,
           "familia": "sensor-presion",
+          "sistema": "electrico",
+          "ordenFamilia": 90,
           "nombre": "Sensor de presión de agua"
         },
         {
@@ -1783,6 +1852,8 @@
           "categoria": "obligatorio",
           "cantidad": 1,
           "familia": "bornes",
+          "sistema": "electrico",
+          "ordenFamilia": 50,
           "nombre": "Bornes de batería"
         },
         {
@@ -1791,6 +1862,8 @@
           "categoria": "obligatorio",
           "cantidad": 1,
           "familia": "protector-terminal",
+          "sistema": "electrico",
+          "ordenFamilia": 30,
           "nombre": "Protector de terminal de batería"
         },
         {
@@ -1799,6 +1872,8 @@
           "categoria": "opcional",
           "cantidad": 1,
           "familia": "bateria",
+          "sistema": "electrico",
+          "ordenFamilia": 20,
           "nombre": "Batería Bosch",
           "variante": "105A / 17 placas / 570 CCA"
         },
@@ -1808,18 +1883,11 @@
           "categoria": "obligatorio",
           "cantidad": 1,
           "familia": "manguera-combustible",
+          "sistema": "alimentacion",
+          "ordenFamilia": 10,
           "nombre": "Manguera de combustible 3/8″ (12 ft)",
           "variante": "3/8\"",
           "pies": 12
-        },
-        {
-          "clave": "abrazadera-de-3-8-para-manguera-de-combustible-pack-x-2-unid",
-          "descripcion": "ABRAZADERA DE 3/8\" PARA MANGUERA DE COMBUSTIBLE (Pack x 2 unid.)",
-          "categoria": "obligatorio",
-          "cantidad": 1,
-          "familia": "abrazadera",
-          "nombre": "Abrazaderas",
-          "variante": "3/8\""
         },
         {
           "clave": "helice-3x16x11-aluminio",
@@ -1828,6 +1896,7 @@
           "cantidad": 1,
           "grupo": "helice",
           "familia": "helice",
+          "ordenFamilia": 10,
           "nombre": "Hélice de aluminio",
           "variante": "3X16X11",
           "material": "aluminio"
@@ -1839,6 +1908,7 @@
           "cantidad": 1,
           "grupo": "helice",
           "familia": "helice",
+          "ordenFamilia": 10,
           "nombre": "Hélice de aluminio",
           "variante": "3X16X13",
           "material": "aluminio"
@@ -1850,29 +1920,15 @@
       "modelo": "115EXLPT",
       "items": [
         {
-          "clave": "manual-de-usuario-y-guia-de-referencia-rapida",
-          "descripcion": "MANUAL DE USUARIO Y GUÍA DE REFERENCIA RÁPIDA",
-          "categoria": "incluido",
-          "cantidad": 1,
-          "familia": "manual",
-          "nombre": "Manual de usuario y guía rápida"
-        },
-        {
           "clave": "kit-de-tacometro-smartcraft-sc1000-fondo-negro-7k",
           "descripcion": "KIT DE TACÓMETRO SMARTCRAFT® SC1000 FONDO NEGRO 7K",
           "categoria": "incluido",
           "cantidad": 1,
           "familia": "tacometro",
+          "sistema": "electrico",
+          "ordenFamilia": 60,
           "nombre": "Tacómetro SmartCraft SC1000",
           "variante": "SC1000"
-        },
-        {
-          "clave": "barra-de-union-de-sistema-de-direccion-mecanica",
-          "descripcion": "BARRA DE UNIÓN DE SISTEMA DE DIRECCIÓN MECÁNICA",
-          "categoria": "incluido",
-          "cantidad": 1,
-          "familia": "barra-union",
-          "nombre": "Barra de unión de dirección mecánica"
         },
         {
           "clave": "set-de-cables-de-alimentacion-positivo-y-negativo",
@@ -1880,6 +1936,8 @@
           "categoria": "incluido",
           "cantidad": 1,
           "familia": "cable-bateria",
+          "sistema": "electrico",
+          "ordenFamilia": 10,
           "nombre": "Cables de batería (+ y −)"
         },
         {
@@ -1888,17 +1946,10 @@
           "categoria": "incluido",
           "cantidad": 1,
           "familia": "filtro",
+          "sistema": "alimentacion",
+          "ordenFamilia": 20,
           "nombre": "Filtro separador de agua",
           "variante": "Sin sensor"
-        },
-        {
-          "clave": "set-de-pernos-de-anclaje-de-4-5-de-longitud-x-1-2-de-espesor-pernos-tuercas-y-arandelas-pack-4-unid",
-          "descripcion": "SET DE PERNOS DE ANCLAJE DE 4.5'' DE LONGITUD X 1/2'' DE ESPESOR (PERNOS, TUERCAS Y ARANDELAS) (PACK 4 UNID.)",
-          "categoria": "incluido",
-          "cantidad": 1,
-          "familia": "pernos",
-          "nombre": "Pernos de anclaje",
-          "variante": "4.5\" x 1/2\""
         },
         {
           "clave": "control-remoto-tipo-consola-gen-ii",
@@ -1906,6 +1957,8 @@
           "categoria": "obligatorio",
           "cantidad": 1,
           "familia": "control-remoto",
+          "sistema": "control",
+          "ordenFamilia": 10,
           "nombre": "Control remoto tipo consola Gen II",
           "variante": "Gen II"
         },
@@ -1915,6 +1968,8 @@
           "categoria": "obligatorio",
           "cantidad": 1,
           "familia": "base-interruptor",
+          "sistema": "control",
+          "ordenFamilia": 50,
           "nombre": "Base del interruptor de encendido"
         },
         {
@@ -1923,6 +1978,8 @@
           "categoria": "obligatorio",
           "cantidad": 1,
           "familia": "interruptor-parada",
+          "sistema": "control",
+          "ordenFamilia": 60,
           "nombre": "Interruptor de parada de emergencia"
         },
         {
@@ -1931,6 +1988,8 @@
           "categoria": "obligatorio",
           "cantidad": 1,
           "familia": "sensor-presion",
+          "sistema": "electrico",
+          "ordenFamilia": 90,
           "nombre": "Sensor de presión de agua"
         },
         {
@@ -1939,6 +1998,8 @@
           "categoria": "obligatorio",
           "cantidad": 1,
           "familia": "caja-empalmes",
+          "sistema": "electrico",
+          "ordenFamilia": 80,
           "nombre": "Caja de empalmes de 5 entradas",
           "variante": "5 entradas"
         },
@@ -1948,6 +2009,8 @@
           "categoria": "obligatorio",
           "cantidad": 1,
           "familia": "interruptor-bateria",
+          "sistema": "electrico",
+          "ordenFamilia": 40,
           "nombre": "Interruptor de batería"
         },
         {
@@ -1956,6 +2019,8 @@
           "categoria": "obligatorio",
           "cantidad": 1,
           "familia": "bornes",
+          "sistema": "electrico",
+          "ordenFamilia": 50,
           "nombre": "Bornes de batería"
         },
         {
@@ -1964,6 +2029,8 @@
           "categoria": "obligatorio",
           "cantidad": 1,
           "familia": "protector-terminal",
+          "sistema": "electrico",
+          "ordenFamilia": 30,
           "nombre": "Protector de terminal de batería"
         },
         {
@@ -1972,6 +2039,8 @@
           "categoria": "opcional",
           "cantidad": 1,
           "familia": "bateria",
+          "sistema": "electrico",
+          "ordenFamilia": 20,
           "nombre": "Batería Bosch",
           "variante": "105A / 17 placas / 570 CCA"
         },
@@ -1981,18 +2050,11 @@
           "categoria": "obligatorio",
           "cantidad": 1,
           "familia": "manguera-combustible",
+          "sistema": "alimentacion",
+          "ordenFamilia": 10,
           "nombre": "Manguera de combustible 3/8″ (12 ft)",
           "variante": "3/8\"",
           "pies": 12
-        },
-        {
-          "clave": "abrazadera-de-3-8-para-manguera-de-combustible-pack-x-2-unid",
-          "descripcion": "ABRAZADERA DE 3/8\" PARA MANGUERA DE COMBUSTIBLE (Pack x 2 unid.)",
-          "categoria": "obligatorio",
-          "cantidad": 1,
-          "familia": "abrazadera",
-          "nombre": "Abrazaderas",
-          "variante": "3/8\""
         },
         {
           "clave": "set-de-manguera-corrugada",
@@ -2000,6 +2062,8 @@
           "categoria": "obligatorio",
           "cantidad": 1,
           "familia": "manguera-corrugada",
+          "sistema": "alimentacion",
+          "ordenFamilia": 30,
           "nombre": "Set de manguera corrugada"
         },
         {
@@ -2009,6 +2073,7 @@
           "cantidad": 1,
           "grupo": "helice",
           "familia": "helice",
+          "ordenFamilia": 10,
           "nombre": "Hélice de aluminio",
           "variante": "3X16X11",
           "material": "aluminio"
@@ -2020,6 +2085,7 @@
           "cantidad": 1,
           "grupo": "helice",
           "familia": "helice",
+          "ordenFamilia": 10,
           "nombre": "Hélice de aluminio",
           "variante": "3X16X13",
           "material": "aluminio"
@@ -2031,6 +2097,8 @@
           "cantidad": 2,
           "grupo": "cable",
           "familia": "cable-aceleracion",
+          "sistema": "control",
+          "ordenFamilia": 20,
           "nombre": "Cable de aceleración y cambios Mercury",
           "variante": "Mercury",
           "pies": 32
@@ -2042,6 +2110,8 @@
           "cantidad": 2,
           "grupo": "cable",
           "familia": "cable-aceleracion",
+          "sistema": "control",
+          "ordenFamilia": 20,
           "nombre": "Cable de aceleración y cambios Mercury",
           "variante": "Mercury",
           "pies": 36
@@ -2053,6 +2123,8 @@
           "cantidad": 2,
           "grupo": "cable",
           "familia": "cable-aceleracion",
+          "sistema": "control",
+          "ordenFamilia": 20,
           "nombre": "Cable de aceleración y cambios Mercury",
           "variante": "Mercury",
           "pies": 40
@@ -2064,6 +2136,8 @@
           "cantidad": 2,
           "grupo": "cable",
           "familia": "cable-aceleracion",
+          "sistema": "control",
+          "ordenFamilia": 20,
           "nombre": "Cable de aceleración y cambios Uflex",
           "variante": "Uflex",
           "pies": 42
@@ -2075,6 +2149,8 @@
           "cantidad": 2,
           "grupo": "cable",
           "familia": "cable-aceleracion",
+          "sistema": "control",
+          "ordenFamilia": 20,
           "nombre": "Cable de aceleración y cambios Uflex",
           "variante": "Uflex",
           "pies": 44
@@ -2086,6 +2162,8 @@
           "cantidad": 2,
           "grupo": "cable",
           "familia": "cable-aceleracion",
+          "sistema": "control",
+          "ordenFamilia": 20,
           "nombre": "Cable de aceleración y cambios Uflex",
           "variante": "Uflex",
           "pies": 46
@@ -2097,6 +2175,8 @@
           "cantidad": 2,
           "grupo": "cable",
           "familia": "cable-aceleracion",
+          "sistema": "control",
+          "ordenFamilia": 20,
           "nombre": "Cable de aceleración y cambios Uflex",
           "variante": "Uflex",
           "pies": 48
@@ -2108,6 +2188,8 @@
           "cantidad": 1,
           "grupo": "llave",
           "familia": "chapa",
+          "sistema": "control",
+          "ordenFamilia": 30,
           "nombre": "Interruptor de encendido con llave",
           "pies": 30
         },
@@ -2118,6 +2200,8 @@
           "cantidad": 1,
           "grupo": "llave",
           "familia": "chapa",
+          "sistema": "control",
+          "ordenFamilia": 30,
           "nombre": "Interruptor de encendido con llave",
           "pies": 40
         },
@@ -2128,6 +2212,8 @@
           "cantidad": "elige",
           "grupo": "extension",
           "familia": "extension",
+          "sistema": "control",
+          "ordenFamilia": 40,
           "nombre": "Extensión de arnés",
           "pies": 6
         },
@@ -2138,6 +2224,8 @@
           "cantidad": "elige",
           "grupo": "extension",
           "familia": "extension",
+          "sistema": "control",
+          "ordenFamilia": 40,
           "nombre": "Extensión de arnés",
           "pies": 10
         },
@@ -2148,6 +2236,8 @@
           "cantidad": "elige",
           "grupo": "extension",
           "familia": "extension",
+          "sistema": "control",
+          "ordenFamilia": 40,
           "nombre": "Extensión de arnés",
           "pies": 15
         },
@@ -2158,6 +2248,8 @@
           "cantidad": "elige",
           "grupo": "extension",
           "familia": "extension",
+          "sistema": "control",
+          "ordenFamilia": 40,
           "nombre": "Extensión de arnés",
           "pies": 20
         },
@@ -2168,6 +2260,8 @@
           "cantidad": "elige",
           "grupo": "extension",
           "familia": "extension",
+          "sistema": "control",
+          "ordenFamilia": 40,
           "nombre": "Extensión de arnés",
           "pies": 25
         },
@@ -2178,6 +2272,8 @@
           "cantidad": "elige",
           "grupo": "extension",
           "familia": "extension",
+          "sistema": "control",
+          "ordenFamilia": 40,
           "nombre": "Extensión de arnés",
           "pies": 30
         }
@@ -2188,29 +2284,15 @@
       "modelo": "115EXLHPT",
       "items": [
         {
-          "clave": "manual-de-usuario-y-guia-de-referencia-rapida",
-          "descripcion": "MANUAL DE USUARIO Y GUÍA DE REFERENCIA RÁPIDA",
-          "categoria": "incluido",
-          "cantidad": 1,
-          "familia": "manual",
-          "nombre": "Manual de usuario y guía rápida"
-        },
-        {
           "clave": "kit-de-tacometro-smartcraft-sc1000-fondo-negro-7k",
           "descripcion": "KIT DE TACÓMETRO SMARTCRAFT® SC1000 FONDO NEGRO 7K",
           "categoria": "incluido",
           "cantidad": 1,
           "familia": "tacometro",
+          "sistema": "electrico",
+          "ordenFamilia": 60,
           "nombre": "Tacómetro SmartCraft SC1000",
           "variante": "SC1000"
-        },
-        {
-          "clave": "barra-de-union-de-sistema-de-direccion-mecanica",
-          "descripcion": "BARRA DE UNIÓN DE SISTEMA DE DIRECCIÓN MECÁNICA",
-          "categoria": "incluido",
-          "cantidad": 1,
-          "familia": "barra-union",
-          "nombre": "Barra de unión de dirección mecánica"
         },
         {
           "clave": "set-de-cables-de-alimentacion-positivo-y-negativo",
@@ -2218,6 +2300,8 @@
           "categoria": "incluido",
           "cantidad": 1,
           "familia": "cable-bateria",
+          "sistema": "electrico",
+          "ordenFamilia": 10,
           "nombre": "Cables de batería (+ y −)"
         },
         {
@@ -2226,17 +2310,10 @@
           "categoria": "incluido",
           "cantidad": 1,
           "familia": "filtro",
+          "sistema": "alimentacion",
+          "ordenFamilia": 20,
           "nombre": "Filtro separador de agua",
           "variante": "Sin sensor"
-        },
-        {
-          "clave": "set-de-pernos-de-anclaje-de-4-5-de-longitud-x-1-2-de-espesor-pernos-tuercas-y-arandelas-pack-4-unid",
-          "descripcion": "SET DE PERNOS DE ANCLAJE DE 4.5'' DE LONGITUD X 1/2'' DE ESPESOR (PERNOS, TUERCAS Y ARANDELAS) (PACK 4 UNID.)",
-          "categoria": "incluido",
-          "cantidad": 1,
-          "familia": "pernos",
-          "nombre": "Pernos de anclaje",
-          "variante": "4.5\" x 1/2\""
         },
         {
           "clave": "sensor-de-presion-de-agua",
@@ -2244,6 +2321,8 @@
           "categoria": "obligatorio",
           "cantidad": 1,
           "familia": "sensor-presion",
+          "sistema": "electrico",
+          "ordenFamilia": 90,
           "nombre": "Sensor de presión de agua"
         },
         {
@@ -2252,6 +2331,8 @@
           "categoria": "obligatorio",
           "cantidad": 1,
           "familia": "bornes",
+          "sistema": "electrico",
+          "ordenFamilia": 50,
           "nombre": "Bornes de batería"
         },
         {
@@ -2260,6 +2341,8 @@
           "categoria": "obligatorio",
           "cantidad": 1,
           "familia": "protector-terminal",
+          "sistema": "electrico",
+          "ordenFamilia": 30,
           "nombre": "Protector de terminal de batería"
         },
         {
@@ -2268,6 +2351,8 @@
           "categoria": "opcional",
           "cantidad": 1,
           "familia": "bateria",
+          "sistema": "electrico",
+          "ordenFamilia": 20,
           "nombre": "Batería Bosch",
           "variante": "105A / 17 placas / 570 CCA"
         },
@@ -2277,18 +2362,11 @@
           "categoria": "obligatorio",
           "cantidad": 1,
           "familia": "manguera-combustible",
+          "sistema": "alimentacion",
+          "ordenFamilia": 10,
           "nombre": "Manguera de combustible 3/8″ (12 ft)",
           "variante": "3/8\"",
           "pies": 12
-        },
-        {
-          "clave": "abrazadera-de-3-8-para-manguera-de-combustible-pack-x-2-unid",
-          "descripcion": "ABRAZADERA DE 3/8\" PARA MANGUERA DE COMBUSTIBLE (Pack x 2 unid.)",
-          "categoria": "obligatorio",
-          "cantidad": 1,
-          "familia": "abrazadera",
-          "nombre": "Abrazaderas",
-          "variante": "3/8\""
         },
         {
           "clave": "helice-3x16x11-aluminio",
@@ -2297,6 +2375,7 @@
           "cantidad": 1,
           "grupo": "helice",
           "familia": "helice",
+          "ordenFamilia": 10,
           "nombre": "Hélice de aluminio",
           "variante": "3X16X11",
           "material": "aluminio"
@@ -2308,6 +2387,7 @@
           "cantidad": 1,
           "grupo": "helice",
           "familia": "helice",
+          "ordenFamilia": 10,
           "nombre": "Hélice de aluminio",
           "variante": "3X16X13",
           "material": "aluminio"
@@ -2319,29 +2399,15 @@
       "modelo": "150EXLPT",
       "items": [
         {
-          "clave": "manual-de-usuario-y-guia-de-referencia-rapida",
-          "descripcion": "MANUAL DE USUARIO Y GUÍA DE REFERENCIA RÁPIDA",
-          "categoria": "incluido",
-          "cantidad": 1,
-          "familia": "manual",
-          "nombre": "Manual de usuario y guía rápida"
-        },
-        {
           "clave": "kit-de-tacometro-smartcraft-sc1000-fondo-negro-7k",
           "descripcion": "KIT DE TACÓMETRO SMARTCRAFT® SC1000 FONDO NEGRO 7K",
           "categoria": "incluido",
           "cantidad": 1,
           "familia": "tacometro",
+          "sistema": "electrico",
+          "ordenFamilia": 60,
           "nombre": "Tacómetro SmartCraft SC1000",
           "variante": "SC1000"
-        },
-        {
-          "clave": "barra-de-union-de-sistema-de-direccion-mecanica",
-          "descripcion": "BARRA DE UNIÓN DE SISTEMA DE DIRECCIÓN MECÁNICA",
-          "categoria": "incluido",
-          "cantidad": 1,
-          "familia": "barra-union",
-          "nombre": "Barra de unión de dirección mecánica"
         },
         {
           "clave": "set-de-cables-de-alimentacion-positivo-y-negativo",
@@ -2349,6 +2415,8 @@
           "categoria": "incluido",
           "cantidad": 1,
           "familia": "cable-bateria",
+          "sistema": "electrico",
+          "ordenFamilia": 10,
           "nombre": "Cables de batería (+ y −)"
         },
         {
@@ -2357,17 +2425,10 @@
           "categoria": "incluido",
           "cantidad": 1,
           "familia": "filtro",
+          "sistema": "alimentacion",
+          "ordenFamilia": 20,
           "nombre": "Filtro separador de agua",
           "variante": "Sin sensor"
-        },
-        {
-          "clave": "set-de-pernos-de-anclaje-de-4-5-de-longitud-x-1-2-de-espesor-pernos-tuercas-y-arandelas-pack-4-unid",
-          "descripcion": "SET DE PERNOS DE ANCLAJE DE 4.5'' DE LONGITUD X 1/2'' DE ESPESOR (PERNOS, TUERCAS Y ARANDELAS) (PACK 4 UNID.)",
-          "categoria": "incluido",
-          "cantidad": 1,
-          "familia": "pernos",
-          "nombre": "Pernos de anclaje",
-          "variante": "4.5\" x 1/2\""
         },
         {
           "clave": "control-remoto-tipo-consola-gen-ii",
@@ -2375,6 +2436,8 @@
           "categoria": "obligatorio",
           "cantidad": 1,
           "familia": "control-remoto",
+          "sistema": "control",
+          "ordenFamilia": 10,
           "nombre": "Control remoto tipo consola Gen II",
           "variante": "Gen II"
         },
@@ -2384,6 +2447,8 @@
           "categoria": "obligatorio",
           "cantidad": 1,
           "familia": "base-interruptor",
+          "sistema": "control",
+          "ordenFamilia": 50,
           "nombre": "Base del interruptor de encendido"
         },
         {
@@ -2392,6 +2457,8 @@
           "categoria": "obligatorio",
           "cantidad": 1,
           "familia": "interruptor-parada",
+          "sistema": "control",
+          "ordenFamilia": 60,
           "nombre": "Interruptor de parada de emergencia"
         },
         {
@@ -2400,6 +2467,8 @@
           "categoria": "obligatorio",
           "cantidad": 1,
           "familia": "sensor-presion",
+          "sistema": "electrico",
+          "ordenFamilia": 90,
           "nombre": "Sensor de presión de agua"
         },
         {
@@ -2408,6 +2477,8 @@
           "categoria": "obligatorio",
           "cantidad": 1,
           "familia": "caja-empalmes",
+          "sistema": "electrico",
+          "ordenFamilia": 80,
           "nombre": "Caja de empalmes de 5 entradas",
           "variante": "5 entradas"
         },
@@ -2417,6 +2488,8 @@
           "categoria": "obligatorio",
           "cantidad": 1,
           "familia": "interruptor-bateria",
+          "sistema": "electrico",
+          "ordenFamilia": 40,
           "nombre": "Interruptor de batería"
         },
         {
@@ -2425,6 +2498,8 @@
           "categoria": "obligatorio",
           "cantidad": 1,
           "familia": "bornes",
+          "sistema": "electrico",
+          "ordenFamilia": 50,
           "nombre": "Bornes de batería"
         },
         {
@@ -2433,6 +2508,8 @@
           "categoria": "obligatorio",
           "cantidad": 1,
           "familia": "protector-terminal",
+          "sistema": "electrico",
+          "ordenFamilia": 30,
           "nombre": "Protector de terminal de batería"
         },
         {
@@ -2441,6 +2518,8 @@
           "categoria": "opcional",
           "cantidad": 1,
           "familia": "bateria",
+          "sistema": "electrico",
+          "ordenFamilia": 20,
           "nombre": "Batería Bosch",
           "variante": "105A / 17 placas / 570 CCA"
         },
@@ -2450,18 +2529,11 @@
           "categoria": "obligatorio",
           "cantidad": 1,
           "familia": "manguera-combustible",
+          "sistema": "alimentacion",
+          "ordenFamilia": 10,
           "nombre": "Manguera de combustible 3/8″ (12 ft)",
           "variante": "3/8\"",
           "pies": 12
-        },
-        {
-          "clave": "abrazadera-de-3-8-para-manguera-de-combustible-pack-x-2-unid",
-          "descripcion": "ABRAZADERA DE 3/8\" PARA MANGUERA DE COMBUSTIBLE (Pack x 2 unid.)",
-          "categoria": "obligatorio",
-          "cantidad": 1,
-          "familia": "abrazadera",
-          "nombre": "Abrazaderas",
-          "variante": "3/8\""
         },
         {
           "clave": "set-de-manguera-corrugada",
@@ -2469,6 +2541,8 @@
           "categoria": "obligatorio",
           "cantidad": 1,
           "familia": "manguera-corrugada",
+          "sistema": "alimentacion",
+          "ordenFamilia": 30,
           "nombre": "Set de manguera corrugada"
         },
         {
@@ -2478,6 +2552,7 @@
           "cantidad": 1,
           "grupo": "helice",
           "familia": "helice",
+          "ordenFamilia": 10,
           "nombre": "Hélice de aluminio",
           "variante": "3X16X11",
           "material": "aluminio"
@@ -2489,6 +2564,7 @@
           "cantidad": 1,
           "grupo": "helice",
           "familia": "helice",
+          "ordenFamilia": 10,
           "nombre": "Hélice de aluminio",
           "variante": "3X16X13",
           "material": "aluminio"
@@ -2500,6 +2576,8 @@
           "cantidad": 2,
           "grupo": "cable",
           "familia": "cable-aceleracion",
+          "sistema": "control",
+          "ordenFamilia": 20,
           "nombre": "Cable de aceleración y cambios Mercury",
           "variante": "Mercury",
           "pies": 32
@@ -2511,6 +2589,8 @@
           "cantidad": 2,
           "grupo": "cable",
           "familia": "cable-aceleracion",
+          "sistema": "control",
+          "ordenFamilia": 20,
           "nombre": "Cable de aceleración y cambios Mercury",
           "variante": "Mercury",
           "pies": 36
@@ -2522,6 +2602,8 @@
           "cantidad": 2,
           "grupo": "cable",
           "familia": "cable-aceleracion",
+          "sistema": "control",
+          "ordenFamilia": 20,
           "nombre": "Cable de aceleración y cambios Mercury",
           "variante": "Mercury",
           "pies": 40
@@ -2533,6 +2615,8 @@
           "cantidad": 2,
           "grupo": "cable",
           "familia": "cable-aceleracion",
+          "sistema": "control",
+          "ordenFamilia": 20,
           "nombre": "Cable de aceleración y cambios Uflex",
           "variante": "Uflex",
           "pies": 42
@@ -2544,6 +2628,8 @@
           "cantidad": 2,
           "grupo": "cable",
           "familia": "cable-aceleracion",
+          "sistema": "control",
+          "ordenFamilia": 20,
           "nombre": "Cable de aceleración y cambios Uflex",
           "variante": "Uflex",
           "pies": 44
@@ -2555,6 +2641,8 @@
           "cantidad": 2,
           "grupo": "cable",
           "familia": "cable-aceleracion",
+          "sistema": "control",
+          "ordenFamilia": 20,
           "nombre": "Cable de aceleración y cambios Uflex",
           "variante": "Uflex",
           "pies": 46
@@ -2566,6 +2654,8 @@
           "cantidad": 2,
           "grupo": "cable",
           "familia": "cable-aceleracion",
+          "sistema": "control",
+          "ordenFamilia": 20,
           "nombre": "Cable de aceleración y cambios Uflex",
           "variante": "Uflex",
           "pies": 48
@@ -2577,6 +2667,8 @@
           "cantidad": 1,
           "grupo": "llave",
           "familia": "chapa",
+          "sistema": "control",
+          "ordenFamilia": 30,
           "nombre": "Interruptor de encendido con llave",
           "pies": 30
         },
@@ -2587,6 +2679,8 @@
           "cantidad": 1,
           "grupo": "llave",
           "familia": "chapa",
+          "sistema": "control",
+          "ordenFamilia": 30,
           "nombre": "Interruptor de encendido con llave",
           "pies": 40
         },
@@ -2597,6 +2691,8 @@
           "cantidad": "elige",
           "grupo": "extension",
           "familia": "extension",
+          "sistema": "control",
+          "ordenFamilia": 40,
           "nombre": "Extensión de arnés",
           "pies": 6
         },
@@ -2607,6 +2703,8 @@
           "cantidad": "elige",
           "grupo": "extension",
           "familia": "extension",
+          "sistema": "control",
+          "ordenFamilia": 40,
           "nombre": "Extensión de arnés",
           "pies": 10
         },
@@ -2617,6 +2715,8 @@
           "cantidad": "elige",
           "grupo": "extension",
           "familia": "extension",
+          "sistema": "control",
+          "ordenFamilia": 40,
           "nombre": "Extensión de arnés",
           "pies": 15
         },
@@ -2627,6 +2727,8 @@
           "cantidad": "elige",
           "grupo": "extension",
           "familia": "extension",
+          "sistema": "control",
+          "ordenFamilia": 40,
           "nombre": "Extensión de arnés",
           "pies": 20
         },
@@ -2637,6 +2739,8 @@
           "cantidad": "elige",
           "grupo": "extension",
           "familia": "extension",
+          "sistema": "control",
+          "ordenFamilia": 40,
           "nombre": "Extensión de arnés",
           "pies": 25
         },
@@ -2647,6 +2751,8 @@
           "cantidad": "elige",
           "grupo": "extension",
           "familia": "extension",
+          "sistema": "control",
+          "ordenFamilia": 40,
           "nombre": "Extensión de arnés",
           "pies": 30
         }
@@ -2657,19 +2763,13 @@
       "modelo": "200EXLPT",
       "items": [
         {
-          "clave": "manual-de-usuario-y-guia-de-referencia-rapida",
-          "descripcion": "MANUAL DE USUARIO Y GUÍA DE REFERENCIA RÁPIDA",
-          "categoria": "incluido",
-          "cantidad": 1,
-          "familia": "manual",
-          "nombre": "Manual de usuario y guía rápida"
-        },
-        {
           "clave": "control-remoto-tipo-consola-gen-ii",
           "descripcion": "CONTROL REMOTO TIPO CONSOLA [GEN II]",
           "categoria": "obligatorio",
           "cantidad": 1,
           "familia": "control-remoto",
+          "sistema": "control",
+          "ordenFamilia": 10,
           "nombre": "Control remoto tipo consola Gen II",
           "variante": "Gen II"
         },
@@ -2679,6 +2779,8 @@
           "categoria": "obligatorio",
           "cantidad": 1,
           "familia": "base-interruptor",
+          "sistema": "control",
+          "ordenFamilia": 50,
           "nombre": "Base del interruptor de encendido"
         },
         {
@@ -2687,6 +2789,8 @@
           "categoria": "obligatorio",
           "cantidad": 1,
           "familia": "interruptor-parada",
+          "sistema": "control",
+          "ordenFamilia": 60,
           "nombre": "Interruptor de parada de emergencia"
         },
         {
@@ -2695,6 +2799,8 @@
           "categoria": "obligatorio",
           "cantidad": 1,
           "familia": "sensor-presion",
+          "sistema": "electrico",
+          "ordenFamilia": 90,
           "nombre": "Sensor de presión de agua"
         },
         {
@@ -2703,6 +2809,8 @@
           "categoria": "obligatorio",
           "cantidad": 1,
           "familia": "caja-empalmes",
+          "sistema": "electrico",
+          "ordenFamilia": 80,
           "nombre": "Caja de empalmes de 5 entradas",
           "variante": "5 entradas"
         },
@@ -2712,6 +2820,8 @@
           "categoria": "obligatorio",
           "cantidad": 1,
           "familia": "interruptor-bateria",
+          "sistema": "electrico",
+          "ordenFamilia": 40,
           "nombre": "Interruptor de batería"
         },
         {
@@ -2720,6 +2830,8 @@
           "categoria": "obligatorio",
           "cantidad": 1,
           "familia": "bornes",
+          "sistema": "electrico",
+          "ordenFamilia": 50,
           "nombre": "Bornes de batería"
         },
         {
@@ -2728,6 +2840,8 @@
           "categoria": "obligatorio",
           "cantidad": 1,
           "familia": "protector-terminal",
+          "sistema": "electrico",
+          "ordenFamilia": 30,
           "nombre": "Protector de terminal de batería"
         },
         {
@@ -2736,6 +2850,8 @@
           "categoria": "opcional",
           "cantidad": 1,
           "familia": "bateria",
+          "sistema": "electrico",
+          "ordenFamilia": 20,
           "nombre": "Batería Bosch",
           "variante": "105A / 17 placas / 570 CCA"
         },
@@ -2745,18 +2861,11 @@
           "categoria": "obligatorio",
           "cantidad": 1,
           "familia": "manguera-combustible",
+          "sistema": "alimentacion",
+          "ordenFamilia": 10,
           "nombre": "Manguera de combustible 3/8″ (12 ft)",
           "variante": "3/8\"",
           "pies": 12
-        },
-        {
-          "clave": "abrazadera-de-3-8-para-manguera-de-combustible-pack-x-2-unid",
-          "descripcion": "ABRAZADERA DE 3/8\" PARA MANGUERA DE COMBUSTIBLE (Pack x 2 unid.)",
-          "categoria": "obligatorio",
-          "cantidad": 1,
-          "familia": "abrazadera",
-          "nombre": "Abrazaderas",
-          "variante": "3/8\""
         },
         {
           "clave": "set-de-manguera-corrugada",
@@ -2764,6 +2873,8 @@
           "categoria": "obligatorio",
           "cantidad": 1,
           "familia": "manguera-corrugada",
+          "sistema": "alimentacion",
+          "ordenFamilia": 30,
           "nombre": "Set de manguera corrugada"
         },
         {
@@ -2772,6 +2883,8 @@
           "categoria": "obligatorio",
           "cantidad": 1,
           "familia": "tacometro",
+          "sistema": "electrico",
+          "ordenFamilia": 60,
           "nombre": "Tacómetro SmartCraft SC1000",
           "variante": "SC1000"
         },
@@ -2781,6 +2894,8 @@
           "categoria": "obligatorio",
           "cantidad": 1,
           "familia": "bisel",
+          "sistema": "electrico",
+          "ordenFamilia": 70,
           "nombre": "Bisel negro del tacómetro",
           "variante": "85 mm"
         },
@@ -2790,6 +2905,8 @@
           "categoria": "obligatorio",
           "cantidad": 1,
           "familia": "mazo",
+          "sistema": "control",
+          "ordenFamilia": 70,
           "nombre": "Mazo Clean Power con DTS",
           "pies": 15
         },
@@ -2799,6 +2916,7 @@
           "categoria": "obligatorio",
           "cantidad": 1,
           "familia": "flo-torq",
+          "ordenFamilia": 20,
           "nombre": "Flo-Torq SSR-HD (cubo de hélice)",
           "variante": "SSR-HD 1.25\""
         },
@@ -2808,6 +2926,8 @@
           "categoria": "obligatorio",
           "cantidad": 1,
           "familia": "filtro",
+          "sistema": "alimentacion",
+          "ordenFamilia": 20,
           "nombre": "Filtro separador de agua con sensor",
           "variante": "Con sensor"
         },
@@ -2818,6 +2938,7 @@
           "cantidad": 1,
           "grupo": "helice",
           "familia": "helice",
+          "ordenFamilia": 10,
           "nombre": "Hélice de acero inoxidable",
           "variante": "3X15.6X13",
           "material": "acero-inox"
@@ -2829,6 +2950,8 @@
           "cantidad": 2,
           "grupo": "cable",
           "familia": "cable-aceleracion",
+          "sistema": "control",
+          "ordenFamilia": 20,
           "nombre": "Cable de aceleración y cambios Mercury",
           "variante": "Mercury",
           "pies": 32
@@ -2840,6 +2963,8 @@
           "cantidad": 2,
           "grupo": "cable",
           "familia": "cable-aceleracion",
+          "sistema": "control",
+          "ordenFamilia": 20,
           "nombre": "Cable de aceleración y cambios Mercury",
           "variante": "Mercury",
           "pies": 36
@@ -2851,6 +2976,8 @@
           "cantidad": 2,
           "grupo": "cable",
           "familia": "cable-aceleracion",
+          "sistema": "control",
+          "ordenFamilia": 20,
           "nombre": "Cable de aceleración y cambios Mercury",
           "variante": "Mercury",
           "pies": 40
@@ -2862,6 +2989,8 @@
           "cantidad": 2,
           "grupo": "cable",
           "familia": "cable-aceleracion",
+          "sistema": "control",
+          "ordenFamilia": 20,
           "nombre": "Cable de aceleración y cambios Uflex",
           "variante": "Uflex",
           "pies": 42
@@ -2873,6 +3002,8 @@
           "cantidad": 2,
           "grupo": "cable",
           "familia": "cable-aceleracion",
+          "sistema": "control",
+          "ordenFamilia": 20,
           "nombre": "Cable de aceleración y cambios Uflex",
           "variante": "Uflex",
           "pies": 44
@@ -2884,6 +3015,8 @@
           "cantidad": 2,
           "grupo": "cable",
           "familia": "cable-aceleracion",
+          "sistema": "control",
+          "ordenFamilia": 20,
           "nombre": "Cable de aceleración y cambios Uflex",
           "variante": "Uflex",
           "pies": 46
@@ -2895,6 +3028,8 @@
           "cantidad": 2,
           "grupo": "cable",
           "familia": "cable-aceleracion",
+          "sistema": "control",
+          "ordenFamilia": 20,
           "nombre": "Cable de aceleración y cambios Uflex",
           "variante": "Uflex",
           "pies": 48
@@ -2906,6 +3041,8 @@
           "cantidad": 1,
           "grupo": "llave",
           "familia": "chapa",
+          "sistema": "control",
+          "ordenFamilia": 30,
           "nombre": "Interruptor de encendido con llave",
           "pies": 30
         },
@@ -2916,6 +3053,8 @@
           "cantidad": 1,
           "grupo": "llave",
           "familia": "chapa",
+          "sistema": "control",
+          "ordenFamilia": 30,
           "nombre": "Interruptor de encendido con llave",
           "pies": 40
         },
@@ -2926,6 +3065,8 @@
           "cantidad": "elige",
           "grupo": "extension",
           "familia": "extension",
+          "sistema": "control",
+          "ordenFamilia": 40,
           "nombre": "Extensión de arnés",
           "pies": 6
         },
@@ -2936,6 +3077,8 @@
           "cantidad": "elige",
           "grupo": "extension",
           "familia": "extension",
+          "sistema": "control",
+          "ordenFamilia": 40,
           "nombre": "Extensión de arnés",
           "pies": 10
         },
@@ -2946,6 +3089,8 @@
           "cantidad": "elige",
           "grupo": "extension",
           "familia": "extension",
+          "sistema": "control",
+          "ordenFamilia": 40,
           "nombre": "Extensión de arnés",
           "pies": 15
         },
@@ -2956,6 +3101,8 @@
           "cantidad": "elige",
           "grupo": "extension",
           "familia": "extension",
+          "sistema": "control",
+          "ordenFamilia": 40,
           "nombre": "Extensión de arnés",
           "pies": 20
         },
@@ -2966,6 +3113,8 @@
           "cantidad": "elige",
           "grupo": "extension",
           "familia": "extension",
+          "sistema": "control",
+          "ordenFamilia": 40,
           "nombre": "Extensión de arnés",
           "pies": 25
         },
@@ -2976,6 +3125,8 @@
           "cantidad": "elige",
           "grupo": "extension",
           "familia": "extension",
+          "sistema": "control",
+          "ordenFamilia": 40,
           "nombre": "Extensión de arnés",
           "pies": 30
         }
