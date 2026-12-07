@@ -309,13 +309,14 @@
       "modelo": "15MXLH",
       "items": [
         {
-          "clave": "kit-de-manguera-de-combustible",
-          "descripcion": "KIT DE MANGUERA DE COMBUSTIBLE",
+          "clave": "kit-de-manguera-de-combustible-8-ft",
+          "descripcion": "KIT DE MANGUERA DE COMBUSTIBLE (8 FT)",
           "categoria": "incluido",
           "cantidad": 1,
           "familia": "manguera-combustible",
-          "nombre": "Kit de manguera de combustible",
-          "variante": "Kit"
+          "nombre": "Kit de manguera de combustible (8 ft)",
+          "variante": "Kit",
+          "pies": 8
         },
         {
           "clave": "tanque-de-combustible-6-6-gal-25-l",
@@ -352,13 +353,14 @@
       "modelo": "25MLH",
       "items": [
         {
-          "clave": "kit-de-manguera-de-combustible",
-          "descripcion": "KIT DE MANGUERA DE COMBUSTIBLE",
+          "clave": "kit-de-manguera-de-combustible-8-ft",
+          "descripcion": "KIT DE MANGUERA DE COMBUSTIBLE (8 FT)",
           "categoria": "incluido",
           "cantidad": 1,
           "familia": "manguera-combustible",
-          "nombre": "Kit de manguera de combustible",
-          "variante": "Kit"
+          "nombre": "Kit de manguera de combustible (8 ft)",
+          "variante": "Kit",
+          "pies": 8
         },
         {
           "clave": "tanque-de-combustible-6-6-gal-25-l",
@@ -395,13 +397,14 @@
       "modelo": "40MXLH",
       "items": [
         {
-          "clave": "kit-de-manguera-de-combustible",
-          "descripcion": "KIT DE MANGUERA DE COMBUSTIBLE",
+          "clave": "kit-de-manguera-de-combustible-8-ft",
+          "descripcion": "KIT DE MANGUERA DE COMBUSTIBLE (8 FT)",
           "categoria": "incluido",
           "cantidad": 1,
           "familia": "manguera-combustible",
-          "nombre": "Kit de manguera de combustible",
-          "variante": "Kit"
+          "nombre": "Kit de manguera de combustible (8 ft)",
+          "variante": "Kit",
+          "pies": 8
         },
         {
           "clave": "tanque-de-combustible-6-6-gal-25-l",
@@ -438,13 +441,14 @@
       "modelo": "15MLH",
       "items": [
         {
-          "clave": "kit-de-manguera-de-combustible",
-          "descripcion": "KIT DE MANGUERA DE COMBUSTIBLE",
+          "clave": "kit-de-manguera-de-combustible-8-ft",
+          "descripcion": "KIT DE MANGUERA DE COMBUSTIBLE (8 FT)",
           "categoria": "incluido",
           "cantidad": 1,
           "familia": "manguera-combustible",
-          "nombre": "Kit de manguera de combustible",
-          "variante": "Kit"
+          "nombre": "Kit de manguera de combustible (8 ft)",
+          "variante": "Kit",
+          "pies": 8
         },
         {
           "clave": "tanque-de-combustible-3-gal-12-l",
@@ -532,13 +536,14 @@
           "variante": "4.5\" x 1/2\""
         },
         {
-          "clave": "kit-de-manguera-de-combustible",
-          "descripcion": "KIT DE MANGUERA DE COMBUSTIBLE",
+          "clave": "kit-de-manguera-de-combustible-8-ft",
+          "descripcion": "KIT DE MANGUERA DE COMBUSTIBLE (8 FT)",
           "categoria": "incluido",
           "cantidad": 1,
           "familia": "manguera-combustible",
-          "nombre": "Kit de manguera de combustible",
-          "variante": "Kit"
+          "nombre": "Kit de manguera de combustible (8 ft)",
+          "variante": "Kit",
+          "pies": 8
         },
         {
           "clave": "control-remoto-tipo-consola-gen-ii",
@@ -844,13 +849,14 @@
           "variante": "4.5\" x 1/2\""
         },
         {
-          "clave": "kit-de-manguera-de-combustible",
-          "descripcion": "KIT DE MANGUERA DE COMBUSTIBLE",
+          "clave": "kit-de-manguera-de-combustible-8-ft",
+          "descripcion": "KIT DE MANGUERA DE COMBUSTIBLE (8 FT)",
           "categoria": "incluido",
           "cantidad": 1,
           "familia": "manguera-combustible",
-          "nombre": "Kit de manguera de combustible",
-          "variante": "Kit"
+          "nombre": "Kit de manguera de combustible (8 ft)",
+          "variante": "Kit",
+          "pies": 8
         },
         {
           "clave": "set-de-bornes-para-bateria-pack-x-2-unid",
