@@ -19,6 +19,9 @@ export type Cantidad = number | "elige";
 export const MATERIALES = ["aluminio", "acero-inox"] as const;
 export type Material = (typeof MATERIALES)[number];
 
+export const SISTEMAS = ["control", "electrico", "alimentacion"] as const;
+export type Sistema = (typeof SISTEMAS)[number];
+
 export type ItemEquipamiento = {
   clave: string;
   descripcion: string;
@@ -27,6 +30,8 @@ export type ItemEquipamiento = {
   grupo?: GrupoMedida;
   // datos ordenados del accesorio (los llena el asesor en la base)
   familia?: string; // helice, cable-aceleracion, chapa, tacometro…
+  sistema?: Sistema; // control, electrico o alimentacion
+  ordenFamilia: number; // orden de la familia dentro de su sistema
   nombre?: string; // nombre para la web ("Hélice de acero inoxidable")
   variante?: string; // 3X15.6X13, SC1000, Con sensor…
   material?: Material; // solo hélices
@@ -67,6 +72,8 @@ type ItemCrudo = {
   cantidad: number | string;
   grupo?: string;
   familia?: string;
+  sistema?: string;
+  ordenFamilia: number;
   nombre?: string;
   variante?: string;
   material?: string;
@@ -103,12 +110,18 @@ function leerItem(item: ItemCrudo, modelo: string): ItemEquipamiento {
     descripcion: item.descripcion,
     categoria: item.categoria,
     cantidad,
+    ordenFamilia: item.ordenFamilia,
   };
 
   if (item.categoria === "medida") {
     if (!esUno(GRUPOS, item.grupo))
       throw error(`grupo "${item.grupo}" desconocido`);
     leido.grupo = item.grupo;
+  }
+  if (item.sistema !== undefined) {
+    if (!esUno(SISTEMAS, item.sistema))
+      throw error(`sistema "${item.sistema}" desconocido`);
+    leido.sistema = item.sistema;
   }
   if (item.familia) leido.familia = item.familia;
   if (item.nombre) leido.nombre = item.nombre;
