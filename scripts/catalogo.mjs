@@ -11,7 +11,10 @@ const CONSULTA = `
     codigo, arranque, cola, mando, elevacion, peso_kg, disponibilidad, orden, foto,
     modelo_accesorios (
       categoria, grupo, cantidad, orden,
-      accesorios ( descripcion, nombre, foto, familia, pies, material, variante )
+      accesorios ( 
+        descripcion, nombre, foto, familia, pies, material, variante,
+        familias ( sistema, orden )
+      )
     )
   )`;
 
@@ -86,6 +89,10 @@ export function armarCatalogo(filas) {
       const items = [...m.modelo_accesorios].sort(porOrden).map((ma) => {
         const a = ma.accesorios;
         const clave = claveDe(a.descripcion);
+        if (!a.familias)
+          errores.push(
+            `${mo.tipo} ${m.codigo}: "${a.descripcion}" no tiene su famiia en la tabla familias`,
+          );
         if (vistas.has(clave))
           errores.push(
             `${mo.tipo} ${m.codigo}: "${a.descripcion}" está repetido`,
@@ -98,6 +105,8 @@ export function armarCatalogo(filas) {
           cantidad: ma.cantidad ?? "elige",
           ...(ma.grupo ? { grupo: ma.grupo } : {}),
           familia: a.familia,
+          ...(a.familias?.sistema ? { sistema: a.familias.sistema } : {}),
+          ordenFamilia: a.familias?.orden ?? 100,
           ...(a.nombre ? { nombre: a.nombre } : {}),
           ...(a.foto ? { foto: a.foto } : {}),
           ...(a.variante ? { variante: a.variante } : {}),
