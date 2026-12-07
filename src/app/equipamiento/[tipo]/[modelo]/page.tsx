@@ -5,19 +5,19 @@ import { equipamientoDe } from "@/contenido/equipamiento";
 import {
   buscarVariante,
   esTipoMotor,
+  fotoDe,
   infoTipo,
   rutaDe,
   variantesOfrecidas,
 } from "@/contenido/motores";
 import { ruta } from "@/ruta";
-import SeccionMedidas from "../../_equipamiento/SeccionMedidas";
-import SeccionOfrece from "../../_equipamiento/SeccionOfrece";
 import PasosCotizacion from "@/ui/PasosCotizacion";
 import FranjaCotizar from "../../_equipamiento/FranjaCotizar";
 import BarraCotizar from "../../_equipamiento/BarraCotizar";
 import ContinuarSinEquipo from "../../_equipamiento/ContinuarSinEquipo";
 import Image from "next/image";
 import HeroInterno from "@/ui/HeroInterno";
+import EquipoPorSistemas from "../../_equipamiento/EquipoPorSistemas";
 
 type Props = { params: Promise<{ tipo: string; modelo: string }> };
 
@@ -82,43 +82,27 @@ export default async function PaginaEquipamiento({ params }: Props) {
           <h1 className="text-[32px] font-extrabold leading-[1.1] tracking-[-0.02em] text-guirose-marino lg:text-[44px]">
             Equipa tu Mercury {motor.linea} {motor.hp} HP
           </h1>
-          <ul className="mt-4 flex flex-wrap gap-2">
-            <li className="rounded-full bg-guirose-accion px-3 py-1 text-sm font-semibold text-white">
-              {variante.codigo}
-            </li>
-            {[
-              variante.control,
-              `${COLA[variante.altura]} ${variante.altura}″`,
-              `Elevación ${variante.inclinacion.toLowerCase()}`,
-            ].map((texto) => (
-              <li
-                key={texto}
-                className="rounded-full border border-guirose-accion px-3 py-1 text-sm font-semibold text-guirose-accion"
-              >
-                {texto}
-              </li>
-            ))}
-          </ul>
-          <a
-            href={ruta(rutaDe(motor))}
-            className="mt-4 inline-block text-base font-semibold text-guirose-accion hover:underline"
-          >
-            Cambiar motor
-          </a>
         </header>
 
         {equipo ? (
-          <>
-            <SeccionMedidas
-              tipo={tipo}
-              modelo={modelo}
-              grupos={equipo.ofrece.medidas}
-              opcionales={equipo.agregar}
-            />
-            <SeccionOfrece
-              items={[...equipo.ofrece.incluido, ...equipo.ofrece.obligatorio]}
-            />
-          </>
+          <EquipoPorSistemas
+            tipo={tipo}
+            modelo={modelo}
+            motor={{
+              nombre: `Mercury ${motor.linea} ${motor.hp} HP`,
+              codigo: variante.codigo,
+              rasgos: [
+                variante.control,
+                `${COLA[variante.altura]} ${variante.altura}″`,
+                `Elevación ${variante.inclinacion.toLowerCase()}`,
+              ],
+              foto: fotoDe(motor, variante),
+              hrefCambiar: ruta(rutaDe(motor)),
+            }}
+            grupos={equipo.ofrece.medidas}
+            opcionales={equipo.agregar}
+            porSistema={equipo.porSistema}
+          />
         ) : (
           <section className="mt-6 rounded-2xl bg-guirose-espuma p-6 lg:p-8">
             <h2 className="text-[24px] font-bold text-guirose-marino">

@@ -71,6 +71,8 @@ function porMarca(opciones: ItemEquipamiento[]) {
 const tarjeta =
   "flex flex-col overflow-hidden rounded-2xl border border-guirose-espuma-fuerte bg-white";
 const fotoGrande = "h-32 w-full bg-guirose-espuma/60 sm:h-36";
+const fotoLateral = "h-32 w-full bg-guirose-espuma/60 sm:h-auto sm:flex-1";
+const envolturaLateral = "sm:flex sm:w-40 sm:shrink-0";
 const etiquetaOpcional =
   "absolute top-3 left-3 rounded-full bg-white px-3 py-0.5 text-sm font-semibold text-guirose-accion ring-1 ring-guirose-accion";
 const etiquetaPequena =
@@ -270,10 +272,12 @@ export function TarjetaMedida({
   grupo,
   valor,
   onCambiar,
+  horizontal = false,
 }: {
   grupo: GrupoDeMedidas;
   valor: string;
   onCambiar: (valor: string) => void;
+  horizontal?: boolean;
 }) {
   const datos = describirItem(grupo.opciones[0]);
   const idTitulo = `titulo-${grupo.grupo}`;
@@ -281,9 +285,12 @@ export function TarjetaMedida({
   const marcas = porMarca(grupo.opciones);
 
   return (
-    <article className={tarjeta}>
-      <div className="relative">
-        <FotoAccesorio foto={datos.foto} className={fotoGrande} />
+    <article className={`${tarjeta} ${horizontal ? "sm:flex-row" : ""}`}>
+      <div className={`relative ${horizontal ? envolturaLateral : ""}`}>
+        <FotoAccesorio
+          foto={datos.foto}
+          className={horizontal ? fotoLateral : fotoGrande}
+        />
       </div>
 
       <div className="flex flex-1 flex-col p-4.5">
@@ -345,18 +352,23 @@ export function TarjetaOpcional({
   item,
   agregado,
   onAlternar,
+  horizontal = false,
 }: {
   item: ItemEquipamiento;
   agregado: boolean;
   onAlternar: () => void;
+  horizontal?: boolean;
 }) {
   const datos = describirItem(item);
   const detalle = detalleBateria(item)?.split(" - ");
 
   return (
-    <article className={tarjeta}>
-      <div className="relative">
-        <FotoAccesorio foto={datos.foto} className={fotoGrande} />
+    <article className={`${tarjeta} ${horizontal ? "sm:flex-row" : ""}`}>
+      <div className={`relative ${horizontal ? envolturaLateral : ""}`}>
+        <FotoAccesorio
+          foto={datos.foto}
+          className={horizontal ? fotoLateral : fotoGrande}
+        />
         <span className={etiquetaOpcional}>Opcional</span>
       </div>
 
