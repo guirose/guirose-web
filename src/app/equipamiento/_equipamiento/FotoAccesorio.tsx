@@ -28,7 +28,7 @@ export default function FotoAccesorio({
         />
       ) : (
         <PackageIcon
-          aris-hidden="true"
+          aria-hidden="true"
           className="h-10 w-10 text-guirose-accion"
         />
       )}
