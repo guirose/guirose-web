@@ -88,7 +88,7 @@ export default function HojaModelo({ motor, variante }: Props) {
               </span>
               <div className="ficha-foto relative mx-auto aspect-square w-full max-w-[560px] lg:h-full lg:w-auto lg:max-w-full">
                 <Image
-                  src={fotoDe(motor)}
+                  src={fotoDe(motor, variante)}
                   alt={`Motor Mercury ${motor.linea} de ${motor.hp} HP, ${variante.control.toLowerCase()}`}
                   fill
                   preload

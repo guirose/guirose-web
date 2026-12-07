@@ -147,7 +147,7 @@ export default function ResumenCotizacion() {
                 <div className="mt-5 flex items-start gap-4 sm:gap-5">
                   <div className="relative h-24 w-24 sm:h-[132px] sm:w-[132px] shrink-0 rounded-xl bg-guirose-espuma">
                     <Image
-                      src={fotoDe(motor)}
+                      src={fotoDe(motor, variante)}
                       alt={`Motor ${nombreMotor}`}
                       fill
                       sizes="132px"

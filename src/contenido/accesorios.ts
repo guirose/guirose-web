@@ -1,4 +1,5 @@
 import type { ItemEquipamiento } from "./equipamiento";
+import { fotoStorage } from "./fotos";
 
 const EXTENSION_FOTOS = "png";
 
@@ -164,16 +165,21 @@ const aTitulo = (texto: string) =>
 
 export function describirItem(item: ItemEquipamiento): DatosAccesorio {
   const regla = REGLAS.find((r) => r.patron.test(item.descripcion));
+  const fotoBase = fotoStorage(item.foto);
   if (!regla) {
-    // Ítem nuevo sin regla, se mostrará su nombre (o su descripción) sin foto
-    return { nombre: item.nombre ?? aTitulo(item.descripcion), conocido: false };
+    return {
+      nombre: item.nombre ?? aTitulo(item.descripcion),
+      foto: fotoBase,
+      conocido: false,
+    };
   }
   return {
-    // el nombre que puso el asesor en la base manda sobre el de la regla
     nombre: item.nombre ?? regla.nombre,
-    foto: regla.foto
-      ? `/imagenes/accesorios/${regla.foto}.${EXTENSION_FOTOS}`
-      : undefined,
+    foto:
+      fotoBase ??
+      (regla.foto
+        ? `/imagenes/accesorios/${regla.foto}.${EXTENSION_FOTOS}`
+        : undefined),
     conocido: true,
   };
 }

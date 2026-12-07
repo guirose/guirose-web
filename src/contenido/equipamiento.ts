@@ -31,6 +31,7 @@ export type ItemEquipamiento = {
   variante?: string; // 3X15.6X13, SC1000, Con sensor…
   material?: Material; // solo hélices
   pies?: number;
+  foto?: string;
 };
 
 export type EquipamientoModelo = {
@@ -70,6 +71,7 @@ type ItemCrudo = {
   variante?: string;
   material?: string;
   pies?: number;
+  foto?: string;
 };
 type ModeloCrudo = { tipo: string; modelo: string; items: ItemCrudo[] };
 
@@ -111,6 +113,7 @@ function leerItem(item: ItemCrudo, modelo: string): ItemEquipamiento {
   if (item.familia) leido.familia = item.familia;
   if (item.nombre) leido.nombre = item.nombre;
   if (item.variante) leido.variante = item.variante;
+  if (item.foto) leido.foto = item.foto;
   if (item.pies !== undefined) leido.pies = item.pies;
   if (item.material !== undefined) {
     if (!esUno(MATERIALES, item.material))

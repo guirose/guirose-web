@@ -1,4 +1,5 @@
 import catalogo from "./catalogo.json";
+import { fotoStorage } from "./fotos";
 
 export type TipoMotor = "2-tiempos" | "4-tiempos";
 
@@ -16,6 +17,7 @@ export type Variante = {
   peso: number; // kg
   control: Control;
   inclinacion: Inclinacion;
+  foto?: string;
 };
 
 // Datos que comparten los modelos de una misma potencia
@@ -42,6 +44,7 @@ export type Motor = {
   descripcion: string; // propio de cada potencia
   datos: DatosMotor;
   variantes: Variante[];
+  foto?: string;
 };
 
 export const TIPOS_MOTOR: TipoMotor[] = ["2-tiempos", "4-tiempos"];
@@ -63,7 +66,13 @@ function esUno<T>(lista: readonly T[], valor: unknown): valor is T {
   return lista.includes(valor as T);
 }
 
-type MotorCrudo = (typeof catalogo.motores)[number];
+type VarianteCruda = (typeof catalogo.motores)[number]["variantes"][number] & {
+  foto?: string;
+};
+type MotorCrudo = Omit<(typeof catalogo.motores)[number], "variantes"> & {
+  foto?: string;
+  variantes: VarianteCruda[];
+};
 
 function leerMotor(m: MotorCrudo): Motor {
   const error = (detalle: string) =>
@@ -90,6 +99,7 @@ function leerMotor(m: MotorCrudo): Motor {
       peso: x.peso,
       control: x.control,
       inclinacion: x.inclinacion,
+      ...(x.foto ? { foto: x.foto } : {}),
     };
   });
 
@@ -100,6 +110,7 @@ function leerMotor(m: MotorCrudo): Motor {
     descripcion: m.descripcion,
     datos: { ...m.datos, arranque: m.datos.arranque },
     variantes,
+    ...(m.foto ? { foto: m.foto } : {}),
   };
 }
 
@@ -145,7 +156,13 @@ const carpetaFotos: Record<TipoMotor, string> = {
 };
 
 // Foto de cada motor
-export const fotoDe = (motor: Motor): string =>
+// Orden:
+// 1. foto del modelo
+// 2. foto del motor
+// 3. foto del repositorio (local)
+export const fotoDe = (motor: Motor, variante?: Variante): string =>
+  fotoStorage(variante?.foto) ??
+  fotoStorage(motor.foto) ??
   `/imagenes/${carpetaFotos[motor.tipo]}/${slugDe(motor)}.png`;
 
 // Características base

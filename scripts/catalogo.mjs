@@ -99,6 +99,7 @@ export function armarCatalogo(filas) {
           ...(ma.grupo ? { grupo: ma.grupo } : {}),
           familia: a.familia,
           ...(a.nombre ? { nombre: a.nombre } : {}),
+          ...(a.foto ? { foto: a.foto } : {}),
           ...(a.variante ? { variante: a.variante } : {}),
           ...(a.material ? { material: a.material } : {}),
           ...(a.pies != null ? { pies: Number(a.pies) } : {}),
