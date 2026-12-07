@@ -143,55 +143,58 @@ const formatoKommo = (celular: string) =>
 type ValorSistema = { value: string; enum_code?: string };
 type ContactoKommo = {
   id: number;
+  nombre: string;
+  telefonos: ValorSistema[];
   correos: ValorSistema[];
   empresaId?: number;
   apellido?: string;
   camposLlenos: Set<number>;
+  // texto de cada campo personalizado que el contacto ya tiene (para comparar con la cotización)
+  valores: Map<number, string[]>;
 };
 
-// busca el contacto por celular (primero solo dígitos, luego con el formato de Kommo)
-async function buscarContacto(
-  celular: string,
-): Promise<ContactoKommo | undefined> {
-  for (const consulta of [celular, formatoKommo(celular)]) {
-    const contacto = await buscarPor(consulta, celular);
-    if (contacto) return contacto;
-  }
-  return undefined;
-}
+// contacto tal como lo devuelve Kommo
+type ContactoCrudo = {
+  id: number;
+  name?: string;
+  first_name?: string;
+  last_name?: string;
+  custom_fields_values?:
+    | { field_id?: number; field_code?: string; values: ValorSistema[] }[]
+    | null;
+  _embedded?: { companies?: { id: number }[] };
+};
 
-async function buscarPor(
-  consulta: string,
-  celular: string,
-): Promise<ContactoKommo | undefined> {
+async function leerContactos(consulta: string): Promise<ContactoCrudo[]> {
   const r = await kommo(
     `/contacts?query=${encodeURIComponent(consulta)}&with=leads&limit=10`,
   );
-  if (r.status === 204) return undefined;
-  const contactos: {
-    id: number;
-    first_name?: string;
-    last_name?: string;
-    custom_fields_values?:
-      | { field_id?: number; field_code?: string; values: ValorSistema[] }[]
-      | null;
-    _embedded?: { companies?: { id: number }[] };
-  }[] = (await r.json())?._embedded?.contacts ?? [];
-  const deTipo = (c: (typeof contactos)[number], codigo: string) =>
-    (c.custom_fields_values ?? [])
-      .filter((f) => f.field_code === codigo)
-      .flatMap((f) => f.values);
-  const coincide = contactos.find((c) =>
-    deTipo(c, "PHONE").some((v) => soloDigitos(v.value).endsWith(celular)),
-  );
-  if (!coincide) return undefined;
+  if (r.status === 204) return [];
+  return (await r.json())?._embedded?.contacts ?? [];
+}
+
+const valoresDeCodigo = (c: ContactoCrudo, codigo: string) =>
+  (c.custom_fields_values ?? [])
+    .filter((f) => f.field_code === codigo)
+    .flatMap((f) => f.values);
+
+const valoresDeCampo = (c: ContactoCrudo, campoId: number) =>
+  (c.custom_fields_values ?? [])
+    .filter((f) => f.field_id === campoId)
+    .flatMap((f) => f.values.map((v) => String(v.value ?? "").trim()));
+
+function aContacto(c: ContactoCrudo): ContactoKommo {
   return {
-    id: coincide.id,
-    correos: deTipo(coincide, "EMAIL"),
-    empresaId: coincide._embedded?.companies?.[0]?.id,
-    apellido: coincide.last_name?.trim() || undefined,
+    id: c.id,
+    nombre:
+      c.name?.trim() ||
+      [c.first_name, c.last_name].filter(Boolean).join(" ").trim(),
+    telefonos: valoresDeCodigo(c, "PHONE"),
+    correos: valoresDeCodigo(c, "EMAIL"),
+    empresaId: c._embedded?.companies?.[0]?.id,
+    apellido: c.last_name?.trim() || undefined,
     camposLlenos: new Set(
-      (coincide.custom_fields_values ?? [])
+      (c.custom_fields_values ?? [])
         .filter(
           (f) =>
             f.field_id !== undefined &&
@@ -199,7 +202,30 @@ async function buscarPor(
         )
         .map((f) => f.field_id as number),
     ),
+    valores: new Map(
+      (c.custom_fields_values ?? [])
+        .filter((f) => f.field_id !== undefined)
+        .map((f) => [
+          f.field_id as number,
+          f.values.map((v) => String(v.value ?? "").trim()).filter(Boolean),
+        ]),
+    ),
   };
+}
+
+// busca el contacto por celular (primero solo dígitos, luego con el formato de Kommo)
+async function buscarContacto(
+  celular: string,
+): Promise<ContactoKommo | undefined> {
+  for (const consulta of [celular, formatoKommo(celular)]) {
+    const coincide = (await leerContactos(consulta)).find((c) =>
+      valoresDeCodigo(c, "PHONE").some((v) =>
+        soloDigitos(v.value).endsWith(celular),
+      ),
+    );
+    if (coincide) return aContacto(coincide);
+  }
+  return undefined;
 }
 
 type Destino = { pipeline_id: number; status_id: number };
@@ -421,11 +447,14 @@ function camposDelContacto(c: Cotizacion): Especificacion[] {
           : tipo === "dni"
             ? ["DNI"]
             : ["Otro"],
+      // si el contacto ya tiene documento, no se cambia (se avisa si es distinto)
+      soloSiVacio: true,
     },
     {
       etiqueta: "Número de documento",
       nombres: ["numero de documento", "numero documento"],
       valor: c.documento,
+      soloSiVacio: true,
     },
     {
       etiqueta: "Términos y condiciones",
@@ -960,17 +989,72 @@ async function crearLead(
 }
 
 // a un contacto que ya existía: documento, términos y el correo si no lo tenía
+// palabras de un texto, sin tildes ni mayúsculas
+const palabrasDe = (t: string | null | undefined) =>
+  normalizar(t ?? "")
+    .split(" ")
+    .filter(Boolean);
+
+const claveDocumento = (t: string) => t.toUpperCase().replace(/[^A-Z0-9]/g, "");
+
+// Un contacto que ya existe no se pisa: si lo que trae la cotización es distinto,
+// se deja un aviso en la nota para que el asesor lo vea.
+function avisosDeContacto(
+  c: Cotizacion,
+  contacto: ContactoKommo,
+  campos: CampoKommo[] | undefined,
+  avisos: string[],
+) {
+  // nombre: se compara el primer nombre y el primer apellido (en cualquier orden)
+  if (contacto.apellido) {
+    const delContacto = new Set(palabrasDe(contacto.nombre));
+    const primerNombre = palabrasDe(c.nombre)[0];
+    const primerApellido = palabrasDe(c.apellidos)[0];
+    const coincide =
+      (!primerNombre || delContacto.has(primerNombre)) &&
+      (!primerApellido || delContacto.has(primerApellido));
+    if (!coincide)
+      avisos.push(
+        `El celular ya estaba registrado a nombre de «${contacto.nombre}» y la cotización trae «${nombreCompleto(c)}»: no se cambió el nombre del contacto`,
+      );
+  } else if (c.apellidos) {
+    const primerNombre = palabrasDe(c.nombre)[0];
+    if (primerNombre && !palabrasDe(contacto.nombre).includes(primerNombre))
+      avisos.push(
+        `El contacto se llamaba «${contacto.nombre}» (probablemente su nombre de WhatsApp) y se completó con «${nombreCompleto(c)}»`,
+      );
+  }
+
+  // documento
+  const campo = campos
+    ? buscarCampo(campos, ["numero de documento", "numero documento"])
+    : undefined;
+  const actual = campo ? (contacto.valores.get(campo.id) ?? [])[0] : undefined;
+  if (actual && claveDocumento(actual) !== claveDocumento(c.documento))
+    avisos.push(
+      `El contacto ya tenía ${actual} como documento y la cotización trae ${c.documento}: no se cambió`,
+    );
+
+  // correo
+  if (c.correo && contacto.correos.length) {
+    const igual = contacto.correos.some(
+      (v) => v.value.trim().toLowerCase() === c.correo!.trim().toLowerCase(),
+    );
+    if (!igual)
+      avisos.push(
+        `El contacto ya tenía el correo ${contacto.correos[0].value} y la cotización trae ${c.correo}: no se agregó`,
+      );
+  }
+}
+
 async function completarContacto(
   c: Cotizacion,
   contacto: ContactoKommo,
   campos: Entrada[],
   avisos: string[],
 ) {
-  const correoNuevo =
-    !!c.correo &&
-    !contacto.correos.some(
-      (v) => v.value.trim().toLowerCase() === c.correo!.trim().toLowerCase(),
-    );
+  // el contacto conserva su correo: solo se llena si no tenía ninguno
+  const correoNuevo = !!c.correo && contacto.correos.length === 0;
   // si el contacto no tiene apellido (típico nombre de WhatsApp), se pone el de la web
   const nombreNuevo = !contacto.apellido && !!c.apellidos;
   if (!campos.length && !correoNuevo && !nombreNuevo) return;
@@ -1004,7 +1088,7 @@ async function completarContacto(
   }
 }
 
-// Empresa: se reutiliza la que ya exista con ese RUC, si no, se crea
+// Empresa: se reutiliza la que ya exista con ese RUC sino, se crea
 type EmpresaKommo = {
   id: number;
   name: string;
@@ -1196,6 +1280,7 @@ async function enviarCotizacion(
     }
   }
 
+  if (contacto) avisosDeContacto(c, contacto, defs?.contactos, avisos);
   if (contacto)
     await completarContacto(
       c,
