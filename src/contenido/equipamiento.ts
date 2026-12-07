@@ -63,6 +63,21 @@ export type Equipamiento = {
     medidas: GrupoDeMedidas[];
   };
   agregar: ItemEquipamiento[];
+  porSistema: EquipamientoPorSistema;
+};
+
+
+export type BloqueSistema = {
+  sistema: Sistema;
+  titulo: string;
+  medidas: GrupoDeMedidas[]; // lo que el cliente elige (cable, llave, extensiones)
+  opcionales: ItemEquipamiento[]; // lo que puede agregar (batería)
+  incluidos: ItemEquipamiento[]; // lo que ya viene con el motor
+};
+
+export type EquipamientoPorSistema = {
+  motor: { medidas: GrupoDeMedidas[]; incluidos: ItemEquipamiento[] };
+  sistemas: BloqueSistema[];
 };
 
 type ItemCrudo = {
@@ -166,6 +181,43 @@ const INFO_GRUPO: Record<
   },
 };
 
+// sistemas
+const INFO_SISTEMA: Record<Sistema, { titulo: string }> = {
+  control: { titulo: "Sistema de control" },
+  electrico: { titulo: "Sistema eléctrico" },
+  alimentacion: { titulo: "Sistema de alimentación" },
+};
+
+const porFamilia = (a: ItemEquipamiento, b: ItemEquipamiento) =>
+  a.ordenFamilia - b.ordenFamilia;
+
+// Reparte el equipamiento en el motor y en cada sistema
+function agruparPorSistema(
+  ofrece: Equipamiento["ofrece"],
+  agregar: ItemEquipamiento[],
+): EquipamientoPorSistema {
+  const fijos = [...ofrece.incluido, ...ofrece.obligatorio];
+
+  const sistemas: BloqueSistema[] = SISTEMAS.map((sistema) => ({
+    sistema,
+    titulo: INFO_SISTEMA[sistema].titulo,
+    medidas: ofrece.medidas.filter((g) => g.opciones[0].sistema === sistema),
+    opcionales: agregar.filter((i) => i.sistema === sistema).sort(porFamilia),
+    incluidos: fijos.filter((i) => i.sistema === sistema).sort(porFamilia),
+  })).filter(
+    (b) => b.medidas.length + b.opcionales.length + b.incluidos.length > 0,
+  );
+
+  return {
+    // lo que no tiene sistema va con el motor
+    motor: {
+      medidas: ofrece.medidas.filter((g) => !g.opciones[0].sistema),
+      incluidos: fijos.filter((i) => !i.sistema).sort(porFamilia),
+    },
+    sistemas,
+  };
+}
+
 // búsqueda
 export const equipamientoDe = (
   tipo: TipoMotor,
@@ -185,15 +237,19 @@ export const equipamientoDe = (
     ),
   })).filter((g) => g.opciones.length > 0);
 
+  const ofrece = {
+    incluido: de("incluido"),
+    obligatorio: de("obligatorio"),
+    medidas,
+  };
+  const agregar = de("opcional");
+
   return {
     tipo: m.tipo,
     modelo: m.modelo,
-    ofrece: {
-      incluido: de("incluido"),
-      obligatorio: de("obligatorio"),
-      medidas,
-    },
-    agregar: de("opcional"),
+    ofrece,
+    agregar,
+    porSistema: agruparPorSistema(ofrece, agregar),
   };
 };
 
