@@ -10,6 +10,7 @@ import {
   equipamientoDe,
   type GrupoDeMedidas,
   type ItemEquipamiento,
+  type Sistema,
 } from "@/contenido/equipamiento";
 import {
   motoresDe,
@@ -30,9 +31,17 @@ export type LineaResumen = {
   foto?: string;
   cantidad?: number;
   porConsultar?: boolean;
+  sistema?: Sistema;
 };
 
 export type Incluido = { clave: string; nombre: string; foto?: string };
+
+export type BloqueResumen = {
+  sistema?: Sistema;
+  titulo: string;
+  elegidas: LineaResumen[];
+  incluidos: ItemEquipamiento[];
+};
 
 export type ResumenCotizacion = {
   motor: Motor;
@@ -49,6 +58,8 @@ export type ResumenCotizacion = {
   listaIncluidos: string[];
   totalIncluidos: number;
   sinEquipamiento: boolean;
+  motorBloque: BloqueResumen;
+  sistemas: BloqueResumen[];
 };
 
 const POR_CONSULTAR = "Un asesor te ayudará a elegir.";
@@ -70,7 +81,10 @@ function buscarVariante(tipo: TipoMotor, modelo: string) {
 const unir = (partes: (string | undefined)[], separador: string) =>
   partes.filter(Boolean).join(separador);
 
-function lineaDeMedida(g: GrupoDeMedidas, valor: string | undefined): LineaResumen {
+function lineaDeMedida(
+  g: GrupoDeMedidas,
+  valor: string | undefined,
+): LineaResumen {
   const item = g.opciones.find((o) => claveDe(o) === valor);
   if (valor === CONSULTAR || !item) {
     return {
@@ -80,23 +94,32 @@ function lineaDeMedida(g: GrupoDeMedidas, valor: string | undefined): LineaResum
       detalle: POR_CONSULTAR,
       foto: describirItem(g.opciones[0]).foto,
       porConsultar: true,
+      sistema: g.opciones[0].sistema,
     };
   }
   const datos = describirItem(item);
   return {
     clave: claveDe(item),
+    sistema: item.sistema,
     etiqueta: "Medida",
     nombre: datos.nombre,
     detalle: unir([etiquetaOpcion(item), metrosOpcion(item)], " - "),
     foto: datos.foto,
-    cantidad: typeof item.cantidad === "number" && item.cantidad > 1 ? item.cantidad : undefined,
+    cantidad:
+      typeof item.cantidad === "number" && item.cantidad > 1
+        ? item.cantidad
+        : undefined,
   };
 }
 
-function lineaDeExtension(item: ItemEquipamiento, cantidad: number): LineaResumen {
+function lineaDeExtension(
+  item: ItemEquipamiento,
+  cantidad: number,
+): LineaResumen {
   const datos = describirItem(item);
   return {
     clave: claveDe(item),
+    sistema: item.sistema,
     etiqueta: "Extensión",
     nombre: datos.nombre,
     detalle: unir([etiquetaOpcion(item), metrosOpcion(item)], " - "),
@@ -110,9 +133,11 @@ function lineaDeOpcional(item: ItemEquipamiento): LineaResumen {
   const partes = detalleBateria(item)?.split(" - ");
   return {
     clave: claveDe(item),
+    sistema: item.sistema,
     etiqueta: "Opcional",
     nombre: unir([datos.nombre, partes?.[0]], " "),
-    detalle: partes && partes.length > 1 ? partes.slice(1).join(" - ") : undefined,
+    detalle:
+      partes && partes.length > 1 ? partes.slice(1).join(" - ") : undefined,
     foto: datos.foto,
     cantidad: 1,
   };
@@ -133,7 +158,7 @@ export function resolverCotizacion(sel: Seleccion): ResumenCotizacion | null {
     caracteristicas: [
       variante.control,
       ALTURAS[variante.altura],
-      `Elevación ${variante.inclinacion.toLowerCase()}`
+      `Elevación ${variante.inclinacion.toLowerCase()}`,
     ],
   };
 
@@ -152,13 +177,21 @@ export function resolverCotizacion(sel: Seleccion): ResumenCotizacion | null {
       listaIncluidos: [],
       totalIncluidos: 0,
       sinEquipamiento: true,
+      motorBloque: { titulo: "Tu motor", elegidas: [], incluidos: [] },
+      sistemas: [],
     };
   }
 
-  const gruposMedida = equipo.ofrece.medidas.filter((g) => g.grupo !== "extension");
-  const grupoExtension = equipo.ofrece.medidas.find((g) => g.grupo === "extension");
-  
-  const medidas = gruposMedida.map((g) => lineaDeMedida(g, sel.medidas[g.grupo]));
+  const gruposMedida = equipo.ofrece.medidas.filter(
+    (g) => g.grupo !== "extension",
+  );
+  const grupoExtension = equipo.ofrece.medidas.find(
+    (g) => g.grupo === "extension",
+  );
+
+  const medidas = gruposMedida.map((g) =>
+    lineaDeMedida(g, sel.medidas[g.grupo]),
+  );
 
   const extConsultar = Boolean(grupoExtension) && sel.extConsultar;
   let extensiones: LineaResumen[] = [];
@@ -171,6 +204,7 @@ export function resolverCotizacion(sel: Seleccion): ResumenCotizacion | null {
         detalle: POR_CONSULTAR,
         foto: describirItem(grupoExtension.opciones[0]).foto,
         porConsultar: true,
+        sistema: grupoExtension.opciones[0].sistema,
       },
     ];
   } else if (grupoExtension) {
@@ -181,9 +215,13 @@ export function resolverCotizacion(sel: Seleccion): ResumenCotizacion | null {
         return cantidad > 0 ? [lineaDeExtension(o, cantidad)] : [];
       });
   }
-  const totalExtensiones = extConsultar ? 0 : extensiones.reduce((suma, l) => suma + (l.cantidad ?? 0), 0);
+  const totalExtensiones = extConsultar
+    ? 0
+    : extensiones.reduce((suma, l) => suma + (l.cantidad ?? 0), 0);
 
-  const opcionales = equipo.agregar.filter((o) => sel.agregados.includes(claveDe(o))).map(lineaDeOpcional);
+  const opcionales = equipo.agregar
+    .filter((o) => sel.agregados.includes(claveDe(o)))
+    .map(lineaDeOpcional);
 
   const incluidos = [...equipo.ofrece.incluido, ...equipo.ofrece.obligatorio];
   const tarjetasIncluidos = incluidos.map((item) => {
@@ -203,5 +241,33 @@ export function resolverCotizacion(sel: Seleccion): ResumenCotizacion | null {
     listaIncluidos: incluidos.map(descripcionDetallada),
     totalIncluidos: incluidos.length,
     sinEquipamiento: false,
+    ...agruparResumen(equipo.porSistema, [
+      ...medidas,
+      ...extensiones,
+      ...opcionales,
+    ]),
+  };
+}
+
+// reparte lo elegido en «Tu motor» y en cada sistema, junto a lo que ya viene incluido
+function agruparResumen(
+  porSistema: NonNullable<ReturnType<typeof equipamientoDe>>["porSistema"],
+  elegidas: LineaResumen[],
+): Pick<ResumenCotizacion, "motorBloque" | "sistemas"> {
+  return {
+    motorBloque: {
+      titulo: "Tu motor",
+      elegidas: elegidas.filter((l) => !l.sistema),
+      incluidos: porSistema.motor.incluidos,
+    },
+    sistemas: porSistema.sistemas
+      .map((b) => ({
+        sistema: b.sistema,
+        titulo: b.titulo,
+        elegidas: elegidas.filter((l) => l.sistema === b.sistema),
+        incluidos: b.incluidos,
+      }))
+      // un sistema donde no se eligió nada y nada viene incluido no se muestra
+      .filter((b) => b.elegidas.length + b.incluidos.length > 0),
   };
 }

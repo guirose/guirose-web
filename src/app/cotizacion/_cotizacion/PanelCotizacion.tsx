@@ -1,6 +1,6 @@
 import type { ReactNode } from "react";
 import { CheckIcon } from "@phosphor-icons/react/ssr";
-import type { ResumenCotizacion } from "@/cotizacion/resolver";
+import type { BloqueResumen, ResumenCotizacion } from "@/cotizacion/resolver";
 import { plural } from "./estilos";
 
 // texto para celular
@@ -17,6 +17,16 @@ export function textoCorto(r: ResumenCotizacion): string {
       : undefined,
   ]
     .filter(Boolean).join(" - ");
+}
+
+function valorDeSistema(b: BloqueResumen): string {
+  const porConsultar = b.elegidas.filter((l) => l.porConsultar).length;
+  const elegidas = b.elegidas.length - porConsultar;
+  const partes = [
+    elegidas > 0 ? plural(elegidas, "elegido", "elegidos") : undefined,
+    porConsultar > 0 ? "por consultar" : undefined,
+  ].filter(Boolean);
+  return partes.length > 0 ? partes.join(" - ") : "Todo incluido";
 }
 
 type Props = {
@@ -56,19 +66,10 @@ export default function PanelCotizacion({
         </span>
       ),
     },
-    {
-      etiqueta: "Extensiones de arnés",
-      valor: resumen.extConsultar
-        ? "Por consultar"
-        : resumen.totalExtensiones > 0
-          ? resumen.totalExtensiones
-          : "Ninguna",
-    },
-    {
-      etiqueta: "Accesorios agregados",
-      valor:
-        resumen.opcionales.length > 0 ? resumen.opcionales.length : "Ninguno",
-    },
+    ...resumen.sistemas.map((b) => ({
+      etiqueta: b.titulo,
+      valor: valorDeSistema(b),
+    })),
     {
       etiqueta: "Incluido por GUIROSE",
       valor: plural(resumen.totalIncluidos, "ítem", "ítems"),

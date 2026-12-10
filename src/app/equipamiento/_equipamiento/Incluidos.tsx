@@ -32,11 +32,17 @@ function Fila({ item }: { item: ItemEquipamiento }) {
 }
 
 // En escritorio la lista se ve completa y en celular está plegada
-export default function Incluidos({ items }: { items: ItemEquipamiento[] }) {
+export default function Incluidos({ 
+  items,
+  tresColumnas = false,
+}: { 
+  items: ItemEquipamiento[];
+  tresColumnas?: boolean;
+}) {
   if (items.length === 0) return null;
   const resto = items.length - 3;
   // pocas tarjetas en 3 columnas, muchas en 4
-  const columnas = items.length <= 3 ? "lg:grid-cols-3" : "lg:grid-cols-4";
+  const columnas = tresColumnas || items.length <= 3 ? "lg:grid-cols-3" : "lg:grid-cols-4";
 
   return (
     <div className="mt-5">

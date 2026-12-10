@@ -1,86 +1,21 @@
 "use client";
 
-import { useMemo, type ReactNode } from "react";
+import { useMemo } from "react";
 import Image from "next/image";
-import {
-  ArrowLeftIcon,
-  ArrowRightIcon,
-  CaretDownIcon,
-  PencilSimpleIcon,
-} from "@phosphor-icons/react/ssr";
+import { ArrowLeftIcon, ArrowRightIcon } from "@phosphor-icons/react/ssr";
 import { fotoDe, rutaDe } from "@/contenido/motores";
-import { resolverCotizacion, type LineaResumen } from "@/cotizacion/resolver";
+import { resolverCotizacion } from "@/cotizacion/resolver";
 import { useCotizacion } from "@/cotizacion/useCotizacion";
 import { ruta } from "@/ruta";
 import Aparecer from "@/ui/Aparecer";
 import FotoAccesorio from "@/app/equipamiento/_equipamiento/FotoAccesorio";
+import Incluidos from "@/app/equipamiento/_equipamiento/Incluidos";
 import IndicadorPasos from "./IndicadorPasos";
-import TarjetasIncluidos from "./TarjetasIncluidos";
 import PanelCotizacion, { textoCorto } from "./PanelCotizacion";
+import { Cambiar, TituloSeccion } from "./PiezasResumen";
+import SeccionResumenSistema from "./SeccionResumenSistema";
 import Vacio from "./Vacio";
 import { botonPrincipal, enlace } from "./estilos";
-
-function TituloSeccion({
-  children,
-  accion,
-}: {
-  children: ReactNode;
-  accion?: ReactNode;
-}) {
-  return (
-    <div>
-      <div className="flex items-end justify-between gap-4">
-        <h2 className="text-[26px] leading-tight font-bold tracking-[-0.02em] text-guirose-marino lg:text-[28px]">
-          {children}
-        </h2>
-        {accion}
-      </div>
-      <div className="relative mt-3 h-px bg-guirose-espuma-fuerte">
-        <span className="absolute top-0 left-0 h-0.5 w-24 -translate-y-px bg-guirose-azul" />
-      </div>
-    </div>
-  );
-}
-
-function Cambiar({ href, children }: { href: string; children: ReactNode }) {
-  return (
-    <a href={href} className={enlace}>
-      <PencilSimpleIcon aria-hidden="true" className="h-[18px] w-[18px]" />
-      {children}
-    </a>
-  );
-}
-
-function Tarjeta({ linea }: { linea: LineaResumen }) {
-  return (
-    <li className="flex flex-col gap-2">
-      <div className="relative aspect-[4/3] overflow-hidden rounded-xl">
-        <div className="absolute inset-0">
-          <FotoAccesorio
-            foto={linea.foto}
-            className="h-full w-full rounded-xl bg-guirose-espuma"
-          />
-        </div>
-        {linea.cantidad !== undefined && (
-          <span className="absolute top-1.5 right-1.5 flex h-[30px] min-w-[30px] items-center justify-center rounded-full bg-guirose-accion px-2 text-[15px] font-bold text-white">
-            ×{linea.cantidad}
-          </span>
-        )}
-      </div>
-      <p className="text-sm font-semibold text-guirose-accion">
-        {linea.etiqueta}
-      </p>
-      <p className="-mt-1.5 text-[15px] leading-snug font-semibold text-guirose-marino">
-        {linea.nombre}
-      </p>
-      {linea.detalle && (
-        <p className="-mt-1.5 text-sm leading-snug text-guirose-texto">
-          {linea.detalle}
-        </p>
-      )}
-    </li>
-  );
-}
 
 export default function ResumenCotizacion() {
   const { seleccion, listo } = useCotizacion();
@@ -98,12 +33,8 @@ export default function ResumenCotizacion() {
     variante,
     nombreMotor,
     caracteristicas,
-    medidas,
-    extensiones,
-    opcionales,
-    tarjetasIncluidos,
-    listaIncluidos,
-    totalIncluidos,
+    motorBloque,
+    sistemas,
     sinEquipamiento,
   } = resumen;
 
@@ -111,7 +42,6 @@ export default function ResumenCotizacion() {
     `/equipamiento/${seleccion.tipo}/${seleccion.modelo}`,
   );
   const hrefMotor = ruta(rutaDe(motor));
-  const elegidas = [...medidas, ...extensiones, ...opcionales];
   const hrefDatos = ruta("/cotizacion/datos");
   const resumenCorto = textoCorto(resumen);
 
@@ -144,38 +74,67 @@ export default function ResumenCotizacion() {
                 <TituloSeccion>
                   <span id="titulo-motor">Tu motor</span>
                 </TituloSeccion>
-                <div className="mt-5 flex items-start gap-4 sm:gap-5">
-                  <div className="relative h-24 w-24 sm:h-[132px] sm:w-[132px] shrink-0 rounded-xl bg-guirose-espuma">
-                    <Image
-                      src={fotoDe(motor, variante)}
-                      alt={`Motor ${nombreMotor}`}
-                      fill
-                      sizes="132px"
-                      className="object-contain p-2 mix-blend-multiply"
-                    />
-                  </div>
-                  <div className="min-w-0 flex-1">
-                    <div className="flex flex-col items-start gap-1 sm:flex-row sm:justify-between sm:gap-3">
-                      <h3 className="text-xl sm:text-2xl leading-tight font-bold text-guirose-marino">
-                        {nombreMotor}
-                      </h3>
-                      <Cambiar href={hrefMotor}>Cambiar motor</Cambiar>
+                <div className="mt-5 flex flex-col gap-5 lg:flex-row lg:items-center lg:justify-between lg:gap-8">
+                  <div className="flex min-w-0 items-start gap-4 sm:gap-5">
+                    <div className="relative h-24 w-24 shrink-0 rounded-xl bg-guirose-espuma sm:h-[120px] sm:w-[120px]">
+                      <Image
+                        src={fotoDe(motor, variante)}
+                        alt={`Motor ${nombreMotor}`}
+                        fill
+                        sizes="120px"
+                        className="object-contain p-2 mix-blend-multiply"
+                      />
                     </div>
-                    <ul className="mt-3 flex flex-wrap gap-2">
-                      <li className="rounded-full bg-guirose-accion px-3 py-1 text-sm font-bold text-white">
-                        {variante.codigo}
-                      </li>
-                      {caracteristicas.map((c) => (
-                        <li
-                          key={c}
-                          className="rounded-full border-[1.5px] border-guirose-accion px-3 py-[3px] text-sm font-semibold text-guirose-accion"
-                        >
-                          {c}
+                    <div className="min-w-0 flex-1">
+                      <div className="flex flex-col items-start gap-1 sm:flex-row sm:justify-between sm:gap-3">
+                        <h3 className="text-xl leading-tight font-bold text-guirose-marino sm:text-2xl">
+                          {nombreMotor}
+                        </h3>
+                        <Cambiar href={hrefMotor}>Cambiar motor</Cambiar>
+                      </div>
+                      <ul className="mt-3 flex flex-wrap gap-2">
+                        <li className="rounded-full bg-guirose-accion px-3 py-1 text-sm font-bold text-white">
+                          {variante.codigo}
                         </li>
-                      ))}
-                    </ul>
+                        {caracteristicas.map((c) => (
+                          <li
+                            key={c}
+                            className="rounded-full border-[1.5px] border-guirose-accion px-3 py-[3px] text-sm font-semibold text-guirose-accion"
+                          >
+                            {c}
+                          </li>
+                        ))}
+                      </ul>
+                    </div>
                   </div>
+                  {/* lo que se elige junto al motor, por ejemplo la hélice */}
+                  {motorBloque.elegidas.map((linea) => (
+                    <div
+                      key={linea.clave}
+                      className="flex items-center gap-3.5 border-t-2 border-guirose-espuma-fuerte pt-4 lg:w-[300px] lg:shrink-0 lg:border-t-0 lg:border-l-2 lg:pt-0 lg:pl-6"
+                    >
+                      <FotoAccesorio
+                        foto={linea.foto}
+                        className="h-[84px] w-[84px] shrink-0 rounded-xl bg-guirose-espuma"
+                      />
+                      <div className="min-w-0 flex-1">
+                        <p className="text-sm font-semibold text-guirose-accion">
+                          {linea.etiqueta}
+                        </p>
+                        <p className="text-[17px] leading-snug font-semibold text-guirose-marino">
+                          {linea.nombre}
+                        </p>
+                        {linea.detalle && (
+                          <p className="text-[15px] text-guirose-texto">
+                            {linea.detalle}
+                          </p>
+                        )}
+                        <Cambiar href={hrefEquipamiento}>Cambiar</Cambiar>
+                      </div>
+                    </div>
+                  ))}
                 </div>
+                <Incluidos items={motorBloque.incluidos} />
               </section>
             </Aparecer>
             {sinEquipamiento ? (
@@ -198,50 +157,14 @@ export default function ResumenCotizacion() {
                 </section>
               </Aparecer>
             ) : (
-              <>
-                {/* lo que elegiste */}
-                <Aparecer retraso={80}>
-                  <section aria-labelledby="titulo-elegiste">
-                    <TituloSeccion
-                      accion={
-                        <Cambiar href={hrefEquipamiento}>Cambiar</Cambiar>
-                      }
-                    >
-                      <span id="titulo-elegiste">Lo que elegiste</span>
-                    </TituloSeccion>
-                    <ul className="mt-5 grid grid-cols-2 gap-3.5 sm:grid-cols-[repeat(auto-fill,minmax(140px,1fr))]">
-                      {elegidas.map((linea) => (
-                        <Tarjeta key={linea.clave} linea={linea} />
-                      ))}
-                    </ul>
-                  </section>
+              sistemas.map((bloque, i) => (
+                <Aparecer key={bloque.sistema} retraso={80 * (i + 1)}>
+                  <SeccionResumenSistema
+                    bloque={bloque}
+                    hrefCambiar={`${hrefEquipamiento}#sistema-${bloque.sistema}`}
+                  />
                 </Aparecer>
-                {/* lo que ofrece GUIROSE */}
-                <Aparecer retraso={160}>
-                  <section aria-labelledby="titulo-ofrece-resumen">
-                    <TituloSeccion>
-                      <span id="titulo-ofrece-resumen">
-                        Lo que ofrece GUIROSE
-                      </span>
-                    </TituloSeccion>
-                    <TarjetasIncluidos items={tarjetasIncluidos} />
-                    <details className="group mt-5">
-                      <summary className="inline-flex min-h-11 cursor-pointer list-none items-center gap-2 text-base font-semibold text-guirose-accion [&::-webkit-details-marker]:hidden">
-                        Ver los {totalIncluidos} ítems incluidos
-                        <CaretDownIcon
-                          aria-hidden="true"
-                          className="h-5 w-5 transition duration-150 ease-out group-open:rotate-180"
-                        />
-                      </summary>
-                      <ul className="mt-2 list-disc pl-5 text-[15px] leading-snug text-guirose-texto lg:columns-2 lg:gap-x-10 [&>li]:mb-2 [&>li]:break-inside-avoid">
-                        {listaIncluidos.map((texto, i) => (
-                          <li key={`${i}-${texto}`}>{texto}</li>
-                        ))}
-                      </ul>
-                    </details>
-                  </section>
-                </Aparecer>
-              </>
+              ))
             )}
           </div>
           {/* resumen fijo para vista en escritorio */}
