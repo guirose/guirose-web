@@ -176,7 +176,7 @@ export function describirItem(item: ItemEquipamiento): DatosAccesorio {
     };
   }
   return {
-    nombre: item.nombre ?? regla.nombre,
+    nombre: conMarca(item.nombre ?? regla.nombre),
     foto:
       fotoBase ??
       (regla.foto
@@ -219,6 +219,9 @@ export function etiquetaOpcion(item: ItemEquipamiento): string {
 export function marcaCable(item: ItemEquipamiento): string | undefined {
   return item.marca;
 }
+
+export const esBateria = (item: ItemEquipamiento): boolean =>
+  Boolean(datosBateria(item));
 
 // Detalle de la bateria
 export function detalleBateria(item: ItemEquipamiento): string | undefined {
@@ -281,49 +284,6 @@ export function masGrande(opciones: ItemEquipamiento[]): ItemEquipamiento {
   return opciones.reduce((mayor, o) =>
     tamanoOpcion(o) >= tamanoOpcion(mayor) ? o : mayor,
   );
-}
-
-const SIGLAS = new Set([
-  "SC10000",
-  "GEN",
-  "II",
-  "DTS",
-  "SSR-HD",
-  "FLO-TORQ",
-  "CCA",
-  "ON",
-  "OFF",
-  "L",
-  "A",
-]);
-const MARCAS: Record<string, string> = {
-  MERCURY: "Mercury",
-  UFLEX: "Uflex",
-  BOSCH: "Bosch",
-  QUICKSILVER: "Quicksilver",
-  SMARTCRAFT: "Smartcraft",
-};
-
-const TILDES: Record<string, string> = {
-  ACELERACION: "aceleración",
-  TACOMETRO: "tacómetro",
-  HOROMETRO: "horómetro",
-  BATERIA: "batería",
-  HELICE: "hélice",
-  ELECTRICO: "eléctrico",
-  ARNES: "arnés",
-};
-
-export function descripcionDetallada(item: ItemEquipamiento): string {
-  const texto = item.descripcion
-    .replace(
-      /(?<![0-9A-Za-zÁÉÍÓÚÑ])[A-ZÁÉÍÓÚÑ][A-ZÁÉÍÓÚÑ0-9]*(?:-[A-ZÁÉÍÓÚÑ0-9]+)*(?![a-záéíóúñ])/g,
-      (p) => (SIGLAS.has(p) ? p : (MARCAS[p] ?? TILDES[p] ?? p.toLowerCase())),
-    )
-    .replace(/(\d)X(?=\d)/g, "$1×")
-    .replace(/(\d)\s?(FT|MM|GAL|M)\b/g, (_, n, u) => `${n} ${u.toLowerCase()}`)
-    .replace(/\bp\//g, "para ");
-  return texto.charAt(0).toUpperCase() + texto.slice(1);
 }
 
 // Largo en metro de una medida

@@ -1,8 +1,8 @@
 import type { ReactNode } from "react";
-import { PencilSimpleIcon } from "@phosphor-icons/react/ssr";
+import { CaretDownIcon, PencilSimpleIcon } from "@phosphor-icons/react/ssr";
 import type { LineaResumen } from "@/cotizacion/resolver";
 import FotoAccesorio from "@/app/equipamiento/_equipamiento/FotoAccesorio";
-import { enlace } from "./estilos";
+import { enlace, plural } from "./estilos";
 
 export function TituloSeccion({
   children,
@@ -41,6 +41,35 @@ export function Cambiar({
   );
 }
 
+// Medidas de la tarjeta de extensiones: abiertas en pantallas grandes y plegadas en celular
+function ListaMedidas({
+  lista,
+}: {
+  lista: NonNullable<LineaResumen["lista"]>;
+}) {
+  const filas = lista.map((m) => (
+    <li key={m.texto} className="text-sm text-guirose-texto">
+      {m.texto}{" "}
+      <span className="font-semibold text-guirose-marino">× {m.cantidad}</span>
+    </li>
+  ));
+  return (
+    <>
+      <ul className="mt-1 hidden gap-0.5 sm:grid">{filas}</ul>
+      <details className="group mt-1 sm:hidden">
+        <summary className="flex min-h-9 cursor-pointer list-none items-center gap-1 text-sm font-semibold text-guirose-accion focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-guirose-azul [&::-webkit-details-marker]:hidden">
+          {plural(lista.length, "medida", "medidas")} · ver detalle
+          <CaretDownIcon
+            aria-hidden="true"
+            className="h-4 w-4 shrink-0 transition-transform duration-200 ease-out group-open:rotate-180"
+          />
+        </summary>
+        <ul className="mt-1 grid gap-0.5">{filas}</ul>
+      </details>
+    </>
+  );
+}
+
 export function Tarjeta({
   linea,
   horizontal = false,
@@ -69,14 +98,17 @@ export function Tarjeta({
         <p className="self-end text-sm font-semibold text-guirose-accion">
           {linea.etiqueta}
         </p>
-        <p className="self-start text-[15px] leading-snug font-semibold text-guirose-marino">
-          {linea.nombre}
-          {linea.detalle && (
-            <span className="mt-0.5 block text-sm font-normal text-guirose-texto">
-              {linea.detalle}
-            </span>
-          )}
-        </p>
+        <div className="self-start">
+          <p className="text-[15px] leading-snug font-semibold text-guirose-marino">
+            {linea.nombre}
+            {linea.detalle && (
+              <span className="mt-0.5 block text-sm font-normal text-guirose-texto">
+                {linea.detalle}
+              </span>
+            )}
+          </p>
+          {linea.lista && <ListaMedidas lista={linea.lista} />}
+        </div>
       </li>
     );
   }
@@ -95,14 +127,17 @@ export function Tarjeta({
       <p className="text-sm font-semibold text-guirose-accion">
         {linea.etiqueta}
       </p>
-      <p className="text-[15px] leading-snug font-semibold text-guirose-marino">
-        {linea.nombre}
-        {linea.detalle && (
-          <span className="mt-0.5 block text-sm font-normal text-guirose-texto">
-            {linea.detalle}
-          </span>
-        )}
-      </p>
+      <div>
+        <p className="text-[15px] leading-snug font-semibold text-guirose-marino">
+          {linea.nombre}
+          {linea.detalle && (
+            <span className="mt-0.5 block text-sm font-normal text-guirose-texto">
+              {linea.detalle}
+            </span>
+          )}
+        </p>
+        {linea.lista && <ListaMedidas lista={linea.lista} />}
+      </div>
     </li>
   );
 }

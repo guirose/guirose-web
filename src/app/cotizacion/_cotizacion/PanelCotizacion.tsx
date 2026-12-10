@@ -5,18 +5,21 @@ import { plural } from "./estilos";
 
 // texto para celular
 export function textoCorto(r: ResumenCotizacion): string {
+  const elegidos = [...r.medidas, ...r.extensiones, ...r.opcionales].filter(
+    (l) => !l.porConsultar,
+  ).length;
   return [
     r.variante.codigo,
-    r.extConsultar
-      ? "extensiones por consultar"
-      : r.totalExtensiones > 0
-        ? plural(r.totalExtensiones, "extensión", "extensiones")
-        : undefined,
-    r.opcionales.length > 0
-      ? plural(r.opcionales.length, "accesorio", "accesorios")
-      : undefined,
+    r.sinEquipamiento || elegidos === 0
+      ? undefined
+      : plural(elegidos, "elegido", "elegidos"),
+    r.sinEquipamiento
+      ? undefined
+      : plural(r.totalIncluidos, "incluido", "incluidos"),
+    r.extConsultar ? "extensiones por consultar" : undefined,
   ]
-    .filter(Boolean).join(" - ");
+    .filter(Boolean)
+    .join(" · ");
 }
 
 function valorDeSistema(b: BloqueResumen): string {

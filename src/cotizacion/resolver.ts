@@ -1,9 +1,9 @@
 import {
   describirItem,
-  descripcionDetallada,
   detalleBateria,
-  etiquetaOpcion,
-  metrosOpcion,
+  detalleIncluido,
+  esBateria,
+  etiquetaCompleta,
   tamanoOpcion,
 } from "@/contenido/accesorios";
 import {
@@ -28,6 +28,7 @@ export type LineaResumen = {
   etiqueta: "Medida" | "Extensión" | "Opcional";
   nombre: string;
   detalle?: string;
+  lista?: { texto: string; cantidad: number }[];
   foto?: string;
   cantidad?: number;
   porConsultar?: boolean;
@@ -60,6 +61,8 @@ export type ResumenCotizacion = {
 };
 
 const POR_CONSULTAR = "Un asesor te ayudará a elegir.";
+
+const NOMBRE_EXTENSIONES = "Extensiones de arnés";
 
 const ALTURAS: Record<Altura, string> = {
   15: "Cola corta 15″",
@@ -95,12 +98,13 @@ function lineaDeMedida(
     };
   }
   const datos = describirItem(item);
+  const bateria = esBateria(item) ? detalleIncluido(item) : undefined;
   return {
     clave: claveDe(item),
     sistema: item.sistema,
     etiqueta: "Medida",
-    nombre: datos.nombre,
-    detalle: unir([etiquetaOpcion(item), metrosOpcion(item)], " - "),
+    nombre: bateria?.nombre ?? datos.nombre,
+    detalle: bateria ? bateria.partes.join(" · ") : etiquetaCompleta(item),
     foto: datos.foto,
     cantidad:
       typeof item.cantidad === "number" && item.cantidad > 1
@@ -109,20 +113,29 @@ function lineaDeMedida(
   };
 }
 
-function lineaDeExtension(
-  item: ItemEquipamiento,
-  cantidad: number,
-): LineaResumen {
-  const datos = describirItem(item);
-  return {
-    clave: claveDe(item),
-    sistema: item.sistema,
-    etiqueta: "Extensión",
-    nombre: datos.nombre,
-    detalle: unir([etiquetaOpcion(item), metrosOpcion(item)], " - "),
-    foto: datos.foto,
-    cantidad,
-  };
+// Una sola tarjeta con todas las extensiones elegidas y su cantidad
+function lineaDeExtensiones(
+  grupo: GrupoDeMedidas,
+  cantidades: Record<string, number>,
+): LineaResumen[] {
+  const lista = [...grupo.opciones]
+    .sort((a, b) => tamanoOpcion(a) - tamanoOpcion(b))
+    .flatMap((o) => {
+      const cantidad = cantidades[claveDe(o)] ?? 0;
+      return cantidad > 0 ? [{ texto: etiquetaCompleta(o), cantidad }] : [];
+    });
+  if (lista.length === 0) return [];
+  return [
+    {
+      clave: "extensiones-arnes",
+      sistema: grupo.opciones[0].sistema,
+      etiqueta: "Extensión",
+      nombre: NOMBRE_EXTENSIONES,
+      foto: describirItem(grupo.opciones[0]).foto,
+      cantidad: lista.reduce((suma, m) => suma + m.cantidad, 0),
+      lista,
+    },
+  ];
 }
 
 function lineaDeOpcional(item: ItemEquipamiento): LineaResumen {
@@ -138,6 +151,11 @@ function lineaDeOpcional(item: ItemEquipamiento): LineaResumen {
     foto: datos.foto,
     cantidad: 1,
   };
+}
+
+function textoIncluido(item: ItemEquipamiento): string {
+  const { nombre, partes } = detalleIncluido(item);
+  return [nombre, ...partes].join(" - ");
 }
 
 // el unico lugar que lee datos del catalogo, cambiar esto cuando vengan de Supabase(u otro proveedor)
@@ -196,7 +214,7 @@ export function resolverCotizacion(sel: Seleccion): ResumenCotizacion | null {
       {
         clave: "consultar-extension",
         etiqueta: "Extensión",
-        nombre: grupoExtension.titulo,
+        nombre: NOMBRE_EXTENSIONES,
         detalle: POR_CONSULTAR,
         foto: describirItem(grupoExtension.opciones[0]).foto,
         porConsultar: true,
@@ -204,12 +222,7 @@ export function resolverCotizacion(sel: Seleccion): ResumenCotizacion | null {
       },
     ];
   } else if (grupoExtension) {
-    extensiones = [...grupoExtension.opciones]
-      .sort((a, b) => tamanoOpcion(a) - tamanoOpcion(b))
-      .flatMap((o) => {
-        const cantidad = sel.extensiones[claveDe(o)] ?? 0;
-        return cantidad > 0 ? [lineaDeExtension(o, cantidad)] : [];
-      });
+    extensiones = lineaDeExtensiones(grupoExtension, sel.extensiones);
   }
   const totalExtensiones = extConsultar
     ? 0
@@ -229,7 +242,7 @@ export function resolverCotizacion(sel: Seleccion): ResumenCotizacion | null {
     totalExtensiones,
     extConsultar,
     opcionales,
-    listaIncluidos: incluidos.map(descripcionDetallada),
+    listaIncluidos: incluidos.map(textoIncluido),
     totalIncluidos: incluidos.length,
     sinEquipamiento: false,
     ...agruparResumen(equipo.porSistema, [
