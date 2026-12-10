@@ -100,6 +100,11 @@ export default function EquipoPorSistemas({
           />
         ))}
       </div>
+      {delMotor.incluidos.length > 0 && (
+        <h3 className="mt-6 text-xl font-bold text-guirose-marino">
+          También viene con tu motor
+        </h3>
+      )}
       <Incluidos items={delMotor.incluidos} />
 
       {sistemas.length > 1 && (

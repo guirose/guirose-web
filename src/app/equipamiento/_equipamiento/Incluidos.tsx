@@ -1,15 +1,17 @@
 import { CaretDownIcon, CheckCircleIcon } from "@phosphor-icons/react/ssr";
 import type { ItemEquipamiento } from "@/contenido/equipamiento";
-import { describirItem } from "@/contenido/accesorios";
+import { describirItem, detalleIncluido } from "@/contenido/accesorios";
 import FotoAccesorio from "./FotoAccesorio";
 
 // Un accesorio que ya viene con el motor: foto, nombre y marca de incluido
 function Fila({ item }: { item: ItemEquipamiento }) {
   const datos = describirItem(item);
+  const { nombre, partes } = detalleIncluido(item);
   const cantidad =
     typeof item.cantidad === "number" && item.cantidad > 1
-      ? `×${item.cantidad} - `
-      : "";
+      ? `×${item.cantidad}`
+      : undefined;
+  const detalle = [cantidad, ...partes, "Incluido"].filter(Boolean).join(" · ");
   return (
     <li className="flex items-center gap-3 rounded-2xl border border-guirose-espuma-fuerte bg-guirose-espuma/30 p-2 pr-3">
       <FotoAccesorio
@@ -18,9 +20,9 @@ function Fila({ item }: { item: ItemEquipamiento }) {
       />
       <div className="min-w-0 flex-1">
         <p className="text-base font-semibold leading-snug text-guirose-marino">
-          {datos.nombre}
+          {nombre}
         </p>
-        <p className="text-sm text-guirose-texto">{cantidad}Incluido</p>
+        <p className="text-sm text-guirose-texto">{detalle}</p>
       </div>
       <CheckCircleIcon
         aria-hidden="true"

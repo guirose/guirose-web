@@ -1,5 +1,6 @@
 "use client";
 
+import type { ReactNode } from "react";
 import {
   CaretDownIcon,
   CheckIcon,
@@ -16,9 +17,12 @@ import type {
 import {
   describirItem,
   detalleBateria,
+  etiquetaCompleta,
   etiquetaOpcion,
   marcaCable,
+  masGrande,
   metrosOpcion,
+  placasBateria,
   tamanoOpcion,
 } from "@/contenido/accesorios";
 import FotoAccesorio from "./FotoAccesorio";
@@ -28,15 +32,23 @@ import { claveDe, CONSULTAR, MAX_CANTIDAD } from "@/cotizacion/seleccion";
 const AYUDA: Record<GrupoMedida, (g: GrupoDeMedidas) => string> = {
   helice: () => "Elige el paso de tu embarcación.",
   cable: (g) => `Van ${g.opciones[0].cantidad} unidades. Elige marca y largo.`,
-  llave: () => "Incluye el arnés. Elige su largo.",
-  extension: () => "Elige medidas y cantidad.",
-  bateria: () => "Elige la batería de tu motor."
+  llave: () => "Con interruptor de encendido con llave. Elige su largo.",
+  extension: () => "Elige las extensiones que necesitas para tu embarcación.",
+  bateria: (g) =>
+    `Elige entre ${[...g.opciones]
+      .sort(porTamano)
+      .map(placasBateria)
+      .join(" y ")} placas.`,
 };
 
-// texto en cada opción
+function porTamano(a: ItemEquipamiento, b: ItemEquipamiento) {
+  return tamanoOpcion(a) - tamanoOpcion(b);
+}
+
+// texto en cada opción de una lista simple
 const textoOpcion = (o: ItemEquipamiento) => {
   const marca = marcaCable(o);
-  return marca ? `${marca} - ${etiquetaOpcion(o)}` : etiquetaOpcion(o);
+  return marca ? `${marca} - ${etiquetaCompleta(o)}` : etiquetaCompleta(o);
 };
 
 const NOMBRE_MATERIAL: Record<Material, string> = {
@@ -44,22 +56,14 @@ const NOMBRE_MATERIAL: Record<Material, string> = {
   "acero-inox": "Acero inoxidable",
 };
 
+// línea de ayuda bajo la lista (solo la hélice, lo demás ya está en la lista)
 function detalleCorto(grupo: GrupoMedida, o: ItemEquipamiento) {
-  const metros = metrosOpcion(o);
-  if (grupo === "cable") return metros ? `Largo: ${metros}` : undefined;
-  if (grupo === "llave") return metros ? `Arnés de ${metros}` : undefined;
-  if (grupo === "bateria") {
-    const partes = detalleBateria(o)?.split(" - ");
-    return partes ? `${partes[0]} - ${partes[2]}` : undefined;
-  }
-  if (grupo === "helice") {
-    const aspas = o.descripcion.match(/\((\d+)X[\d.]+X[\d.]+\)/);
-    const material = o.material ? NOMBRE_MATERIAL[o.material] : undefined;
-    return [material, aspas ? `${aspas[1]} aspas` : undefined]
-      .filter(Boolean)
-      .join(", ");
-  }
-  return undefined;
+  if (grupo !== "helice") return undefined;
+  const aspas = o.descripcion.match(/\((\d+)X[\d.]+X[\d.]+\)/);
+  const material = o.material ? NOMBRE_MATERIAL[o.material] : undefined;
+  return [material, aspas ? `${aspas[1]} aspas` : undefined]
+    .filter(Boolean)
+    .join(", ");
 }
 
 // Agrupa opciones por marca
@@ -148,7 +152,7 @@ export function FilaExtension({
   const datos = describirItem(grupo.opciones[0]);
   // de menor a mayor largo
   const opciones = [...grupo.opciones].sort(
-    (a, b) => tamanoOpcion(a) - tamanoOpcion(b),
+    porTamano,
   );
   const total = opciones.reduce(
     (suma, o) => suma + (cantidades[claveDe(o)] ?? 0),
@@ -171,7 +175,7 @@ export function FilaExtension({
               id="titulo-extension"
               className="text-xl leading-tight font-bold text-guirose-marino"
             >
-              ¿El arnés no te alcanza?
+              {grupo.pregunta ?? grupo.titulo}
             </h3>
             <p className="mt-1 text-[15px] leading-snug text-guirose-texto">
               {AYUDA.extension(grupo)}
@@ -272,7 +276,52 @@ export function FilaExtension({
   );
 }
 
-// Tarjeta de una medida que el cliente elige en una barra (hélice, cable, llave)
+// Una lista desplegable con su flecha
+function Lista({
+  id,
+  etiqueta,
+  idTitulo,
+  valor,
+  onCambiar,
+  children,
+}: {
+  id: string;
+  etiqueta?: string;
+  idTitulo?: string; // título de la tarjeta, cuando la lista no tiene etiqueta
+  valor: string;
+  onCambiar: (valor: string) => void;
+  children: ReactNode;
+}) {
+  return (
+    <div>
+      {etiqueta && (
+        <label
+          htmlFor={id}
+          className="mb-1 block text-sm font-semibold text-guirose-texto"
+        >
+          {etiqueta}
+        </label>
+      )}
+      <div className="relative">
+        <select
+          id={id}
+          aria-labelledby={etiqueta ? undefined : idTitulo}
+          value={valor}
+          onChange={(e) => onCambiar(e.target.value)}
+          className={barra}
+        >
+          {children}
+        </select>
+        <CaretDownIcon
+          aria-hidden="true"
+          className="pointer-events-none absolute top-1/2 right-4 h-5 w-5 -translate-y-1/2 text-guirose-marino"
+        />
+      </div>
+    </div>
+  );
+}
+
+// Tarjeta de una medida que el cliente elige en una lista (hélice, cable, llave, batería)
 export function TarjetaMedida({
   grupo,
   valor,
@@ -288,6 +337,30 @@ export function TarjetaMedida({
   const idTitulo = `titulo-${grupo.grupo}`;
   const elegido = grupo.opciones.find((o) => claveDe(o) === valor);
   const marcas = porMarca(grupo.opciones);
+  const dosListas = marcas.length > 1;
+  const marcaElegida =
+    valor === CONSULTAR
+      ? CONSULTAR
+      : (marcaCable(elegido ?? grupo.opciones[0]) ?? "");
+  const largosDe = (marca: string) =>
+    [...(marcas.find(([m]) => m === marca)?.[1] ?? [])].sort(porTamano);
+  const ordenadas =
+    grupo.grupo === "helice"
+      ? grupo.opciones
+      : [...grupo.opciones].sort(porTamano);
+
+  // al cambiar de marca se queda el largo más parecido al que ya había
+  function elegirMarca(marca: string) {
+    if (marca === CONSULTAR) return onCambiar(CONSULTAR);
+    const largos = largosDe(marca);
+    if (!elegido) return onCambiar(claveDe(masGrande(largos)));
+    const distancia = (o: ItemEquipamiento) =>
+      Math.abs(tamanoOpcion(o) - tamanoOpcion(elegido));
+    const cercano = largos.reduce((a, b) =>
+      distancia(b) < distancia(a) ? b : a,
+    );
+    onCambiar(claveDe(cercano));
+  }
 
   return (
     <article className={`${tarjeta} ${horizontal ? "sm:flex-row" : ""}`}>
@@ -309,34 +382,52 @@ export function TarjetaMedida({
           {AYUDA[grupo.grupo](grupo)}
         </p>
 
-        <div className="relative mt-auto pt-4">
-          <select
-            aria-labelledby={idTitulo}
-            value={valor}
-            onChange={(e) => onCambiar(e.target.value)}
-            className={barra}
-          >
-            {marcas.length > 1
-              ? marcas.map(([marca, lista]) => (
-                  <optgroup key={marca} label={marca}>
-                    {lista.map((o) => (
-                      <option key={o.descripcion} value={claveDe(o)}>
-                        {textoOpcion(o)}
-                      </option>
-                    ))}
-                  </optgroup>
-                ))
-              : grupo.opciones.map((o) => (
-                  <option key={o.descripcion} value={claveDe(o)}>
-                    {textoOpcion(o)}
+        <div className="mt-auto flex flex-col gap-2.5 pt-4">
+          {dosListas ? (
+            <>
+              <Lista
+                id={`${idTitulo}-marca`}
+                etiqueta="Marca"
+                valor={marcaElegida}
+                onCambiar={elegirMarca}
+              >
+                {marcas.map(([marca]) => (
+                  <option key={marca} value={marca}>
+                    {marca}
                   </option>
                 ))}
-            <option value={CONSULTAR}>No estoy seguro</option>
-          </select>
-          <CaretDownIcon
-            aria-hidden="true"
-            className="pointer-events-none absolute right-4 bottom-[17px] h-5 w-5 text-guirose-marino"
-          />
+                <option value={CONSULTAR}>No estoy seguro</option>
+              </Lista>
+              {valor !== CONSULTAR && (
+                <Lista
+                  id={`${idTitulo}-largo`}
+                  etiqueta="Largo"
+                  valor={valor}
+                  onCambiar={onCambiar}
+                >
+                  {largosDe(marcaElegida).map((o) => (
+                    <option key={o.clave} value={claveDe(o)}>
+                      {etiquetaCompleta(o)}
+                    </option>
+                  ))}
+                </Lista>
+              )}
+            </>
+          ) : (
+            <Lista
+              id={`${idTitulo}-lista`}
+              idTitulo={idTitulo}
+              valor={valor}
+              onCambiar={onCambiar}
+            >
+              {ordenadas.map((o) => (
+                <option key={o.clave} value={claveDe(o)}>
+                  {textoOpcion(o)}
+                </option>
+              ))}
+              <option value={CONSULTAR}>No estoy seguro</option>
+            </Lista>
+          )}
         </div>
 
         <p

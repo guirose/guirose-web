@@ -234,6 +234,49 @@ export function tamanoOpcion(item: ItemEquipamiento): number {
   return item.pies ?? 0;
 }
 
+// Cantidad de plazas de una batería (13, 17)
+export const placasBateria = (item: ItemEquipamiento): number | undefined => {
+  const m = datosBateria(item);
+  return m ? Number(m[2]) : undefined;
+};
+
+// Texto completo de una opción de la lista
+export function etiquetaCompleta(item: ItemEquipamiento): string {
+  const bateria = datosBateria(item);
+  if (bateria)
+    return `${bateria[2]} placas - ${bateria[1]} A - ${bateria[3]} CCA`;
+  if (item.pies !== undefined) return medidaTexto(item.pies);
+  return etiquetaOpcion(item);
+}
+
+// Nombre y datos de un accesorio incluido
+export function detalleIncluido(item: ItemEquipamiento): {
+  nombre: string;
+  partes: string[];
+} {
+  const nombre = describirItem(item).nombre;
+  const bateria = datosBateria(item);
+  if (bateria) {
+    return {
+      nombre: `${nombre} ${bateria[1]} A`,
+      partes: [`${bateria[2]} placas`, `${bateria[3]} CCA`],
+    };
+  }
+  const medida = item.pies !== undefined ? medidaTexto(item.pies) : undefined;
+  // la manguera lleva su grosor en el nombre: "Manguera de combustible 3/8″"
+  if (item.familia === "manguera-combustible") {
+    return {
+      nombre: item.variante ? `${nombre} ${item.variante}` : nombre,
+      partes: medida ? [medida] : [],
+    };
+  }
+  const calibre = item.familia === "cable-bateria" ? item.variante : undefined;
+  return {
+    nombre,
+    partes: [calibre, medida].filter((p): p is string => Boolean(p)),
+  };
+}
+
 export function masGrande(opciones: ItemEquipamiento[]): ItemEquipamiento {
   return opciones.reduce((mayor, o) =>
     tamanoOpcion(o) >= tamanoOpcion(mayor) ? o : mayor,
