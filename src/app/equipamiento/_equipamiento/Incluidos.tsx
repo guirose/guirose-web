@@ -11,7 +11,7 @@ function Fila({ item }: { item: ItemEquipamiento }) {
     typeof item.cantidad === "number" && item.cantidad > 1
       ? `×${item.cantidad}`
       : undefined;
-  const detalle = [cantidad, ...partes, "Incluido"].filter(Boolean).join(" · ");
+  const detalle = [cantidad, ...partes, "Incluido"].filter(Boolean).join(" - ");
   return (
     <li className="flex items-center gap-3 rounded-2xl border border-guirose-espuma-fuerte bg-guirose-espuma/30 p-2 pr-3">
       <FotoAccesorio
@@ -64,6 +64,7 @@ export default function Incluidos({
               <FotoAccesorio
                 key={i.clave}
                 foto={describirItem(i).foto}
+                ampliable={false}
                 className="-ml-2 h-10 w-10 rounded-[10px] border-2 border-white bg-white ring-1 ring-guirose-espuma-fuerte"
               />
             ))}
