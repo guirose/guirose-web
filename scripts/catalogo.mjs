@@ -12,7 +12,7 @@ const CONSULTA = `
     modelo_accesorios (
       categoria, grupo, cantidad, orden,
       accesorios ( 
-        descripcion, nombre, foto, familia, pies, material, variante,
+        descripcion, nombre, foto, familia, pies, marca, material, variante,
         familias ( sistema, orden )
       )
     )
@@ -109,6 +109,7 @@ export function armarCatalogo(filas) {
           ordenFamilia: a.familias?.orden ?? 100,
           ...(a.nombre ? { nombre: a.nombre } : {}),
           ...(a.foto ? { foto: a.foto } : {}),
+          ...(a.marca ? { marca: a.marca } : {}),
           ...(a.variante ? { variante: a.variante } : {}),
           ...(a.material ? { material: a.material } : {}),
           ...(a.pies != null ? { pies: Number(a.pies) } : {}),

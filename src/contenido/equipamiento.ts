@@ -10,7 +10,7 @@ export const CATEGORIAS = [
 ] as const;
 export type Categoria = (typeof CATEGORIAS)[number];
 
-export const GRUPOS = ["helice", "cable", "llave", "extension"] as const;
+export const GRUPOS = ["helice", "cable", "llave", "extension", "bateria"] as const;
 export type GrupoMedida = (typeof GRUPOS)[number];
 
 // cantidad que decide el cliente
@@ -19,7 +19,7 @@ export type Cantidad = number | "elige";
 export const MATERIALES = ["aluminio", "acero-inox"] as const;
 export type Material = (typeof MATERIALES)[number];
 
-export const SISTEMAS = ["control", "electrico", "alimentacion"] as const;
+export const SISTEMAS = ["control", "alimentacion", "electrico"] as const;
 export type Sistema = (typeof SISTEMAS)[number];
 
 export type ItemEquipamiento = {
@@ -33,6 +33,7 @@ export type ItemEquipamiento = {
   sistema?: Sistema; // control, electrico o alimentacion
   ordenFamilia: number; // orden de la familia dentro de su sistema
   nombre?: string; // nombre para la web ("Hélice de acero inoxidable")
+  marca?: string;
   variante?: string; // 3X15.6X13, SC1000, Con sensor…
   material?: Material; // solo hélices
   pies?: number;
@@ -90,6 +91,7 @@ type ItemCrudo = {
   sistema?: string;
   ordenFamilia: number;
   nombre?: string;
+  marca?: string;
   variante?: string;
   material?: string;
   pies?: number;
@@ -140,6 +142,7 @@ function leerItem(item: ItemCrudo, modelo: string): ItemEquipamiento {
   }
   if (item.familia) leido.familia = item.familia;
   if (item.nombre) leido.nombre = item.nombre;
+  if (item.marca) leido.marca = item.marca;
   if (item.variante) leido.variante = item.variante;
   if (item.foto) leido.foto = item.foto;
   if (item.pies !== undefined) leido.pies = item.pies;
@@ -173,12 +176,13 @@ const INFO_GRUPO: Record<
 > = {
   helice: { titulo: "Hélice", seleccion: "una" },
   cable: { titulo: "Cable de aceleración y cambios", seleccion: "una" },
-  llave: { titulo: "Interruptor de encendido con llave", seleccion: "una" },
+  llave: { titulo: "Arnés de control", seleccion: "una" },
   extension: {
     titulo: "Extensión de arnés",
     seleccion: "varias",
-    pregunta: "¿El arnés no te alcanza? Agrega extensiones",
+    pregunta: "¿El arnés te queda corto?",
   },
+  bateria: { titulo: "Batería Bosch", seleccion: "una" },
 };
 
 // sistemas

@@ -316,8 +316,7 @@
           "familia": "manguera-combustible",
           "sistema": "alimentacion",
           "ordenFamilia": 10,
-          "nombre": "Kit de manguera de combustible (8 ft)",
-          "variante": "Kit",
+          "nombre": "Kit de manguera de combustible",
           "pies": 8
         },
         {
@@ -367,8 +366,7 @@
           "familia": "manguera-combustible",
           "sistema": "alimentacion",
           "ordenFamilia": 10,
-          "nombre": "Kit de manguera de combustible (8 ft)",
-          "variante": "Kit",
+          "nombre": "Kit de manguera de combustible",
           "pies": 8
         },
         {
@@ -418,8 +416,7 @@
           "familia": "manguera-combustible",
           "sistema": "alimentacion",
           "ordenFamilia": 10,
-          "nombre": "Kit de manguera de combustible (8 ft)",
-          "variante": "Kit",
+          "nombre": "Kit de manguera de combustible",
           "pies": 8
         },
         {
@@ -469,8 +466,7 @@
           "familia": "manguera-combustible",
           "sistema": "alimentacion",
           "ordenFamilia": 10,
-          "nombre": "Kit de manguera de combustible (8 ft)",
-          "variante": "Kit",
+          "nombre": "Kit de manguera de combustible",
           "pies": 8
         },
         {
@@ -531,7 +527,9 @@
           "familia": "cable-bateria",
           "sistema": "electrico",
           "ordenFamilia": 10,
-          "nombre": "Cables de batería (+ y −)"
+          "nombre": "Cables de batería (+ y −)",
+          "variante": "4 AWG",
+          "pies": 12
         },
         {
           "clave": "filtro-de-combustible-separador-de-agua-externo-de-10-micrones",
@@ -552,8 +550,7 @@
           "familia": "manguera-combustible",
           "sistema": "alimentacion",
           "ordenFamilia": 10,
-          "nombre": "Kit de manguera de combustible (8 ft)",
-          "variante": "Kit",
+          "nombre": "Kit de manguera de combustible",
           "pies": 8
         },
         {
@@ -631,13 +628,26 @@
         {
           "clave": "bateria-70a-13-placas-600-cca-bosch",
           "descripcion": "BATERIA [70A/13 PLACAS/600 CCA] -BOSCH-",
-          "categoria": "opcional",
+          "categoria": "medida",
           "cantidad": 1,
+          "grupo": "bateria",
           "familia": "bateria",
           "sistema": "electrico",
           "ordenFamilia": 20,
           "nombre": "Batería Bosch",
           "variante": "70A / 13 placas / 600 CCA"
+        },
+        {
+          "clave": "bateria-105a-17-placas-570-cca-bosch",
+          "descripcion": "BATERIA [105A/17 PLACAS/570 CCA] -BOSCH-",
+          "categoria": "medida",
+          "cantidad": 1,
+          "grupo": "bateria",
+          "familia": "bateria",
+          "sistema": "electrico",
+          "ordenFamilia": 20,
+          "nombre": "Batería Bosch",
+          "variante": "105A / 17 placas / 570 CCA"
         },
         {
           "clave": "helice-3x14x11-aluminio",
@@ -672,8 +682,8 @@
           "familia": "cable-aceleracion",
           "sistema": "control",
           "ordenFamilia": 20,
-          "nombre": "Cable de aceleración y cambios Mercury",
-          "variante": "Mercury",
+          "nombre": "Cable de aceleración y cambios",
+          "marca": "Mercury",
           "pies": 32
         },
         {
@@ -685,8 +695,8 @@
           "familia": "cable-aceleracion",
           "sistema": "control",
           "ordenFamilia": 20,
-          "nombre": "Cable de aceleración y cambios Mercury",
-          "variante": "Mercury",
+          "nombre": "Cable de aceleración y cambios",
+          "marca": "Mercury",
           "pies": 36
         },
         {
@@ -698,8 +708,8 @@
           "familia": "cable-aceleracion",
           "sistema": "control",
           "ordenFamilia": 20,
-          "nombre": "Cable de aceleración y cambios Mercury",
-          "variante": "Mercury",
+          "nombre": "Cable de aceleración y cambios",
+          "marca": "Mercury",
           "pies": 40
         },
         {
@@ -711,8 +721,8 @@
           "familia": "cable-aceleracion",
           "sistema": "control",
           "ordenFamilia": 20,
-          "nombre": "Cable de aceleración y cambios Uflex",
-          "variante": "Uflex",
+          "nombre": "Cable de aceleración y cambios",
+          "marca": "Uflex",
           "pies": 42
         },
         {
@@ -724,8 +734,8 @@
           "familia": "cable-aceleracion",
           "sistema": "control",
           "ordenFamilia": 20,
-          "nombre": "Cable de aceleración y cambios Uflex",
-          "variante": "Uflex",
+          "nombre": "Cable de aceleración y cambios",
+          "marca": "Uflex",
           "pies": 44
         },
         {
@@ -737,8 +747,8 @@
           "familia": "cable-aceleracion",
           "sistema": "control",
           "ordenFamilia": 20,
-          "nombre": "Cable de aceleración y cambios Uflex",
-          "variante": "Uflex",
+          "nombre": "Cable de aceleración y cambios",
+          "marca": "Uflex",
           "pies": 46
         },
         {
@@ -750,8 +760,8 @@
           "familia": "cable-aceleracion",
           "sistema": "control",
           "ordenFamilia": 20,
-          "nombre": "Cable de aceleración y cambios Uflex",
-          "variante": "Uflex",
+          "nombre": "Cable de aceleración y cambios",
+          "marca": "Uflex",
           "pies": 48
         },
         {
@@ -763,7 +773,7 @@
           "familia": "chapa",
           "sistema": "control",
           "ordenFamilia": 30,
-          "nombre": "Interruptor de encendido con llave",
+          "nombre": "Arnés de control",
           "pies": 30
         },
         {
@@ -775,7 +785,7 @@
           "familia": "chapa",
           "sistema": "control",
           "ordenFamilia": 30,
-          "nombre": "Interruptor de encendido con llave",
+          "nombre": "Arnés de control",
           "pies": 40
         },
         {
@@ -875,7 +885,9 @@
           "familia": "cable-bateria",
           "sistema": "electrico",
           "ordenFamilia": 10,
-          "nombre": "Cables de batería (+ y −)"
+          "nombre": "Cables de batería (+ y −)",
+          "variante": "4 AWG",
+          "pies": 12
         },
         {
           "clave": "filtro-de-combustible-separador-de-agua-externo-de-10-micrones",
@@ -896,8 +908,7 @@
           "familia": "manguera-combustible",
           "sistema": "alimentacion",
           "ordenFamilia": 10,
-          "nombre": "Kit de manguera de combustible (8 ft)",
-          "variante": "Kit",
+          "nombre": "Kit de manguera de combustible",
           "pies": 8
         },
         {
@@ -923,13 +934,26 @@
         {
           "clave": "bateria-70a-13-placas-600-cca-bosch",
           "descripcion": "BATERIA [70A/13 PLACAS/600 CCA] -BOSCH-",
-          "categoria": "opcional",
+          "categoria": "medida",
           "cantidad": 1,
+          "grupo": "bateria",
           "familia": "bateria",
           "sistema": "electrico",
           "ordenFamilia": 20,
           "nombre": "Batería Bosch",
           "variante": "70A / 13 placas / 600 CCA"
+        },
+        {
+          "clave": "bateria-105a-17-placas-570-cca-bosch",
+          "descripcion": "BATERIA [105A/17 PLACAS/570 CCA] -BOSCH-",
+          "categoria": "medida",
+          "cantidad": 1,
+          "grupo": "bateria",
+          "familia": "bateria",
+          "sistema": "electrico",
+          "ordenFamilia": 20,
+          "nombre": "Batería Bosch",
+          "variante": "105A / 17 placas / 570 CCA"
         },
         {
           "clave": "helice-3x14x11-aluminio",
@@ -980,7 +1004,9 @@
           "familia": "cable-bateria",
           "sistema": "electrico",
           "ordenFamilia": 10,
-          "nombre": "Cables de batería (+ y −)"
+          "nombre": "Cables de batería (+ y −)",
+          "variante": "4 AWG",
+          "pies": 12
         },
         {
           "clave": "filtro-de-combustible-separador-de-agua-externo-de-10-micrones",
@@ -1078,7 +1104,7 @@
         {
           "clave": "bateria-105a-17-placas-570-cca-bosch",
           "descripcion": "BATERIA [105A/17 PLACAS/570 CCA] -BOSCH-",
-          "categoria": "opcional",
+          "categoria": "obligatorio",
           "cantidad": 1,
           "familia": "bateria",
           "sistema": "electrico",
@@ -1094,8 +1120,8 @@
           "familia": "manguera-combustible",
           "sistema": "alimentacion",
           "ordenFamilia": 10,
-          "nombre": "Manguera de combustible 3/8″ (12 ft)",
-          "variante": "3/8\"",
+          "nombre": "Manguera de combustible",
+          "variante": "3/8″",
           "pies": 12
         },
         {
@@ -1104,9 +1130,9 @@
           "categoria": "obligatorio",
           "cantidad": 1,
           "familia": "manguera-corrugada",
-          "sistema": "alimentacion",
-          "ordenFamilia": 30,
-          "nombre": "Set de manguera corrugada"
+          "ordenFamilia": 25,
+          "nombre": "Set de manguera corrugada",
+          "pies": 4.92
         },
         {
           "clave": "helice-3x16x11-aluminio",
@@ -1141,8 +1167,8 @@
           "familia": "cable-aceleracion",
           "sistema": "control",
           "ordenFamilia": 20,
-          "nombre": "Cable de aceleración y cambios Mercury",
-          "variante": "Mercury",
+          "nombre": "Cable de aceleración y cambios",
+          "marca": "Mercury",
           "pies": 32
         },
         {
@@ -1154,8 +1180,8 @@
           "familia": "cable-aceleracion",
           "sistema": "control",
           "ordenFamilia": 20,
-          "nombre": "Cable de aceleración y cambios Mercury",
-          "variante": "Mercury",
+          "nombre": "Cable de aceleración y cambios",
+          "marca": "Mercury",
           "pies": 36
         },
         {
@@ -1167,8 +1193,8 @@
           "familia": "cable-aceleracion",
           "sistema": "control",
           "ordenFamilia": 20,
-          "nombre": "Cable de aceleración y cambios Mercury",
-          "variante": "Mercury",
+          "nombre": "Cable de aceleración y cambios",
+          "marca": "Mercury",
           "pies": 40
         },
         {
@@ -1180,8 +1206,8 @@
           "familia": "cable-aceleracion",
           "sistema": "control",
           "ordenFamilia": 20,
-          "nombre": "Cable de aceleración y cambios Uflex",
-          "variante": "Uflex",
+          "nombre": "Cable de aceleración y cambios",
+          "marca": "Uflex",
           "pies": 42
         },
         {
@@ -1193,8 +1219,8 @@
           "familia": "cable-aceleracion",
           "sistema": "control",
           "ordenFamilia": 20,
-          "nombre": "Cable de aceleración y cambios Uflex",
-          "variante": "Uflex",
+          "nombre": "Cable de aceleración y cambios",
+          "marca": "Uflex",
           "pies": 44
         },
         {
@@ -1206,8 +1232,8 @@
           "familia": "cable-aceleracion",
           "sistema": "control",
           "ordenFamilia": 20,
-          "nombre": "Cable de aceleración y cambios Uflex",
-          "variante": "Uflex",
+          "nombre": "Cable de aceleración y cambios",
+          "marca": "Uflex",
           "pies": 46
         },
         {
@@ -1219,8 +1245,8 @@
           "familia": "cable-aceleracion",
           "sistema": "control",
           "ordenFamilia": 20,
-          "nombre": "Cable de aceleración y cambios Uflex",
-          "variante": "Uflex",
+          "nombre": "Cable de aceleración y cambios",
+          "marca": "Uflex",
           "pies": 48
         },
         {
@@ -1232,7 +1258,7 @@
           "familia": "chapa",
           "sistema": "control",
           "ordenFamilia": 30,
-          "nombre": "Interruptor de encendido con llave",
+          "nombre": "Arnés de control",
           "pies": 30
         },
         {
@@ -1244,7 +1270,7 @@
           "familia": "chapa",
           "sistema": "control",
           "ordenFamilia": 30,
-          "nombre": "Interruptor de encendido con llave",
+          "nombre": "Arnés de control",
           "pies": 40
         },
         {
@@ -1344,7 +1370,9 @@
           "familia": "cable-bateria",
           "sistema": "electrico",
           "ordenFamilia": 10,
-          "nombre": "Cables de batería (+ y −)"
+          "nombre": "Cables de batería (+ y −)",
+          "variante": "4 AWG",
+          "pies": 12
         },
         {
           "clave": "filtro-de-combustible-separador-de-agua-externo-de-10-micrones",
@@ -1390,7 +1418,7 @@
         {
           "clave": "bateria-105a-17-placas-570-cca-bosch",
           "descripcion": "BATERIA [105A/17 PLACAS/570 CCA] -BOSCH-",
-          "categoria": "opcional",
+          "categoria": "obligatorio",
           "cantidad": 1,
           "familia": "bateria",
           "sistema": "electrico",
@@ -1406,8 +1434,8 @@
           "familia": "manguera-combustible",
           "sistema": "alimentacion",
           "ordenFamilia": 10,
-          "nombre": "Manguera de combustible 3/8″ (12 ft)",
-          "variante": "3/8\"",
+          "nombre": "Manguera de combustible",
+          "variante": "3/8″",
           "pies": 12
         },
         {
@@ -1459,7 +1487,9 @@
           "familia": "cable-bateria",
           "sistema": "electrico",
           "ordenFamilia": 10,
-          "nombre": "Cables de batería (+ y −)"
+          "nombre": "Cables de batería (+ y −)",
+          "variante": "4 AWG",
+          "pies": 12
         },
         {
           "clave": "filtro-de-combustible-separador-de-agua-externo-de-10-micrones",
@@ -1557,7 +1587,7 @@
         {
           "clave": "bateria-105a-17-placas-570-cca-bosch",
           "descripcion": "BATERIA [105A/17 PLACAS/570 CCA] -BOSCH-",
-          "categoria": "opcional",
+          "categoria": "obligatorio",
           "cantidad": 1,
           "familia": "bateria",
           "sistema": "electrico",
@@ -1573,8 +1603,8 @@
           "familia": "manguera-combustible",
           "sistema": "alimentacion",
           "ordenFamilia": 10,
-          "nombre": "Manguera de combustible 3/8″ (12 ft)",
-          "variante": "3/8\"",
+          "nombre": "Manguera de combustible",
+          "variante": "3/8″",
           "pies": 12
         },
         {
@@ -1583,9 +1613,9 @@
           "categoria": "obligatorio",
           "cantidad": 1,
           "familia": "manguera-corrugada",
-          "sistema": "alimentacion",
-          "ordenFamilia": 30,
-          "nombre": "Set de manguera corrugada"
+          "ordenFamilia": 25,
+          "nombre": "Set de manguera corrugada",
+          "pies": 4.92
         },
         {
           "clave": "helice-3x16x11-aluminio",
@@ -1620,8 +1650,8 @@
           "familia": "cable-aceleracion",
           "sistema": "control",
           "ordenFamilia": 20,
-          "nombre": "Cable de aceleración y cambios Mercury",
-          "variante": "Mercury",
+          "nombre": "Cable de aceleración y cambios",
+          "marca": "Mercury",
           "pies": 32
         },
         {
@@ -1633,8 +1663,8 @@
           "familia": "cable-aceleracion",
           "sistema": "control",
           "ordenFamilia": 20,
-          "nombre": "Cable de aceleración y cambios Mercury",
-          "variante": "Mercury",
+          "nombre": "Cable de aceleración y cambios",
+          "marca": "Mercury",
           "pies": 36
         },
         {
@@ -1646,8 +1676,8 @@
           "familia": "cable-aceleracion",
           "sistema": "control",
           "ordenFamilia": 20,
-          "nombre": "Cable de aceleración y cambios Mercury",
-          "variante": "Mercury",
+          "nombre": "Cable de aceleración y cambios",
+          "marca": "Mercury",
           "pies": 40
         },
         {
@@ -1659,8 +1689,8 @@
           "familia": "cable-aceleracion",
           "sistema": "control",
           "ordenFamilia": 20,
-          "nombre": "Cable de aceleración y cambios Uflex",
-          "variante": "Uflex",
+          "nombre": "Cable de aceleración y cambios",
+          "marca": "Uflex",
           "pies": 42
         },
         {
@@ -1672,8 +1702,8 @@
           "familia": "cable-aceleracion",
           "sistema": "control",
           "ordenFamilia": 20,
-          "nombre": "Cable de aceleración y cambios Uflex",
-          "variante": "Uflex",
+          "nombre": "Cable de aceleración y cambios",
+          "marca": "Uflex",
           "pies": 44
         },
         {
@@ -1685,8 +1715,8 @@
           "familia": "cable-aceleracion",
           "sistema": "control",
           "ordenFamilia": 20,
-          "nombre": "Cable de aceleración y cambios Uflex",
-          "variante": "Uflex",
+          "nombre": "Cable de aceleración y cambios",
+          "marca": "Uflex",
           "pies": 46
         },
         {
@@ -1698,8 +1728,8 @@
           "familia": "cable-aceleracion",
           "sistema": "control",
           "ordenFamilia": 20,
-          "nombre": "Cable de aceleración y cambios Uflex",
-          "variante": "Uflex",
+          "nombre": "Cable de aceleración y cambios",
+          "marca": "Uflex",
           "pies": 48
         },
         {
@@ -1711,7 +1741,7 @@
           "familia": "chapa",
           "sistema": "control",
           "ordenFamilia": 30,
-          "nombre": "Interruptor de encendido con llave",
+          "nombre": "Arnés de control",
           "pies": 30
         },
         {
@@ -1723,7 +1753,7 @@
           "familia": "chapa",
           "sistema": "control",
           "ordenFamilia": 30,
-          "nombre": "Interruptor de encendido con llave",
+          "nombre": "Arnés de control",
           "pies": 40
         },
         {
@@ -1823,7 +1853,9 @@
           "familia": "cable-bateria",
           "sistema": "electrico",
           "ordenFamilia": 10,
-          "nombre": "Cables de batería (+ y −)"
+          "nombre": "Cables de batería (+ y −)",
+          "variante": "4 AWG",
+          "pies": 12
         },
         {
           "clave": "filtro-de-combustible-separador-de-agua-externo-de-10-micrones",
@@ -1869,7 +1901,7 @@
         {
           "clave": "bateria-105a-17-placas-570-cca-bosch",
           "descripcion": "BATERIA [105A/17 PLACAS/570 CCA] -BOSCH-",
-          "categoria": "opcional",
+          "categoria": "obligatorio",
           "cantidad": 1,
           "familia": "bateria",
           "sistema": "electrico",
@@ -1885,8 +1917,8 @@
           "familia": "manguera-combustible",
           "sistema": "alimentacion",
           "ordenFamilia": 10,
-          "nombre": "Manguera de combustible 3/8″ (12 ft)",
-          "variante": "3/8\"",
+          "nombre": "Manguera de combustible",
+          "variante": "3/8″",
           "pies": 12
         },
         {
@@ -1938,7 +1970,9 @@
           "familia": "cable-bateria",
           "sistema": "electrico",
           "ordenFamilia": 10,
-          "nombre": "Cables de batería (+ y −)"
+          "nombre": "Cables de batería (+ y −)",
+          "variante": "4 AWG",
+          "pies": 12
         },
         {
           "clave": "filtro-de-combustible-separador-de-agua-externo-de-10-micrones",
@@ -2036,7 +2070,7 @@
         {
           "clave": "bateria-105a-17-placas-570-cca-bosch",
           "descripcion": "BATERIA [105A/17 PLACAS/570 CCA] -BOSCH-",
-          "categoria": "opcional",
+          "categoria": "obligatorio",
           "cantidad": 1,
           "familia": "bateria",
           "sistema": "electrico",
@@ -2052,8 +2086,8 @@
           "familia": "manguera-combustible",
           "sistema": "alimentacion",
           "ordenFamilia": 10,
-          "nombre": "Manguera de combustible 3/8″ (12 ft)",
-          "variante": "3/8\"",
+          "nombre": "Manguera de combustible",
+          "variante": "3/8″",
           "pies": 12
         },
         {
@@ -2062,9 +2096,9 @@
           "categoria": "obligatorio",
           "cantidad": 1,
           "familia": "manguera-corrugada",
-          "sistema": "alimentacion",
-          "ordenFamilia": 30,
-          "nombre": "Set de manguera corrugada"
+          "ordenFamilia": 25,
+          "nombre": "Set de manguera corrugada",
+          "pies": 4.92
         },
         {
           "clave": "helice-3x16x11-aluminio",
@@ -2099,8 +2133,8 @@
           "familia": "cable-aceleracion",
           "sistema": "control",
           "ordenFamilia": 20,
-          "nombre": "Cable de aceleración y cambios Mercury",
-          "variante": "Mercury",
+          "nombre": "Cable de aceleración y cambios",
+          "marca": "Mercury",
           "pies": 32
         },
         {
@@ -2112,8 +2146,8 @@
           "familia": "cable-aceleracion",
           "sistema": "control",
           "ordenFamilia": 20,
-          "nombre": "Cable de aceleración y cambios Mercury",
-          "variante": "Mercury",
+          "nombre": "Cable de aceleración y cambios",
+          "marca": "Mercury",
           "pies": 36
         },
         {
@@ -2125,8 +2159,8 @@
           "familia": "cable-aceleracion",
           "sistema": "control",
           "ordenFamilia": 20,
-          "nombre": "Cable de aceleración y cambios Mercury",
-          "variante": "Mercury",
+          "nombre": "Cable de aceleración y cambios",
+          "marca": "Mercury",
           "pies": 40
         },
         {
@@ -2138,8 +2172,8 @@
           "familia": "cable-aceleracion",
           "sistema": "control",
           "ordenFamilia": 20,
-          "nombre": "Cable de aceleración y cambios Uflex",
-          "variante": "Uflex",
+          "nombre": "Cable de aceleración y cambios",
+          "marca": "Uflex",
           "pies": 42
         },
         {
@@ -2151,8 +2185,8 @@
           "familia": "cable-aceleracion",
           "sistema": "control",
           "ordenFamilia": 20,
-          "nombre": "Cable de aceleración y cambios Uflex",
-          "variante": "Uflex",
+          "nombre": "Cable de aceleración y cambios",
+          "marca": "Uflex",
           "pies": 44
         },
         {
@@ -2164,8 +2198,8 @@
           "familia": "cable-aceleracion",
           "sistema": "control",
           "ordenFamilia": 20,
-          "nombre": "Cable de aceleración y cambios Uflex",
-          "variante": "Uflex",
+          "nombre": "Cable de aceleración y cambios",
+          "marca": "Uflex",
           "pies": 46
         },
         {
@@ -2177,8 +2211,8 @@
           "familia": "cable-aceleracion",
           "sistema": "control",
           "ordenFamilia": 20,
-          "nombre": "Cable de aceleración y cambios Uflex",
-          "variante": "Uflex",
+          "nombre": "Cable de aceleración y cambios",
+          "marca": "Uflex",
           "pies": 48
         },
         {
@@ -2190,7 +2224,7 @@
           "familia": "chapa",
           "sistema": "control",
           "ordenFamilia": 30,
-          "nombre": "Interruptor de encendido con llave",
+          "nombre": "Arnés de control",
           "pies": 30
         },
         {
@@ -2202,7 +2236,7 @@
           "familia": "chapa",
           "sistema": "control",
           "ordenFamilia": 30,
-          "nombre": "Interruptor de encendido con llave",
+          "nombre": "Arnés de control",
           "pies": 40
         },
         {
@@ -2302,7 +2336,9 @@
           "familia": "cable-bateria",
           "sistema": "electrico",
           "ordenFamilia": 10,
-          "nombre": "Cables de batería (+ y −)"
+          "nombre": "Cables de batería (+ y −)",
+          "variante": "4 AWG",
+          "pies": 12
         },
         {
           "clave": "filtro-de-combustible-separador-de-agua-externo-de-10-micrones",
@@ -2348,7 +2384,7 @@
         {
           "clave": "bateria-105a-17-placas-570-cca-bosch",
           "descripcion": "BATERIA [105A/17 PLACAS/570 CCA] -BOSCH-",
-          "categoria": "opcional",
+          "categoria": "obligatorio",
           "cantidad": 1,
           "familia": "bateria",
           "sistema": "electrico",
@@ -2364,8 +2400,8 @@
           "familia": "manguera-combustible",
           "sistema": "alimentacion",
           "ordenFamilia": 10,
-          "nombre": "Manguera de combustible 3/8″ (12 ft)",
-          "variante": "3/8\"",
+          "nombre": "Manguera de combustible",
+          "variante": "3/8″",
           "pies": 12
         },
         {
@@ -2417,7 +2453,9 @@
           "familia": "cable-bateria",
           "sistema": "electrico",
           "ordenFamilia": 10,
-          "nombre": "Cables de batería (+ y −)"
+          "nombre": "Cables de batería (+ y −)",
+          "variante": "4 AWG",
+          "pies": 12
         },
         {
           "clave": "filtro-de-combustible-separador-de-agua-externo-de-10-micrones",
@@ -2515,7 +2553,7 @@
         {
           "clave": "bateria-105a-17-placas-570-cca-bosch",
           "descripcion": "BATERIA [105A/17 PLACAS/570 CCA] -BOSCH-",
-          "categoria": "opcional",
+          "categoria": "obligatorio",
           "cantidad": 1,
           "familia": "bateria",
           "sistema": "electrico",
@@ -2531,8 +2569,8 @@
           "familia": "manguera-combustible",
           "sistema": "alimentacion",
           "ordenFamilia": 10,
-          "nombre": "Manguera de combustible 3/8″ (12 ft)",
-          "variante": "3/8\"",
+          "nombre": "Manguera de combustible",
+          "variante": "3/8″",
           "pies": 12
         },
         {
@@ -2541,9 +2579,9 @@
           "categoria": "obligatorio",
           "cantidad": 1,
           "familia": "manguera-corrugada",
-          "sistema": "alimentacion",
-          "ordenFamilia": 30,
-          "nombre": "Set de manguera corrugada"
+          "ordenFamilia": 25,
+          "nombre": "Set de manguera corrugada",
+          "pies": 4.92
         },
         {
           "clave": "helice-3x16x11-aluminio",
@@ -2578,8 +2616,8 @@
           "familia": "cable-aceleracion",
           "sistema": "control",
           "ordenFamilia": 20,
-          "nombre": "Cable de aceleración y cambios Mercury",
-          "variante": "Mercury",
+          "nombre": "Cable de aceleración y cambios",
+          "marca": "Mercury",
           "pies": 32
         },
         {
@@ -2591,8 +2629,8 @@
           "familia": "cable-aceleracion",
           "sistema": "control",
           "ordenFamilia": 20,
-          "nombre": "Cable de aceleración y cambios Mercury",
-          "variante": "Mercury",
+          "nombre": "Cable de aceleración y cambios",
+          "marca": "Mercury",
           "pies": 36
         },
         {
@@ -2604,8 +2642,8 @@
           "familia": "cable-aceleracion",
           "sistema": "control",
           "ordenFamilia": 20,
-          "nombre": "Cable de aceleración y cambios Mercury",
-          "variante": "Mercury",
+          "nombre": "Cable de aceleración y cambios",
+          "marca": "Mercury",
           "pies": 40
         },
         {
@@ -2617,8 +2655,8 @@
           "familia": "cable-aceleracion",
           "sistema": "control",
           "ordenFamilia": 20,
-          "nombre": "Cable de aceleración y cambios Uflex",
-          "variante": "Uflex",
+          "nombre": "Cable de aceleración y cambios",
+          "marca": "Uflex",
           "pies": 42
         },
         {
@@ -2630,8 +2668,8 @@
           "familia": "cable-aceleracion",
           "sistema": "control",
           "ordenFamilia": 20,
-          "nombre": "Cable de aceleración y cambios Uflex",
-          "variante": "Uflex",
+          "nombre": "Cable de aceleración y cambios",
+          "marca": "Uflex",
           "pies": 44
         },
         {
@@ -2643,8 +2681,8 @@
           "familia": "cable-aceleracion",
           "sistema": "control",
           "ordenFamilia": 20,
-          "nombre": "Cable de aceleración y cambios Uflex",
-          "variante": "Uflex",
+          "nombre": "Cable de aceleración y cambios",
+          "marca": "Uflex",
           "pies": 46
         },
         {
@@ -2656,8 +2694,8 @@
           "familia": "cable-aceleracion",
           "sistema": "control",
           "ordenFamilia": 20,
-          "nombre": "Cable de aceleración y cambios Uflex",
-          "variante": "Uflex",
+          "nombre": "Cable de aceleración y cambios",
+          "marca": "Uflex",
           "pies": 48
         },
         {
@@ -2669,7 +2707,7 @@
           "familia": "chapa",
           "sistema": "control",
           "ordenFamilia": 30,
-          "nombre": "Interruptor de encendido con llave",
+          "nombre": "Arnés de control",
           "pies": 30
         },
         {
@@ -2681,7 +2719,7 @@
           "familia": "chapa",
           "sistema": "control",
           "ordenFamilia": 30,
-          "nombre": "Interruptor de encendido con llave",
+          "nombre": "Arnés de control",
           "pies": 40
         },
         {
@@ -2847,7 +2885,7 @@
         {
           "clave": "bateria-105a-17-placas-570-cca-bosch",
           "descripcion": "BATERIA [105A/17 PLACAS/570 CCA] -BOSCH-",
-          "categoria": "opcional",
+          "categoria": "obligatorio",
           "cantidad": 1,
           "familia": "bateria",
           "sistema": "electrico",
@@ -2863,8 +2901,8 @@
           "familia": "manguera-combustible",
           "sistema": "alimentacion",
           "ordenFamilia": 10,
-          "nombre": "Manguera de combustible 3/8″ (12 ft)",
-          "variante": "3/8\"",
+          "nombre": "Manguera de combustible",
+          "variante": "3/8″",
           "pies": 12
         },
         {
@@ -2873,9 +2911,9 @@
           "categoria": "obligatorio",
           "cantidad": 1,
           "familia": "manguera-corrugada",
-          "sistema": "alimentacion",
-          "ordenFamilia": 30,
-          "nombre": "Set de manguera corrugada"
+          "ordenFamilia": 25,
+          "nombre": "Set de manguera corrugada",
+          "pies": 4.92
         },
         {
           "clave": "tacometro-sc1000",
@@ -2952,8 +2990,8 @@
           "familia": "cable-aceleracion",
           "sistema": "control",
           "ordenFamilia": 20,
-          "nombre": "Cable de aceleración y cambios Mercury",
-          "variante": "Mercury",
+          "nombre": "Cable de aceleración y cambios",
+          "marca": "Mercury",
           "pies": 32
         },
         {
@@ -2965,8 +3003,8 @@
           "familia": "cable-aceleracion",
           "sistema": "control",
           "ordenFamilia": 20,
-          "nombre": "Cable de aceleración y cambios Mercury",
-          "variante": "Mercury",
+          "nombre": "Cable de aceleración y cambios",
+          "marca": "Mercury",
           "pies": 36
         },
         {
@@ -2978,8 +3016,8 @@
           "familia": "cable-aceleracion",
           "sistema": "control",
           "ordenFamilia": 20,
-          "nombre": "Cable de aceleración y cambios Mercury",
-          "variante": "Mercury",
+          "nombre": "Cable de aceleración y cambios",
+          "marca": "Mercury",
           "pies": 40
         },
         {
@@ -2991,8 +3029,8 @@
           "familia": "cable-aceleracion",
           "sistema": "control",
           "ordenFamilia": 20,
-          "nombre": "Cable de aceleración y cambios Uflex",
-          "variante": "Uflex",
+          "nombre": "Cable de aceleración y cambios",
+          "marca": "Uflex",
           "pies": 42
         },
         {
@@ -3004,8 +3042,8 @@
           "familia": "cable-aceleracion",
           "sistema": "control",
           "ordenFamilia": 20,
-          "nombre": "Cable de aceleración y cambios Uflex",
-          "variante": "Uflex",
+          "nombre": "Cable de aceleración y cambios",
+          "marca": "Uflex",
           "pies": 44
         },
         {
@@ -3017,8 +3055,8 @@
           "familia": "cable-aceleracion",
           "sistema": "control",
           "ordenFamilia": 20,
-          "nombre": "Cable de aceleración y cambios Uflex",
-          "variante": "Uflex",
+          "nombre": "Cable de aceleración y cambios",
+          "marca": "Uflex",
           "pies": 46
         },
         {
@@ -3030,8 +3068,8 @@
           "familia": "cable-aceleracion",
           "sistema": "control",
           "ordenFamilia": 20,
-          "nombre": "Cable de aceleración y cambios Uflex",
-          "variante": "Uflex",
+          "nombre": "Cable de aceleración y cambios",
+          "marca": "Uflex",
           "pies": 48
         },
         {
@@ -3043,7 +3081,7 @@
           "familia": "chapa",
           "sistema": "control",
           "ordenFamilia": 30,
-          "nombre": "Interruptor de encendido con llave",
+          "nombre": "Arnés de control",
           "pies": 30
         },
         {
@@ -3055,7 +3093,7 @@
           "familia": "chapa",
           "sistema": "control",
           "ordenFamilia": 30,
-          "nombre": "Interruptor de encendido con llave",
+          "nombre": "Arnés de control",
           "pies": 40
         },
         {

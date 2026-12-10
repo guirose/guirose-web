@@ -18,17 +18,17 @@ const REGLAS: Regla[] = [
   },
   {
     patron: /^CABLE DE ACELERACION.*MERCURY/,
-    nombre: "Cable de aceleración y cambios Mercury",
+    nombre: "Cable de aceleración y cambios",
     foto: "cable-aceleracion-mercury",
   },
   {
     patron: /^CABLE DE ACELERACION.*UFLEX/,
-    nombre: "Cable de aceleración y cambios Uflex",
+    nombre: "Cable de aceleración y cambios",
     foto: "cable-aceleracion-uflex",
   },
   {
     patron: /^INTERRUPTORES? DE ENCENDIDO DE MOTOR CON LLAVE/,
-    nombre: "Interruptor de encendido con llave",
+    nombre: "Arnés de control",
     foto: "interruptor-llave",
   },
   {
@@ -125,7 +125,7 @@ const REGLAS: Regla[] = [
   },
   {
     patron: /^MANGUERA DE COMBUSTIBLE 3\/8/,
-    nombre: "Manguera de combustible 3/8″ (12 ft)",
+    nombre: "Manguera de combustible",
     foto: "manguera-combustible",
   },
   { patron: /^ABRAZADERA/, nombre: "Abrazaderas", foto: "abrazaderas" },
@@ -166,9 +166,11 @@ const aTitulo = (texto: string) =>
 export function describirItem(item: ItemEquipamiento): DatosAccesorio {
   const regla = REGLAS.find((r) => r.patron.test(item.descripcion));
   const fotoBase = fotoStorage(item.foto);
+  const conMarca = (nombre: string) =>
+    item.marca ? `${nombre} ${item.marca}` : nombre;
   if (!regla) {
     return {
-      nombre: item.nombre ?? aTitulo(item.descripcion),
+      nombre: conMarca(item.nombre ?? aTitulo(item.descripcion)),
       foto: fotoBase,
       conocido: false,
     };
@@ -184,36 +186,52 @@ export function describirItem(item: ItemEquipamiento): DatosAccesorio {
   };
 }
 
+// Medidas en pies y en metros
+const METROS_POR_PIE = 0.3048;
+
+const sinCerosDeMas = (n: number) => String(Number(n.toFixed(2)));
+
+export const piesTexto = (pies: number) => `${sinCerosDeMas(pies)} pies`;
+export const metrosTexto = (pies: number) =>
+  `${sinCerosDeMas(pies * METROS_POR_PIE)} metros`;
+export const medidaTexto = (pies: number) =>
+  `${piesTexto(pies)} (${metrosTexto(pies)})`;
+
+// "70A / 13 placas / 600 CCA" (campo variante de la batería)
+const datosBateria = (item: ItemEquipamiento) =>
+  item.variante?.match(/(\d+)\s?A\s*\/\s*(\d+)\s+placas\s*\/\s*(\d+)\s?CCA/i);
+
 // Opciones de medida
 export function etiquetaOpcion(item: ItemEquipamiento): string {
-  const d = item.descripcion;
-  // medidas de hélice, también con decimales: 3X15.6X13 -> 3 x 15,6 x 13
-  const paso = d.match(/\(([\d.]+)X([\d.]+)X([\d.]+)\)/);
-  if (paso) return paso.slice(1, 4).map((n) => n.replace(".", ",")).join(" x ");
-  const largo = d.match(/(\d+)\s?FT/);
-  if (largo) return `${largo[1]} ft`;
-  return aTitulo(d);
+  const paso = item.descripcion.match(/\(([\d.]+)X([\d.]+)X([\d.]+)\)/);
+  if (paso)
+    return paso
+      .slice(1, 4)
+      .map((n) => n.replace(".", ","))
+      .join(" x ");
+  const bateria = datosBateria(item);
+  if (bateria) return `${bateria[2]} placas`;
+  if (item.pies !== undefined) return piesTexto(item.pies);
+  return aTitulo(item.descripcion);
 }
 
-// Marca del cable Mercury y Uflex
+// Marca del accesorio (cable Mercury o Uflex)
 export function marcaCable(item: ItemEquipamiento): string | undefined {
-  if (/MERCURY/.test(item.descripcion)) return "Mercury";
-  if (/UFLEX/.test(item.descripcion)) return "Uflex";
-  return undefined;
+  return item.marca;
 }
 
 // Detalle de la bateria
 export function detalleBateria(item: ItemEquipamiento): string | undefined {
-  const m = item.descripcion.match(/\[(\d+)A\/(\d+) PLACAS\/(\d+) CCA\]/);
+  const m = datosBateria(item);
   return m ? `${m[1]} A - ${m[2]} placas - ${m[3]} CCA` : undefined;
 }
 
 export function tamanoOpcion(item: ItemEquipamiento): number {
-  const d = item.descripcion;
-  const paso = d.match(/\(([\d.]+)X([\d.]+)X([\d.]+)\)/);
+  const paso = item.descripcion.match(/\(([\d.]+)X([\d.]+)X([\d.]+)\)/);
   if (paso) return Number(paso[2]) * 100 + Number(paso[3]);
-  const largo = d.match(/(\d+)\s?FT/);
-  return largo ? Number(largo[1]) : 0;
+  const bateria = datosBateria(item);
+  if (bateria) return Number(bateria[2]);
+  return item.pies ?? 0;
 }
 
 export function masGrande(opciones: ItemEquipamiento[]): ItemEquipamiento {
@@ -267,6 +285,5 @@ export function descripcionDetallada(item: ItemEquipamiento): string {
 
 // Largo en metro de una medida
 export function metrosOpcion(item: ItemEquipamiento): string | undefined {
-  const m = item.descripcion.match(/\/\s?([\d.]+)\s?M\)/);
-  return m ? `${m[1].replace(".", ",")} m` : undefined;
+  return item.pies !== undefined ? metrosTexto(item.pies) : undefined;
 }

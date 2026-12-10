@@ -30,6 +30,7 @@ const AYUDA: Record<GrupoMedida, (g: GrupoDeMedidas) => string> = {
   cable: (g) => `Van ${g.opciones[0].cantidad} unidades. Elige marca y largo.`,
   llave: () => "Incluye el arnés. Elige su largo.",
   extension: () => "Elige medidas y cantidad.",
+  bateria: () => "Elige la batería de tu motor."
 };
 
 // texto en cada opción
@@ -47,6 +48,10 @@ function detalleCorto(grupo: GrupoMedida, o: ItemEquipamiento) {
   const metros = metrosOpcion(o);
   if (grupo === "cable") return metros ? `Largo: ${metros}` : undefined;
   if (grupo === "llave") return metros ? `Arnés de ${metros}` : undefined;
+  if (grupo === "bateria") {
+    const partes = detalleBateria(o)?.split(" - ");
+    return partes ? `${partes[0]} - ${partes[2]}` : undefined;
+  }
   if (grupo === "helice") {
     const aspas = o.descripcion.match(/\((\d+)X[\d.]+X[\d.]+\)/);
     const material = o.material ? NOMBRE_MATERIAL[o.material] : undefined;
