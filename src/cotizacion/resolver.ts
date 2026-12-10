@@ -34,8 +34,6 @@ export type LineaResumen = {
   sistema?: Sistema;
 };
 
-export type Incluido = { clave: string; nombre: string; foto?: string };
-
 export type BloqueResumen = {
   sistema?: Sistema;
   titulo: string;
@@ -54,7 +52,6 @@ export type ResumenCotizacion = {
   totalExtensiones: number;
   extConsultar: boolean;
   opcionales: LineaResumen[];
-  tarjetasIncluidos: Incluido[];
   listaIncluidos: string[];
   totalIncluidos: number;
   sinEquipamiento: boolean;
@@ -173,7 +170,6 @@ export function resolverCotizacion(sel: Seleccion): ResumenCotizacion | null {
       totalExtensiones: 0,
       extConsultar: false,
       opcionales: [],
-      tarjetasIncluidos: [],
       listaIncluidos: [],
       totalIncluidos: 0,
       sinEquipamiento: true,
@@ -224,10 +220,6 @@ export function resolverCotizacion(sel: Seleccion): ResumenCotizacion | null {
     .map(lineaDeOpcional);
 
   const incluidos = [...equipo.ofrece.incluido, ...equipo.ofrece.obligatorio];
-  const tarjetasIncluidos = incluidos.map((item) => {
-    const { nombre, foto } = describirItem(item);
-    return { clave: claveDe(item), nombre, foto };
-  });
 
   return {
     ...base,
@@ -237,7 +229,6 @@ export function resolverCotizacion(sel: Seleccion): ResumenCotizacion | null {
     totalExtensiones,
     extConsultar,
     opcionales,
-    tarjetasIncluidos,
     listaIncluidos: incluidos.map(descripcionDetallada),
     totalIncluidos: incluidos.length,
     sinEquipamiento: false,
