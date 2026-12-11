@@ -41,6 +41,14 @@ const AYUDA: Record<GrupoMedida, (g: GrupoDeMedidas) => string> = {
       .join(" y ")} placas.`,
 };
 
+const ETIQUETA_LISTA: Record<GrupoMedida, string> = {
+  helice: "Paso",
+  cable: "Largo",
+  llave: "Largo",
+  extension: "Largo",
+  bateria: "Modelo",
+};
+
 function porTamano(a: ItemEquipamiento, b: ItemEquipamiento) {
   return tamanoOpcion(a) - tamanoOpcion(b);
 }
@@ -78,10 +86,11 @@ function porMarca(opciones: ItemEquipamiento[]) {
 
 // Estilos que comparten todas las tarjetas
 const tarjeta =
-  "flex flex-col overflow-hidden rounded-2xl border border-guirose-espuma-fuerte bg-white";
+  "flex flex-col overflow-hidden rounded-[18px] border-[1.5px] border-guirose-espuma-fuerte bg-white";
 const fotoGrande = "h-32 w-full bg-guirose-espuma/60 sm:h-36";
-const fotoLateral = "h-32 w-full bg-guirose-espuma/60 sm:h-auto sm:flex-1";
-const envolturaLateral = "sm:flex sm:w-40 sm:shrink-0";
+const fotoLateral =
+  "h-32 w-full bg-guirose-espuma/60 sm:h-37 sm:w-37 sm:rounded-[14px] sm:p-1.5";
+const envolturaLateral = "sm:flex sm:shrink-0 sm:items-center sm:py-4 sm:pl-4";
 const etiquetaOpcional =
   "absolute top-3 left-3 rounded-full bg-white px-3 py-0.5 text-sm font-semibold text-guirose-accion ring-1 ring-guirose-accion";
 const etiquetaPequena =
@@ -280,14 +289,12 @@ export function FilaExtension({
 function Lista({
   id,
   etiqueta,
-  idTitulo,
   valor,
   onCambiar,
   children,
 }: {
   id: string;
   etiqueta?: string;
-  idTitulo?: string; // título de la tarjeta, cuando la lista no tiene etiqueta
   valor: string;
   onCambiar: (valor: string) => void;
   children: ReactNode;
@@ -305,7 +312,6 @@ function Lista({
       <div className="relative">
         <select
           id={id}
-          aria-labelledby={etiqueta ? undefined : idTitulo}
           value={valor}
           onChange={(e) => onCambiar(e.target.value)}
           className={barra}
@@ -363,7 +369,9 @@ export function TarjetaMedida({
   }
 
   return (
-    <article className={`${tarjeta} ${horizontal ? "sm:flex-row" : ""}`}>
+    <article
+      className={`${tarjeta} ${horizontal ? "sm:flex-row sm:items-center" : ""}`}
+    >
       <div className={`relative ${horizontal ? envolturaLateral : ""}`}>
         <FotoAccesorio
           foto={datos.foto}
@@ -416,7 +424,7 @@ export function TarjetaMedida({
           ) : (
             <Lista
               id={`${idTitulo}-lista`}
-              idTitulo={idTitulo}
+              etiqueta={ETIQUETA_LISTA[grupo.grupo]}
               valor={valor}
               onCambiar={onCambiar}
             >
@@ -459,13 +467,15 @@ export function TarjetaOpcional({
   const detalle = detalleBateria(item)?.split(" - ");
 
   return (
-    <article className={`${tarjeta} ${horizontal ? "sm:flex-row" : ""}`}>
-      <div className={`relative ${horizontal ? envolturaLateral : ""}`}>
-        <FotoAccesorio
-          foto={datos.foto}
-          className={horizontal ? fotoLateral : fotoGrande}
-        />
-        <span className={etiquetaOpcional}>Opcional</span>
+    <article className={`${tarjeta} ${horizontal ? "sm:flex-row sm:items-center" : ""}`}>
+      <div className={horizontal ? envolturaLateral : ""}>
+        <div className="relative w-full sm:w-auto">
+          <FotoAccesorio
+            foto={datos.foto}
+            className={horizontal ? fotoLateral : fotoGrande}
+          />
+          <span className={etiquetaOpcional}>Opcional</span>
+        </div>
       </div>
 
       <div className="flex flex-1 flex-col p-4.5">
