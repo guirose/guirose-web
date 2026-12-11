@@ -2966,8 +2966,19 @@
           "familia": "filtro",
           "sistema": "alimentacion",
           "ordenFamilia": 20,
-          "nombre": "Filtro separador de agua con sensor",
+          "nombre": "Filtro de combustible separador de agua con sensor",
           "variante": "Con sensor"
+        },
+        {
+          "clave": "filtro-de-combustible-completo-200-hp-mercury",
+          "descripcion": "FILTRO DE COMBUSTIBLE COMPLETO 200 HP [MERCURY]",
+          "categoria": "obligatorio",
+          "cantidad": 1,
+          "familia": "filtro",
+          "sistema": "alimentacion",
+          "ordenFamilia": 20,
+          "nombre": "Filtro de combustible del motor",
+          "foto": "accesorios/filtro-combustible.webp"
         },
         {
           "clave": "helice-3x15-6x13-acero-inox",
