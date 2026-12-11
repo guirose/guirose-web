@@ -635,6 +635,9 @@ function camposDeEquipamiento(e: Equipo): Especificacion[] {
   const bateria = de("bateria");
   const cableAcel = de("cable-aceleracion");
   const cableBat = de("cable-bateria");
+  const filtros = e.items.filter((i) => i.familia === "filtro");
+  const separador = filtros.find((i) => i.variante);
+  const filtroMotor = filtros.some((i) => !i.variante);
   const chapa = de("chapa")?.pies;
   const extension = e.extensiones.reduce((t, x) => t + x.cantidad * x.pies, 0);
   const campo = (
@@ -732,7 +735,12 @@ function camposDeEquipamiento(e: Equipo): Especificacion[] {
     campo(
       "Filtro separador de agua",
       ["filtro separador de agua"],
-      de("filtro")?.variante,
+      separador?.variante,
+    ),
+    campo(
+      "Filtro de combustible",
+      ["filtro de combustible"],
+      filtroMotor ? true : null,
     ),
     campo(
       "Medida de manguera corrugada",
