@@ -333,9 +333,9 @@ export function TarjetaMedida({
   onCambiar: (valor: string) => void;
   horizontal?: boolean;
 }) {
-  const datos = describirItem(grupo.opciones[0]);
   const idTitulo = `titulo-${grupo.grupo}`;
   const elegido = grupo.opciones.find((o) => claveDe(o) === valor);
+  const datos = describirItem(elegido ?? grupo.opciones[0]);
   const marcas = porMarca(grupo.opciones);
   const dosListas = marcas.length > 1;
   const marcaElegida =
