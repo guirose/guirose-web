@@ -35,7 +35,7 @@ const ETIQUETA = "web-cotizador";
 const EMBUDO = "COMERCIAL | MOTORES";
 const ETAPA = "";
 const MARCA = "Mercury";
-const TIPO_DE_USO = "Pesca artesanal";
+const ACTIVIDAD_ECONOMICA = "Pesca artesanal";
 const CREAR_TAREA = true;
 const PLAZO_TAREA_MINUTOS = 60;
 const TIPO_TAREA = 1;
@@ -770,10 +770,10 @@ function camposDelLead(c: Cotizacion, equipo?: Equipo): Especificacion[] {
       valor: c.modelo,
     },
     {
-      etiqueta: "Tipo de uso",
-      nombres: ["tipo de uso"],
-      valor: TIPO_DE_USO,
-      opciones: [TIPO_DE_USO],
+      etiqueta: "Actividad económica asociada",
+      nombres: ["actividad economica asociada"],
+      valor: ACTIVIDAD_ECONOMICA,
+      opciones: [ACTIVIDAD_ECONOMICA],
     },
     {
       etiqueta: "Marca",
