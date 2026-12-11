@@ -178,11 +178,6 @@ const valoresDeCodigo = (c: ContactoCrudo, codigo: string) =>
     .filter((f) => f.field_code === codigo)
     .flatMap((f) => f.values);
 
-const valoresDeCampo = (c: ContactoCrudo, campoId: number) =>
-  (c.custom_fields_values ?? [])
-    .filter((f) => f.field_id === campoId)
-    .flatMap((f) => f.values.map((v) => String(v.value ?? "").trim()));
-
 function aContacto(c: ContactoCrudo): ContactoKommo {
   return {
     id: c.id,

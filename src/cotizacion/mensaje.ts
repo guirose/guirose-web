@@ -6,7 +6,8 @@ import type { Ubicacion } from "./ubigeo";
 function lineaDe(l: LineaResumen): string {
   if (l.porConsultar) return `- ${l.nombre}: por definir con el asesor`;
   if (l.lista)
-    return `- ${l.nombre}: ${l.lista.map((m) => `${m.texto} x${m.cantidad}`).join(" + ")}`;  const texto = [l.nombre, l.detalle].filter(Boolean).join(" - ");
+    return `- ${l.nombre}: ${l.lista.map((m) => `${m.texto} x${m.cantidad}`).join(" + ")}`;
+  const texto = [l.nombre, l.detalle].filter(Boolean).join(" - ");
   const cantidad =
     l.cantidad !== undefined && l.cantidad > 1 ? ` (x${l.cantidad})` : "";
   return `- ${texto}${cantidad}`;
