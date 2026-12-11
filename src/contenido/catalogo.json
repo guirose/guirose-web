@@ -539,7 +539,7 @@
           "familia": "filtro",
           "sistema": "alimentacion",
           "ordenFamilia": 20,
-          "nombre": "Filtro separador de agua",
+          "nombre": "Filtro de combustible separador de agua",
           "variante": "Sin sensor"
         },
         {
@@ -897,7 +897,7 @@
           "familia": "filtro",
           "sistema": "alimentacion",
           "ordenFamilia": 20,
-          "nombre": "Filtro separador de agua",
+          "nombre": "Filtro de combustible separador de agua",
           "variante": "Sin sensor"
         },
         {
@@ -1016,7 +1016,7 @@
           "familia": "filtro",
           "sistema": "alimentacion",
           "ordenFamilia": 20,
-          "nombre": "Filtro separador de agua",
+          "nombre": "Filtro de combustible separador de agua",
           "variante": "Sin sensor"
         },
         {
@@ -1382,7 +1382,7 @@
           "familia": "filtro",
           "sistema": "alimentacion",
           "ordenFamilia": 20,
-          "nombre": "Filtro separador de agua",
+          "nombre": "Filtro de combustible separador de agua",
           "variante": "Sin sensor"
         },
         {
@@ -1499,7 +1499,7 @@
           "familia": "filtro",
           "sistema": "alimentacion",
           "ordenFamilia": 20,
-          "nombre": "Filtro separador de agua",
+          "nombre": "Filtro de combustible separador de agua",
           "variante": "Sin sensor"
         },
         {
@@ -1865,7 +1865,7 @@
           "familia": "filtro",
           "sistema": "alimentacion",
           "ordenFamilia": 20,
-          "nombre": "Filtro separador de agua",
+          "nombre": "Filtro de combustible separador de agua",
           "variante": "Sin sensor"
         },
         {
@@ -1982,7 +1982,7 @@
           "familia": "filtro",
           "sistema": "alimentacion",
           "ordenFamilia": 20,
-          "nombre": "Filtro separador de agua",
+          "nombre": "Filtro de combustible separador de agua",
           "variante": "Sin sensor"
         },
         {
@@ -2348,7 +2348,7 @@
           "familia": "filtro",
           "sistema": "alimentacion",
           "ordenFamilia": 20,
-          "nombre": "Filtro separador de agua",
+          "nombre": "Filtro de combustible separador de agua",
           "variante": "Sin sensor"
         },
         {
@@ -2465,7 +2465,7 @@
           "familia": "filtro",
           "sistema": "alimentacion",
           "ordenFamilia": 20,
-          "nombre": "Filtro separador de agua",
+          "nombre": "Filtro de combustible separador de agua",
           "variante": "Sin sensor"
         },
         {
@@ -3169,6 +3169,12 @@
           "pies": 30
         }
       ]
+    }
+  ],
+  "usos": [
+    {
+      "slug": "pesca-artesanal",
+      "nombre": "Pesca artesanal"
     }
   ]
 }

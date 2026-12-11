@@ -30,7 +30,7 @@ const claveDe = (descripcion) =>
 const porOrden = (a, b) => a.orden - b.orden;
 
 // Arma el catálogo a partir de lo que devuelve Supabase y lanza un error si falta algo
-export function armarCatalogo(filas) {
+export function armarCatalogo(filas, filasUsos = []) {
   const errores = [];
   const avisos = [];
   const motores = [];
@@ -119,6 +119,12 @@ export function armarCatalogo(filas) {
     }
   }
 
+  const usos = [...filasUsos]
+    .sort(porOrden)
+    .map((u) => ({ slug: u.slug, nombre: u.nombre }));
+  if (usos.length === 0)
+    errores.push("No llegó ningún rubro activo: revisa la tabla usos");
+
   const direcciones = new Set();
   for (const m of motores) {
     const d = `${m.tipo}/${m.hp}-hp`;
@@ -132,7 +138,7 @@ export function armarCatalogo(filas) {
   if (errores.length > 0) {
     throw new Error(`El catálogo tiene errores:\n- ${errores.join("\n- ")}`);
   }
-  return { motores, equipamiento, avisos };
+  return { motores, equipamiento, usos, avisos };
 }
 
 async function principal() {
@@ -147,13 +153,19 @@ async function principal() {
   const supabase = createClient(url, clave, {
     auth: { persistSession: false },
   });
-  const { data, error } = await supabase.from("motores").select(CONSULTA);
+    const { data, error } = await supabase.from("motores").select(CONSULTA);
   if (error) throw new Error(`Supabase respondió: ${error.message}`);
 
-  const { motores, equipamiento, avisos } = armarCatalogo(data);
+  const { data: filasUsos, error: errorUsos } = await supabase
+    .from("usos")
+    .select("slug, nombre, orden")
+    .eq("activo", true);
+  if (errorUsos) throw new Error(`Supabase respondió (usos): ${errorUsos.message}`);
+
+  const { motores, equipamiento, usos, avisos } = armarCatalogo(data, filasUsos);
   await writeFile(
     SALIDA,
-    JSON.stringify({ motores, equipamiento }, null, 2) + "\n",
+    JSON.stringify({ motores, equipamiento, usos }, null, 2) + "\n",
     "utf8",
   );
 
