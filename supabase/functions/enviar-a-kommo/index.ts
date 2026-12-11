@@ -35,6 +35,7 @@ const ETIQUETA = "web-cotizador";
 const EMBUDO = "COMERCIAL | MOTORES";
 const ETAPA = "";
 const MARCA = "Mercury";
+const TIPO_DE_USO = "Pesca artesanal";
 const CREAR_TAREA = true;
 const PLAZO_TAREA_MINUTOS = 60;
 const TIPO_TAREA = 1;
@@ -514,6 +515,7 @@ type ItemCatalogo = {
   pies: number | null;
   material: string | null;
   variante: string | null;
+  marca: string | null;
   erp_id: string | null;
 };
 type Equipo = {
@@ -534,7 +536,7 @@ async function leerEquipamiento(
   c: Cotizacion,
 ): Promise<ItemCatalogo[] | undefined> {
   const consulta =
-    "select=codigo,motores!inner(tipo),modelo_accesorios(categoria,accesorios(erp_id,descripcion,familia,pies,material,variante))" +
+    "select=codigo,motores!inner(tipo),modelo_accesorios(categoria,accesorios(erp_id,descripcion,familia,pies,material,variante,marca))" +
     `&codigo=eq.${encodeURIComponent(c.modelo)}` +
     `&motores.tipo=eq.${encodeURIComponent(c.tipo_motor)}`;
   const filas: {
@@ -553,6 +555,7 @@ async function leerEquipamiento(
     pies: a.pies === null ? null : Number(a.pies),
     material: a.material,
     variante: a.variante,
+    marca: a.marca,
     erp_id: a.erp_id,
   }));
 }
@@ -630,6 +633,8 @@ function camposDeEquipamiento(e: Equipo): Especificacion[] {
   const marca = (familia: string) => (de(familia) ? true : null);
   const helice = de("helice");
   const bateria = de("bateria");
+  const cableAcel = de("cable-aceleracion");
+  const cableBat = de("cable-bateria");
   const chapa = de("chapa")?.pies;
   const extension = e.extensiones.reduce((t, x) => t + x.cantidad * x.pies, 0);
   const campo = (
@@ -655,12 +660,26 @@ function camposDeEquipamiento(e: Equipo): Especificacion[] {
       chapa,
     ),
     campo(
-      "Longitud cables aceleración/cambios (pies)",
+      "Longitud cables aceleración/cambios (pies) (marca)",
       [
-        "longitud cables aceleracion cambios pies",
-        "longitud cables aceleracion cambios",
+        "longitud cables aceleracion cambios pies marca",
+        "longitud cables aceleracion cambios marca",
       ],
-      de("cable-aceleracion")?.pies,
+      [cableAcel?.pies, cableAcel?.marca].filter(Boolean).join(" - "),
+    ),
+    campo(
+      "Calibre del cable batería",
+      ["calibre del cable bateria", "calibre cable bateria"],
+      cableBat?.variante,
+    ),
+    campo(
+      "Longitud del cable batería (pies)",
+      [
+        "longitud del cable bateria pies",
+        "longitud del cable bateria",
+        "longitud cable bateria",
+      ],
+      cableBat?.pies,
     ),
     campo("Medida de hélice", ["medida de helice"], helice?.variante),
     campo(
@@ -749,6 +768,12 @@ function camposDelLead(c: Cotizacion, equipo?: Equipo): Especificacion[] {
       etiqueta: "Modelo de motor",
       nombres: ["modelo de motor"],
       valor: c.modelo,
+    },
+    {
+      etiqueta: "Tipo de uso",
+      nombres: ["tipo de uso"],
+      valor: TIPO_DE_USO,
+      opciones: [TIPO_DE_USO],
     },
     {
       etiqueta: "Marca",
