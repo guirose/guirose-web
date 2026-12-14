@@ -2,6 +2,7 @@ type Seleccion = {
   medidas?: Record<string, string>;
   agregados?: string[];
   extensiones?: Record<string, number>;
+  uso?: string;
 };
 
 type Cotizacion = {
@@ -755,7 +756,7 @@ function camposDeEquipamiento(e: Equipo): Especificacion[] {
   ];
 }
 
-function camposDelLead(c: Cotizacion, equipo?: Equipo): Especificacion[] {
+function camposDelLead(c: Cotizacion, actividad: string, equipo?: Equipo): Especificacion[] {
   const { hp, cola, control } = datosDelModelo(c.modelo);
   const dosTiempos = c.tipo_motor.startsWith("2");
   const ciclo = dosTiempos ? "2 tiempos" : "4 tiempos";
@@ -780,8 +781,8 @@ function camposDelLead(c: Cotizacion, equipo?: Equipo): Especificacion[] {
     {
       etiqueta: "Actividad económica asociada",
       nombres: ["actividad economica asociada"],
-      valor: ACTIVIDAD_ECONOMICA,
-      opciones: [ACTIVIDAD_ECONOMICA],
+      valor: actividad,
+      opciones: [actividad],
     },
     {
       etiqueta: "Marca",
@@ -1264,6 +1265,25 @@ async function crearTarea(c: Cotizacion, leadId: number, avisos: string[]) {
   }
 }
 
+async function nombreDelRubro(c: Cotizacion, avisos: string[]): Promise<string> {
+  const slug = c.seleccion?.uso;
+  if (!slug) return ACTIVIDAD_ECONOMICA;
+  try {
+    const filas: { nombre: string }[] = await (
+      await supabase(`usos?slug=eq.${encodeURIComponent(slug)}&select=nombre`)
+    ).json();
+    if (filas[0]?.nombre) return filas[0].nombre;
+    avisos.push(
+      `Actividad económica: el rubro "${slug}" no existe en la base; se usó "${ACTIVIDAD_ECONOMICA}"`,
+    );
+  } catch (error) {
+    avisos.push(
+      `Actividad económica: no se pudo leer el rubro (${mensajeDe(error).slice(0, 200)}); se usó "${ACTIVIDAD_ECONOMICA}"`,
+    );
+  }
+  return ACTIVIDAD_ECONOMICA;
+}
+
 async function enviarCotizacion(
   c: Cotizacion,
   defs: Definiciones | undefined,
@@ -1276,7 +1296,11 @@ async function enviarCotizacion(
   avisos.push(...delContacto.faltan);
 
   const equipo = await prepararEquipo(c, avisos);
-  const delLead = construirCampos(defs?.leads, camposDelLead(c, equipo));
+  const actividad = await nombreDelRubro(c, avisos);
+  const delLead = construirCampos(
+    defs?.leads,
+    camposDelLead(c, actividad, equipo),
+  );
   avisos.push(...delLead.faltan);
 
   const creado = await crearLead(
