@@ -1,6 +1,6 @@
 import Image from "next/image";
 import HeroInterno from "@/ui/HeroInterno";
-import PestanasAyuda from "@/app/_ayuda/PestanasAyuda";
+import PestanasAyuda from "@/app/(sitio)/_ayuda/PestanasAyuda";
 
 export default function CabeceraAyuda() {
   return (

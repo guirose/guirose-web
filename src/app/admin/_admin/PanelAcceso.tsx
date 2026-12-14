@@ -2,7 +2,7 @@
 
 import type { ReactNode } from "react";
 import { useAcceso } from "@/panel/useAcceso";
-import { botonPrincipal, enlace } from "@/app/cotizacion/_cotizacion/estilos";
+import { botonPrincipal, enlace } from "@/app/(sitio)/cotizacion/_cotizacion/estilos";
 import FormularioCodigo from "./FormularioCodigo";
 import FormularioEntrada from "./FormularioEntrada";
 import FormularioRegistro from "./FormularioRegistro";

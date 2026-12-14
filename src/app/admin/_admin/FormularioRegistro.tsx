@@ -1,7 +1,7 @@
 "use client";
 
-import { enlace } from "@/app/cotizacion/_cotizacion/estilos";
-import MensajeError from "@/app/cotizacion/_cotizacion/MensajeError";
+import { enlace } from "@/app/(sitio)/cotizacion/_cotizacion/estilos";
+import MensajeError from "@/app/(sitio)/cotizacion/_cotizacion/MensajeError";
 import type { Registro } from "@/panel/acceso";
 import FormularioCodigo from "./FormularioCodigo";
 

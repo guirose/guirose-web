@@ -1,7 +1,7 @@
 import type { ReactNode } from "react";
 import { CaretDownIcon, PencilSimpleIcon } from "@phosphor-icons/react/ssr";
 import type { LineaResumen } from "@/cotizacion/resolver";
-import FotoAccesorio from "@/app/equipamiento/_equipamiento/FotoAccesorio";
+import FotoAccesorio from "@/app/(sitio)/equipamiento/_equipamiento/FotoAccesorio";
 import { enlace, plural } from "./estilos";
 
 export function TituloSeccion({

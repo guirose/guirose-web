@@ -1,13 +1,13 @@
 "use client";
 
 import { useState, type FormEvent } from "react";
-import MensajeError from "@/app/cotizacion/_cotizacion/MensajeError";
+import MensajeError from "@/app/(sitio)/cotizacion/_cotizacion/MensajeError";
 import {
   ayuda,
   botonPrincipal,
   caja,
   etiqueta,
-} from "@/app/cotizacion/_cotizacion/estilos";
+} from "@/app/(sitio)/cotizacion/_cotizacion/estilos";
 
 type Props = {
   aviso?: string;

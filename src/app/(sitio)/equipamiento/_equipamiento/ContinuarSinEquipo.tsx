@@ -5,7 +5,7 @@ import type { TipoMotor } from "@/contenido/motores";
 import { seleccionInicial } from "@/cotizacion/seleccion";
 import { useCotizacion } from "@/cotizacion/useCotizacion";
 import { ruta } from "@/ruta";
-import { botonPrincipal } from "@/app/cotizacion/_cotizacion/estilos";
+import { botonPrincipal } from "@/app/(sitio)/cotizacion/_cotizacion/estilos";
 
 type Props = { tipo: TipoMotor; modelo: string };
 

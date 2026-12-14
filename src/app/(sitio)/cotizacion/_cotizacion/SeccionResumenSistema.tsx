@@ -1,5 +1,5 @@
 import type { BloqueResumen } from "@/cotizacion/resolver";
-import Incluidos from "@/app/equipamiento/_equipamiento/Incluidos";
+import Incluidos from "@/app/(sitio)/equipamiento/_equipamiento/Incluidos";
 import { Cambiar, Tarjeta, TituloSeccion } from "./PiezasResumen";
 
 type Props = {
