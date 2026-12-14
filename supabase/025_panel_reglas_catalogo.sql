@@ -75,6 +75,33 @@ grant select on public.modelos_estado to authenticated;
 create function public.modelos_proteger_borrado()
 returns trigger
 language plpgsql
+security definer
+set search_path = ''
+as $$
+begin
+  if old.ofrecido then
+    raise exception 'No se puede eliminar % mientras se ofrece. Deja de ofrecerlo primero.', old.codigo;
+  end if;
+
+  if exists (
+    select 1
+      from public.cotizaciones c
+      join public.motores mo on mo.tipo = c.tipo_motor
+     where mo.id = old.motor_id
+       and c.modelo = old.codigo
+  ) then
+    raise exception 'No se puede eliminar % porque ya fue cotizado. Archívalo.', old.codigo;
+  end if;
+
+  return old;
+end;
+$$;
+
+revoke execute on function public.modelos_proteger_borrado() from public, anon, authenticated;
+
+create trigger modelos_proteger_borrado
+  before delete on public.modelos
+  for each row execute function public.modelos_proteger_borrado();
 
 grant delete on
   public.modelos,
