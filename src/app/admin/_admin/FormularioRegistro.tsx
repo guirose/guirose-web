@@ -42,6 +42,9 @@ export default function FormularioRegistro({
         ocupado={ocupado}
         onConfirmar={onConfirmar}
       >
+        {/* El QR llega de Supabase como una imagen en texto (data:image/svg+xml...). */}
+        {/* next/image no sirve para eso, por eso se usa <img>. */}
+        {/* eslint-disable-next-line @next/next/no-img-element */}
         <img
           src={registro.qr}
           alt="Código QR para vincular tu app autenticadora"
