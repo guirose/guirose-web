@@ -1,6 +1,7 @@
 import { masGrande } from "@/contenido/accesorios";
 import type { GrupoDeMedidas, ItemEquipamiento } from "@/contenido/equipamiento";
 import type { TipoMotor } from "@/contenido/motores";
+import { USO_UNICO } from "@/contenido/usos";
 
 export const CONSULTAR = "consultar";
 export const MAX_CANTIDAD = 5;
@@ -15,6 +16,7 @@ export type Seleccion = {
   extensiones: Record<string, number>;
   extConsultar: boolean;
   agregados: string[];
+  uso?: string;
 };
 
 export const claveDe = (item: ItemEquipamiento): string =>
@@ -37,6 +39,7 @@ export function seleccionInicial(
     extensiones: {},
     extConsultar: false,
     agregados: [],
+    ...(USO_UNICO ? { uso: USO_UNICO.slug } : {}),
   };
 }
 
@@ -67,5 +70,5 @@ export function ajustarSeleccion(
   const clavesOpcionales = new Set(opcionales.map(claveDe));
   const agregados = guardada.agregados.filter((c) => clavesOpcionales.has(c));
 
-  return { ...guardada, medidas, extensiones, agregados };
+  return { ...guardada, medidas, extensiones, agregados, uso: guardada.uso ?? base.uso };
 }

@@ -32,6 +32,7 @@ export function armarMensaje(r: ResumenCotizacion, d: DatosCliente, ubicacion?: 
     `*Motor:* ${r.nombreMotor}`,
     `*Modelo:* ${r.variante.codigo}`,
     `*Configuración:* ${r.caracteristicas.join(" - ")}`,
+    ...(r.uso ? [`*Actividad:* ${r.uso}`] : []),
     "",
     ...(r.sinEquipamiento
       ? ["*Accesorios:* por definir con el asesor."]

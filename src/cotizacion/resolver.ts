@@ -20,6 +20,7 @@ import {
   type TipoMotor,
   type Variante,
 } from "@/contenido/motores";
+import { nombreDeUso } from "@/contenido/usos";
 import { claveDe, CONSULTAR, type Seleccion } from "./seleccion";
 
 // tarjeta del resumen
@@ -47,6 +48,7 @@ export type ResumenCotizacion = {
   variante: Variante;
   nombreMotor: string;
   caracteristicas: string[];
+  uso?: string;
   medidas: LineaResumen[];
   medidasElegidas: number;
   extensiones: LineaResumen[];
@@ -175,6 +177,7 @@ export function resolverCotizacion(sel: Seleccion): ResumenCotizacion | null {
       ALTURAS[variante.altura],
       `Elevación ${variante.inclinacion.toLowerCase()}`,
     ],
+    uso: nombreDeUso(sel.uso),
   };
 
   const equipo = equipamientoDe(sel.tipo, sel.modelo);
