@@ -67,5 +67,15 @@ export function useAcceso() {
         setRegistro(null);
         setEstado({ paso: "entrar" });
       }),
+    // Avisa por qué se cerró la sesión
+    cerrarPorInactividad: () =>
+      ejecutar(async () => {
+        await cerrarSesion();
+        setRegistro(null);
+        setEstado({
+          paso: "entrar",
+          aviso: "Tu sesión se cerró por inactividad. Vuelve a entrar para seguir"
+        });
+      }),
   };
 }
