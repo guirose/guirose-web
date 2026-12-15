@@ -645,11 +645,11 @@ export default function FormularioDatos() {
           className="hidden lg:sticky lg:top-[140px] lg:block"
         >
           <a
-            href={ruta("/cotizacion")}
+            href={ruta(`/equipamiento/${seleccion.tipo}/${seleccion.modelo}`)}
             className={`${enlace} mt-2 w-full justify-center`}
           >
             <ArrowLeftIcon aria-hidden="true" className="h-[18px] w-[18px]" />
-            Volver al resumen
+            Volver al equipamiento
           </a>
         </PanelCotizacion>
       </div>

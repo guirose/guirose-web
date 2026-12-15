@@ -44,7 +44,7 @@ export default function Incluidos({
   if (items.length === 0) return null;
   const resto = items.length - 3;
   // pocas tarjetas en 3 columnas, muchas en 4
-  const columnas = tresColumnas || items.length <= 3 ? "lg:grid-cols-3" : "lg:grid-cols-4";
+  const columnas = tresColumnas || items.length <= 3 ? "lg:grid-cols-3" : "lg:grid-cols-4 xl:grid-cols-3";
 
   return (
     <div className="mt-5">

@@ -169,7 +169,7 @@ export function FilaExtension({
   );
 
   return (
-    <article className="mt-5 grid gap-5 rounded-2xl border border-guirose-espuma-fuerte bg-white p-4 sm:p-5 lg:grid-cols-[350px_1fr] lg:items-center lg:gap-7">
+    <article className="mt-5 grid gap-5 rounded-2xl border border-guirose-espuma-fuerte bg-white p-4 sm:p-5 lg:grid-cols-[350px_1fr] lg:items-center lg:gap-7 xl:grid-cols-1">
       <div className="flex flex-col gap-3">
         <div className="flex items-center gap-3.5">
           <div className="relative h-23 w-23 shrink-0">
@@ -246,7 +246,7 @@ export function FilaExtension({
 
       <ul
         aria-labelledby="titulo-extension"
-        className="grid grid-cols-2 gap-2.5 min-[1360px]:grid-cols-3"
+        className="grid grid-cols-2 gap-2.5 xl:grid-cols-3"
       >
         {opciones.map((o) => {
           const cantidad = cantidades[claveDe(o)] ?? 0;

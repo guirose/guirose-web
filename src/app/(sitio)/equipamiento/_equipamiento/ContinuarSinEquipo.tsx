@@ -9,13 +9,13 @@ import { botonPrincipal } from "@/app/(sitio)/cotizacion/_cotizacion/estilos";
 
 type Props = { tipo: TipoMotor; modelo: string };
 
-// modelo sin lista de equipamiento solo guarda el motor y se pasa al resumen
+// modelo sin lista de equipamiento solo guarda el motor y pasa a los datos
 export default function ContinuarSinEquipo({ tipo, modelo }: Props) {
   const { guardar } = useCotizacion();
 
   const continuar = () => {
     guardar(seleccionInicial(tipo, modelo, []));
-    window.location.assign(ruta("/cotizacion"));
+    window.location.assign(ruta("/cotizacion/datos"));
   };
 
   return (

@@ -1,6 +1,6 @@
 import { CheckIcon } from "@phosphor-icons/react/ssr";
 
-const PASOS = ["Revisa tu equipo", "Déjanos tus datos", "Recibe asesoría"];
+const PASOS = ["Arma tu equipo", "Déjanos tus datos", "Recibe asesoría"];
 
 type Props = { actual: 1 | 2 | 3 };
 

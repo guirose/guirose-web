@@ -12,8 +12,7 @@ import {
 } from "@/contenido/motores";
 import { ruta } from "@/ruta";
 import PasosCotizacion from "@/ui/PasosCotizacion";
-import FranjaCotizar from "../../_equipamiento/FranjaCotizar";
-import BarraCotizar from "../../_equipamiento/BarraCotizar";
+import { BarraVivo } from "../../_equipamiento/ResumenVivo";
 import ContinuarSinEquipo from "../../_equipamiento/ContinuarSinEquipo";
 import Image from "next/image";
 import HeroInterno from "@/ui/HeroInterno";
@@ -120,8 +119,11 @@ export default async function PaginaEquipamiento({ params }: Props) {
       {equipo && (
         <>
           <PasosCotizacion />
-          <FranjaCotizar href={ruta("/cotizacion")} />
-          <BarraCotizar href={ruta("/cotizacion")} />
+          <BarraVivo
+            tipo={tipo}
+            modelo={modelo}
+            hrefDatos={ruta("/cotizacion/datos")}
+          />
         </>
       )}
     </>

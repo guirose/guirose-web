@@ -10,7 +10,7 @@ type Paso = {
 
 const PASOS: Paso[] = [
   {
-    titulo: "1. Confirma tu equipo",
+    titulo: "1. Elige tus medidas y accesorios",
     texto:
       "Selecciona el motor, características y accesorios que se adecuen a tus necesidades.",
     icono: BoatIcon,

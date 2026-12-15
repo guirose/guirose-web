@@ -62,7 +62,7 @@ export default function SeccionSistema({ bloque, seleccion }: Props) {
           <h3 className="mt-7 mb-4 text-xl font-bold text-guirose-marino">
             {conBarra.length > 0 ? "Elige tu medida" : "Puedes agregar"}
           </h3>
-          <div className="grid gap-4 lg:grid-cols-2">
+          <div className="grid gap-4 lg:grid-cols-2 xl:grid-cols-1">
             {conBarra.map((g) => (
               <TarjetaMedida
                 key={g.grupo}
