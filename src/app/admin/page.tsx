@@ -1,11 +1,5 @@
-import type { Metadata } from "next";
-import PanelAcceso from "./_admin/PanelAcceso";
+import Seccion from "./_admin/Seccion";
 
-export const metadata: Metadata = {
-  title: "Panel | GUIROSE",
-  robots: { index: false, follow: false },
-};
-
-export default function PaginaAdmin() {
-  return <PanelAcceso />;
+export default function PaginaModelos() {
+  return <Seccion clave="modelos" />;
 }

@@ -1,13 +1,21 @@
 "use client";
 
 import type { ReactNode } from "react";
-import { useAcceso } from "@/panel/useAcceso";
-import { botonPrincipal, enlace } from "@/app/(sitio)/cotizacion/_cotizacion/estilos";
+import type { Estado, Registro } from "@/panel/acceso";
+import { enlace } from "@/app/(sitio)/cotizacion/_cotizacion/estilos";
 import FormularioCodigo from "./FormularioCodigo";
 import FormularioEntrada from "./FormularioEntrada";
 import FormularioRegistro from "./FormularioRegistro";
 
-const NOMBRE_ROL = { admin: "administrador", ventas: "ventas" } as const;
+type Props = {
+  estado: Exclude<Estado, { paso: "dentro" }>;
+  registro: Registro | null;
+  error: string;
+  ocupado: boolean;
+  onEntrar: (correo: string, clave: string) => void;
+  onConfirmar: (codigo: string) => void;
+  onSalir: () => void;
+};
 
 function Tarjeta({
   titulo,
@@ -26,10 +34,15 @@ function Tarjeta({
   );
 }
 
-export default function PanelAcceso() {
-  const { estado, registro, error, ocupado, entrar, confirmar, salir } =
-    useAcceso();
-
+export default function PanelAcceso({
+  estado,
+  registro,
+  error,
+  ocupado,
+  onEntrar,
+  onConfirmar,
+  onSalir,
+}: Props) {
   switch (estado.paso) {
     case "cargando":
       return (
@@ -47,7 +60,7 @@ export default function PanelAcceso() {
             aviso={estado.aviso}
             error={error}
             ocupado={ocupado}
-            onEntrar={entrar}
+            onEntrar={onEntrar}
           />
         </Tarjeta>
       );
@@ -59,8 +72,8 @@ export default function PanelAcceso() {
             registro={registro}
             error={error}
             ocupado={ocupado}
-            onConfirmar={confirmar}
-            onSalir={salir}
+            onConfirmar={onConfirmar}
+            onSalir={onSalir}
           />
         </Tarjeta>
       );
@@ -73,28 +86,10 @@ export default function PanelAcceso() {
             boton="Confirmar"
             error={error}
             ocupado={ocupado}
-            onConfirmar={confirmar}
+            onConfirmar={onConfirmar}
           />
-          <button type="button" onClick={salir} className={`${enlace} mt-4`}>
+          <button type="button" onClick={onSalir} className={`${enlace} mt-4`}>
             Usar otra cuenta
-          </button>
-        </Tarjeta>
-      );
-
-    case "dentro":
-      return (
-        <Tarjeta titulo={`Hola, ${estado.miembro.nombre}`}>
-          <p className="mb-6 text-guirose-texto">
-            Entraste como {NOMBRE_ROL[estado.miembro.rol]}. Aquí irá la lista de
-            modelos.
-          </p>
-          <button
-            type="button"
-            onClick={salir}
-            disabled={ocupado}
-            className={botonPrincipal}
-          >
-            Cerrar sesión
           </button>
         </Tarjeta>
       );
