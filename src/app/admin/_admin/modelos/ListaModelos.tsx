@@ -3,6 +3,13 @@
 import { useMemo, useState } from "react";
 import Link from "next/link";
 import { WarningIcon } from "@phosphor-icons/react/ssr";
+import { mensajeDe } from "@/panel/acceso";
+import {
+  aplicarLote,
+  avisoDeResultado,
+  type Accion,
+  type Aviso,
+} from "@/panel/loteModelos";
 import {
   agruparPorTipo,
   avisoIncompletos,
@@ -15,6 +22,7 @@ import {
   type Pestana,
 } from "@/panel/modelos";
 import { useModelos } from "@/panel/useModelos";
+import BarraLote, { AvisoResultado } from "./BarraLote";
 import FiltrosModelos from "./FiltrosModelos";
 import TablaModelos from "./TablaModelos";
 import TarjetasModelos from "./TarjetasModelos";
@@ -24,7 +32,7 @@ const BOTON_SECUNDARIO =
 
 // Pantalla "Modelos": pide los datos y decide si mostrar la espera, el error o la lista
 export default function ListaModelos() {
-  const { carga, recargar } = useModelos();
+  const { carga, recargar, refrescar } = useModelos();
 
   if (carga.paso === "cargando")
     return (
@@ -44,13 +52,22 @@ export default function ListaModelos() {
       </div>
     );
 
-  return <Contenido filas={carga.filas} />;
+  return <Contenido filas={carga.filas} refrescar={refrescar} />;
 }
 
-function Contenido({ filas }: { filas: FilaModelo[] }) {
+function Contenido({
+  filas,
+  refrescar,
+}: {
+  filas: FilaModelo[];
+  refrescar: () => Promise<boolean>;
+}) {
   const [pestana, setPestana] = useState<Pestana>("todos");
   const [falta, setFalta] = useState<Falta | null>(null);
   const [busqueda, setBusqueda] = useState("");
+  const [seleccion, setSeleccion] = useState<Set<number>>(new Set());
+  const [ocupado, setOcupado] = useState(false);
+  const [resultado, setResultado] = useState<Aviso | null>(null);
 
   // useMemo guarda el resultado y solo lo recalcula si cambian estos valores
   const cuentaPestanas = useMemo(() => contarPestanas(filas), [filas]);
@@ -61,8 +78,51 @@ function Contenido({ filas }: { filas: FilaModelo[] }) {
     [filas, pestana, falta, busqueda],
   );
   const grupos = useMemo(() => agruparPorTipo(visibles), [visibles]);
+  // Solo cuentan los marcados que se ven: lo que un filtro esconde no se toca
+  const elegidas = useMemo(
+    () => visibles.filter((f) => seleccion.has(f.id)),
+    [visibles, seleccion],
+  );
 
   const hayFiltros = pestana !== "todos" || falta !== null || busqueda !== "";
+
+  function alternar(id: number, marcada: boolean) {
+    setSeleccion((antes) => {
+      const nueva = new Set(antes);
+      if (marcada) nueva.add(id);
+      else nueva.delete(id);
+      return nueva;
+    });
+  }
+
+  function alternarVarias(ids: number[], marcada: boolean) {
+    setSeleccion((antes) => {
+      const nueva = new Set(antes);
+      for (const id of ids) {
+        if (marcada) nueva.add(id);
+        else nueva.delete(id);
+      }
+      return nueva;
+    });
+  }
+
+  // Hace el cambio, vuelve a leer la lista y deja marcados solo los que fallaron
+  async function aplicar(accion: Accion) {
+    const intentadas = elegidas;
+    setOcupado(true);
+    setResultado(null);
+    try {
+      const r = await aplicarLote(intentadas, accion);
+      const actualizo = await refrescar();
+      setSeleccion(new Set([...r.conflictos, ...r.fallos.map((f) => f.id)]));
+      setResultado(avisoDeResultado(accion, intentadas, r, !actualizo));
+    } catch (e) {
+      setResultado({ tipo: "aviso", lineas: [mensajeDe(e)] });
+    } finally {
+      setOcupado(false);
+    }
+  }
+
   function quitarFiltros() {
     setPestana("todos");
     setFalta(null);
@@ -150,15 +210,47 @@ function Contenido({ filas }: { filas: FilaModelo[] }) {
                 ({g.filas.length})
               </span>
             </h2>
-            {/* Pantalla ancha (desde 1360 px): tabla. Más angosta: tarjetas */}
             <div className="hidden min-[1360px]:block">
-              <TablaModelos filas={g.filas} />
+              <TablaModelos
+                titulo={g.titulo}
+                filas={g.filas}
+                seleccion={seleccion}
+                alAlternar={alternar}
+                alAlternarTodas={(m) =>
+                  alternarVarias(
+                    g.filas.map((f) => f.id),
+                    m,
+                  )
+                }
+              />
             </div>
             <div className="min-[1360px]:hidden">
-              <TarjetasModelos filas={g.filas} />
+              <TarjetasModelos
+                filas={g.filas}
+                seleccion={seleccion}
+                alAlternar={alternar}
+              />
             </div>
           </section>
         ))
+      )}
+
+      {(elegidas.length > 0 || resultado) && (
+        <div className="sticky bottom-0 z-10 -mx-5 flex flex-col gap-2 md:mx-0">
+          {resultado && (
+            <div className="mx-5 md:mx-0">
+              <AvisoResultado aviso={resultado} alCerrar={() => setResultado(null)} />
+            </div>
+          )}
+          {elegidas.length > 0 && (
+            <BarraLote
+              elegidas={elegidas}
+              ocupado={ocupado}
+              alAplicar={aplicar}
+              alQuitarSeleccion={() => setSeleccion(new Set())}
+            />
+          )}
+        </div>
       )}
     </div>
   );

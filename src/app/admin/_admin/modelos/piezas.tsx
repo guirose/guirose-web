@@ -64,3 +64,25 @@ export function ParaLaWeb({ fila }: { fila: FilaModelo }) {
 export function FechaCambio({ iso }: { iso: string }) {
   return <span className="text-[13px] text-[#4B5D70]">{fechaCorta(iso)}</span>;
 }
+
+export function Casilla({
+  marcada,
+  alCambiar,
+  etiqueta,
+}: {
+  marcada: boolean;
+  alCambiar: (marcada: boolean) => void;
+  etiqueta: string;
+}) {
+  return (
+    <label className="flex h-11 w-11 shrink-0 cursor-pointer items-center justify-center">
+      <input
+        type="checkbox"
+        checked={marcada}
+        onChange={(e) => alCambiar(e.target.checked)}
+        aria-label={etiqueta}
+        className="h-5 w-5 cursor-pointer accent-guirose-accion focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-guirose-azul"
+      />
+    </label>
+  );
+}

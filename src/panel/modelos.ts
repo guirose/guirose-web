@@ -20,6 +20,7 @@ export type FilaModelo = {
   cola: number;
   estado: EstadoModelo;
   disponibilidad: string;
+  disponibilidadClave: string;
   pesoPorConfirmar: boolean;
   motivos: Motivo[]; // lo que falta y ya sabemos nombrar
   otros: string[]; // lo que falta y no reconocemos (se muestra tal cual)
@@ -60,6 +61,10 @@ export function tituloTipo(tipo: string): string {
 // "4-tiempos" -> "4T"
 export function siglaTipo(tipo: string): string {
   return `${tipo.charAt(0)}T`;
+}
+
+export function etiquetaModelo(fila: FilaModelo): string {
+  return `${fila.codigo} (${siglaTipo(fila.tipo)})`;
 }
 
 // Lo que falta, escrito para leerse: ["código ERP", "equipamiento"]
@@ -170,6 +175,7 @@ export async function cargarModelos(): Promise<FilaModelo[]> {
       cola: m.cola,
       estado: !m.activo ? "archivado" : m.ofrecido ? "web" : "borrador",
       disponibilidad: DISPONIBILIDAD[m.disponibilidad] ?? m.disponibilidad,
+      disponibilidadClave: m.disponibilidad,
       pesoPorConfirmar: m.peso_por_confirmar,
       motivos,
       otros,

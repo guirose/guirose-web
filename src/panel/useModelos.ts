@@ -32,5 +32,14 @@ export function useModelos() {
       setCarga({ paso: "cargando" });
       setIntento((n) => n + 1);
     },
+    refrescar: async (): Promise<boolean> => {
+      try {
+        const filas = await cargarModelos();
+        setCarga({ paso: "listo", filas });
+        return true;
+      } catch {
+        return false;
+      }
+    },
   };
 }
