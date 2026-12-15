@@ -1,5 +1,5 @@
-import Seccion from "./_admin/Seccion";
+import ListaModelos from "./_admin/modelos/ListaModelos";
 
 export default function PaginaModelos() {
-  return <Seccion clave="modelos" />;
+  return <ListaModelos />
 }

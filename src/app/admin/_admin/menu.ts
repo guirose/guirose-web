@@ -32,8 +32,12 @@ export function elementoDe(clave: string): ElementoMenu | undefined {
   return MENU.find((e) => e.clave === clave);
 }
 
-// ¿Está la persona en esa sección? "Modelos" también cubre /admin/modelos/...
 export function esActivo(href: string, ruta: string): boolean {
-  if (href === "/admin") return ruta === "/admin" || ruta.startsWith("/admin/modelos");
+  if (href === "/admin")
+    return (
+      ruta === "/admin" ||
+      ruta === "/admin/modelo" ||
+      ruta.startsWith("/admin/modelos")
+    );
   return ruta === href || ruta.startsWith(`${href}/`);
 }
