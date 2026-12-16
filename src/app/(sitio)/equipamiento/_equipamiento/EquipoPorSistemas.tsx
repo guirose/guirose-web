@@ -7,10 +7,8 @@ import type {
   ItemEquipamiento,
 } from "@/contenido/equipamiento";
 import type { TipoMotor } from "@/contenido/motores";
-import { ruta } from "@/ruta";
 import Incluidos from "./Incluidos";
 import { TarjetaMedida } from "./PiezasMedidas";
-import { PanelVivo } from "./ResumenVivo";
 import SeccionSistema from "./SeccionSistema";
 import { useSeleccionEquipo } from "./useSeleccionEquipo";
 
@@ -90,64 +88,55 @@ export default function EquipoPorSistemas({
         tienes dudas, tu asesor te ayuda por WhatsApp.
       </p>
 
-      <div className="mt-6 xl:grid xl:grid-cols-[minmax(0,1fr)_400px] xl:gap-10">
-        <div className="min-w-0">
-          <div
-            id="medidas-motor"
-            className="scroll-mt-40 grid gap-4 lg:grid-cols-2 xl:grid-cols-1"
-          >
-            <TarjetaMotor motor={motor} />
-            {delMotor.medidas.map((g) => (
-              <TarjetaMedida
-                key={g.grupo}
-                horizontal
-                grupo={g}
-                valor={seleccion.sel.medidas[g.grupo]}
-                onCambiar={(valor) => seleccion.cambiarMedida(g.grupo, valor)}
-              />
-            ))}
-          </div>
-          {delMotor.incluidos.length > 0 && (
-            <h3 className="mt-6 text-xl font-bold text-guirose-marino">
-              También viene con tu motor
-            </h3>
-          )}
-          <Incluidos items={delMotor.incluidos} />
-
-          {sistemas.length > 1 && (
-            <nav
-              aria-label="Ir a un sistema"
-              className="mt-6 flex flex-wrap items-center gap-2"
-            >
-              <span className="text-base font-semibold text-guirose-texto">
-                Ir a:
-              </span>
-              {sistemas.map((s) => (
-                <a
-                  key={s.sistema}
-                  href={`#sistema-${s.sistema}`}
-                  className="inline-flex min-h-11 items-center rounded-full border-[1.5px] border-guirose-borde bg-white px-4 text-[15px] font-semibold text-guirose-marino transition duration-150 ease-out hover:border-guirose-accion focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-guirose-azul"
-                >
-                  {etiquetaDe(s.titulo)}
-                </a>
-              ))}
-            </nav>
-          )}
-
-          {sistemas.map((bloque) => (
-            <SeccionSistema
-              key={bloque.sistema}
-              bloque={bloque}
-              seleccion={seleccion}
-            />
-          ))}
-        </div>
-        <PanelVivo
-          tipo={tipo}
-          modelo={modelo}
-          hrefDatos={ruta("/cotizacion/datos")}
-        />
+      <div
+        id="medidas-motor"
+        className="mt-6 scroll-mt-40 grid gap-4 lg:grid-cols-2 xl:grid-cols-1"
+      >
+        <TarjetaMotor motor={motor} />
+        {delMotor.medidas.map((g) => (
+          <TarjetaMedida
+            key={g.grupo}
+            horizontal
+            grupo={g}
+            valor={seleccion.sel.medidas[g.grupo]}
+            onCambiar={(valor) => seleccion.cambiarMedida(g.grupo, valor)}
+          />
+        ))}
       </div>
+      {delMotor.incluidos.length > 0 && (
+        <h3 className="mt-6 text-xl font-bold text-guirose-marino">
+          También viene con tu motor
+        </h3>
+      )}
+      <Incluidos items={delMotor.incluidos} />
+
+      {sistemas.length > 1 && (
+        <nav
+          aria-label="Ir a un sistema"
+          className="mt-6 flex flex-wrap items-center gap-2"
+        >
+          <span className="text-base font-semibold text-guirose-texto">
+            Ir a:
+          </span>
+          {sistemas.map((s) => (
+            <a
+              key={s.sistema}
+              href={`#sistema-${s.sistema}`}
+              className="inline-flex min-h-11 items-center rounded-full border-[1.5px] border-guirose-borde bg-white px-4 text-[15px] font-semibold text-guirose-marino transition duration-150 ease-out hover:border-guirose-accion focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-guirose-azul"
+            >
+              {etiquetaDe(s.titulo)}
+            </a>
+          ))}
+        </nav>
+      )}
+
+      {sistemas.map((bloque) => (
+        <SeccionSistema
+          key={bloque.sistema}
+          bloque={bloque}
+          seleccion={seleccion}
+        />
+      ))}
     </div>
   );
 }

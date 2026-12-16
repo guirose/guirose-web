@@ -12,7 +12,7 @@ import {
 } from "@/contenido/motores";
 import { ruta } from "@/ruta";
 import PasosCotizacion from "@/ui/PasosCotizacion";
-import { BarraVivo } from "../../_equipamiento/ResumenVivo";
+import { BarraVivo, PanelVivo } from "../../_equipamiento/ResumenVivo";
 import ContinuarSinEquipo from "../../_equipamiento/ContinuarSinEquipo";
 import Image from "next/image";
 import HeroInterno from "@/ui/HeroInterno";
@@ -49,6 +49,13 @@ export default async function PaginaEquipamiento({ params }: Props) {
 
   const { motor, variante } = encontrado;
   const equipo = equipamientoDe(tipo, modelo);
+  const titulo = (
+    <header className="pt-2 pb-2 lg:pb-4">
+      <h1 className="text-[32px] font-extrabold leading-[1.1] tracking-[-0.02em] text-guirose-marino lg:text-[44px]">
+        Equipa tu Mercury {motor.linea} {motor.hp} HP
+      </h1>
+    </header>
+  );
 
   return (
     <>
@@ -77,42 +84,52 @@ export default async function PaginaEquipamiento({ params }: Props) {
           ]}
         />
 
-        <header className="pt-2 pb-2 lg:pb-4">
-          <h1 className="text-[32px] font-extrabold leading-[1.1] tracking-[-0.02em] text-guirose-marino lg:text-[44px]">
-            Equipa tu Mercury {motor.linea} {motor.hp} HP
-          </h1>
-        </header>
-
         {equipo ? (
-          <EquipoPorSistemas
-            tipo={tipo}
-            modelo={modelo}
-            motor={{
-              nombre: `Mercury ${motor.linea} ${motor.hp} HP`,
-              codigo: variante.codigo,
-              rasgos: [
-                variante.control,
-                `${COLA[variante.altura]} ${variante.altura}″`,
-                `Elevación ${variante.inclinacion.toLowerCase()}`,
-              ],
-              foto: fotoDe(motor, variante),
-              hrefCambiar: ruta(rutaDe(motor)),
-            }}
-            grupos={equipo.ofrece.medidas}
-            opcionales={equipo.agregar}
-            porSistema={equipo.porSistema}
-          />
+          <div className="xl:grid xl:grid-cols-[minmax(0,1fr)_400px] xl:gap-10">
+            <div className="min-w-0">
+              {titulo}
+
+              <EquipoPorSistemas
+                tipo={tipo}
+                modelo={modelo}
+                motor={{
+                  nombre: `Mercury ${motor.linea} ${motor.hp} HP`,
+                  codigo: variante.codigo,
+                  rasgos: [
+                    variante.control,
+                    `${COLA[variante.altura]} ${variante.altura}″`,
+                    `Elevación ${variante.inclinacion.toLowerCase()}`,
+                  ],
+                  foto: fotoDe(motor, variante),
+                  hrefCambiar: ruta(rutaDe(motor)),
+                }}
+                grupos={equipo.ofrece.medidas}
+                opcionales={equipo.agregar}
+                porSistema={equipo.porSistema}
+              />
+            </div>
+            <PanelVivo
+              tipo={tipo}
+              modelo={modelo}
+              hrefDatos={ruta("/cotizacion/datos")}
+            />
+          </div>
         ) : (
-          <section className="mt-6 rounded-2xl bg-guirose-espuma p-6 lg:p-8">
-            <h2 className="text-[24px] font-bold text-guirose-marino">
-              Tu asesor confirma el equipamiento
-            </h2>
-            <p className="mt-2 max-w-[560px] text-lg text-guirose-texto">
-              Para este modelo el equipo se define contigo. Continúa con tu
-              cotización y tu asesor te enviará la lista completa por WhatsApp.
-            </p>
-            <ContinuarSinEquipo tipo={tipo} modelo={modelo} />
-          </section>
+          <>
+            {titulo}
+
+            <section className="mt-6 rounded-2xl bg-guirose-espuma p-6 lg:p-8">
+              <h2 className="text-[24px] font-bold text-guirose-marino">
+                Tu asesor confirma el equipamiento
+              </h2>
+              <p className="mt-2 max-w-[560px] text-lg text-guirose-texto">
+                Para este modelo el equipo se define contigo. Continúa con tu
+                cotización y tu asesor te enviará la lista completa por
+                WhatsApp.
+              </p>
+              <ContinuarSinEquipo tipo={tipo} modelo={modelo} />
+            </section>
+          </>
         )}
       </div>
 
