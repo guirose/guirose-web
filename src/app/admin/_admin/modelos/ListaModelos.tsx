@@ -22,7 +22,9 @@ import {
   type Pestana,
 } from "@/panel/modelos";
 import { useModelos } from "@/panel/useModelos";
+import { usePublicacion } from "@/panel/usePublicacion";
 import BarraLote, { AvisoResultado } from "./BarraLote";
+import BarraPublicacion from "./BarraPublicacion";
 import FiltrosModelos from "./FiltrosModelos";
 import TablaModelos from "./TablaModelos";
 import TarjetasModelos from "./TarjetasModelos";
@@ -68,6 +70,7 @@ function Contenido({
   const [seleccion, setSeleccion] = useState<Set<number>>(new Set());
   const [ocupado, setOcupado] = useState(false);
   const [resultado, setResultado] = useState<Aviso | null>(null);
+  const publicacion = usePublicacion();
 
   // useMemo guarda el resultado y solo lo recalcula si cambian estos valores
   const cuentaPestanas = useMemo(() => contarPestanas(filas), [filas]);
@@ -114,6 +117,7 @@ function Contenido({
     try {
       const r = await aplicarLote(intentadas, accion);
       const actualizo = await refrescar();
+      publicacion.recargar();
       setSeleccion(new Set([...r.conflictos, ...r.fallos.map((f) => f.id)]));
       setResultado(avisoDeResultado(accion, intentadas, r, !actualizo));
     } catch (e) {
@@ -135,9 +139,15 @@ function Contenido({
         <h1 className="text-3xl leading-tight font-bold">Modelos</h1>
         <p className="text-[15px] leading-normal text-[#3D4F63]">
           {cuentaPestanas.todos} modelos de {contarPotencias(filas)} potencias.
-          Lo que marques «En la web» se publica solo en 5 a 15 minutos.
+          Lo que marques En la web se publica solo en 5 a 15 minutos.
         </p>
       </header>
+
+      <BarraPublicacion
+        estado={publicacion.estado}
+        alPublicar={publicacion.publicar}
+        alReintentar={publicacion.reintentar}
+      />
 
       {aviso && (
         <div

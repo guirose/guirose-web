@@ -3,6 +3,7 @@ import { writeFile } from "node:fs/promises";
 import { pathToFileURL } from "node:url";
 
 const SALIDA = "src/contenido/catalogo.json";
+const SALIDA_VERSION = "public/version-catalogo.json";
 
 const CONSULTA = `
   tipo, hp, linea, descripcion, datos_tipo, cilindros, valvulas, cilindrada,
@@ -153,6 +154,12 @@ async function principal() {
   const supabase = createClient(url, clave, {
     auth: { persistSession: false },
   });
+    const { data: version, error: errorVersion } = await supabase.rpc("version_catalogo");
+    if (errorVersion)
+      throw new Error(
+        `Supabase respondió (version_catalogo): ${errorVersion.message}. ¿Ya aplicaste supabase/026_panel_publicacion.sql?`,
+      );
+
     const { data, error } = await supabase.from("motores").select(CONSULTA);
   if (error) throw new Error(`Supabase respondió: ${error.message}`);
 
@@ -164,8 +171,8 @@ async function principal() {
 
   const { motores, equipamiento, usos, avisos } = armarCatalogo(data, filasUsos);
   await writeFile(
-    SALIDA,
-    JSON.stringify({ motores, equipamiento, usos }, null, 2) + "\n",
+    SALIDA_VERSION,
+    JSON.stringify({ version, generado: new Date().toISOString() }) + "\n",
     "utf8",
   );
 
