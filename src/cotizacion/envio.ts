@@ -1,11 +1,26 @@
 const LLAVE = "guirose:envio";
 export const VIGENCIA_MS = 10 * 60 * 1000; // vigencia de 10 minutos de los datos de whatsapp
 
-export type Envio = { enlace: string; motor: string; abierto: boolean; guardadoEn: number };
+// lo que la pantalla de gracias necesita para pedir el PDF (solo en modo PDF)
+export type EnvioPdf = { id: string; nombreMotor: string; detalle: string };
+
+export type Envio = {
+  enlace: string;
+  motor: string;
+  abierto: boolean;
+  guardadoEn: number;
+  pdf?: EnvioPdf;
+};
+
+const ES_UUID =
+  /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 
 export function guardarEnvio(envio: Omit<Envio, "guardadoEn">) {
   try {
-    window.sessionStorage.setItem(LLAVE, JSON.stringify({ ...envio, guardadoEn: Date.now() }));
+    window.sessionStorage.setItem(
+      LLAVE,
+      JSON.stringify({ ...envio, guardadoEn: Date.now() }),
+    );
   } catch {
     // sin sessionStorage
   }
@@ -25,6 +40,18 @@ export function leerEnvioTexto(): string | null {
   } catch {
     return null;
   }
+}
+
+// revisa la parte del PDF si está dañada se ignora y queda el flujo de WhatsApp
+function interpretarPdf(valor: unknown): EnvioPdf | undefined {
+  if (typeof valor !== "object" || valor === null) return undefined;
+  const p = valor as Record<string, unknown>;
+  return typeof p.id === "string" &&
+    ES_UUID.test(p.id) &&
+    typeof p.nombreMotor === "string" &&
+    typeof p.detalle === "string"
+    ? { id: p.id, nombreMotor: p.nombreMotor, detalle: p.detalle }
+    : undefined;
 }
 
 export function interpretarEnvio(
@@ -47,10 +74,10 @@ export function interpretarEnvio(
           motor: e.motor,
           abierto: e.abierto,
           guardadoEn: e.guardadoEn,
+          pdf: interpretarPdf(e.pdf),
         }
       : null;
   } catch {
     return null;
   }
 }
-

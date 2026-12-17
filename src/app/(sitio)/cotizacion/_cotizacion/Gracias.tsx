@@ -9,9 +9,16 @@ import {
   WhatsappLogoIcon,
 } from "@phosphor-icons/react/ssr";
 import { guardarSeleccion } from "@/cotizacion/almacen";
-import { VIGENCIA_MS, borrarEnvio, interpretarEnvio, leerEnvioTexto } from "@/cotizacion/envio";
+import {
+  VIGENCIA_MS,
+  borrarEnvio,
+  interpretarEnvio,
+  leerEnvioTexto,
+  type Envio,
+} from "@/cotizacion/envio";
 import { ruta } from "@/ruta";
 import { botonPrincipal, enlace } from "./estilos";
+import GraciasPdf from "./GraciasPdf";
 
 const sinSuscripcion = () => () => {};
 
@@ -42,9 +49,17 @@ function SinEnvio() {
 }
 
 export default function Gracias() {
-  const texto = useSyncExternalStore(sinSuscripcion, leerEnvioTexto, () => null);
+  const texto = useSyncExternalStore(
+    sinSuscripcion,
+    leerEnvioTexto,
+    () => null,
+  );
   const envio = useMemo(() => interpretarEnvio(texto), [texto]);
-  const listo = useSyncExternalStore(sinSuscripcion, () => true, () => false);
+  const listo = useSyncExternalStore(
+    sinSuscripcion,
+    () => true,
+    () => false,
+  );
 
   useEffect(() => {
     if (envio) guardarSeleccion(null);
@@ -59,10 +74,13 @@ export default function Gracias() {
   useEffect(() => {
     if (!envio) return;
     const restante = envio.guardadoEn + VIGENCIA_MS - Date.now();
-    const temporizador = window.setTimeout(() => {
-      borrarEnvio();
-      window.location.reload();
-    }, Math.max(0, restante));
+    const temporizador = window.setTimeout(
+      () => {
+        borrarEnvio();
+        window.location.reload();
+      },
+      Math.max(0, restante),
+    );
     return () => window.clearTimeout(temporizador);
   }, [envio]);
 
@@ -79,9 +97,23 @@ export default function Gracias() {
     };
   }, []);
 
-  if(!listo) return <div aria-hidden="true" className="min-h-[60vh]" />
-  if(!envio) return <SinEnvio />
+  if (!listo) return <div aria-hidden="true" className="min-h-[60vh]" />;
+  if (!envio) return <SinEnvio />;
 
+  // modo PDF: si la base no entrega el PDF, queda la pantalla de WhatsApp
+  if (envio.pdf) {
+    return (
+      <GraciasPdf
+        envio={envio}
+        pdf={envio.pdf}
+        respaldo={<GraciasWhatsapp envio={envio} />}
+      />
+    );
+  }
+  return <GraciasWhatsapp envio={envio} />;
+}
+
+function GraciasWhatsapp({ envio }: { envio: Envio }) {
   return (
     <div className="mx-auto max-w-[1440px] px-6 pt-10 pb-16 lg:px-[67px] lg:pt-16 lg:pb-20">
       <div className="grid items-center gap-10 lg:grid-cols-[1.1fr_0.9fr] lg:gap-14">

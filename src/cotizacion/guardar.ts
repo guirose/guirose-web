@@ -10,7 +10,7 @@ const YA_EXISTE = "23505";
 
 let cliente: SupabaseClient | null = null;
 
-function obtenerCliente(): SupabaseClient | null {
+export function obtenerCliente(): SupabaseClient | null {
   if (!URL_SUPABASE || !CLAVE_PUBLICABLE) return null;
   // por ahora no hay inicio sesión no hace falta guardar ni renovar sesiones
   cliente ??= createClient(URL_SUPABASE, CLAVE_PUBLICABLE, {

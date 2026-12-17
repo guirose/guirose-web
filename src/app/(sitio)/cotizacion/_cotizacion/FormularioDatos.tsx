@@ -4,6 +4,7 @@ import { useEffect, useMemo, useRef, useState, type FormEvent } from "react";
 import {
   ArrowLeftIcon,
   CaretDownIcon,
+  FilePdfIcon,
   HeadsetIcon,
   ShieldCheckIcon,
   TruckIcon,
@@ -24,6 +25,7 @@ import {
 import { guardarEnvio } from "@/cotizacion/envio";
 import { guardarCotizacion } from "@/cotizacion/guardar";
 import { armarMensaje, enlaceWhatsApp } from "@/cotizacion/mensaje";
+import { leerModo, type Modo } from "@/cotizacion/modo";
 import { resolverCotizacion } from "@/cotizacion/resolver";
 import {
   cargarUbigeo,
@@ -80,6 +82,7 @@ export default function FormularioDatos() {
   const [aviso, setAviso] = useState<string | null>(null);
   const [idCotizacion] = useState(() => crypto.randomUUID());
   const [enviando, setEnviando] = useState(false);
+  const [modo, setModo] = useState<Modo>("whatsapp");
   // lista de departamentos, provincias y distritos: se descarga al marcar "empresa"
   const [ubigeo, setUbigeo] = useState<Departamento[] | null>(null);
   const [falloUbigeo, setFalloUbigeo] = useState(false);
@@ -91,6 +94,15 @@ export default function FormularioDatos() {
     };
     window.addEventListener("pageshow", alRestaurar);
     return () => window.removeEventListener("pageshow", alRestaurar);
+  }, []);
+  useEffect(() => {
+    let vigente = true;
+    leerModo().then((respuesta) => {
+      if (vigente) setModo(respuesta);
+    });
+    return () => {
+      vigente = false;
+    };
   }, []);
   useEffect(() => {
     if (!datos.comoEmpresa || ubigeo) return;
@@ -160,13 +172,27 @@ export default function FormularioDatos() {
         : undefined;
     const mensaje = armarMensaje(resumen, datos, ubicacion);
     const enlaceWa = enlaceWhatsApp(WHATSAPP_ASESOR, mensaje);
-    const ventana = window.open(enlaceWa, "_blank");
-    if (ventana) ventana.opener = null;
-    guardarEnvio({
-      enlace: enlaceWa,
-      motor: `${resumen.nombreMotor} · ${resumen.variante.codigo}`,
-      abierto: ventana !== null,
-    });
+    const motor = `${resumen.nombreMotor} - ${resumen.variante.codigo}`;
+    if (modo === "pdf") {
+      // modo PDF: no se abre WhatsApp y la pantalla de gracias pide el PDF con este código
+      guardarEnvio({
+        enlace: enlaceWa,
+        motor,
+        abierto: false,
+        pdf: {
+          id: idCotizacion,
+          nombreMotor: resumen.nombreMotor,
+          detalle: [
+            seleccion.tipo.replace("-", " "),
+            ...resumen.caracteristicas,
+          ].join(" - "),
+        },
+      });
+    } else {
+      const ventana = window.open(enlaceWa, "_blank");
+      if (ventana) ventana.opener = null;
+      guardarEnvio({ enlace: enlaceWa, motor, abierto: ventana !== null });
+    }
     // si Supabase falla, el cliente igual envió por WhatsApp y no se le muestra error
     await guardarCotizacion({
       id: idCotizacion,
@@ -587,9 +613,27 @@ export default function FormularioDatos() {
                     disabled={enviando}
                     className={`${botonPrincipal} disabled:cursor-wait disabled:opacity-70`}
                   >
-                    <WhatsappLogoIcon aria-hidden="true" className="h-6 w-6" />
+                    {modo === "pdf" ? (
+                      <FilePdfIcon aria-hidden="true" className="h-6 w-6" />
+                    ) : (
+                      <WhatsappLogoIcon
+                        aria-hidden="true"
+                        className="h-6 w-6"
+                      />
+                    )}
                     {enviando ? (
-                      <span>Enviando...</span>
+                      <span>
+                        {modo === "pdf"
+                          ? "Preparando tu cotización..."
+                          : "Enviando..."}
+                      </span>
+                    ) : modo === "pdf" ? (
+                      <>
+                        <span className="hidden sm:inline">
+                          Ver mi cotización con precios
+                        </span>
+                        <span className="sm:hidden">Ver mi cotización</span>
+                      </>
                     ) : (
                       <>
                         <span className="hidden sm:inline">
@@ -608,7 +652,9 @@ export default function FormularioDatos() {
                     </p>
                   )}
                   <p className="mt-3 text-center text-[15px] text-guirose-texto">
-                    Se abrirá WhatsApp con tu cotización lista para enviar.
+                    {modo === "pdf"
+                      ? "Guardamos tu cotización y te mostramos tu PDF con los precios."
+                      : "Se abrirá WhatsApp con tu cotización lista para enviar."}
                   </p>
                 </div>
               </div>
