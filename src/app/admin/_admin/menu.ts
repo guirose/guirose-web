@@ -2,6 +2,7 @@ import type { ElementType } from "react";
 import {
   ClipboardTextIcon,
   ClockCounterClockwiseIcon,
+  CoinsIcon,
   LightningIcon,
   ListBulletsIcon,
   TagIcon,
@@ -22,6 +23,7 @@ export const MENU: ElementoMenu[] = [
   { clave: "modelos", href: "/admin", texto: "Modelos", Icono: ListBulletsIcon },
   { clave: "potencias", href: "/admin/potencias", texto: "Potencias", Icono: LightningIcon },
   { clave: "accesorios", href: "/admin/accesorios", texto: "Accesorios", Icono: WrenchIcon },
+  { clave: "precios", href: "/admin/precios", texto: "Precios y stock", Icono: CoinsIcon },
   { clave: "revision", href: "/admin/revision", texto: "Revisión", Icono: ClipboardTextIcon },
   { clave: "rubros", href: "/admin/rubros", texto: "Rubros", Icono: TagIcon },
   { clave: "historial", href: "/admin/historial", texto: "Historial", Icono: ClockCounterClockwiseIcon },
