@@ -154,22 +154,34 @@ async function principal() {
   const supabase = createClient(url, clave, {
     auth: { persistSession: false },
   });
-    const { data: version, error: errorVersion } = await supabase.rpc("version_catalogo");
-    if (errorVersion)
-      throw new Error(
-        `Supabase respondió (version_catalogo): ${errorVersion.message}. ¿Ya aplicaste supabase/026_panel_publicacion.sql?`,
-      );
 
-    const { data, error } = await supabase.from("motores").select(CONSULTA);
+  const { data: version, error: errorVersion } =
+    await supabase.rpc("version_catalogo");
+  if (errorVersion)
+    throw new Error(
+      `Supabase respondió (version_catalogo): ${errorVersion.message}. ¿Ya aplicaste supabase/026_panel_publicacion.sql?`,
+    );
+
+  const { data, error } = await supabase.from("motores").select(CONSULTA);
   if (error) throw new Error(`Supabase respondió: ${error.message}`);
 
   const { data: filasUsos, error: errorUsos } = await supabase
     .from("usos")
     .select("slug, nombre, orden")
     .eq("activo", true);
-  if (errorUsos) throw new Error(`Supabase respondió (usos): ${errorUsos.message}`);
+  if (errorUsos)
+    throw new Error(`Supabase respondió (usos): ${errorUsos.message}`);
 
-  const { motores, equipamiento, usos, avisos } = armarCatalogo(data, filasUsos);
+  const { motores, equipamiento, usos, avisos } = armarCatalogo(
+    data,
+    filasUsos,
+  );
+  await writeFile(
+    SALIDA,
+    JSON.stringify({ motores, equipamiento, usos }, null, 2) + "\n",
+    "utf8",
+  );
+
   await writeFile(
     SALIDA_VERSION,
     JSON.stringify({ version, generado: new Date().toISOString() }) + "\n",
