@@ -1,8 +1,11 @@
 import {
+  Circle,
   Document,
   Image,
   Page,
+  Path,
   StyleSheet,
+  Svg,
   Text,
   View,
 } from "@react-pdf/renderer";
@@ -27,6 +30,7 @@ import {
   type GrupoSistema,
   type LineaNumerada,
 } from "../cotizacionPdf";
+import { fichaDelModelo, type FichaPdf, type FilaFichaPdf } from "./fichaPdf";
 
 // colores de la web
 const MARINO = "#082B4C";
@@ -34,6 +38,7 @@ const TEXTO = "#3D4F63";
 const BORDE = "#DCEBFA";
 const FONDO = "#F5FAFF";
 const AMBAR = "#7A4F00";
+const AZUL_CLARO = "#2E7DC4"
 
 // nombre del documento del cliente, como en el formulario
 const NOMBRE_DOCUMENTO: Record<string, string> = {
@@ -182,7 +187,77 @@ const e = StyleSheet.create({
     color: TEXTO,
   },
   pieEmpresa: { marginTop: 2 },
-  // hojas 2 y 3
+  // hoja de la ficha técnica
+  fichaArriba: { marginTop: 12, flexDirection: "row", gap: 14 },
+  fichaTitulos: { flex: 1, justifyContent: "center", gap: 4 },
+  fichaModelo: { fontSize: 20, fontWeight: 800, lineHeight: 1.15 },
+  fichaSubtitulo: { color: TEXTO, fontSize: 9 },
+  fichaEtiquetas: {
+    marginTop: 3,
+    flexDirection: "row",
+    flexWrap: "wrap",
+    gap: 4,
+  },
+  fichaEtiqueta: {
+    paddingVertical: 2,
+    paddingHorizontal: 7,
+    borderRadius: 8,
+    backgroundColor: FONDO,
+    borderWidth: 0.75,
+    borderColor: BORDE,
+    fontSize: 7.5,
+    fontWeight: 600,
+  },
+  fichaFoto: {
+    width: 232,
+    height: 187,
+    alignItems: "center",
+    justifyContent: "center",
+    borderRadius: 8,
+    backgroundColor: FONDO,
+    borderWidth: 0.75,
+    borderColor: BORDE,
+  },
+  fichaImagen: { width: 218, height: 172, objectFit: "contain" },
+  fichaGrupos: { marginTop: 12, flexDirection: "row", gap: 10 },
+  fichaGrupo: { flex: 1, gap: 5 },
+  fichaTabla: { borderWidth: 0.75, borderColor: BORDE, borderRadius: 4 },
+  fichaFila: {
+    flexDirection: "row",
+    borderBottomWidth: 0.75,
+    borderBottomColor: BORDE,
+  },
+  fichaFilaUltima: { borderBottomWidth: 0 },
+  fichaEtiquetaFila: {
+    width: "46%",
+    paddingVertical: 4,
+    paddingHorizontal: 7,
+    backgroundColor: FONDO,
+    color: TEXTO,
+    fontWeight: 600,
+  },
+  fichaValor: {
+    flex: 1,
+    paddingVertical: 4,
+    paddingHorizontal: 7,
+    fontWeight: 700,
+  },
+  fichaServicios: { marginTop: 12, flexDirection: "row", gap: 10 },
+  fichaCuadro: {
+    flex: 1,
+    gap: 6,
+    paddingVertical: 9,
+    paddingHorizontal: 10,
+    borderRadius: 6,
+    borderWidth: 0.75,
+    borderColor: BORDE,
+  },
+  fichaCuadroExtra: { borderStyle: "dashed", borderColor: "#B9CBDD" },
+  fichaCuadroTitulo: { fontSize: 9.5, fontWeight: 700, lineHeight: 1.3 },
+  fichaCuadroNota: { marginTop: -3, fontSize: 7.5, color: TEXTO },
+  fichaItem: { flexDirection: "row", gap: 6, alignItems: "flex-start" },
+  fichaItemTexto: { flex: 1, color: "#2B3F55" },
+  // hojas de fotos y términos
   cabeceraHoja: {
     flexDirection: "row",
     justifyContent: "space-between",
@@ -491,6 +566,170 @@ function SeccionFotos({
   );
 }
 
+function Visto() {
+  return (
+    <Svg width={10} height={10} viewBox="0 0 14 14">
+      <Circle cx={7} cy={7} r={7} fill={MARINO} />
+      <Path
+        d="M4 7.2 L6 9.2 L10 4.8"
+        stroke="#FFFFFF"
+        strokeWidth={1.6}
+        strokeLinecap="round"
+        strokeLinejoin="round"
+        fill="none"
+      />
+    </Svg>
+  );
+}
+
+function Mas() {
+  return (
+    <Svg width={10} height={10} viewBox="0 0 14 14">
+      <Circle
+        cx={7}
+        cy={7}
+        r={6.2}
+        stroke={MARINO}
+        strokeWidth={1.4}
+        fill="none"
+      />
+      <Path
+        d="M7 4 L7 10 M4 7 L10 7"
+        stroke={MARINO}
+        strokeWidth={1.4}
+        strokeLinecap="round"
+        fill="none"
+      />
+    </Svg>
+  );
+}
+
+function TablaFicha({ filas }: { filas: FilaFichaPdf[] }) {
+  return (
+    <View style={e.fichaTabla}>
+      {filas.map((f, i) => (
+        <View
+          key={f.etiqueta}
+          style={[e.fichaFila, i === filas.length - 1 ? e.fichaFilaUltima : {}]}
+          wrap={false}
+        >
+          <Text style={e.fichaEtiquetaFila}>{f.etiqueta}</Text>
+          <Text
+            style={[
+              e.fichaValor,
+              /por confirmar/i.test(f.valor) ? { color: AMBAR } : {},
+            ]}
+          >
+            {limpiar(f.valor)}
+          </Text>
+        </View>
+      ))}
+    </View>
+  );
+}
+
+function ServicioFicha({ texto, extra }: { texto: string; extra?: boolean }) {
+  return (
+    <View style={e.fichaItem}>
+      {extra ? <Mas /> : <Visto />}
+      <Text style={e.fichaItemTexto}>{texto}</Text>
+    </View>
+  );
+}
+
+function HojaFicha({
+  ficha,
+  antesDelModelo,
+  modelo,
+  codigo,
+  logo,
+  fotoMotor,
+  tituloPie,
+}: {
+  ficha: FichaPdf;
+  antesDelModelo: string;
+  modelo: string;
+  codigo: string;
+  logo: string;
+  fotoMotor?: string;
+  tituloPie: string;
+}) {
+  return (
+    <Page size="A4" style={e.pagina}>
+      <View style={e.contenido}>
+        <Cabecera
+          logo={logo}
+          titulo="Ficha técnica de tu motor"
+          codigo={codigo}
+        />
+        <View style={e.fichaArriba} wrap={false}>
+          <View style={e.fichaTitulos}>
+            <Text style={e.fichaModelo}>
+              {limpiar(antesDelModelo)}
+              <Text style={{ color: AZUL_CLARO }}>{modelo}</Text>
+            </Text>
+            <Text style={e.fichaSubtitulo}>{ficha.subtitulo}</Text>
+            <View style={e.fichaEtiquetas}>
+              {ficha.etiquetas.map((t) => (
+                <Text key={t} style={e.fichaEtiqueta}>
+                  {limpiar(t)}
+                </Text>
+              ))}
+            </View>
+          </View>
+          <View style={e.fichaFoto}>
+            {fotoMotor && (
+              // eslint-disable-next-line jsx-a11y/alt-text -- react-pdf no usa alt
+              <Image src={fotoMotor} style={e.fichaImagen} />
+            )}
+          </View>
+        </View>
+
+        <View style={e.fichaGrupos} wrap={false}>
+          <View style={e.fichaGrupo}>
+            <Text style={e.sistemaTitulo}>Motor</Text>
+            <TablaFicha filas={ficha.motor} />
+          </View>
+          <View style={e.fichaGrupo}>
+            <Text style={e.sistemaTitulo}>Instalación y manejo</Text>
+            <TablaFicha filas={ficha.instalacion} />
+          </View>
+        </View>
+
+        <View style={e.fichaServicios} wrap={false}>
+          <View style={e.fichaCuadro}>
+            <Text style={e.fichaCuadroTitulo}>Con GUIROSE tienes</Text>
+            <ServicioFicha texto="Envíos a nivel nacional" />
+            <ServicioFicha texto="Asesoramiento técnico" />
+            <ServicioFicha
+              texto={`${ficha.garantia}, según los términos de Mercury (hoja 4)`}
+            />
+            <ServicioFicha texto="Asesoría sobre financiamiento" />
+          </View>
+          <View style={[e.fichaCuadro, e.fichaCuadroExtra]}>
+            <Text style={e.fichaCuadroTitulo}>También te ofrecemos</Text>
+            <Text style={e.fichaCuadroNota}>No van incluidos en el precio</Text>
+            <ServicioFicha
+              texto="Aceite, repuestos y accesorios originales"
+              extra
+            />
+            <ServicioFicha texto="Servicio de instalación" extra />
+            <ServicioFicha texto="Mantenimiento preventivo" extra />
+          </View>
+        </View>
+      </View>
+      <PieCorto titulo={tituloPie} />
+      <Text
+        style={e.numeroPagina}
+        fixed
+        render={({ pageNumber, totalPages }) =>
+          `Página ${pageNumber} de ${totalPages}`
+        }
+      />
+    </Page>
+  );
+}
+
 // los sistemas de 3 fotos o menos van de a dos por fila para ahorrar espacio
 function agruparFilas(sistemas: GrupoSistema[]): GrupoSistema[][] {
   const filas: GrupoSistema[][] = [];
@@ -527,6 +766,9 @@ export default function DocumentoCotizacion({
     .flatMap((s) => s.lineas)
     .filter((l) => l.estado === "a_confirmar" || l.estado === "sin_precio");
   const motor = textoMotor(nombreMotor, datos.modelo, detalle);
+  const ficha = fichaDelModelo(datos.tipoMotor, datos.modelo);
+  const hojaFotos = ficha ? 3 : 2;
+  const hojaTerminos = ficha ? 4 : 3;
   const diasValidez = Math.max(
     1,
     Math.round(
@@ -547,7 +789,7 @@ export default function DocumentoCotizacion({
     ? fechaHora(datos.preciosAl)
     : fechaCorta(datos.creadaEn);
 
-  // cada incluido lleva su número, el mismo de su foto en la hoja 2
+  // cada incluido lleva su número, el mismo de su foto en la hoja de fotos
   const textoIncluidos = enLista(
     incluidos.map(
       (l) =>
@@ -647,7 +889,7 @@ export default function DocumentoCotizacion({
                 <Text style={e.negrita}>
                   Incluido con el motor, sin costo:{" "}
                 </Text>
-                {textoIncluidos}. Sus fotos están en la hoja 2.
+                {textoIncluidos}. Sus fotos están en la hoja {hojaFotos}.
               </Text>
             </View>
           )}
@@ -699,7 +941,8 @@ export default function DocumentoCotizacion({
             {datos.prueba
               ? " Documento de prueba: los precios son de ejemplo."
               : ""}{" "}
-            Fotos: hoja 2. Condiciones de GUIROSE: hoja 3.
+            {ficha ? `Ficha técnica: hoja 2. ` : ""}Fotos: hoja {hojaFotos}.
+            Condiciones de GUIROSE: hoja {hojaTerminos}.
           </Text>
           <Text style={e.pieEmpresa}>
             {EMPRESA.razonSocial} - RUC {EMPRESA.ruc} - WhatsApp{" "}
@@ -716,7 +959,22 @@ export default function DocumentoCotizacion({
         />
       </Page>
 
-      {/* hoja 2: fotos de los accesorios, con el mismo número de la tabla */}
+      {/* hoja 2: ficha técnica del motor */}
+      {ficha && (
+        <HojaFicha
+          ficha={ficha}
+          antesDelModelo={motor.titulo
+            .split(datos.modelo)[0]
+            .replace(/^Motor\s+/, "")}
+          modelo={datos.modelo}
+          codigo={datos.codigo}
+          logo={logo}
+          fotoMotor={fotoMotor}
+          tituloPie={titulo}
+        />
+      )}
+
+      {/* hoja 3: fotos de los accesorios, con el mismo número de la tabla */}
       <Page size="A4" style={e.pagina}>
         <View style={e.contenido}>
           <Cabecera
@@ -773,7 +1031,7 @@ export default function DocumentoCotizacion({
         />
       </Page>
 
-      {/* hoja 3: términos de GUIROSE */}
+      {/* hoja 4: términos de GUIROSE */}
       <Page size="A4" style={e.pagina}>
         <View style={e.contenido}>
           <Cabecera
