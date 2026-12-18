@@ -3,6 +3,7 @@ type Seleccion = {
   agregados?: string[];
   extensiones?: Record<string, number>;
   uso?: string;
+  extConsultar?: boolean;
 };
 
 type Cotizacion = {
@@ -27,12 +28,14 @@ type Cotizacion = {
   modelo: string;
   mensaje: string;
   seleccion: Seleccion | null;
+  precios: unknown;
   kommo_estado: "pendiente" | "procesando" | "enviado" | "error";
   kommo_intentos: number;
 };
 
 const MAX_INTENTOS = 5;
 const ETIQUETA = "web-cotizador";
+const ETIQUETA_MEDIDAS = "Medidas por confirmar";
 const EMBUDO = "COMERCIAL | MOTORES";
 const ETAPA = "";
 const MARCA = "Mercury";
@@ -756,7 +759,229 @@ function camposDeEquipamiento(e: Equipo): Especificacion[] {
   ];
 }
 
-function camposDelLead(c: Cotizacion, actividad: string, equipo?: Equipo): Especificacion[] {
+type EstadoLinea =
+  | "ok"
+  | "incluido"
+  | "medida_por_confirmar"
+  | "a_confirmar"
+  | "sin_precio";
+type SeccionPrecio =
+  | "motor"
+  | "control"
+  | "electrico"
+  | "alimentacion"
+  | "otros"
+  | "incluido";
+type LineaPrecio = {
+  seccion: SeccionPrecio;
+  erp_id: string | null;
+  nombre: string;
+  cantidad: number | null;
+  precio: number | null;
+  importe: number | null;
+  estado: EstadoLinea;
+};
+type PreciosCotizacion = {
+  motor: number | null;
+  equipamiento: number;
+  total: number;
+  precios_al: string | null;
+  lineas: LineaPrecio[];
+};
+type OpcionMedida = { erp_id: string | null; texto: string; precio: number | null };
+
+const SECCIONES_PRECIO: SeccionPrecio[] = [
+  "motor",
+  "control",
+  "electrico",
+  "alimentacion",
+  "otros",
+  "incluido",
+];
+const ESTADOS_LINEA: EstadoLinea[] = [
+  "ok",
+  "incluido",
+  "medida_por_confirmar",
+  "a_confirmar",
+  "sin_precio",
+];
+const SISTEMAS: [SeccionPrecio, string][] = [
+  ["control", "SISTEMA DE CONTROL"],
+  ["electrico", "SISTEMA ELÉCTRICO"],
+  ["alimentacion", "SISTEMA DE ALIMENTACIÓN"],
+  ["otros", "HÉLICE Y OTROS"],
+];
+
+const textoDe = (v: unknown) => (typeof v === "string" ? v : null);
+const numeroDe = (v: unknown) =>
+  typeof v === "number" && Number.isFinite(v) ? v : null;
+
+// si algo no cuadra devuelve undefined y la nota sale como antes (con el mensaje de WhatsApp)
+function leerPrecios(valor: unknown): PreciosCotizacion | undefined {
+  if (typeof valor !== "object" || valor === null) return undefined;
+  const p = valor as Record<string, unknown>;
+  if ("error" in p || !Array.isArray(p.lineas)) return undefined;
+  const total = numeroDe(p.total);
+  if (total === null) return undefined;
+  const lineas: LineaPrecio[] = [];
+  for (const crudo of p.lineas) {
+    if (typeof crudo !== "object" || crudo === null) return undefined;
+    const l = crudo as Record<string, unknown>;
+    const seccion = SECCIONES_PRECIO.find((x) => x === l.seccion);
+    const estado = ESTADOS_LINEA.find((x) => x === l.estado);
+    const nombre = textoDe(l.nombre);
+    if (!seccion || !estado || !nombre) return undefined;
+    lineas.push({
+      seccion,
+      estado,
+      nombre,
+      erp_id: textoDe(l.erp_id),
+      cantidad: numeroDe(l.cantidad),
+      precio: numeroDe(l.precio),
+      importe: numeroDe(l.importe),
+    });
+  }
+  return {
+    motor: numeroDe(p.motor),
+    equipamiento: numeroDe(p.equipamiento) ?? 0,
+    total,
+    precios_al: textoDe(p.precios_al),
+    lineas,
+  };
+}
+
+const porConfirmarLinea = (l: LineaPrecio) =>
+  l.estado === "a_confirmar" || l.estado === "medida_por_confirmar";
+// lo que no se pudo sumar
+const sinSumarLinea = (l: LineaPrecio) =>
+  l.estado === "a_confirmar" || l.estado === "sin_precio";
+
+// "Arnés de control (medida por confirmar)" -> "Arnés de control"
+const quitarAviso = (nombre: string) =>
+  nombre.replace(/\s*\((medida|largo y cantidad) por confirmar\)$/, "");
+
+const dinero = new Intl.NumberFormat("en-US", {
+  minimumFractionDigits: 2,
+  maximumFractionDigits: 2,
+});
+const monto = (n: number) => dinero.format(n);
+
+// el aviso de "precios de prueba" sigue el mismo ajuste que el PDF del cliente
+async function preciosDePrueba(avisos: string[]): Promise<boolean> {
+  try {
+    const filas: { clave: string; valor: unknown }[] = await (
+      await supabase(
+        "ajustes?clave=in.(precios_visibles,precios_de_prueba)&select=clave,valor",
+      )
+    ).json();
+    const de = (clave: string) => filas.find((f) => f.clave === clave)?.valor;
+    return de("precios_visibles") !== true || de("precios_de_prueba") === true;
+  } catch (error) {
+    avisos.push(
+      `Precios: no se pudo leer si son de prueba (${mensajeDe(error).slice(0, 150)}); se marcaron como de prueba`,
+    );
+    return true;
+  }
+}
+
+// Para cada "No estoy seguro": las opciones del catálogo con su código y su precio
+// La clave es el nombre de la línea sin el aviso ("Arnés de control")
+async function leerOpciones(
+  c: Cotizacion,
+  avisos: string[],
+): Promise<Map<string, OpcionMedida[]>> {
+  const resultado = new Map<string, OpcionMedida[]>();
+  const grupos = [
+    ...Object.entries(c.seleccion?.medidas ?? {})
+      .filter(([, valor]) => valor === "consultar")
+      .map(([grupo]) => grupo),
+    ...(c.seleccion?.extConsultar ? ["extension"] : []),
+  ];
+  if (!grupos.length) return resultado;
+  try {
+    const consulta =
+      "select=codigo,motores!inner(tipo),modelo_accesorios(grupo,orden,categoria,accesorios(id,erp_id,nombre,descripcion,marca,variante,pies))" +
+      `&codigo=eq.${encodeURIComponent(c.modelo)}` +
+      `&motores.tipo=eq.${encodeURIComponent(c.tipo_motor)}`;
+    type Fila = {
+      grupo: string | null;
+      orden: number;
+      categoria: Categoria;
+      accesorios: {
+        id: number;
+        erp_id: string | null;
+        nombre: string | null;
+        descripcion: string;
+        marca: string | null;
+        variante: string | null;
+        pies: number | string | null;
+      };
+    };
+    const modelos: { modelo_accesorios: Fila[] }[] = await (
+      await supabase(`modelos?${consulta}`)
+    ).json();
+    const filas = (modelos[0]?.modelo_accesorios ?? [])
+      .filter(
+        (f) => f.categoria === "medida" && f.grupo && grupos.includes(f.grupo),
+      )
+      .sort((a, b) => a.orden - b.orden);
+    if (!filas.length) return resultado;
+    const ids = filas.map((f) => f.accesorios.id).join(",");
+    const precios: { accesorio_id: number; precio: number | string }[] = await (
+      await supabase(
+        `precios?accesorio_id=in.(${ids})&select=accesorio_id,precio`,
+      )
+    ).json();
+    const precioDe = (id: number) => {
+      const p = precios.find((x) => x.accesorio_id === id)?.precio;
+      return p === undefined ? null : Number(p);
+    };
+    const porGrupo = new Map<string, Fila[]>();
+    for (const f of filas)
+      porGrupo.set(f.grupo as string, [
+        ...(porGrupo.get(f.grupo as string) ?? []),
+        f,
+      ]);
+    for (const lista of porGrupo.values()) {
+      const primero = lista[0].accesorios;
+      const titulo = primero.nombre ?? primero.descripcion;
+      resultado.set(
+        titulo,
+        lista.map(({ accesorios: a }) => ({
+          erp_id: a.erp_id,
+          texto:
+            [
+              a.marca,
+              a.variante,
+              a.pies === null ? null : `${Number(a.pies)} pies`,
+            ]
+              .filter(Boolean)
+              .join(" ") ||
+            (a.nombre ?? a.descripcion),
+          precio: precioDe(a.id),
+        })),
+      );
+    }
+  } catch (error) {
+    avisos.push(
+      `Opciones por confirmar: no se pudieron leer (${mensajeDe(error).slice(0, 150)})`,
+    );
+  }
+  return resultado;
+}
+
+type DatosNota = {
+  precios: PreciosCotizacion;
+  prueba: boolean;
+  opciones: Map<string, OpcionMedida[]>;
+};
+
+function camposDelLead(
+  c: Cotizacion, 
+  actividad: string, 
+  equipo?: Equipo,
+  valorCotizacion?: number,
+): Especificacion[] {
   const { hp, cola, control } = datosDelModelo(c.modelo);
   const dosTiempos = c.tipo_motor.startsWith("2");
   const ciclo = dosTiempos ? "2 tiempos" : "4 tiempos";
@@ -844,6 +1069,11 @@ function camposDelLead(c: Cotizacion, actividad: string, equipo?: Equipo): Espec
       nombres: ["ciudad puerto"],
       valor: c.ciudad_puerto,
     },
+    {
+      etiqueta: "Valor de cotización (S/)",
+      nombres: ["valor de cotizacion s", "valor de cotizacion"],
+      valor: valorCotizacion,
+    },
     ...(equipo ? camposDeEquipamiento(equipo) : []),
   ];
 }
@@ -862,7 +1092,149 @@ const nombreLead = (c: Cotizacion) =>
 const venceEn = (minutos: number) =>
   Math.floor(Date.now() / 1000) + minutos * 60;
 
-function textoNota(c: Cotizacion, avisos: string[]): string {
+const lineaAvisos = (avisos: string[]) =>
+  avisos.length
+    ? `\nAvisos de la integración (campos sin rellenar o datos distintos):\n- ${avisos.join("\n- ")}`
+    : null;
+
+const titulo = (t: string) => `━━━━━━ ${t} ━━━━━━`;
+const conCodigo = (erp: string | null) => (erp ? `${erp} -` : "-");
+const cantidadDe = (l: LineaPrecio) =>
+  l.cantidad && l.cantidad > 1 ? ` (x${l.cantidad})` : "";
+
+function opcionesDe(l: LineaPrecio, d: DatosNota): string | null {
+  const lista = d.opciones.get(quitarAviso(l.nombre));
+  if (!lista?.length) return null;
+  return `     Opciones: ${lista
+    .map(
+      (o) =>
+        `${o.erp_id ? `${o.erp_id} - ` : ""}${o.texto}${o.precio === null ? "" : ` - ${monto(o.precio)}`}`,
+    )
+    .join(" | ")}`;
+}
+
+function lineaDeSistema(l: LineaPrecio, d: DatosNota): (string | null)[] {
+  const base = quitarAviso(l.nombre);
+  const extension = l.nombre.includes("largo y cantidad");
+  switch (l.estado) {
+    case "a_confirmar":
+      return [
+        `⚠️ - ${base} - A CONFIRMAR${extension ? " largo y cantidad" : ""} (no sumado)`,
+        opcionesDe(l, d),
+      ];
+    case "medida_por_confirmar":
+      return [
+        `🟡 - ${base} - MEDIDA POR CONFIRMAR - ${l.cantidad ?? 1} x ${monto(l.precio ?? 0)} = ${monto(l.importe ?? 0)} (sumada)`,
+        opcionesDe(l, d),
+      ];
+    case "sin_precio":
+      return [
+        `⚠️ ${conCodigo(l.erp_id)} ${l.nombre} - SIN PRECIO CARGADO (no sumado)`,
+      ];
+    default:
+      return [
+        `${conCodigo(l.erp_id)} ${l.nombre} - ${l.cantidad ?? 1} x ${monto(l.precio ?? 0)} = ${monto(l.importe ?? 0)}`,
+      ];
+  }
+}
+
+function fechaLima(iso: string): string {
+  const f = new Date(iso);
+  if (Number.isNaN(f.getTime())) return "";
+  return new Intl.DateTimeFormat("es-PE", {
+    day: "numeric",
+    month: "long",
+    year: "numeric",
+    timeZone: "America/Lima",
+  }).format(f);
+}
+
+// Nota con precios: cliente, motor, incluido, un bloque por sistema y totales
+function notaConPrecios(c: Cotizacion, avisos: string[], d: DatosNota): string {
+  const { precios } = d;
+  const { hp, cola, control } = datosDelModelo(c.modelo);
+  const motor = precios.lineas.find((l) => l.seccion === "motor");
+  const faltan = precios.lineas.filter(
+    (l) => l.seccion !== "incluido" && porConfirmarLinea(l),
+  );
+  const nombres = (ls: LineaPrecio[]) =>
+    ls.map((l) => quitarAviso(l.nombre).toLowerCase());
+  const sinSumar = precios.lineas.filter(sinSumarLinea);
+  const medidasSumadas = precios.lineas.filter(
+    (l) => l.estado === "medida_por_confirmar",
+  );
+
+  const partes: (string | null)[] = [
+    `Cotización web ${codigoDe(c.id)}`,
+    d.prueba ? "🧪 PRECIOS DE PRUEBA (no son reales)" : null,
+    faltan.length
+      ? `⚠️ POR CONFIRMAR CON EL CLIENTE: ${nombres(faltan).join(", ")}`
+      : null,
+    "",
+    titulo("CLIENTE"),
+    `Nombre: ${nombreCompleto(c)}`,
+    `${NOMBRE_DOCUMENTO[c.tipo_documento]}: ${c.documento}`,
+    `Celular: ${c.celular}`,
+    c.correo ? `Correo: ${c.correo}` : null,
+    c.ciudad_puerto ? `Ciudad o puerto: ${c.ciudad_puerto}` : null,
+    c.cotiza_como_empresa
+      ? `Empresa: ${c.empresa_razon_social} (RUC ${c.empresa_ruc})`
+      : null,
+    c.comentario ? `Comentario: ${c.comentario}` : null,
+    "",
+    titulo("MOTOR"),
+    motor
+      ? `${conCodigo(motor.erp_id)} ${motor.nombre} - ${motor.precio === null ? "SIN PRECIO CARGADO" : `S/ ${monto(motor.precio)}`}`
+      : `${c.tipo_motor} ${c.modelo}`,
+    `Configuración: ${c.tipo_motor} - ${control} - ${hp} HP - transmisión ${cola} pulg`,
+  ];
+
+  const incluidos = precios.lineas.filter((l) => l.seccion === "incluido");
+  if (incluidos.length) {
+    partes.push("", titulo("INCLUIDO CON EL MOTOR (sin costo)"));
+    for (const l of incluidos)
+      partes.push(`${conCodigo(l.erp_id)} ${l.nombre}${cantidadDe(l)}`);
+  }
+
+  for (const [seccion, nombre] of SISTEMAS) {
+    const lineas = precios.lineas.filter((l) => l.seccion === seccion);
+    if (!lineas.length) continue;
+    partes.push("", titulo(nombre));
+    for (const l of lineas) partes.push(...lineaDeSistema(l, d));
+    const suma = lineas
+      .filter((l) => l.estado === "ok" || l.estado === "medida_por_confirmar")
+      .reduce((t, l) => t + (l.importe ?? 0), 0);
+    partes.push(
+      `${lineas.some(sinSumarLinea) ? "Subtotal sin lo que falta confirmar" : "Subtotal"}: S/ ${monto(suma)}`,
+    );
+  }
+
+  const al = precios.precios_al ? fechaLima(precios.precios_al) : "";
+  partes.push(
+    "",
+    titulo("TOTALES (soles, con IGV)"),
+    al ? `Precios al ${al}` : null,
+    `Motor: S/ ${monto(precios.motor ?? 0)}`,
+    `Equipamiento: S/ ${monto(precios.equipamiento)}`,
+    `${sinSumar.length ? "TOTAL PARCIAL" : "TOTAL"}: S/ ${monto(precios.total)}`,
+    sinSumar.length
+      ? `No incluye (por confirmar o sin precio): ${nombres(sinSumar).join(", ")}`
+      : null,
+    medidasSumadas.length
+      ? `Incluye con medida por confirmar: ${nombres(medidasSumadas).join(", ")}`
+      : null,
+    lineaAvisos(avisos),
+  );
+  return partes.filter((x) => x !== null).join("\n");
+}
+
+function textoNota(
+  c: Cotizacion,
+  avisos: string[],
+  precios?: DatosNota,
+): string {
+  if (precios) return notaConPrecios(c, avisos, precios);
+  // sin precios (la base no los calculó): la nota de siempre
   return [
     `Cotización web ${codigoDe(c.id)}`,
     `Motor: ${c.tipo_motor} ${c.modelo}`,
@@ -877,9 +1249,7 @@ function textoNota(c: Cotizacion, avisos: string[]): string {
     "",
     "Mensaje preparado para WhatsApp:",
     c.mensaje,
-    avisos.length
-      ? `\nAvisos de la integración (campos sin rellenar o datos distintos):\n- ${avisos.join("\n- ")}`
-      : null,
+    lineaAvisos(avisos),
   ]
     .filter((linea) => linea !== null)
     .join("\n");
@@ -947,6 +1317,7 @@ async function crearLead(
   camposLead: Entrada[],
   camposContacto: Entrada[],
   avisos: string[],
+  medidasPorConfirmar: boolean,
 ): Promise<{ leadId: number; contactoId?: number }> {
   return await enviarSeguro(
     camposLead,
@@ -960,7 +1331,10 @@ async function crearLead(
         status_id: d.status_id,
         custom_fields_values: datos(l),
       };
-      const etiquetas = [{ name: ETIQUETA }];
+      const etiquetas = [
+        { name: ETIQUETA },
+        ...(medidasPorConfirmar ? [{ name: ETIQUETA_MEDIDAS }] : []),
+      ];
       if (contacto) {
         // el cliente ya existe: el lead se une a su contacto
         const r = await kommo("/leads", {
@@ -1297,9 +1671,22 @@ async function enviarCotizacion(
 
   const equipo = await prepararEquipo(c, avisos);
   const actividad = await nombreDelRubro(c, avisos);
+  const precios = leerPrecios(c.precios);
+  const nota: DatosNota | undefined = precios
+    ? {
+        precios,
+        prueba: await preciosDePrueba(avisos),
+        opciones: await leerOpciones(c, avisos),
+      }
+    : undefined;
   const delLead = construirCampos(
     defs?.leads,
-    camposDelLead(c, actividad, equipo),
+    camposDelLead(
+      c,
+      actividad,
+      equipo,
+      precios && precios.total > 0 ? precios.total : undefined,
+    ),
   );
   avisos.push(...delLead.faltan);
 
@@ -1310,6 +1697,7 @@ async function enviarCotizacion(
     delLead.valores,
     contacto ? [] : delContacto.valores,
     avisos,
+    precios?.lineas.some(porConfirmarLinea) ?? false,
   );
   const leadId = creado.leadId;
 
@@ -1350,7 +1738,7 @@ async function enviarCotizacion(
       {
         entity_id: leadId,
         note_type: "common",
-        params: { text: textoNota(c, avisos) },
+        params: { text: textoNota(c, avisos, nota) },
       },
     ]),
   });
