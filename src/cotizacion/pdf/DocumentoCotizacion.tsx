@@ -6,19 +6,28 @@ import {
   Text,
   View,
 } from "@react-pdf/renderer";
+import { EMPRESA } from "@/contenido/legal";
 import {
-  ORDEN_SISTEMAS,
-  TITULOS,
+  DATOS_EMPRESA,
+  PUNTO_CON_TABLA,
+  TABLA_GARANTIA,
+  puntosTerminos,
+} from "@/contenido/terminosPdf";
+import {
   enLista,
   fechaCorta,
   fechaHora,
   nombreSinAviso,
   numeroPdf,
+  organizarLineas,
   quitarAviso,
   soles,
+  textoMotor,
   type DatosPdf,
-  type LineaPdf,
+  type GrupoSistema,
+  type LineaNumerada,
 } from "../cotizacionPdf";
+import { fotoDeLinea, fotoDeMotor } from "./fotosPdf";
 
 // colores de la web
 const MARINO = "#082B4C";
@@ -40,7 +49,7 @@ const e = StyleSheet.create({
   pagina: {
     paddingTop: 26,
     paddingHorizontal: 36,
-    paddingBottom: 76,
+    paddingBottom: 84,
     fontFamily: "Poppins",
     fontSize: 8.5,
     color: MARINO,
@@ -100,7 +109,7 @@ const e = StyleSheet.create({
   motorNombre: { fontSize: 11, fontWeight: 700, lineHeight: 1.3 },
   motorDetalle: { color: TEXTO },
   motorPrecio: { fontSize: 12, fontWeight: 800, lineHeight: 1.3 },
-  sistema: { marginTop: 7 },
+  sistema: { marginTop: 6 },
   sistemaTitulo: {
     fontSize: 9.5,
     fontWeight: 700,
@@ -109,14 +118,15 @@ const e = StyleSheet.create({
   },
   fila: {
     flexDirection: "row",
-    paddingVertical: 2.3,
+    paddingVertical: 1.8,
     paddingHorizontal: 6,
     borderBottomWidth: 0.75,
     borderBottomColor: "#E4ECF4",
   },
   filaCabecera: { borderBottomColor: "#B9CBDD" },
   cabeceraTexto: { fontSize: 8, fontWeight: 600, color: TEXTO },
-  colDescripcion: { width: "56%", paddingRight: 6 },
+  colN: { width: "6%", color: TEXTO },
+  colDescripcion: { width: "50%", paddingRight: 6 },
   colCantidad: { width: "10%", textAlign: "right" },
   colPrecio: { width: "17%", textAlign: "right" },
   colImporte: { width: "17%", textAlign: "right" },
@@ -164,7 +174,7 @@ const e = StyleSheet.create({
     left: 36,
     right: 36,
     bottom: 20,
-    height: 52,
+    height: 60,
     paddingTop: 6,
     borderTopWidth: 0.75,
     borderTopColor: BORDE,
@@ -173,6 +183,119 @@ const e = StyleSheet.create({
     color: TEXTO,
   },
   pieEmpresa: { marginTop: 2 },
+  // hojas 2 y 3
+  cabeceraHoja: {
+    flexDirection: "row",
+    justifyContent: "space-between",
+    alignItems: "flex-end",
+    paddingBottom: 9,
+    borderBottomWidth: 2.25,
+    borderBottomColor: MARINO,
+  },
+  tituloHoja: { marginTop: 7, fontSize: 15, fontWeight: 800, lineHeight: 1.2 },
+  codigoHoja: { color: TEXTO, textAlign: "right" },
+  motorFoto: {
+    marginTop: 10,
+    flexDirection: "row",
+    alignItems: "center",
+    gap: 12,
+    paddingVertical: 6,
+    paddingHorizontal: 10,
+    borderRadius: 6,
+    backgroundColor: FONDO,
+    borderWidth: 0.75,
+    borderColor: BORDE,
+  },
+  motorImagen: { width: 62, height: 62, objectFit: "contain" },
+  motorTitulo: { fontSize: 10.5, fontWeight: 700, lineHeight: 1.3 },
+  filaSistemas: { marginTop: 10, flexDirection: "row", gap: 12 },
+  seccionFotos: { flex: 1 },
+  encabezadoSistema: {
+    flexDirection: "row",
+    alignItems: "center",
+    gap: 6,
+    marginBottom: 5,
+  },
+  romano: {
+    minWidth: 22,
+    height: 16,
+    paddingHorizontal: 4,
+    borderRadius: 4,
+    backgroundColor: MARINO,
+    color: "#FFFFFF",
+    fontSize: 8.5,
+    fontWeight: 800,
+    textAlign: "center",
+    paddingTop: 2,
+  },
+  romanoMas: {
+    backgroundColor: "#FFFFFF",
+    color: MARINO,
+    borderWidth: 1,
+    borderColor: MARINO,
+    paddingTop: 1.5,
+  },
+  tituloSistemaFotos: { fontSize: 9.5, fontWeight: 700, lineHeight: 1.3 },
+  tarjetas: { flexDirection: "row", flexWrap: "wrap", gap: 5 },
+  tarjeta: {
+    width: 69,
+    minHeight: 88,
+    alignItems: "center",
+    gap: 3,
+    paddingTop: 7,
+    paddingBottom: 6,
+    paddingHorizontal: 4,
+    borderRadius: 6,
+    borderWidth: 0.75,
+    borderColor: BORDE,
+    backgroundColor: FONDO,
+  },
+  tarjetaFoto: { width: 46, height: 46, objectFit: "contain" },
+  tarjetaSinFoto: { width: 46, height: 46 },
+  tarjetaNumero: {
+    position: "absolute",
+    top: 4,
+    left: 4,
+    minWidth: 15,
+    height: 15,
+    paddingHorizontal: 3,
+    borderRadius: 8,
+    backgroundColor: MARINO,
+    color: "#FFFFFF",
+    fontSize: 7.5,
+    fontWeight: 700,
+    textAlign: "center",
+    paddingTop: 2.5,
+  },
+  tarjetaNombre: {
+    fontSize: 7.3,
+    fontWeight: 600,
+    lineHeight: 1.25,
+    textAlign: "center",
+  },
+  punto: { marginTop: 9, flexDirection: "row", gap: 8 },
+  puntoNumero: {
+    width: 16,
+    height: 16,
+    borderRadius: 8,
+    backgroundColor: MARINO,
+    color: "#FFFFFF",
+    fontSize: 8,
+    fontWeight: 700,
+    textAlign: "center",
+    paddingTop: 3,
+  },
+  puntoCuerpo: { flex: 1 },
+  puntoTitulo: { fontSize: 9.5, fontWeight: 700, lineHeight: 1.3 },
+  puntoTexto: { marginTop: 2, color: "#2B3F55" },
+  tabla: { marginTop: 5, borderWidth: 0.75, borderColor: BORDE },
+  tablaFila: {
+    flexDirection: "row",
+    borderBottomWidth: 0.75,
+    borderBottomColor: BORDE,
+  },
+  tablaCelda: { flex: 1, paddingVertical: 2.5, paddingHorizontal: 6 },
+  tablaCabecera: { backgroundColor: FONDO, fontWeight: 600, color: TEXTO },
   numeroPagina: {
     position: "absolute",
     left: 36,
@@ -189,9 +312,10 @@ type Props = {
   nombreMotor: string;
   detalle: string;
   logo: string;
+  foto: (nombre: string) => string;
 };
 
-const suma = (lineas: LineaPdf[]) =>
+const suma = (lineas: LineaNumerada[]) =>
   lineas.reduce(
     (t, l) =>
       l.estado === "ok" || l.estado === "medida_por_confirmar"
@@ -200,7 +324,7 @@ const suma = (lineas: LineaPdf[]) =>
     0,
   );
 
-function Fila({ linea }: { linea: LineaPdf }) {
+function Fila({ linea }: { linea: LineaNumerada }) {
   const pendiente =
     linea.estado === "a_confirmar" || linea.estado === "sin_precio";
   const textoPendiente =
@@ -208,6 +332,7 @@ function Fila({ linea }: { linea: LineaPdf }) {
   const medida = linea.estado === "medida_por_confirmar";
   return (
     <View style={e.fila} wrap={false}>
+      <Text style={e.colN}>{linea.n}</Text>
       <Text style={e.colDescripcion}>
         {limpiar(medida ? quitarAviso(linea.nombre) : linea.nombre)}
         {medida && <Text style={e.etiqueta}>{"  MEDIDA POR CONFIRMAR"}</Text>}
@@ -233,14 +358,14 @@ function Fila({ linea }: { linea: LineaPdf }) {
 }
 
 function Sistema({
-  titulo,
-  lineas,
+  grupo,
   conColumnas,
 }: {
-  titulo: string;
-  lineas: LineaPdf[];
+  grupo: GrupoSistema;
   conColumnas: boolean;
 }) {
+  const { lineas } = grupo;
+  const titulo = `${grupo.romano}. ${grupo.titulo}`;
   const faltan = lineas.some(
     (l) => l.estado === "a_confirmar" || l.estado === "sin_precio",
   );
@@ -251,6 +376,7 @@ function Sistema({
         {/* los nombres de las columnas van una sola vez, sobre el primer sistema */}
         {conColumnas && (
           <View style={[e.fila, e.filaCabecera]}>
+            <Text style={[e.colN, e.cabeceraTexto]}>N°</Text>
             <Text style={[e.colDescripcion, e.cabeceraTexto]}>Descripción</Text>
             <Text style={[e.colCantidad, e.cabeceraTexto]}>Cant.</Text>
             <Text style={[e.colPrecio, e.cabeceraTexto]}>P. unit. (S/)</Text>
@@ -263,9 +389,10 @@ function Sistema({
         <Fila linea={lineas[0]} />
       </View>
       {lineas.slice(1).map((l, i) => (
-        <Fila key={`${l.nombre}-${i}`} linea={l} />
+        <Fila key={`${l.n}-${i}`} linea={l} />
       ))}
       <View style={e.filaSubtotal} wrap={false}>
+        <Text style={e.colN} />
         <Text style={[e.colDescripcion, e.negrita]}>
           {faltan ? "Subtotal (sin lo que falta confirmar)" : "Subtotal"}
         </Text>
@@ -277,26 +404,135 @@ function Sistema({
   );
 }
 
+function Cabecera({
+  logo,
+  titulo,
+  codigo,
+}: {
+  logo: string;
+  titulo: string;
+  codigo: string;
+}) {
+  return (
+    <View style={e.cabeceraHoja}>
+      <View>
+        {/* eslint-disable-next-line jsx-a11y/alt-text -- react-pdf no usa alt */}
+        <Image src={logo} style={e.logo} />
+        <Text style={e.tituloHoja}>{titulo}</Text>
+      </View>
+      <View style={e.codigoHoja}>
+        <Text>Código</Text>
+        <Text style={e.negrita}>{codigo}</Text>
+      </View>
+    </View>
+  );
+}
+
+function PieCorto({ titulo }: { titulo: string }) {
+  return (
+    <View style={e.pie} fixed>
+      <Text>
+        {titulo} - {DATOS_EMPRESA}
+      </Text>
+    </View>
+  );
+}
+
+function Tarjeta({
+  linea,
+  foto,
+}: {
+  linea: LineaNumerada;
+  foto: Props["foto"];
+}) {
+  const nombre = limpiar(quitarAviso(linea.nombre));
+  const archivo = fotoDeLinea(quitarAviso(linea.nombre));
+  return (
+    <View style={e.tarjeta} wrap={false}>
+      {archivo ? (
+        // eslint-disable-next-line jsx-a11y/alt-text -- react-pdf no usa alt
+        <Image src={foto(archivo)} style={e.tarjetaFoto} />
+      ) : (
+        <View style={e.tarjetaSinFoto} />
+      )}
+      <Text style={e.tarjetaNumero}>{linea.n}</Text>
+      <Text style={e.tarjetaNombre}>{nombre}</Text>
+    </View>
+  );
+}
+
+function SeccionFotos({
+  romano,
+  titulo,
+  lineas,
+  foto,
+}: {
+  romano: string;
+  titulo: string;
+  lineas: LineaNumerada[];
+  foto: Props["foto"];
+}) {
+  return (
+    <View style={e.seccionFotos} wrap={false}>
+      <View style={e.encabezadoSistema}>
+        <Text style={[e.romano, romano === "+" ? e.romanoMas : {}]}>
+          {romano}
+        </Text>
+        <Text style={e.tituloSistemaFotos}>{titulo}</Text>
+      </View>
+      <View style={e.tarjetas}>
+        {lineas.map((l) => (
+          <Tarjeta key={l.n} linea={l} foto={foto} />
+        ))}
+      </View>
+    </View>
+  );
+}
+
+// los sistemas de 3 fotos o menos van de a dos por fila para ahorrar espacio
+function agruparFilas(sistemas: GrupoSistema[]): GrupoSistema[][] {
+  const filas: GrupoSistema[][] = [];
+  for (let i = 0; i < sistemas.length; i++) {
+    const actual = sistemas[i];
+    const siguiente = sistemas[i + 1];
+    if (
+      actual.lineas.length <= 3 &&
+      siguiente &&
+      siguiente.lineas.length <= 3
+    ) {
+      filas.push([actual, siguiente]);
+      i++;
+    } else {
+      filas.push([actual]);
+    }
+  }
+  return filas;
+}
+
 export default function DocumentoCotizacion({
   datos,
   nombreMotor,
   detalle,
   logo,
+  foto,
 }: Props) {
   const titulo = datos.parcial
     ? "Cotización preliminar"
     : "Cotización referencial";
-  const equipo = datos.lineas.filter(
-    (l) => l.seccion !== "motor" && l.seccion !== "incluido",
+  const { sistemas, incluidos } = organizarLineas(datos);
+  const faltan = sistemas
+    .flatMap((s) => s.lineas)
+    .filter((l) => l.estado === "a_confirmar" || l.estado === "sin_precio");
+  const motor = textoMotor(nombreMotor, datos.modelo, detalle);
+  const archivoMotor = fotoDeMotor(datos.tipoMotor, datos.modelo);
+  const diasValidez = Math.max(
+    1,
+    Math.round(
+      (new Date(datos.validaHasta).getTime() -
+        new Date(datos.creadaEn).getTime()) /
+        86_400_000,
+    ),
   );
-  const incluidos = datos.lineas.filter((l) => l.seccion === "incluido");
-  const faltan = equipo.filter(
-    (l) => l.estado === "a_confirmar" || l.estado === "sin_precio",
-  );
-  const sistemas = ORDEN_SISTEMAS.map((sistema) => ({
-    sistema,
-    lineas: equipo.filter((l) => l.seccion === sistema),
-  })).filter((s) => s.lineas.length > 0);
   const motorSinPrecio = datos.motor === null;
   // lo que no está sumado: el motor sin precio y las líneas por confirmar
   const pendientes = [
@@ -309,10 +545,11 @@ export default function DocumentoCotizacion({
     ? fechaHora(datos.preciosAl)
     : fechaCorta(datos.creadaEn);
 
+  // cada incluido lleva su número, el mismo de su foto en la hoja 2
   const textoIncluidos = enLista(
     incluidos.map(
       (l) =>
-        `${limpiar(nombreSinAviso(l.nombre))}${l.cantidad && l.cantidad > 1 ? ` (${l.cantidad})` : ""}`,
+        `${l.n} ${limpiar(nombreSinAviso(l.nombre))}${l.cantidad && l.cantidad > 1 ? ` (${l.cantidad})` : ""}`,
     ),
   );
 
@@ -326,6 +563,7 @@ export default function DocumentoCotizacion({
         <View style={e.contenido}>
           <View style={e.cabecera}>
             <View>
+              {/* eslint-disable-next-line jsx-a11y/alt-text -- react-pdf no usa alt */}
               <Image src={logo} style={e.logo} />
               <Text style={e.titulo}>{titulo}</Text>
               {datos.prueba && (
@@ -389,23 +627,16 @@ export default function DocumentoCotizacion({
 
           <View style={e.motor} wrap={false}>
             <View style={{ flex: 1 }}>
-              <Text style={e.motorNombre}>
-                {limpiar(`Motor ${nombreMotor} - ${datos.modelo}`)}
-              </Text>
-              <Text style={e.motorDetalle}>{limpiar(detalle)}</Text>
+              <Text style={e.motorNombre}>{limpiar(motor.titulo)}</Text>
+              <Text style={e.motorDetalle}>{limpiar(motor.detalle)}</Text>
             </View>
             <Text style={[e.motorPrecio, motorSinPrecio ? e.aConfirmar : {}]}>
               {motorSinPrecio ? "Por cotizar" : soles(datos.motor ?? 0)}
             </Text>
           </View>
 
-          {sistemas.map(({ sistema, lineas }, i) => (
-            <Sistema
-              key={sistema}
-              titulo={TITULOS[sistema]}
-              lineas={lineas}
-              conColumnas={i === 0}
-            />
+          {sistemas.map((grupo, i) => (
+            <Sistema key={grupo.sistema} grupo={grupo} conColumnas={i === 0} />
           ))}
 
           {incluidos.length > 0 && (
@@ -414,7 +645,7 @@ export default function DocumentoCotizacion({
                 <Text style={e.negrita}>
                   Incluido con el motor, sin costo:{" "}
                 </Text>
-                {textoIncluidos}.
+                {textoIncluidos}. Sus fotos están en la hoja 2.
               </Text>
             </View>
           )}
@@ -465,12 +696,121 @@ export default function DocumentoCotizacion({
             cuentas de GUIROSE.
             {datos.prueba
               ? " Documento de prueba: los precios son de ejemplo."
-              : ""}
+              : ""}{" "}
+            Fotos: hoja 2. Condiciones de GUIROSE: hoja 3.
           </Text>
           <Text style={e.pieEmpresa}>
-            Representaciones GUIROSE EIRL - {datos.codigo}
+            {EMPRESA.razonSocial} - RUC {EMPRESA.ruc} - WhatsApp{" "}
+            {EMPRESA.whatsapp}
+            {EMPRESA.web ? ` - ${EMPRESA.web}` : ""} - {datos.codigo}
           </Text>
         </View>
+        <Text
+          style={e.numeroPagina}
+          fixed
+          render={({ pageNumber, totalPages }) =>
+            `Página ${pageNumber} de ${totalPages}`
+          }
+        />
+      </Page>
+
+      {/* hoja 2: fotos de los accesorios, con el mismo número de la tabla */}
+      <Page size="A4" style={e.pagina}>
+        <View style={e.contenido}>
+          <Cabecera
+            logo={logo}
+            titulo="Los accesorios de tu cotización"
+            codigo={datos.codigo}
+          />
+          <View style={e.motorFoto} wrap={false}>
+            {archivoMotor && (
+              // eslint-disable-next-line jsx-a11y/alt-text -- react-pdf no usa alt
+              <Image src={foto(archivoMotor)} style={e.motorImagen} />
+            )}
+            <View style={{ flex: 1 }}>
+              <Text style={e.motorTitulo}>{limpiar(motor.titulo)}</Text>
+              <Text style={e.motorDetalle}>{limpiar(motor.detalle)}</Text>
+              <Text style={{ marginTop: 4, fontWeight: 600 }}>
+                Aquí puedes ver los accesorios que llegan en tu compra.
+              </Text>
+            </View>
+          </View>
+
+          {agruparFilas(sistemas).map((fila) => (
+            <View key={fila[0].sistema} style={e.filaSistemas}>
+              {fila.map((g) => (
+                <SeccionFotos
+                  key={g.sistema}
+                  romano={g.romano}
+                  titulo={g.titulo}
+                  lineas={g.lineas}
+                  foto={foto}
+                />
+              ))}
+            </View>
+          ))}
+
+          {incluidos.length > 0 && (
+            <View style={e.filaSistemas}>
+              <SeccionFotos
+                romano="+"
+                titulo="Incluido con el motor, sin costo"
+                lineas={incluidos}
+                foto={foto}
+              />
+            </View>
+          )}
+        </View>
+        <PieCorto titulo={titulo} />
+        <Text
+          style={e.numeroPagina}
+          fixed
+          render={({ pageNumber, totalPages }) =>
+            `Página ${pageNumber} de ${totalPages}`
+          }
+        />
+      </Page>
+
+      {/* hoja 3: términos de GUIROSE */}
+      <Page size="A4" style={e.pagina}>
+        <View style={e.contenido}>
+          <Cabecera
+            logo={logo}
+            titulo="Términos y condiciones de GUIROSE"
+            codigo={datos.codigo}
+          />
+          {puntosTerminos(diasValidez).map((p, i) => (
+            <View key={p.titulo} style={e.punto} wrap={false}>
+              <Text style={e.puntoNumero}>{i + 1}</Text>
+              <View style={e.puntoCuerpo}>
+                <Text style={e.puntoTitulo}>{p.titulo}</Text>
+                <Text style={e.puntoTexto}>{p.texto}</Text>
+                {i + 1 === PUNTO_CON_TABLA && (
+                  <View style={e.tabla}>
+                    {[TABLA_GARANTIA.encabezados, ...TABLA_GARANTIA.filas].map(
+                      (celdas, f) => (
+                        <View key={f} style={e.tablaFila}>
+                          {celdas.map((c) => (
+                            <Text
+                              key={c}
+                              style={[
+                                e.tablaCelda,
+                                f === 0 ? e.tablaCabecera : {},
+                              ]}
+                            >
+                              {c}
+                            </Text>
+                          ))}
+                        </View>
+                      ),
+                    )}
+                  </View>
+                )}
+              </View>
+            </View>
+          ))}
+        </View>
+        <PieCorto titulo={titulo} />
         <Text
           style={e.numeroPagina}
           fixed

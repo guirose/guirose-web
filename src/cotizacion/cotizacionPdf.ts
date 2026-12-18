@@ -36,6 +36,7 @@ export type DatosPdf = {
   ciudad: string | null;
   empresa: string | null;
   ruc: string | null;
+  tipoMotor: string | null;
   modelo: string;
   motor: number | null;
   equipamiento: number;
@@ -115,6 +116,7 @@ export function interpretarPdf(valor: unknown): DatosPdf | null {
     ciudad: texto(d.ciudad),
     empresa: texto(d.empresa),
     ruc: texto(d.ruc),
+    tipoMotor: texto(d.tipo_motor),
     modelo,
     motor: numero(p.motor),
     equipamiento: numero(p.equipamiento) ?? 0,
@@ -234,4 +236,53 @@ export function resumenPantalla(datos: DatosPdf) {
 export function enLista(partes: string[]): string {
   if (partes.length <= 1) return partes.join("");
   return `${partes.slice(0, -1).join(", ")} y ${partes[partes.length - 1]}`;
+}
+
+// --- orden y numeración del PDF ---
+
+const ROMANOS = ["I", "II", "III", "IV", "V", "VI"];
+
+export type LineaNumerada = LineaPdf & { n: number };
+
+export type GrupoSistema = {
+  sistema: (typeof ORDEN_SISTEMAS)[number];
+  romano: string;
+  titulo: string;
+  lineas: LineaNumerada[];
+};
+
+export function organizarLineas(datos: DatosPdf): {
+  sistemas: GrupoSistema[];
+  incluidos: LineaNumerada[];
+} {
+  let n = 0;
+  const numerar = (lineas: LineaPdf[]): LineaNumerada[] =>
+    lineas.map((l) => ({ ...l, n: ++n }));
+
+  const sistemas = ORDEN_SISTEMAS.map((sistema) => ({
+    sistema,
+    lineas: datos.lineas.filter((l) => l.seccion === sistema),
+  }))
+    .filter((s) => s.lineas.length > 0)
+    .map((s, i) => ({
+      sistema: s.sistema,
+      romano: ROMANOS[i] ?? String(i + 1),
+      titulo: TITULOS[s.sistema],
+      lineas: numerar(s.lineas),
+    }));
+
+  const incluidos = numerar(datos.lineas.filter((l) => l.seccion === "incluido"));
+  return { sistemas, incluidos };
+}
+
+export function textoMotor(nombreMotor: string, modelo: string, detalle: string) {
+  const hp = nombreMotor.match(/(\d+)\s*HP/i)?.[1];
+  const marca = nombreMotor.replace(/\s*\d+\s*HP\s*$/i, "").trim();
+  const partes = detalle.split(" - ");
+  const yaTieneHp = partes.some((p) => /\bHP\b/i.test(p));
+  if (hp && !yaTieneHp) partes.splice(1, 0, `${hp} HP`);
+  return {
+    titulo: `Motor ${marca} ${modelo}`,
+    detalle: partes.join(" - "),
+  };
 }

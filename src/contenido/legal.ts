@@ -1,8 +1,10 @@
 export const EMPRESA = {
   razonSocial: "Representaciones GUIROSE EIRL",
-  ruc: "20606160811", // POR CONFIRMAR: copiar de la Consulta RUC de SUNAT (11 dígitos)
+  ruc: "20606160811",
   domicilio: "Av. Víctor Castro Iglesias 552, San Juan de Miraflores 15801",
   correo: "admi.guirosemotor@gmail.com", // provisional hasta tener el correo del dominio
+  whatsapp: "+51 955473912", // Numero de ventas
+  web: "", // se actualizará cuando haya dominio y disponible para el público
 };
 
 export type IconoEsencial = "cotiza" | "pago" | "escudo" | "lista" | "mano" | "reloj" | "persona";

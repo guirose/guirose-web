@@ -48,6 +48,7 @@ export async function descargarPdf(
       nombreMotor={nombreMotor}
       detalle={detalle}
       logo={enSitio("/imagenes/logo-pdf.png")}
+      foto={(nombre) => enSitio(`/imagenes/pdf/${nombre}.png`)}
     />
   );
   const archivo = await pdf(documento).toBlob();
