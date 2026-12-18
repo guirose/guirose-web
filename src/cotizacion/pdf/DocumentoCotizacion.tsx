@@ -27,7 +27,6 @@ import {
   type GrupoSistema,
   type LineaNumerada,
 } from "../cotizacionPdf";
-import { fotoDeLinea, fotoDeMotor } from "./fotosPdf";
 
 // colores de la web
 const MARINO = "#082B4C";
@@ -222,18 +221,20 @@ const e = StyleSheet.create({
     paddingHorizontal: 4,
     borderRadius: 4,
     backgroundColor: MARINO,
-    color: "#FFFFFF",
-    fontSize: 8.5,
-    fontWeight: 800,
-    textAlign: "center",
-    paddingTop: 2,
   },
   romanoMas: {
     backgroundColor: "#FFFFFF",
-    color: MARINO,
     borderWidth: 1,
     borderColor: MARINO,
-    paddingTop: 1.5,
+  },
+  insignia: { alignItems: "center", justifyContent: "center" },
+  insigniaTexto: {
+    color: "#FFFFFF",
+    fontWeight: 800,
+    lineHeight: 1,
+    textAlign: "center",
+    position: "relative",
+    top: -0.8,
   },
   tituloSistemaFotos: { fontSize: 9.5, fontWeight: 700, lineHeight: 1.3 },
   tarjetas: { flexDirection: "row", flexWrap: "wrap", gap: 5 },
@@ -261,11 +262,6 @@ const e = StyleSheet.create({
     paddingHorizontal: 3,
     borderRadius: 8,
     backgroundColor: MARINO,
-    color: "#FFFFFF",
-    fontSize: 7.5,
-    fontWeight: 700,
-    textAlign: "center",
-    paddingTop: 2.5,
   },
   tarjetaNombre: {
     fontSize: 7.3,
@@ -279,11 +275,6 @@ const e = StyleSheet.create({
     height: 16,
     borderRadius: 8,
     backgroundColor: MARINO,
-    color: "#FFFFFF",
-    fontSize: 8,
-    fontWeight: 700,
-    textAlign: "center",
-    paddingTop: 3,
   },
   puntoCuerpo: { flex: 1 },
   puntoTitulo: { fontSize: 9.5, fontWeight: 700, lineHeight: 1.3 },
@@ -312,7 +303,8 @@ type Props = {
   nombreMotor: string;
   detalle: string;
   logo: string;
-  foto: (nombre: string) => string;
+  fotoLinea: (nombre: string) => string | undefined;
+  fotoMotor?: string;
 };
 
 const suma = (lineas: LineaNumerada[]) =>
@@ -440,22 +432,24 @@ function PieCorto({ titulo }: { titulo: string }) {
 
 function Tarjeta({
   linea,
-  foto,
+  fotoLinea,
 }: {
   linea: LineaNumerada;
-  foto: Props["foto"];
+  fotoLinea: Props["fotoLinea"];
 }) {
   const nombre = limpiar(quitarAviso(linea.nombre));
-  const archivo = fotoDeLinea(quitarAviso(linea.nombre));
+  const src = fotoLinea(linea.nombre);
   return (
     <View style={e.tarjeta} wrap={false}>
-      {archivo ? (
+      {src ? (
         // eslint-disable-next-line jsx-a11y/alt-text -- react-pdf no usa alt
-        <Image src={foto(archivo)} style={e.tarjetaFoto} />
+        <Image src={src} style={e.tarjetaFoto} />
       ) : (
         <View style={e.tarjetaSinFoto} />
       )}
-      <Text style={e.tarjetaNumero}>{linea.n}</Text>
+      <View style={[e.tarjetaNumero, e.insignia]}>
+        <Text style={[e.insigniaTexto, { fontSize: 7.5 }]}>{linea.n}</Text>
+      </View>
       <Text style={e.tarjetaNombre}>{nombre}</Text>
     </View>
   );
@@ -465,24 +459,32 @@ function SeccionFotos({
   romano,
   titulo,
   lineas,
-  foto,
+  fotoLinea,
 }: {
   romano: string;
   titulo: string;
   lineas: LineaNumerada[];
-  foto: Props["foto"];
+  fotoLinea: Props["fotoLinea"];
 }) {
   return (
     <View style={e.seccionFotos} wrap={false}>
       <View style={e.encabezadoSistema}>
-        <Text style={[e.romano, romano === "+" ? e.romanoMas : {}]}>
-          {romano}
-        </Text>
+        <View style={[e.romano, e.insignia, romano === "+" ? e.romanoMas : {}]}>
+          <Text
+            style={[
+              e.insigniaTexto,
+              { fontSize: 8.5 },
+              romano === "+" ? { color: MARINO } : {},
+            ]}
+          >
+            {romano}
+          </Text>
+        </View>
         <Text style={e.tituloSistemaFotos}>{titulo}</Text>
       </View>
       <View style={e.tarjetas}>
         {lineas.map((l) => (
-          <Tarjeta key={l.n} linea={l} foto={foto} />
+          <Tarjeta key={l.n} linea={l} fotoLinea={fotoLinea} />
         ))}
       </View>
     </View>
@@ -514,7 +516,8 @@ export default function DocumentoCotizacion({
   nombreMotor,
   detalle,
   logo,
-  foto,
+  fotoLinea,
+  fotoMotor,
 }: Props) {
   const titulo = datos.parcial
     ? "Cotización preliminar"
@@ -524,7 +527,6 @@ export default function DocumentoCotizacion({
     .flatMap((s) => s.lineas)
     .filter((l) => l.estado === "a_confirmar" || l.estado === "sin_precio");
   const motor = textoMotor(nombreMotor, datos.modelo, detalle);
-  const archivoMotor = fotoDeMotor(datos.tipoMotor, datos.modelo);
   const diasValidez = Math.max(
     1,
     Math.round(
@@ -723,9 +725,9 @@ export default function DocumentoCotizacion({
             codigo={datos.codigo}
           />
           <View style={e.motorFoto} wrap={false}>
-            {archivoMotor && (
+            {fotoMotor && (
               // eslint-disable-next-line jsx-a11y/alt-text -- react-pdf no usa alt
-              <Image src={foto(archivoMotor)} style={e.motorImagen} />
+              <Image src={fotoMotor} style={e.motorImagen} />
             )}
             <View style={{ flex: 1 }}>
               <Text style={e.motorTitulo}>{limpiar(motor.titulo)}</Text>
@@ -744,7 +746,7 @@ export default function DocumentoCotizacion({
                   romano={g.romano}
                   titulo={g.titulo}
                   lineas={g.lineas}
-                  foto={foto}
+                  fotoLinea={fotoLinea}
                 />
               ))}
             </View>
@@ -756,7 +758,7 @@ export default function DocumentoCotizacion({
                 romano="+"
                 titulo="Incluido con el motor, sin costo"
                 lineas={incluidos}
-                foto={foto}
+                fotoLinea={fotoLinea}
               />
             </View>
           )}
@@ -781,7 +783,9 @@ export default function DocumentoCotizacion({
           />
           {puntosTerminos(diasValidez).map((p, i) => (
             <View key={p.titulo} style={e.punto} wrap={false}>
-              <Text style={e.puntoNumero}>{i + 1}</Text>
+              <View style={[e.puntoNumero, e.insignia]}>
+                <Text style={[e.insigniaTexto, { fontSize: 8 }]}>{i + 1}</Text>
+              </View>
               <View style={e.puntoCuerpo}>
                 <Text style={e.puntoTitulo}>{p.titulo}</Text>
                 <Text style={e.puntoTexto}>{p.texto}</Text>

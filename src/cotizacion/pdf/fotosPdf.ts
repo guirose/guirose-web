@@ -35,13 +35,13 @@ const REGLAS: [RegExp, string][] = [
   [/^set de pernos|^pernos de anclaje/, "pernos-anclaje"],
 ];
 
-// nombre de la foto sin extensión, o undefined si ese accesorio no tiene foto
+// dirección de la foto dentro del sitio, o undefined si ese accesorio no tiene foto
 export function fotoDeLinea(nombre: string): string | undefined {
   const limpio = normalizar(nombre);
-  return REGLAS.find(([patron]) => patron.test(limpio))?.[1];
+  const base = REGLAS.find(([patron]) => patron.test(limpio))?.[1];
+  return base ? `/imagenes/accesorios/${base}.png` : undefined;
 }
 
-// foto del motor: "4-tiempos" + "115EXLPT" -> "motor-4T-115" (undefined si no se entiende)
 export function fotoDeMotor(
   tipoMotor: string | null,
   modelo: string,
@@ -52,5 +52,5 @@ export function fotoDeMotor(
       ? "2T"
       : undefined;
   const hp = modelo.match(/^\d+/)?.[0];
-  return tiempos && hp ? `motor-${tiempos}-${hp}` : undefined;
+  return tiempos && hp ? `/imagenes/${tiempos}/${hp}-hp.png` : undefined;
 }

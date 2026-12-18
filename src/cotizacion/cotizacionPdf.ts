@@ -22,6 +22,7 @@ export type LineaPdf = {
   precio: number | null;
   importe: number | null;
   estado: EstadoLinea;
+  foto: string | null;
 };
 
 export type DatosPdf = {
@@ -37,6 +38,7 @@ export type DatosPdf = {
   empresa: string | null;
   ruc: string | null;
   tipoMotor: string | null;
+  fotoMotor: string | null;
   modelo: string;
   motor: number | null;
   equipamiento: number;
@@ -81,6 +83,7 @@ function leerLinea(valor: unknown): LineaPdf | null {
     cantidad: numero(l.cantidad),
     precio: numero(l.precio),
     importe: numero(l.importe),
+    foto: texto(l.foto),
   };
 }
 
@@ -117,6 +120,7 @@ export function interpretarPdf(valor: unknown): DatosPdf | null {
     empresa: texto(d.empresa),
     ruc: texto(d.ruc),
     tipoMotor: texto(d.tipo_motor),
+    fotoMotor: texto(d.foto_motor),
     modelo,
     motor: numero(p.motor),
     equipamiento: numero(p.equipamiento) ?? 0,
