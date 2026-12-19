@@ -20,6 +20,7 @@ import {
   BOTON_PRINCIPAL,
   BOTON_SECUNDARIO,
 } from "../precios/clases";
+import CortesiasBloque from "./CortesiasBloque";
 import { Etiqueta, EtiquetaEstado, EtiquetaKommo } from "./etiquetas";
 
 const ORDEN_SECCION = [
@@ -140,6 +141,7 @@ function Detalle({
         <div className="flex flex-col gap-6">
           <MotorBloque c={c} />
           <PreciosBloque c={c} />
+          <CortesiasBloque cotizacionId={c.id} />
         </div>
       </div>
     </div>
