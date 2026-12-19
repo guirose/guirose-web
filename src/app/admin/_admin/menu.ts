@@ -3,6 +3,7 @@ import {
   ClipboardTextIcon,
   ClockCounterClockwiseIcon,
   CoinsIcon,
+  FileTextIcon,
   LightningIcon,
   ListBulletsIcon,
   TagIcon,
@@ -24,6 +25,7 @@ export const MENU: ElementoMenu[] = [
   { clave: "potencias", href: "/admin/potencias", texto: "Potencias", Icono: LightningIcon },
   { clave: "accesorios", href: "/admin/accesorios", texto: "Accesorios", Icono: WrenchIcon },
   { clave: "precios", href: "/admin/precios", texto: "Precios y stock", Icono: CoinsIcon },
+  { clave: "cotizaciones", href: "/admin/cotizaciones", texto: "Cotizaciones", Icono: FileTextIcon },
   { clave: "revision", href: "/admin/revision", texto: "Revisión", Icono: ClipboardTextIcon },
   { clave: "rubros", href: "/admin/rubros", texto: "Rubros", Icono: TagIcon },
   { clave: "historial", href: "/admin/historial", texto: "Historial", Icono: ClockCounterClockwiseIcon },
@@ -41,5 +43,7 @@ export function esActivo(href: string, ruta: string): boolean {
       ruta === "/admin/modelo" ||
       ruta.startsWith("/admin/modelos")
     );
+  if (href === "/admin/cotizaciones")
+    return ruta === href || ruta.startsWith("/admin/cotizacion");
   return ruta === href || ruta.startsWith(`${href}/`);
 }

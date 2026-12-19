@@ -2,6 +2,7 @@
 
 import { useMiembro } from "@/panel/contexto";
 import { elementoDe } from "./menu";
+import PantallaCotizaciones from "./cotizaciones/PantallaCotizaciones";
 import PantallaPrecios from "./precios/PantallaPrecios";
 
 // Marcador de las secciones que todavía no se programan
@@ -13,6 +14,7 @@ export default function Seccion({ clave }: { clave: string }) {
   const sinPermiso = elemento.soloAdmin && miembro.rol !== "admin";
 
   if (clave === "precios" && !sinPermiso) return <PantallaPrecios />;
+  if (clave === "cotizaciones" && !sinPermiso) return <PantallaCotizaciones />
 
   return (
     <div className="flex max-w-2xl flex-col gap-2">
