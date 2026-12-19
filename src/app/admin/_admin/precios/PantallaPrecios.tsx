@@ -1,7 +1,13 @@
 "use client";
 
-import { useMemo, useState } from "react";
+import { useMemo, useRef, useState } from "react";
 import { WarningIcon } from "@phosphor-icons/react/ssr";
+import { mensajeDe } from "@/panel/acceso";
+import {
+  armarVista,
+  leerArchivo,
+  type VistaPrevia,
+} from "@/panel/excelPrecios";
 import {
   contarPestanas,
   filtrarPrecios,
@@ -15,8 +21,9 @@ import {
 import { fechaHoraLima } from "@/panel/publicacion";
 import { usePrecios } from "@/panel/usePrecios";
 import { CodigoErp } from "../modelos/piezas";
-import { BOTON_FILA, BOTON_SECUNDARIO } from "./clases";
+import { BOTON_FILA, BOTON_PRINCIPAL, BOTON_SECUNDARIO } from "./clases";
 import DialogoDeshacer from "./DialogoDeshacer";
+import DialogoExcel from "./DialogoExcel";
 import DialogoPrecio from "./DialogoPrecio";
 
 export default function PantallaPrecios() {
@@ -75,6 +82,13 @@ function Contenido({
   const [deshaciendo, setDeshaciendo] = useState<Carga | null>(null);
   const [aviso, setAviso] = useState<Aviso | null>(null);
 
+  const [excel, setExcel] = useState<{
+    vista: VistaPrevia;
+    nombre: string;
+  } | null>(null);
+  const [leyendo, setLeyendo] = useState(false);
+  const selectorArchivo = useRef<HTMLInputElement>(null);
+
   const cuenta = useMemo(() => contarPestanas(filas), [filas]);
   const visibles = useMemo(
     () => filtrarPrecios(filas, pestana, busqueda),
@@ -120,6 +134,31 @@ function Contenido({
     setAviso({ tipo: "ok", texto, lote: null });
   }
 
+  async function alElegirArchivo(archivo: File | undefined) {
+    if (!archivo) return;
+    setLeyendo(true);
+    setAviso(null);
+    try {
+      const datos = await leerArchivo(archivo);
+      setExcel({ vista: armarVista(datos, filas), nombre: archivo.name });
+    } catch (e) {
+      setAviso({ tipo: "error", texto: mensajeDe(e), lote: null });
+    } finally {
+      setLeyendo(false);
+    }
+  }
+
+  async function trasCargarExcel(lote: number | null, guardados: number) {
+    const ok = await refrescar();
+    setAviso({
+      tipo: "ok",
+      texto:
+        `Carga guardada: ${guardados === 1 ? "1 producto actualizado" : `${guardados} productos actualizados`} desde el Excel.` +
+        (ok ? "" : " No se pudo actualizar la lista; recarga la página."),
+      lote,
+    });
+  }
+
   const cargaDelAviso = aviso?.lote
     ? cargas.find((c) => c.id === aviso.lote)
     : undefined;
@@ -134,6 +173,35 @@ function Contenido({
           espera la publicación de la web.
         </p>
       </header>
+
+      <div className="flex flex-col items-start gap-2">
+        <input
+          ref={selectorArchivo}
+          type="file"
+          accept=".xlsx,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"
+          aria-label="Elegir el Excel de precios"
+          tabIndex={-1}
+          className="hidden"
+          onChange={(e) => {
+            const archivo = e.target.files?.[0];
+            // Se vacía para poder elegir otra vez el mismo archivo
+            e.target.value = "";
+            void alElegirArchivo(archivo);
+          }}
+        />
+        <button
+          type="button"
+          disabled={leyendo}
+          onClick={() => selectorArchivo.current?.click()}
+          className={BOTON_PRINCIPAL}
+        >
+          {leyendo ? "Leyendo el archivo…" : "Cargar Excel de precios"}
+        </button>
+        <p className="max-w-2xl text-[13px] leading-normal text-[#4B5D70]">
+          Se lee la primera hoja del archivo del ERP, en tu navegador. Antes de
+          guardar verás qué cambia.
+        </p>
+      </div>
 
       <FranjaCargas cargas={cargas} alDeshacer={setDeshaciendo} />
 
@@ -240,6 +308,14 @@ function Contenido({
           alGuardar={(lote, cambio, precio) =>
             trasGuardar(lote, cambio, editando, precio)
           }
+        />
+      )}
+      {excel && (
+        <DialogoExcel
+          vista={excel.vista}
+          nombreArchivo={excel.nombre}
+          alCerrar={() => setExcel(null)}
+          alGuardar={trasCargarExcel}
         />
       )}
       {deshaciendo && (

@@ -180,6 +180,27 @@ export async function guardarPrecio(
   return { lote: r.lote, cambio: r.guardados > 0 };
 }
 
+// Guarda de una vez los precios y el stock que salieron de un Excel
+// Es una sola carga y se puede deshacer completa
+export async function guardarCargaExcel(
+  filas: Record<string, number>[],
+  nombreArchivo: string,
+): Promise<{ lote: number | null; guardados: number }> {
+  const supabase = cliente();
+  const { data, error } = await supabase.rpc("guardar_precios", {
+    p_filas: filas,
+    p_origen: "excel",
+    p_archivo: nombreArchivo,
+  });
+  if (error)
+    throw errorDeLaBase(
+      error,
+      "No se pudo guardar la carga. Inténtalo de nuevo.",
+    );
+  const r = data as { lote: number | null; guardados: number };
+  return { lote: r.lote, guardados: r.guardados };
+}
+
 // Deshace una carga: sus precios vuelven a como estaban
 export async function deshacerCarga(
   id: number,

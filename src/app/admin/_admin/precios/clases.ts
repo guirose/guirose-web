@@ -12,3 +12,6 @@ export const CAMPO =
 
 export const VENTANA =
   "m-auto w-[min(92vw,480px)] rounded-2xl bg-white p-0 text-guirose-texto shadow-xl transition-[opacity,scale] duration-200 ease-out backdrop:bg-black/60 starting:scale-95 starting:opacity-0 motion-reduce:transition-none";
+
+export const VENTANA_ANCHA =
+  "m-auto max-h-[90dvh] w-[min(94vw,760px)] overflow-y-auto overscroll-contain rounded-2xl bg-white p-0 text-guirose-texto shadow-xl transition-[opacity,scale] duration-200 ease-out backdrop:bg-black/60 starting:scale-95 starting:opacity-0 motion-reduce:transition-none";
