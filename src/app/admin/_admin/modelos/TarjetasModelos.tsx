@@ -1,3 +1,4 @@
+import Link from "next/link";
 import type { FilaModelo } from "@/panel/modelos";
 import {
   Casilla,
@@ -43,7 +44,12 @@ export default function TarjetasModelos({
                 <div className="flex min-w-0 flex-1 items-start justify-between gap-3">
                   <div className="flex flex-col gap-0.5">
                     <h3 className="text-[18px] leading-tight font-bold">
-                      {f.codigo}
+                      <Link
+                        href={`/admin/modelo?id=${f.id}`}
+                        className="inline-flex min-h-11 items-center text-guirose-accion hover:underline focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-guirose-azul"
+                      >
+                        {f.codigo}
+                      </Link>
                     </h3>
                     <span className="text-[13px] text-[#4B5D70]">
                       {f.hp} HP - {f.linea}

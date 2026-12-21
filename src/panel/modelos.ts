@@ -34,14 +34,14 @@ export type Falta = "listos" | "erp" | "equipamiento" | "uso";
 
 // ---------- Textos ----------
 
-const ARRANQUE: Record<string, string> = { M: "Manual", E: "Eléctrico" };
-const MANDO: Record<string, string> = { popero: "Popero", remoto: "Remoto" };
-const ELEVACION: Record<string, string> = {
+export const ARRANQUE: Record<string, string> = { M: "Manual", E: "Eléctrico" };
+export const MANDO: Record<string, string> = { popero: "Popero", remoto: "Remoto" };
+export const ELEVACION: Record<string, string> = {
   manual: "Manual",
   gas: "Gas",
   electrica: "Eléctrica",
 };
-const DISPONIBILIDAD: Record<string, string> = {
+export const DISPONIBILIDAD: Record<string, string> = {
   disponible: "Disponible",
   consultar: "Consultar",
   agotado: "Agotado",
@@ -53,6 +53,20 @@ const NOMBRE_MOTIVO: Record<Motivo, string> = {
   uso: "uso recomendado",
 };
 const ORDEN_MOTIVOS: Motivo[] = ["erp", "equipamiento", "uso"];
+
+export function textoConfiguracion(
+  arranque: string,
+  cola: number,
+  mando: string,
+  elevacion: string,
+): string {
+  return [
+    ARRANQUE[arranque] ?? arranque,
+    `${cola}″`,
+    MANDO[mando] ?? mando,
+    ELEVACION[elevacion] ?? elevacion,
+  ].join(" - ");
+}
 
 export function tituloTipo(tipo: string): string {
   return tipo.replace("-", " "); // "4-tiempos" -> "4 tiempos"
@@ -106,7 +120,7 @@ type UsoCrudo = {
 };
 
 // Convierte los textos de la vista modelos_estado en motivos que el panel entiende
-function leerFaltas(faltan: string[]): { motivos: Motivo[]; otros: string[] } {
+export function leerFaltas(faltan: string[]): { motivos: Motivo[]; otros: string[] } {
   const motivos = new Set<Motivo>();
   const otros: string[] = [];
   for (const texto of faltan) {
@@ -166,12 +180,12 @@ export async function cargarModelos(): Promise<FilaModelo[]> {
       tipo: m.motores.tipo,
       hp: m.motores.hp,
       linea: m.motores.linea,
-      configuracion: [
-        ARRANQUE[m.arranque] ?? m.arranque,
-        `${m.cola}″`,
-        MANDO[m.mando] ?? m.mando,
-        ELEVACION[m.elevacion] ?? m.elevacion,
-      ].join(" - "),
+      configuracion: textoConfiguracion(
+        m.arranque,
+        m.cola,
+        m.mando,
+        m.elevacion,
+      ),
       cola: m.cola,
       estado: !m.activo ? "archivado" : m.ofrecido ? "web" : "borrador",
       disponibilidad: DISPONIBILIDAD[m.disponibilidad] ?? m.disponibilidad,

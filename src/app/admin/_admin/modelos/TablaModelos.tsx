@@ -1,3 +1,4 @@
+import Link from "next/link";
 import type { FilaModelo } from "@/panel/modelos";
 import {
   Casilla,
@@ -78,7 +79,12 @@ export default function TablaModelos({
                 </td>
                 <th scope="row" className="px-3.5 py-3 text-left font-normal">
                   <div className="flex flex-col gap-0.5">
-                    <span className="text-[15px] font-bold">{f.codigo}</span>
+                    <Link
+                      href={`/admin/modelo?id=${f.id}`}
+                      className="inline-flex min-h-11 items-center text-[15px] font-bold text-guirose-accion hover:underline focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-guirose-azul"
+                    >
+                      {f.codigo}
+                    </Link>
                     <span className="text-[13px] text-[#4B5D70]">
                       {f.hp} HP - {f.linea}
                     </span>
