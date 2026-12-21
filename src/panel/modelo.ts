@@ -1,4 +1,5 @@
 import { ErrorPanel } from "./acceso";
+import { cargarPiezas, type Pieza } from "./equipamiento";
 import { aplicarLote, type Accion, type Disponibilidad } from "./loteModelos";
 import {
   ARRANQUE,
@@ -41,6 +42,7 @@ export type DetalleModelo = {
   datos: DatosModelo;
   usos: UsoDelModelo[];
   accesorios: number;
+  piezas: Pieza[];
 };
 
 export type Errores = Partial<Record<"erp" | "peso" | "nota", string>>;
@@ -74,7 +76,7 @@ export async function cargarDetalle(id: number): Promise<DetalleModelo> {
     );
 
   // Cinco consultas a la vez: el modelo, todos los usos, los usos de este modelo lo que le falta y cuántos accesorios tiene
-  const [modelo, usos, delModelo, estado, accesorios] = await Promise.all([
+  const [modelo, usos, delModelo, estado, piezas] = await Promise.all([
     supabase
       .from("modelos")
       .select(
@@ -89,17 +91,13 @@ export async function cargarDetalle(id: number): Promise<DetalleModelo> {
       .select("faltan, listo")
       .eq("id", id)
       .maybeSingle(),
-    supabase
-      .from("modelo_accesorios")
-      .select("accesorio_id", { count: "exact", head: true })
-      .eq("modelo_id", id),
+    cargarPiezas(id),
   ]);
   if (
     modelo.error ||
     usos.error ||
     delModelo.error ||
-    estado.error ||
-    accesorios.error
+    estado.error
   )
     throw new ErrorPanel(
       "No se pudo cargar el modelo. Revisa tu conexión e inténtalo de nuevo.",
@@ -174,7 +172,8 @@ export async function cargarDetalle(id: number): Promise<DetalleModelo> {
       sinEquipamiento: m.sin_equipamiento,
     },
     usos: listaUsos,
-    accesorios: accesorios.count ?? 0,
+    accesorios: piezas.length,
+    piezas,
   };
 }
 

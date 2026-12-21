@@ -3,6 +3,11 @@
 import { useMemo, useState, type FormEvent } from "react";
 import { mensajeDe } from "@/panel/acceso";
 import {
+  marcarSinEquipamiento,
+  quitarPieza,
+  type Pieza,
+} from "@/panel/equipamiento";
+import {
   OPCIONES_DISPONIBILIDAD,
   permitidas,
   type Accion,
@@ -24,7 +29,10 @@ import {
 import { fechaCorta } from "@/panel/modelos";
 import { EtiquetaEstado } from "../modelos/piezas";
 import { BOTON_PRINCIPAL, BOTON_SECUNDARIO, CAMPO } from "../precios/clases";
+import DialogoAccesorio from "./DialogoAccesorio";
 import DialogoArchivar from "./DialogoArchivar";
+import DialogoQuitar from "./DialogoQuitar";
+import EquipamientoModelo from "./EquipamientoModelo";
 import {
   Campo,
   CampoTexto,
@@ -39,6 +47,11 @@ const NIVELES: { clave: NivelUso; texto: string }[] = [
   { clave: "posible", texto: "Posible" },
   { clave: "ninguno", texto: "No aplica" },
 ];
+
+type VentanaEquipo =
+  | { tipo: "agregar" }
+  | { tipo: "cambiar"; pieza: Pieza }
+  | { tipo: "quitar"; pieza: Pieza };
 
 type Props = {
   detalle: DetalleModelo;
@@ -60,6 +73,9 @@ export default function EditorModelo({
   const [errores, setErrores] = useState<Errores>({});
   const [ocupado, setOcupado] = useState(false);
   const [archivando, setArchivando] = useState(false);
+  const [ventanaEquipo, setVentanaEquipo] = useState<VentanaEquipo | null>(
+    null,
+  );
 
   const sinGuardar = useMemo(
     () =>
@@ -128,6 +144,38 @@ export default function EditorModelo({
       else if (r.tipo === "fallo")
         await alTerminar({ tipo: "aviso", lineas: [r.mensaje] });
       else await alTerminar({ tipo: "ok", lineas: [textoOk] });
+    } catch (error) {
+      await alTerminar({ tipo: "aviso", lineas: [mensajeDe(error)] });
+    } finally {
+      setOcupado(false);
+    }
+  }
+
+  async function quitarAccesorio(pieza: Pieza, marcar: boolean) {
+    setOcupado(true);
+    alEmpezar();
+    try {
+      await quitarPieza(fila.id, pieza.accesorioId);
+      if (marcar) {
+        const r = await marcarSinEquipamiento(fila.id, fila.actualizadoEn);
+        if (r === "conflicto") {
+          await alTerminar({
+            tipo: "aviso",
+            lineas: [
+              `Se quitó ${pieza.nombre}, pero otra persona cambió este modelo y no se marcó «no lleva equipamiento». Ya se cargó la versión nueva: márcalo tú si hace falta.`,
+            ],
+          });
+          return;
+        }
+      }
+      await alTerminar({
+        tipo: "ok",
+        lineas: [
+          `Quitaste ${pieza.nombre} de ${fila.codigo}.${
+            fila.estado === "web" ? " Sale en la web en 5 a 15 minutos." : ""
+          }`,
+        ],
+      });
     } catch (error) {
       await alTerminar({ tipo: "aviso", lineas: [mensajeDe(error)] });
     } finally {
@@ -278,18 +326,24 @@ export default function EditorModelo({
             )}
           </Tarjeta>
 
-          <Tarjeta titulo="Equipamiento">
-            <p className="text-[15px] leading-normal">
-              {detalle.accesorios === 0
-                ? "Todavía no tiene accesorios."
-                : detalle.accesorios === 1
-                  ? "Tiene 1 accesorio."
-                  : `Tiene ${detalle.accesorios} accesorios.`}{" "}
-              <span className="text-[#4B5D70]">
-                La lista de accesorios se edita en la siguiente actualización
-                del panel.
-              </span>
-            </p>
+          <Tarjeta
+            titulo="Equipamiento"
+            ayuda="Cada accesorio tiene su propio tipo en cada modelo. Los cambios de esta lista se guardan al instante."
+          >
+            <EquipamientoModelo
+              piezas={detalle.piezas}
+              bloqueado={sinGuardar || ocupado}
+              motivoBloqueo={
+                sinGuardar
+                  ? "Guarda o descarta los cambios de arriba para editar el equipamiento."
+                  : null
+              }
+              alAgregar={() => setVentanaEquipo({ tipo: "agregar" })}
+              alCambiar={(pieza) =>
+                setVentanaEquipo({ tipo: "cambiar", pieza })
+              }
+              alQuitar={(pieza) => setVentanaEquipo({ tipo: "quitar", pieza })}
+            />
             <CasillaTexto
               id="sin-equipamiento"
               marcada={datos.sinEquipamiento}
@@ -430,6 +484,34 @@ export default function EditorModelo({
           </p>
         </aside>
       </div>
+
+      {/* Las ventanas de equipamiento van fuera del <form>: así Enter no guarda el formulario */}
+      {ventanaEquipo &&
+        (ventanaEquipo.tipo === "quitar" ? (
+          <DialogoQuitar
+            pieza={ventanaEquipo.pieza}
+            codigo={fila.codigo}
+            esUltima={detalle.piezas.length === 1}
+            enWeb={fila.estado === "web"}
+            yaMarcado={detalle.datos.sinEquipamiento}
+            alCerrar={() => setVentanaEquipo(null)}
+            alConfirmar={(marcar) =>
+              quitarAccesorio(ventanaEquipo.pieza, marcar)
+            }
+          />
+        ) : (
+          <DialogoAccesorio
+            modo={ventanaEquipo}
+            modelo={{
+              id: fila.id,
+              codigo: fila.codigo,
+              enWeb: fila.estado === "web",
+            }}
+            piezas={detalle.piezas}
+            alCerrar={() => setVentanaEquipo(null)}
+            alGuardar={alTerminar}
+          />
+        ))}
 
       {archivando && (
         <DialogoArchivar
