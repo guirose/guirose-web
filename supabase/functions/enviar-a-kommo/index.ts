@@ -570,7 +570,9 @@ function equipoCotizado(
   avisos: string[],
 ): Equipo {
   const elegidas = [
-    ...Object.values(s?.medidas ?? {}),
+    ...Object.values(s?.medidas ?? {}).filter(
+      (v) => v !== "sin" && v !== "consultar",
+    ),
     ...(s?.agregados ?? []),
   ];
   const conocidas = new Set(todos.map((i) => i.clave));
@@ -857,6 +859,7 @@ const sinSumarLinea = (l: LineaPrecio) =>
   l.estado === "a_confirmar" || l.estado === "sin_precio";
 
 // "Arnés de control (medida por confirmar)" -> "Arnés de control"
+// "Batería Bosch (por confirmar)" -> "Batería Bosch"
 const quitarAviso = (nombre: string) =>
   nombre.replace(/\s*\((medida|largo y cantidad) por confirmar\)$/, "");
 
@@ -922,7 +925,10 @@ async function leerOpciones(
     ).json();
     const filas = (modelos[0]?.modelo_accesorios ?? [])
       .filter(
-        (f) => f.categoria === "medida" && f.grupo && grupos.includes(f.grupo),
+        (f) =>
+          (f.categoria === "medida" || f.categoria === "opcional") &&
+          f.grupo &&
+          grupos.includes(f.grupo),
       )
       .sort((a, b) => a.orden - b.orden);
     if (!filas.length) return resultado;
