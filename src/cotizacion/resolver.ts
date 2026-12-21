@@ -10,6 +10,7 @@ import {
   equipamientoDe,
   type GrupoDeMedidas,
   type ItemEquipamiento,
+  type GrupoDeOpciones,
   type Sistema,
 } from "@/contenido/equipamiento";
 import {
@@ -155,6 +156,27 @@ function lineaDeOpcional(item: ItemEquipamiento): LineaResumen {
   };
 }
 
+function lineaDeEleccion(
+  g: GrupoDeOpciones,
+  valor: string | undefined,
+): LineaResumen[] {
+  if (valor === CONSULTAR) {
+    return [
+      {
+        clave: `consultar-${g.grupo}`,
+        etiqueta: "Opcional",
+        nombre: g.titulo,
+        detalle: POR_CONSULTAR,
+        foto: describirItem(g.opciones[0]).foto,
+        porConsultar: true,
+        sistema: g.opciones[0].sistema,
+      },
+    ];
+  }
+  const item = g.opciones.find((o) => claveDe(o) === valor);
+  return item ? [lineaDeOpcional(item)] : [];
+}
+
 function textoIncluido(item: ItemEquipamiento): string {
   const { nombre, partes } = detalleIncluido(item);
   return [nombre, ...partes].join(" - ");
@@ -231,9 +253,12 @@ export function resolverCotizacion(sel: Seleccion): ResumenCotizacion | null {
     ? 0
     : extensiones.reduce((suma, l) => suma + (l.cantidad ?? 0), 0);
 
-  const opcionales = equipo.agregar
-    .filter((o) => sel.agregados.includes(claveDe(o)))
-    .map(lineaDeOpcional);
+  const opcionales = [
+    ...equipo.elegibles.flatMap((g) => lineaDeEleccion(g, sel.medidas[g.grupo])),
+    ...equipo.agregar
+      .filter((o) => sel.agregados.includes(claveDe(o)))
+      .map(lineaDeOpcional),
+  ];
 
   const incluidos = [...equipo.ofrece.incluido, ...equipo.ofrece.obligatorio];
 

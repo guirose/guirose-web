@@ -55,6 +55,12 @@ export type GrupoDeMedidas = {
   opciones: ItemEquipamiento[];
 };
 
+export type GrupoDeOpciones = {
+  grupo: GrupoMedida;
+  titulo: string;
+  opciones:ItemEquipamiento[];
+}
+
 export type Equipamiento = {
   tipo: TipoMotor;
   modelo: string;
@@ -64,6 +70,7 @@ export type Equipamiento = {
     medidas: GrupoDeMedidas[];
   };
   agregar: ItemEquipamiento[];
+  elegibles: GrupoDeOpciones[];
   porSistema: EquipamientoPorSistema;
 };
 
@@ -73,11 +80,12 @@ export type BloqueSistema = {
   titulo: string;
   medidas: GrupoDeMedidas[]; // lo que el cliente elige (cable, llave, extensiones)
   opcionales: ItemEquipamiento[]; // lo que puede agregar (batería)
+  elegibles: GrupoDeOpciones[]; // lo que puede agregar eligiendo una opcion (por ejemplo batería)
   incluidos: ItemEquipamiento[]; // lo que ya viene con el motor
 };
 
 export type EquipamientoPorSistema = {
-  motor: { medidas: GrupoDeMedidas[]; incluidos: ItemEquipamiento[] };
+  motor: { medidas: GrupoDeMedidas[]; elegibles: GrupoDeOpciones[]; incluidos: ItemEquipamiento[] };
   sistemas: BloqueSistema[];
 };
 
@@ -135,6 +143,11 @@ function leerItem(item: ItemCrudo, modelo: string): ItemEquipamiento {
       throw error(`grupo "${item.grupo}" desconocido`);
     leido.grupo = item.grupo;
   }
+  if (item.categoria === "opcional" && item.grupo) {
+    if (!esUno(GRUPOS, item.grupo))
+      throw error(`grupo "${item.grupo}" desconocido`);
+    leido.grupo = item.grupo;
+  }
   if (item.sistema !== undefined) {
     if (!esUno(SISTEMAS, item.sistema))
       throw error(`sistema "${item.sistema}" desconocido`);
@@ -185,6 +198,15 @@ const INFO_GRUPO: Record<
   bateria: { titulo: "Batería Bosch", seleccion: "una" },
 };
 
+// Título cuando el grupo es un opcional con opciones
+const TITULO_OPCIONES: Record<GrupoMedida, string> = {
+  helice: "Hélice",
+  cable: "Cable de aceleración y cambios",
+  llave: "Arnés de control",
+  extension: "Extensión de arnés",
+  bateria: "Batería",
+};
+
 // sistemas
 const INFO_SISTEMA: Record<Sistema, { titulo: string }> = {
   control: { titulo: "Sistema de control" },
@@ -199,6 +221,7 @@ const porFamilia = (a: ItemEquipamiento, b: ItemEquipamiento) =>
 function agruparPorSistema(
   ofrece: Equipamiento["ofrece"],
   agregar: ItemEquipamiento[],
+  elegibles: GrupoDeOpciones[],
 ): EquipamientoPorSistema {
   const fijos = [...ofrece.incluido, ...ofrece.obligatorio];
 
@@ -207,15 +230,17 @@ function agruparPorSistema(
     titulo: INFO_SISTEMA[sistema].titulo,
     medidas: ofrece.medidas.filter((g) => g.opciones[0].sistema === sistema),
     opcionales: agregar.filter((i) => i.sistema === sistema).sort(porFamilia),
+    elegibles: elegibles.filter((g) => g.opciones[0].sistema === sistema),
     incluidos: fijos.filter((i) => i.sistema === sistema).sort(porFamilia),
   })).filter(
-    (b) => b.medidas.length + b.opcionales.length + b.incluidos.length > 0,
+    (b) => b.medidas.length + b.opcionales.length + b.elegibles.length + b.incluidos.length > 0,
   );
 
   return {
     // lo que no tiene sistema va con el motor
     motor: {
       medidas: ofrece.medidas.filter((g) => !g.opciones[0].sistema),
+      elegibles: elegibles.filter((g) => !g.opciones[0].sistema),
       incluidos: fijos.filter((i) => !i.sistema).sort(porFamilia),
     },
     sistemas,
@@ -246,14 +271,24 @@ export const equipamientoDe = (
     obligatorio: de("obligatorio"),
     medidas,
   };
-  const agregar = de("opcional");
+  const gruposDeMedida = new Set(medidas.map((g) => g.grupo));
+  const elegibles: GrupoDeOpciones[] = GRUPOS.map((grupo) => ({
+    grupo,
+    titulo: TITULO_OPCIONES[grupo],
+    opciones: de("opcional").filter((i) => i.grupo === grupo),
+  })).filter((g) => g.opciones.length >=2 && !gruposDeMedida.has(g.grupo));
+  const clavesElegibles = new Set(
+    elegibles.flatMap((g) => g.opciones.map((o) => o.clave)),
+  );
+  const agregar = de("opcional").filter((i) => !clavesElegibles.has(i.clave));
 
   return {
     tipo: m.tipo,
     modelo: m.modelo,
     ofrece,
     agregar,
-    porSistema: agruparPorSistema(ofrece, agregar),
+    elegibles,
+    porSistema: agruparPorSistema(ofrece, agregar, elegibles),
   };
 };
 
