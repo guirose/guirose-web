@@ -28,6 +28,8 @@ const normal = (t) => t.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toUpper
 const claveDe = (descripcion) =>
   normal(descripcion).toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
 
+const ES_ELEGIBLE = new Set(["medida", "opcional"]);
+
 const porOrden = (a, b) => a.orden - b.orden;
 
 // Arma el catálogo a partir de lo que devuelve Supabase y lanza un error si falta algo
@@ -86,19 +88,26 @@ export function armarCatalogo(filas, filasUsos = []) {
 
     for (const m of modelos) {
       if (m.modelo_accesorios.length === 0) continue;
-      const vistas = new Set();
+      const vistas = new Map();
       const items = [...m.modelo_accesorios].sort(porOrden).map((ma) => {
         const a = ma.accesorios;
-        const clave = claveDe(a.descripcion);
+        let clave = claveDe(a.descripcion);
         if (!a.familias)
           errores.push(
             `${mo.tipo} ${m.codigo}: "${a.descripcion}" no tiene su famiia en la tabla familias`,
           );
-        if (vistas.has(clave))
-          errores.push(
-            `${mo.tipo} ${m.codigo}: "${a.descripcion}" está repetido`,
-          );
-        vistas.add(clave);
+        const elegible = ES_ELEGIBLE.has(ma.categoria);
+        if (vistas.has(clave)) {
+          // Dos piezas con la misma descripción solo se aceptan si el cliente no elige entre ellas
+          if (elegible || vistas.get(clave))
+            errores.push(
+              `${mo.tipo} ${m.codigo}: "${a.descripcion}" está repetido`,
+            );
+          let n = 2;
+          while (vistas.has(`${clave}-${n}`)) n++;
+          clave = `${clave}-${n}`;
+        }
+        vistas.set(clave, elegible);
         return {
           clave,
           descripcion: a.descripcion,

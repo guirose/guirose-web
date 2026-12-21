@@ -15,6 +15,13 @@
       },
       "variantes": [
         {
+          "codigo": "15MLH",
+          "altura": 20,
+          "peso": 35,
+          "control": "Mando popero",
+          "inclinacion": "Manual"
+        },
+        {
           "codigo": "15MXLH",
           "altura": 25,
           "peso": 38,
@@ -408,39 +415,6 @@
       "tipo": "2-tiempos",
       "modelo": "40MXLH",
       "items": [
-        {
-          "clave": "kit-de-manguera-de-combustible-8-ft",
-          "descripcion": "KIT DE MANGUERA DE COMBUSTIBLE (8 FT)",
-          "categoria": "incluido",
-          "cantidad": 1,
-          "familia": "manguera-combustible",
-          "sistema": "alimentacion",
-          "ordenFamilia": 10,
-          "nombre": "Kit de manguera de combustible",
-          "pies": 8
-        },
-        {
-          "clave": "tanque-de-combustible-6-6-gal-25-l",
-          "descripcion": "TANQUE DE COMBUSTIBLE (6.6 GAL / 25 L)",
-          "categoria": "incluido",
-          "cantidad": 1,
-          "familia": "tanque",
-          "sistema": "alimentacion",
-          "ordenFamilia": 40,
-          "nombre": "Tanque de combustible",
-          "variante": "6.6 gal / 25 L"
-        },
-        {
-          "clave": "helice-3x9-9x11-aluminio",
-          "descripcion": "HELICE (3X9.9X11) ALUMINIO",
-          "categoria": "incluido",
-          "cantidad": 1,
-          "familia": "helice",
-          "ordenFamilia": 10,
-          "nombre": "Hélice de aluminio",
-          "variante": "3X9.9X11",
-          "material": "aluminio"
-        },
         {
           "clave": "tacometro-horometro-tiny-tacho",
           "descripcion": "TACOMETRO / HOROMETRO [Tiny Tacho]",
@@ -878,105 +852,14 @@
           "variante": "SC1000"
         },
         {
-          "clave": "set-de-cables-de-alimentacion-positivo-y-negativo",
-          "descripcion": "SET DE CABLES DE ALIMENTACIÓN POSITIVO Y NEGATIVO",
-          "categoria": "incluido",
-          "cantidad": 1,
-          "familia": "cable-bateria",
-          "sistema": "electrico",
-          "ordenFamilia": 10,
-          "nombre": "Cables de batería (+ y −)",
-          "variante": "4 AWG",
-          "pies": 12
-        },
-        {
-          "clave": "filtro-de-combustible-separador-de-agua-externo-de-10-micrones",
-          "descripcion": "FILTRO DE COMBUSTIBLE SEPARADOR DE AGUA EXTERNO DE 10 MICRONES",
-          "categoria": "incluido",
-          "cantidad": 1,
-          "familia": "filtro",
-          "sistema": "alimentacion",
-          "ordenFamilia": 20,
-          "nombre": "Filtro de combustible separador de agua",
-          "variante": "Sin sensor"
-        },
-        {
-          "clave": "kit-de-manguera-de-combustible-8-ft",
-          "descripcion": "KIT DE MANGUERA DE COMBUSTIBLE (8 FT)",
-          "categoria": "incluido",
-          "cantidad": 1,
-          "familia": "manguera-combustible",
-          "sistema": "alimentacion",
-          "ordenFamilia": 10,
-          "nombre": "Kit de manguera de combustible",
-          "pies": 8
-        },
-        {
-          "clave": "set-de-bornes-para-bateria-pack-x-2-unid",
-          "descripcion": "SET DE BORNES PARA BATERIA (Pack x 2 unid.)",
-          "categoria": "obligatorio",
-          "cantidad": 1,
-          "familia": "bornes",
-          "sistema": "electrico",
-          "ordenFamilia": 50,
-          "nombre": "Bornes de batería"
-        },
-        {
-          "clave": "protector-de-terminal-de-bateria-pack-x-2-unid",
-          "descripcion": "PROTECTOR DE TERMINAL DE BATERIA (Pack x 2 unid.)",
-          "categoria": "obligatorio",
-          "cantidad": 1,
-          "familia": "protector-terminal",
-          "sistema": "electrico",
-          "ordenFamilia": 30,
-          "nombre": "Protector de terminal de batería"
-        },
-        {
-          "clave": "bateria-70a-13-placas-600-cca-bosch",
-          "descripcion": "BATERIA [70A/13 PLACAS/600 CCA] -BOSCH-",
-          "categoria": "opcional",
-          "cantidad": 1,
-          "grupo": "bateria",
-          "familia": "bateria",
-          "sistema": "electrico",
-          "ordenFamilia": 20,
-          "nombre": "Batería Bosch",
-          "variante": "70A / 13 placas / 600 CCA"
-        },
-        {
-          "clave": "bateria-105a-17-placas-570-cca-bosch",
-          "descripcion": "BATERIA [105A/17 PLACAS/570 CCA] -BOSCH-",
-          "categoria": "opcional",
-          "cantidad": 1,
-          "grupo": "bateria",
-          "familia": "bateria",
-          "sistema": "electrico",
-          "ordenFamilia": 20,
-          "nombre": "Batería Bosch",
-          "variante": "105A / 17 placas / 570 CCA"
-        },
-        {
           "clave": "helice-3x14x11-aluminio",
           "descripcion": "HELICE (3X14X11) ALUMINIO",
-          "categoria": "medida",
+          "categoria": "obligatorio",
           "cantidad": 1,
-          "grupo": "helice",
           "familia": "helice",
           "ordenFamilia": 10,
           "nombre": "Hélice de aluminio",
           "variante": "3X14X11",
-          "material": "aluminio"
-        },
-        {
-          "clave": "helice-3x14x13-aluminio",
-          "descripcion": "HELICE (3X14X13) ALUMINIO",
-          "categoria": "medida",
-          "cantidad": 1,
-          "grupo": "helice",
-          "familia": "helice",
-          "ordenFamilia": 10,
-          "nombre": "Hélice de aluminio",
-          "variante": "3X14X13",
           "material": "aluminio"
         }
       ]
@@ -1363,29 +1246,6 @@
           "variante": "SC1000"
         },
         {
-          "clave": "set-de-cables-de-alimentacion-positivo-y-negativo",
-          "descripcion": "SET DE CABLES DE ALIMENTACIÓN POSITIVO Y NEGATIVO",
-          "categoria": "incluido",
-          "cantidad": 1,
-          "familia": "cable-bateria",
-          "sistema": "electrico",
-          "ordenFamilia": 10,
-          "nombre": "Cables de batería (+ y −)",
-          "variante": "4 AWG",
-          "pies": 12
-        },
-        {
-          "clave": "filtro-de-combustible-separador-de-agua-externo-de-10-micrones",
-          "descripcion": "FILTRO DE COMBUSTIBLE SEPARADOR DE AGUA EXTERNO DE 10 MICRONES",
-          "categoria": "incluido",
-          "cantidad": 1,
-          "familia": "filtro",
-          "sistema": "alimentacion",
-          "ordenFamilia": 20,
-          "nombre": "Filtro de combustible separador de agua",
-          "variante": "Sin sensor"
-        },
-        {
           "clave": "sensor-de-presion-de-agua",
           "descripcion": "SENSOR DE PRESIÓN DE AGUA",
           "categoria": "obligatorio",
@@ -1416,17 +1276,6 @@
           "nombre": "Protector de terminal de batería"
         },
         {
-          "clave": "bateria-105a-17-placas-570-cca-bosch",
-          "descripcion": "BATERIA [105A/17 PLACAS/570 CCA] -BOSCH-",
-          "categoria": "obligatorio",
-          "cantidad": 1,
-          "familia": "bateria",
-          "sistema": "electrico",
-          "ordenFamilia": 20,
-          "nombre": "Batería Bosch",
-          "variante": "105A / 17 placas / 570 CCA"
-        },
-        {
           "clave": "manguera-de-combustible-3-8-12-ft",
           "descripcion": "MANGUERA DE COMBUSTIBLE 3/8\" (12 FT)",
           "categoria": "obligatorio",
@@ -1441,25 +1290,12 @@
         {
           "clave": "helice-3x16x11-aluminio",
           "descripcion": "HELICE (3X16X11) ALUMINIO",
-          "categoria": "medida",
+          "categoria": "obligatorio",
           "cantidad": 1,
-          "grupo": "helice",
           "familia": "helice",
           "ordenFamilia": 10,
           "nombre": "Hélice de aluminio",
           "variante": "3X16X11",
-          "material": "aluminio"
-        },
-        {
-          "clave": "helice-3x16x13-aluminio",
-          "descripcion": "HELICE (3X16X13) ALUMINIO",
-          "categoria": "medida",
-          "cantidad": 1,
-          "grupo": "helice",
-          "familia": "helice",
-          "ordenFamilia": 10,
-          "nombre": "Hélice de aluminio",
-          "variante": "3X16X13",
           "material": "aluminio"
         }
       ]
@@ -1846,29 +1682,6 @@
           "variante": "SC1000"
         },
         {
-          "clave": "set-de-cables-de-alimentacion-positivo-y-negativo",
-          "descripcion": "SET DE CABLES DE ALIMENTACIÓN POSITIVO Y NEGATIVO",
-          "categoria": "incluido",
-          "cantidad": 1,
-          "familia": "cable-bateria",
-          "sistema": "electrico",
-          "ordenFamilia": 10,
-          "nombre": "Cables de batería (+ y −)",
-          "variante": "4 AWG",
-          "pies": 12
-        },
-        {
-          "clave": "filtro-de-combustible-separador-de-agua-externo-de-10-micrones",
-          "descripcion": "FILTRO DE COMBUSTIBLE SEPARADOR DE AGUA EXTERNO DE 10 MICRONES",
-          "categoria": "incluido",
-          "cantidad": 1,
-          "familia": "filtro",
-          "sistema": "alimentacion",
-          "ordenFamilia": 20,
-          "nombre": "Filtro de combustible separador de agua",
-          "variante": "Sin sensor"
-        },
-        {
           "clave": "sensor-de-presion-de-agua",
           "descripcion": "SENSOR DE PRESIÓN DE AGUA",
           "categoria": "obligatorio",
@@ -1877,37 +1690,6 @@
           "sistema": "electrico",
           "ordenFamilia": 90,
           "nombre": "Sensor de presión de agua"
-        },
-        {
-          "clave": "set-de-bornes-para-bateria-pack-x-2-unid",
-          "descripcion": "SET DE BORNES PARA BATERIA (Pack x 2 unid.)",
-          "categoria": "obligatorio",
-          "cantidad": 1,
-          "familia": "bornes",
-          "sistema": "electrico",
-          "ordenFamilia": 50,
-          "nombre": "Bornes de batería"
-        },
-        {
-          "clave": "protector-de-terminal-de-bateria-pack-x-2-unid",
-          "descripcion": "PROTECTOR DE TERMINAL DE BATERIA (Pack x 2 unid.)",
-          "categoria": "obligatorio",
-          "cantidad": 1,
-          "familia": "protector-terminal",
-          "sistema": "electrico",
-          "ordenFamilia": 30,
-          "nombre": "Protector de terminal de batería"
-        },
-        {
-          "clave": "bateria-105a-17-placas-570-cca-bosch",
-          "descripcion": "BATERIA [105A/17 PLACAS/570 CCA] -BOSCH-",
-          "categoria": "obligatorio",
-          "cantidad": 1,
-          "familia": "bateria",
-          "sistema": "electrico",
-          "ordenFamilia": 20,
-          "nombre": "Batería Bosch",
-          "variante": "105A / 17 placas / 570 CCA"
         },
         {
           "clave": "manguera-de-combustible-3-8-12-ft",
@@ -1924,25 +1706,12 @@
         {
           "clave": "helice-3x16x11-aluminio",
           "descripcion": "HELICE (3X16X11) ALUMINIO",
-          "categoria": "medida",
+          "categoria": "obligatorio",
           "cantidad": 1,
-          "grupo": "helice",
           "familia": "helice",
           "ordenFamilia": 10,
           "nombre": "Hélice de aluminio",
           "variante": "3X16X11",
-          "material": "aluminio"
-        },
-        {
-          "clave": "helice-3x16x13-aluminio",
-          "descripcion": "HELICE (3X16X13) ALUMINIO",
-          "categoria": "medida",
-          "cantidad": 1,
-          "grupo": "helice",
-          "familia": "helice",
-          "ordenFamilia": 10,
-          "nombre": "Hélice de aluminio",
-          "variante": "3X16X13",
           "material": "aluminio"
         }
       ]
@@ -1963,29 +1732,6 @@
           "variante": "SC1000"
         },
         {
-          "clave": "set-de-cables-de-alimentacion-positivo-y-negativo",
-          "descripcion": "SET DE CABLES DE ALIMENTACIÓN POSITIVO Y NEGATIVO",
-          "categoria": "incluido",
-          "cantidad": 1,
-          "familia": "cable-bateria",
-          "sistema": "electrico",
-          "ordenFamilia": 10,
-          "nombre": "Cables de batería (+ y −)",
-          "variante": "4 AWG",
-          "pies": 12
-        },
-        {
-          "clave": "filtro-de-combustible-separador-de-agua-externo-de-10-micrones",
-          "descripcion": "FILTRO DE COMBUSTIBLE SEPARADOR DE AGUA EXTERNO DE 10 MICRONES",
-          "categoria": "incluido",
-          "cantidad": 1,
-          "familia": "filtro",
-          "sistema": "alimentacion",
-          "ordenFamilia": 20,
-          "nombre": "Filtro de combustible separador de agua",
-          "variante": "Sin sensor"
-        },
-        {
           "clave": "control-remoto-tipo-consola-gen-ii",
           "descripcion": "CONTROL REMOTO TIPO CONSOLA [GEN II]",
           "categoria": "obligatorio",
@@ -2015,16 +1761,6 @@
           "sistema": "control",
           "ordenFamilia": 60,
           "nombre": "Interruptor de parada de emergencia"
-        },
-        {
-          "clave": "sensor-de-presion-de-agua",
-          "descripcion": "SENSOR DE PRESIÓN DE AGUA",
-          "categoria": "obligatorio",
-          "cantidad": 1,
-          "familia": "sensor-presion",
-          "sistema": "electrico",
-          "ordenFamilia": 90,
-          "nombre": "Sensor de presión de agua"
         },
         {
           "clave": "caja-de-empalmes-5-entradas",
@@ -2103,9 +1839,8 @@
         {
           "clave": "helice-3x16x11-aluminio",
           "descripcion": "HELICE (3X16X11) ALUMINIO",
-          "categoria": "medida",
+          "categoria": "obligatorio",
           "cantidad": 1,
-          "grupo": "helice",
           "familia": "helice",
           "ordenFamilia": 10,
           "nombre": "Hélice de aluminio",
@@ -2113,88 +1848,10 @@
           "material": "aluminio"
         },
         {
-          "clave": "helice-3x16x13-aluminio",
-          "descripcion": "HELICE (3X16X13) ALUMINIO",
-          "categoria": "medida",
-          "cantidad": 1,
-          "grupo": "helice",
-          "familia": "helice",
-          "ordenFamilia": 10,
-          "nombre": "Hélice de aluminio",
-          "variante": "3X16X13",
-          "material": "aluminio"
-        },
-        {
-          "clave": "cable-de-aceleracion-cambios-mercury-32ft-9-8m",
-          "descripcion": "CABLE DE ACELERACION/CAMBIOS MERCURY (32FT / 9.8M)",
-          "categoria": "medida",
-          "cantidad": 2,
-          "grupo": "cable",
-          "familia": "cable-aceleracion",
-          "sistema": "control",
-          "ordenFamilia": 20,
-          "nombre": "Cable de aceleración y cambios",
-          "marca": "Mercury",
-          "pies": 32
-        },
-        {
-          "clave": "cable-de-aceleracion-cambios-mercury-36ft-10-9m",
-          "descripcion": "CABLE DE ACELERACION/CAMBIOS MERCURY (36FT / 10.9M)",
-          "categoria": "medida",
-          "cantidad": 2,
-          "grupo": "cable",
-          "familia": "cable-aceleracion",
-          "sistema": "control",
-          "ordenFamilia": 20,
-          "nombre": "Cable de aceleración y cambios",
-          "marca": "Mercury",
-          "pies": 36
-        },
-        {
-          "clave": "cable-de-aceleracion-cambios-mercury-40ft-12-2m",
-          "descripcion": "CABLE DE ACELERACION/CAMBIOS MERCURY (40FT / 12.2M)",
-          "categoria": "medida",
-          "cantidad": 2,
-          "grupo": "cable",
-          "familia": "cable-aceleracion",
-          "sistema": "control",
-          "ordenFamilia": 20,
-          "nombre": "Cable de aceleración y cambios",
-          "marca": "Mercury",
-          "pies": 40
-        },
-        {
-          "clave": "cable-de-aceleracion-cambios-uflex-42ft-12-8m",
-          "descripcion": "CABLE DE ACELERACION/CAMBIOS UFLEX (42FT / 12.8M)",
-          "categoria": "medida",
-          "cantidad": 2,
-          "grupo": "cable",
-          "familia": "cable-aceleracion",
-          "sistema": "control",
-          "ordenFamilia": 20,
-          "nombre": "Cable de aceleración y cambios",
-          "marca": "Uflex",
-          "pies": 42
-        },
-        {
-          "clave": "cable-de-aceleracion-cambios-uflex-44ft-13-4m",
-          "descripcion": "CABLE DE ACELERACION/CAMBIOS UFLEX (44FT / 13.4M)",
-          "categoria": "medida",
-          "cantidad": 2,
-          "grupo": "cable",
-          "familia": "cable-aceleracion",
-          "sistema": "control",
-          "ordenFamilia": 20,
-          "nombre": "Cable de aceleración y cambios",
-          "marca": "Uflex",
-          "pies": 44
-        },
-        {
           "clave": "cable-de-aceleracion-cambios-uflex-46ft-14-0m",
           "descripcion": "CABLE DE ACELERACION/CAMBIOS UFLEX (46FT / 14.0M)",
-          "categoria": "medida",
+          "categoria": "obligatorio",
           "cantidad": 2,
-          "grupo": "cable",
           "familia": "cable-aceleracion",
           "sistema": "control",
           "ordenFamilia": 20,
@@ -2203,36 +1860,10 @@
           "pies": 46
         },
         {
-          "clave": "cable-de-aceleracion-cambios-uflex-48ft-14-6m",
-          "descripcion": "CABLE DE ACELERACION/CAMBIOS UFLEX (48FT / 14.6M)",
-          "categoria": "medida",
-          "cantidad": 2,
-          "grupo": "cable",
-          "familia": "cable-aceleracion",
-          "sistema": "control",
-          "ordenFamilia": 20,
-          "nombre": "Cable de aceleración y cambios",
-          "marca": "Uflex",
-          "pies": 48
-        },
-        {
-          "clave": "interruptores-de-encendido-de-motor-con-llave-p-instalacion-con-arnes-electrico-de-30ft-9-1m",
-          "descripcion": "INTERRUPTORES DE ENCENDIDO DE MOTOR CON LLAVE P/INSTALACIÓN CON ARNÉS ELECTRICO DE (30FT/9.1M)",
-          "categoria": "medida",
-          "cantidad": 1,
-          "grupo": "llave",
-          "familia": "chapa",
-          "sistema": "control",
-          "ordenFamilia": 30,
-          "nombre": "Arnés de control",
-          "pies": 30
-        },
-        {
           "clave": "interruptores-de-encendido-de-motor-con-llave-p-instalacion-con-arnes-electrico-de-40ft-12-1m",
           "descripcion": "INTERRUPTORES DE ENCENDIDO DE MOTOR CON LLAVE P/INSTALACIÓN CON ARNÉS ELECTRICO DE (40FT/12.1M)",
-          "categoria": "medida",
+          "categoria": "obligatorio",
           "cantidad": 1,
-          "grupo": "llave",
           "familia": "chapa",
           "sistema": "control",
           "ordenFamilia": 30,
@@ -2310,6 +1941,16 @@
           "ordenFamilia": 40,
           "nombre": "Extensión de arnés",
           "pies": 30
+        },
+        {
+          "clave": "set-de-manguera-corrugada-2",
+          "descripcion": "SET DE MANGUERA CORRUGADA",
+          "categoria": "obligatorio",
+          "cantidad": 1,
+          "familia": "manguera-corrugada",
+          "ordenFamilia": 25,
+          "nombre": "Set de manguera corrugada",
+          "pies": 4.92
         }
       ]
     },
@@ -2327,29 +1968,6 @@
           "ordenFamilia": 60,
           "nombre": "Tacómetro SmartCraft SC1000",
           "variante": "SC1000"
-        },
-        {
-          "clave": "set-de-cables-de-alimentacion-positivo-y-negativo",
-          "descripcion": "SET DE CABLES DE ALIMENTACIÓN POSITIVO Y NEGATIVO",
-          "categoria": "incluido",
-          "cantidad": 1,
-          "familia": "cable-bateria",
-          "sistema": "electrico",
-          "ordenFamilia": 10,
-          "nombre": "Cables de batería (+ y −)",
-          "variante": "4 AWG",
-          "pies": 12
-        },
-        {
-          "clave": "filtro-de-combustible-separador-de-agua-externo-de-10-micrones",
-          "descripcion": "FILTRO DE COMBUSTIBLE SEPARADOR DE AGUA EXTERNO DE 10 MICRONES",
-          "categoria": "incluido",
-          "cantidad": 1,
-          "familia": "filtro",
-          "sistema": "alimentacion",
-          "ordenFamilia": 20,
-          "nombre": "Filtro de combustible separador de agua",
-          "variante": "Sin sensor"
         },
         {
           "clave": "sensor-de-presion-de-agua",
@@ -2382,17 +2000,6 @@
           "nombre": "Protector de terminal de batería"
         },
         {
-          "clave": "bateria-105a-17-placas-570-cca-bosch",
-          "descripcion": "BATERIA [105A/17 PLACAS/570 CCA] -BOSCH-",
-          "categoria": "obligatorio",
-          "cantidad": 1,
-          "familia": "bateria",
-          "sistema": "electrico",
-          "ordenFamilia": 20,
-          "nombre": "Batería Bosch",
-          "variante": "105A / 17 placas / 570 CCA"
-        },
-        {
           "clave": "manguera-de-combustible-3-8-12-ft",
           "descripcion": "MANGUERA DE COMBUSTIBLE 3/8\" (12 FT)",
           "categoria": "obligatorio",
@@ -2407,25 +2014,12 @@
         {
           "clave": "helice-3x16x11-aluminio",
           "descripcion": "HELICE (3X16X11) ALUMINIO",
-          "categoria": "medida",
+          "categoria": "obligatorio",
           "cantidad": 1,
-          "grupo": "helice",
           "familia": "helice",
           "ordenFamilia": 10,
           "nombre": "Hélice de aluminio",
           "variante": "3X16X11",
-          "material": "aluminio"
-        },
-        {
-          "clave": "helice-3x16x13-aluminio",
-          "descripcion": "HELICE (3X16X13) ALUMINIO",
-          "categoria": "medida",
-          "cantidad": 1,
-          "grupo": "helice",
-          "familia": "helice",
-          "ordenFamilia": 10,
-          "nombre": "Hélice de aluminio",
-          "variante": "3X16X13",
           "material": "aluminio"
         }
       ]
@@ -2446,18 +2040,6 @@
           "variante": "SC1000"
         },
         {
-          "clave": "set-de-cables-de-alimentacion-positivo-y-negativo",
-          "descripcion": "SET DE CABLES DE ALIMENTACIÓN POSITIVO Y NEGATIVO",
-          "categoria": "incluido",
-          "cantidad": 1,
-          "familia": "cable-bateria",
-          "sistema": "electrico",
-          "ordenFamilia": 10,
-          "nombre": "Cables de batería (+ y −)",
-          "variante": "4 AWG",
-          "pies": 12
-        },
-        {
           "clave": "filtro-de-combustible-separador-de-agua-externo-de-10-micrones",
           "descripcion": "FILTRO DE COMBUSTIBLE SEPARADOR DE AGUA EXTERNO DE 10 MICRONES",
           "categoria": "incluido",
@@ -2531,16 +2113,6 @@
           "nombre": "Interruptor de batería"
         },
         {
-          "clave": "set-de-bornes-para-bateria-pack-x-2-unid",
-          "descripcion": "SET DE BORNES PARA BATERIA (Pack x 2 unid.)",
-          "categoria": "obligatorio",
-          "cantidad": 1,
-          "familia": "bornes",
-          "sistema": "electrico",
-          "ordenFamilia": 50,
-          "nombre": "Bornes de batería"
-        },
-        {
           "clave": "protector-de-terminal-de-bateria-pack-x-2-unid",
           "descripcion": "PROTECTOR DE TERMINAL DE BATERIA (Pack x 2 unid.)",
           "categoria": "obligatorio",
@@ -2586,9 +2158,8 @@
         {
           "clave": "helice-3x16x11-aluminio",
           "descripcion": "HELICE (3X16X11) ALUMINIO",
-          "categoria": "medida",
+          "categoria": "obligatorio",
           "cantidad": 1,
-          "grupo": "helice",
           "familia": "helice",
           "ordenFamilia": 10,
           "nombre": "Hélice de aluminio",
@@ -2596,88 +2167,10 @@
           "material": "aluminio"
         },
         {
-          "clave": "helice-3x16x13-aluminio",
-          "descripcion": "HELICE (3X16X13) ALUMINIO",
-          "categoria": "medida",
-          "cantidad": 1,
-          "grupo": "helice",
-          "familia": "helice",
-          "ordenFamilia": 10,
-          "nombre": "Hélice de aluminio",
-          "variante": "3X16X13",
-          "material": "aluminio"
-        },
-        {
-          "clave": "cable-de-aceleracion-cambios-mercury-32ft-9-8m",
-          "descripcion": "CABLE DE ACELERACION/CAMBIOS MERCURY (32FT / 9.8M)",
-          "categoria": "medida",
-          "cantidad": 2,
-          "grupo": "cable",
-          "familia": "cable-aceleracion",
-          "sistema": "control",
-          "ordenFamilia": 20,
-          "nombre": "Cable de aceleración y cambios",
-          "marca": "Mercury",
-          "pies": 32
-        },
-        {
-          "clave": "cable-de-aceleracion-cambios-mercury-36ft-10-9m",
-          "descripcion": "CABLE DE ACELERACION/CAMBIOS MERCURY (36FT / 10.9M)",
-          "categoria": "medida",
-          "cantidad": 2,
-          "grupo": "cable",
-          "familia": "cable-aceleracion",
-          "sistema": "control",
-          "ordenFamilia": 20,
-          "nombre": "Cable de aceleración y cambios",
-          "marca": "Mercury",
-          "pies": 36
-        },
-        {
-          "clave": "cable-de-aceleracion-cambios-mercury-40ft-12-2m",
-          "descripcion": "CABLE DE ACELERACION/CAMBIOS MERCURY (40FT / 12.2M)",
-          "categoria": "medida",
-          "cantidad": 2,
-          "grupo": "cable",
-          "familia": "cable-aceleracion",
-          "sistema": "control",
-          "ordenFamilia": 20,
-          "nombre": "Cable de aceleración y cambios",
-          "marca": "Mercury",
-          "pies": 40
-        },
-        {
-          "clave": "cable-de-aceleracion-cambios-uflex-42ft-12-8m",
-          "descripcion": "CABLE DE ACELERACION/CAMBIOS UFLEX (42FT / 12.8M)",
-          "categoria": "medida",
-          "cantidad": 2,
-          "grupo": "cable",
-          "familia": "cable-aceleracion",
-          "sistema": "control",
-          "ordenFamilia": 20,
-          "nombre": "Cable de aceleración y cambios",
-          "marca": "Uflex",
-          "pies": 42
-        },
-        {
-          "clave": "cable-de-aceleracion-cambios-uflex-44ft-13-4m",
-          "descripcion": "CABLE DE ACELERACION/CAMBIOS UFLEX (44FT / 13.4M)",
-          "categoria": "medida",
-          "cantidad": 2,
-          "grupo": "cable",
-          "familia": "cable-aceleracion",
-          "sistema": "control",
-          "ordenFamilia": 20,
-          "nombre": "Cable de aceleración y cambios",
-          "marca": "Uflex",
-          "pies": 44
-        },
-        {
           "clave": "cable-de-aceleracion-cambios-uflex-46ft-14-0m",
           "descripcion": "CABLE DE ACELERACION/CAMBIOS UFLEX (46FT / 14.0M)",
-          "categoria": "medida",
+          "categoria": "obligatorio",
           "cantidad": 2,
-          "grupo": "cable",
           "familia": "cable-aceleracion",
           "sistema": "control",
           "ordenFamilia": 20,
@@ -2686,36 +2179,10 @@
           "pies": 46
         },
         {
-          "clave": "cable-de-aceleracion-cambios-uflex-48ft-14-6m",
-          "descripcion": "CABLE DE ACELERACION/CAMBIOS UFLEX (48FT / 14.6M)",
-          "categoria": "medida",
-          "cantidad": 2,
-          "grupo": "cable",
-          "familia": "cable-aceleracion",
-          "sistema": "control",
-          "ordenFamilia": 20,
-          "nombre": "Cable de aceleración y cambios",
-          "marca": "Uflex",
-          "pies": 48
-        },
-        {
-          "clave": "interruptores-de-encendido-de-motor-con-llave-p-instalacion-con-arnes-electrico-de-30ft-9-1m",
-          "descripcion": "INTERRUPTORES DE ENCENDIDO DE MOTOR CON LLAVE P/INSTALACIÓN CON ARNÉS ELECTRICO DE (30FT/9.1M)",
-          "categoria": "medida",
-          "cantidad": 1,
-          "grupo": "llave",
-          "familia": "chapa",
-          "sistema": "control",
-          "ordenFamilia": 30,
-          "nombre": "Arnés de control",
-          "pies": 30
-        },
-        {
           "clave": "interruptores-de-encendido-de-motor-con-llave-p-instalacion-con-arnes-electrico-de-40ft-12-1m",
           "descripcion": "INTERRUPTORES DE ENCENDIDO DE MOTOR CON LLAVE P/INSTALACIÓN CON ARNÉS ELECTRICO DE (40FT/12.1M)",
-          "categoria": "medida",
+          "categoria": "obligatorio",
           "cantidad": 1,
-          "grupo": "llave",
           "familia": "chapa",
           "sistema": "control",
           "ordenFamilia": 30,
@@ -2793,6 +2260,16 @@
           "ordenFamilia": 40,
           "nombre": "Extensión de arnés",
           "pies": 30
+        },
+        {
+          "clave": "set-de-manguera-corrugada-2",
+          "descripcion": "SET DE MANGUERA CORRUGADA",
+          "categoria": "obligatorio",
+          "cantidad": 1,
+          "familia": "manguera-corrugada",
+          "ordenFamilia": 25,
+          "nombre": "Set de manguera corrugada",
+          "pies": 4.92
         }
       ]
     },
