@@ -934,7 +934,7 @@
         {
           "clave": "bateria-70a-13-placas-600-cca-bosch",
           "descripcion": "BATERIA [70A/13 PLACAS/600 CCA] -BOSCH-",
-          "categoria": "medida",
+          "categoria": "opcional",
           "cantidad": 1,
           "grupo": "bateria",
           "familia": "bateria",
@@ -946,7 +946,7 @@
         {
           "clave": "bateria-105a-17-placas-570-cca-bosch",
           "descripcion": "BATERIA [105A/17 PLACAS/570 CCA] -BOSCH-",
-          "categoria": "medida",
+          "categoria": "opcional",
           "cantidad": 1,
           "grupo": "bateria",
           "familia": "bateria",
