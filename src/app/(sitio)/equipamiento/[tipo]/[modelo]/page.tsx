@@ -105,6 +105,7 @@ export default async function PaginaEquipamiento({ params }: Props) {
                 }}
                 grupos={equipo.ofrece.medidas}
                 opcionales={equipo.agregar}
+                elegibles={equipo.elegibles}
                 porSistema={equipo.porSistema}
               />
             </div>

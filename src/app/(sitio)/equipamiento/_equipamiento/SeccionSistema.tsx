@@ -1,7 +1,7 @@
 import type { BloqueSistema } from "@/contenido/equipamiento";
-import { claveDe } from "@/cotizacion/seleccion";
+import { claveDe, SIN } from "@/cotizacion/seleccion";
 import Incluidos from "./Incluidos";
-import { FilaExtension, TarjetaMedida, TarjetaOpcional } from "./PiezasMedidas";
+import { FilaExtension, TarjetaEleccion, TarjetaMedida, TarjetaOpcional } from "./PiezasMedidas";
 import type { useSeleccionEquipo } from "./useSeleccionEquipo";
 
 type Seleccion = ReturnType<typeof useSeleccionEquipo>;
@@ -19,7 +19,7 @@ export default function SeccionSistema({ bloque, seleccion }: Props) {
   const { sel, cambiarMedida, cambiarExtension } = seleccion;
   const conBarra = bloque.medidas.filter((g) => g.grupo !== "extension");
   const extension = bloque.medidas.find((g) => g.grupo === "extension");
-  const hayQueElegir = conBarra.length > 0 || bloque.opcionales.length > 0;
+  const hayQueElegir = conBarra.length > 0 || bloque.opcionales.length > 0 || bloque.elegibles.length > 0;
   const idTitulo = `titulo-sistema-${bloque.sistema}`;
 
   // resumen de la derecha: "3 incluidos - 3 por elegir"
@@ -27,8 +27,12 @@ export default function SeccionSistema({ bloque, seleccion }: Props) {
     bloque.incluidos.length > 0 &&
       plural(bloque.incluidos.length, "incluido", "incluidos"),
     bloque.medidas.length > 0 && `${bloque.medidas.length} por elegir`,
-    bloque.opcionales.length > 0 &&
-      plural(bloque.opcionales.length, "opcional", "opcionales"),
+    bloque.opcionales.length + bloque.elegibles.length > 0 &&
+      plural(
+        bloque.opcionales.length + bloque.elegibles.length,
+        "opcional",
+        "opcionales",
+      ),
   ]
     .filter(Boolean)
     .join(" - ");
@@ -69,6 +73,15 @@ export default function SeccionSistema({ bloque, seleccion }: Props) {
                 horizontal
                 grupo={g}
                 valor={sel.medidas[g.grupo]}
+                onCambiar={(valor) => cambiarMedida(g.grupo, valor)}
+              />
+            ))}
+            {bloque.elegibles.map((g) => (
+              <TarjetaEleccion
+                key={g.grupo}
+                horizontal
+                grupo={g}
+                valor={sel.medidas[g.grupo] ?? SIN}
                 onCambiar={(valor) => cambiarMedida(g.grupo, valor)}
               />
             ))}

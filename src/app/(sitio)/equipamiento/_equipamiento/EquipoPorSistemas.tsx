@@ -4,12 +4,14 @@ import Image from "next/image";
 import type {
   EquipamientoPorSistema,
   GrupoDeMedidas,
+  GrupoDeOpciones,
   ItemEquipamiento,
 } from "@/contenido/equipamiento";
 import type { TipoMotor } from "@/contenido/motores";
 import Incluidos from "./Incluidos";
-import { TarjetaMedida } from "./PiezasMedidas";
+import { TarjetaEleccion, TarjetaMedida } from "./PiezasMedidas";
 import SeccionSistema from "./SeccionSistema";
+import { SIN } from "@/cotizacion/seleccion";
 import { useSeleccionEquipo } from "./useSeleccionEquipo";
 
 // Datos del motor elegido, los arma la página
@@ -27,6 +29,7 @@ type Props = {
   motor: DatosMotor;
   grupos: GrupoDeMedidas[]; // todas las medidas del modelo
   opcionales: ItemEquipamiento[]; // todos los opcionales del modelo
+  elegibles: GrupoDeOpciones[]; // los opcionales con opciones a elegir
   porSistema: EquipamientoPorSistema;
 };
 
@@ -73,9 +76,10 @@ export default function EquipoPorSistemas({
   motor,
   grupos,
   opcionales,
+  elegibles,
   porSistema,
 }: Props) {
-  const seleccion = useSeleccionEquipo(tipo, modelo, grupos, opcionales);
+  const seleccion = useSeleccionEquipo(tipo, modelo, grupos, opcionales, elegibles);
   const { motor: delMotor, sistemas } = porSistema;
 
   return (
@@ -99,6 +103,15 @@ export default function EquipoPorSistemas({
             horizontal
             grupo={g}
             valor={seleccion.sel.medidas[g.grupo]}
+            onCambiar={(valor) => seleccion.cambiarMedida(g.grupo, valor)}
+          />
+        ))}
+        {delMotor.elegibles.map((g) => (
+          <TarjetaEleccion
+            key={g.grupo}
+            horizontal
+            grupo={g}
+            valor={seleccion.sel.medidas[g.grupo] ?? SIN}
             onCambiar={(valor) => seleccion.cambiarMedida(g.grupo, valor)}
           />
         ))}

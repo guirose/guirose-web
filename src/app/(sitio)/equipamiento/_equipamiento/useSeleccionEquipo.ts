@@ -3,6 +3,7 @@
 import { useEffect, useMemo } from "react";
 import type {
   GrupoDeMedidas,
+  GrupoDeOpciones,
   GrupoMedida,
   ItemEquipamiento,
 } from "@/contenido/equipamiento";
@@ -20,16 +21,17 @@ export function useSeleccionEquipo(
   modelo: string,
   grupos: GrupoDeMedidas[],
   opcionales: ItemEquipamiento[],
+  elegibles: GrupoDeOpciones[],
 ) {
   const { seleccion: guardada, listo, guardar } = useCotizacion();
 
   const inicial = useMemo(
-    () => seleccionInicial(tipo, modelo, grupos),
-    [tipo, modelo, grupos],
+    () => seleccionInicial(tipo, modelo, grupos, elegibles),
+    [tipo, modelo, grupos, elegibles],
   );
   const esDeEsteModelo = guardada?.tipo === tipo && guardada.modelo === modelo;
   const sel = esDeEsteModelo
-    ? ajustarSeleccion(guardada, inicial, grupos, opcionales)
+    ? ajustarSeleccion(guardada, inicial, grupos, opcionales, elegibles)
     : inicial;
 
   useEffect(() => {

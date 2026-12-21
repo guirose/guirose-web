@@ -10,6 +10,7 @@ import {
 } from "@phosphor-icons/react/ssr";
 import type {
   GrupoDeMedidas,
+  GrupoDeOpciones,
   GrupoMedida,
   ItemEquipamiento,
   Material,
@@ -26,7 +27,7 @@ import {
   tamanoOpcion,
 } from "@/contenido/accesorios";
 import FotoAccesorio from "./FotoAccesorio";
-import { claveDe, CONSULTAR, MAX_CANTIDAD } from "@/cotizacion/seleccion";
+import { claveDe, CONSULTAR, MAX_CANTIDAD, SIN } from "@/cotizacion/seleccion";
 
 // Frase de ayuda
 const AYUDA: Record<GrupoMedida, (g: GrupoDeMedidas) => string> = {
@@ -508,6 +509,96 @@ export function TarjetaOpcional({
           </button>
         </div>
         <p aria-hidden="true" className="mt-2.5 min-h-5" />
+      </div>
+    </article>
+  );
+}
+
+// Texto de una opción de la tarjeta de elección
+function textoEleccion(item: ItemEquipamiento, titulo: string) {
+  const datos = describirItem(item);
+  const partes = detalleBateria(item)?.split(" - ");
+  if (!partes) return { principal: etiquetaCompleta(item), secundario: "" };
+  const resto = datos.nombre.toLowerCase().startsWith(titulo.toLowerCase())
+    ? datos.nombre.slice(titulo.length).trim()
+    : datos.nombre;
+  return {
+    principal: [resto, partes[0]].filter(Boolean).join(" "),
+    secundario: partes.slice(1).join(" - "),
+  };
+}
+
+// Una sola tarjeta para un opcional con 2 o más opciones
+// una lista con Sin batería / cada batería / No estoy seguro. Solo se puede elegir una
+export function TarjetaEleccion({
+  grupo,
+  valor,
+  onCambiar,
+  horizontal = false,
+}: {
+  grupo: GrupoDeOpciones;
+  valor: string;
+  onCambiar: (valor: string) => void;
+  horizontal?: boolean;
+}) {
+  const idTitulo = `titulo-eleccion-${grupo.grupo}`;
+  const elegido = grupo.opciones.find((o) => claveDe(o) === valor);
+  const datos = describirItem(elegido ?? grupo.opciones[0]);
+  const detalle = elegido ? textoEleccion(elegido, grupo.titulo) : undefined;
+
+  return (
+    <article
+      className={`${tarjeta} ${horizontal ? "sm:flex-row sm:items-center" : ""}`}
+    >
+      <div className={horizontal ? envolturaLateral : ""}>
+        <div className="relative w-full sm:w-auto">
+          <FotoAccesorio
+            foto={datos.foto}
+            className={horizontal ? fotoLateral : fotoGrande}
+          />
+          <span className={etiquetaOpcional}>Opcional</span>
+        </div>
+      </div>
+
+      <div className="flex flex-1 flex-col p-4.5">
+        <h3
+          id={idTitulo}
+          className="text-xl font-bold leading-tight text-guirose-marino"
+        >
+          {grupo.titulo}
+        </h3>
+        <p className="mt-1.5 text-[15px] leading-snug text-guirose-texto">
+          Si la quieres, elige una opción.
+        </p>
+
+        <div className="mt-auto pt-4">
+          <Lista
+            id={`${idTitulo}-lista`}
+            etiqueta="Opción"
+            valor={valor}
+            onCambiar={onCambiar}
+          >
+            <option value={SIN}>{`Sin ${grupo.titulo.toLowerCase()}`}</option>
+            {grupo.opciones.map((o) => {
+              const t = textoEleccion(o, grupo.titulo);
+              return (
+                <option key={o.clave} value={claveDe(o)}>
+                  {[t.principal, t.secundario].filter(Boolean).join(" - ")}
+                </option>
+              );
+            })}
+            <option value={CONSULTAR}>No estoy seguro</option>
+          </Lista>
+        </div>
+
+        <p
+          aria-live="polite"
+          className="mt-2.5 min-h-5 text-sm leading-snug text-guirose-texto"
+        >
+          {valor === CONSULTAR
+            ? "Un asesor te ayudará a elegir."
+            : detalle?.secundario}
+        </p>
       </div>
     </article>
   );
