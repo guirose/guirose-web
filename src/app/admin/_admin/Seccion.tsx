@@ -2,6 +2,7 @@
 
 import { useMiembro } from "@/panel/contexto";
 import { elementoDe } from "./menu";
+import ListaAccesorios from "./accesorios/ListaAccesorios";
 import PantallaCotizaciones from "./cotizaciones/PantallaCotizaciones";
 import PantallaKits from "./kits/PantallaKits";
 import PantallaPrecios from "./precios/PantallaPrecios";
@@ -14,6 +15,7 @@ export default function Seccion({ clave }: { clave: string }) {
 
   const sinPermiso = elemento.soloAdmin && miembro.rol !== "admin";
 
+  if (clave === "accesorios" && !sinPermiso) return <ListaAccesorios />;
   if (clave === "precios" && !sinPermiso) return <PantallaPrecios />;
   if (clave === "cotizaciones" && !sinPermiso) return <PantallaCotizaciones />
   if (clave === "kits" && !sinPermiso) return <PantallaKits />;
