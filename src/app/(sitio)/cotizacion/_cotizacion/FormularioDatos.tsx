@@ -690,13 +690,15 @@ export default function FormularioDatos() {
           resumen={resumen}
           className="hidden lg:sticky lg:top-[140px] lg:block"
         >
-          <a
-            href={ruta(`/equipamiento/${seleccion.tipo}/${seleccion.modelo}`)}
-            className={`${enlace} mt-2 w-full justify-center`}
-          >
-            <ArrowLeftIcon aria-hidden="true" className="h-[18px] w-[18px]" />
-            Volver al equipamiento
-          </a>
+          {!resumen.sinEquipamiento && (
+            <a
+              href={ruta(`/equipamiento/${seleccion.tipo}/${seleccion.modelo}`)}
+              className={`${enlace} mt-2 w-full justify-center`}
+            >
+              <ArrowLeftIcon aria-hidden="true" className="h-[18px] w-[18px]" />
+              Volver al equipamiento
+            </a>
+          )}
         </PanelCotizacion>
       </div>
     </div>

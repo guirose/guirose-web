@@ -35,7 +35,7 @@ export function armarMensaje(r: ResumenCotizacion, d: DatosCliente, ubicacion?: 
     ...(r.uso ? [`*Actividad:* ${r.uso}`] : []),
     "",
     ...(r.sinEquipamiento
-      ? ["*Accesorios:* por definir con el asesor."]
+      ? ["*Accesorios:* solo el motor, sin accesorios."]
       : [
           "*Lo que elegí:*",
           ...[...r.medidas, ...r.extensiones, ...r.opcionales].map(lineaDe),

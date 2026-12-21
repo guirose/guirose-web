@@ -121,12 +121,11 @@ export default async function PaginaEquipamiento({ params }: Props) {
 
             <section className="mt-6 rounded-2xl bg-guirose-espuma p-6 lg:p-8">
               <h2 className="text-[24px] font-bold text-guirose-marino">
-                Tu asesor confirma el equipamiento
+                Ya casi estamos
               </h2>
               <p className="mt-2 max-w-[560px] text-lg text-guirose-texto">
-                Para este modelo el equipo se define contigo. Continúa con tu
-                cotización y tu asesor te enviará la lista completa por
-                WhatsApp.
+                Este modelo se vende solo, sin accesorios. Te llevamos a tus
+                datos para terminar tu cotización.
               </p>
               <ContinuarSinEquipo tipo={tipo} modelo={modelo} />
             </section>

@@ -52,7 +52,7 @@ export default function PanelCotizacion({
   const filas: { etiqueta: string; valor: ReactNode }[] = resumen.sinEquipamiento ? [
     { etiqueta: "Motor", valor: `${motor.linea} ${motor.hp} HP` },
     { etiqueta: "Modelo", valor: variante.codigo },
-    { etiqueta: "Accesorios", valor: "Los confirma tu asesor" },
+    { etiqueta: "Accesorios", valor: "Solo el motor" },
   ] : [
     { etiqueta: "Motor", valor: `${motor.linea} ${motor.hp} HP` },
     { etiqueta: "Modelo", valor: variante.codigo },
