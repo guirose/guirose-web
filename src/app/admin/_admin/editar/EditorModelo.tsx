@@ -7,6 +7,7 @@ import {
   quitarPieza,
   type Pieza,
 } from "@/panel/equipamiento";
+import type { CualFoto } from "@/panel/fotosPotencia";
 import {
   OPCIONES_DISPONIBILIDAD,
   permitidas,
@@ -19,15 +20,20 @@ import {
   listaParaLaWeb,
   mismosDatos,
   normalizarErp,
+  quitarFotoModelo,
+  subirFotoModelo,
   usosCambiados,
   validar,
   type DatosModelo,
   type DetalleModelo,
   type Errores,
   type NivelUso,
+  type ResultadoGuardado,
 } from "@/panel/modelo";
 import { fechaCorta } from "@/panel/modelos";
+import DialogoConfirmar from "../DialogoConfirmar";
 import { EtiquetaEstado } from "../modelos/piezas";
+import FotosPotencia from "../potencia/FotosPotencia";
 import { BOTON_PRINCIPAL, BOTON_SECUNDARIO, CAMPO } from "../precios/clases";
 import DialogoAccesorio from "./DialogoAccesorio";
 import DialogoArchivar from "./DialogoArchivar";
@@ -73,6 +79,8 @@ export default function EditorModelo({
   const [errores, setErrores] = useState<Errores>({});
   const [ocupado, setOcupado] = useState(false);
   const [archivando, setArchivando] = useState(false);
+  const [subiendo, setSubiendo] = useState<CualFoto | null>(null);
+  const [quitando, setQuitando] = useState<CualFoto | null>(null);
   const [ventanaEquipo, setVentanaEquipo] = useState<VentanaEquipo | null>(
     null,
   );
@@ -149,6 +157,38 @@ export default function EditorModelo({
     } finally {
       setOcupado(false);
     }
+  }
+
+  // Subir y quitar una foto siguen los mismos pasos
+  async function cambiarFoto(
+    accion: () => Promise<ResultadoGuardado>,
+    exito: string,
+  ) {
+    setOcupado(true);
+    alEmpezar();
+    try {
+      const r = await accion();
+      await alTerminar(
+        r === "conflicto"
+          ? { tipo: "aviso", lineas: [CONFLICTO] }
+          : { tipo: "ok", lineas: [exito] },
+      );
+    } catch (error) {
+      await alTerminar({ tipo: "aviso", lineas: [mensajeDe(error)] });
+    } finally {
+      setOcupado(false);
+      setSubiendo(null);
+    }
+  }
+
+  function subirFoto(cual: CualFoto, archivo: File) {
+    setSubiendo(cual);
+    cambiarFoto(
+      () => subirFotoModelo(detalle, cual, archivo),
+      fila.estado === "web"
+        ? `Foto guardada. Ya se ve en la ficha de ${fila.codigo}.`
+        : `Foto guardada. Se verá cuando muestres ${fila.codigo} en la web.`,
+    );
   }
 
   async function quitarAccesorio(pieza: Pieza, marcar: boolean) {
@@ -325,6 +365,16 @@ export default function EditorModelo({
               </p>
             )}
           </Tarjeta>
+
+          <FotosPotencia
+            fila={detalle.fotos}
+            dePotencia={detalle.fotos.dePotencia}
+            subiendo={subiendo}
+            bloqueado={ocupado}
+            sinGuardar={sinGuardar}
+            alSubir={subirFoto}
+            alQuitar={setQuitando}
+          />
 
           <Tarjeta
             titulo="Equipamiento"
@@ -512,6 +562,21 @@ export default function EditorModelo({
             alGuardar={alTerminar}
           />
         ))}
+
+      {quitando && (
+        <DialogoConfirmar
+          titulo={`¿Usar la foto ${quitando === "motor" ? "1" : "2"} de ${detalle.fotos.hp} HP?`}
+          texto={`${fila.codigo} dejará de usar su foto propia y mostrará la de su potencia.`}
+          boton={`Usar la de ${detalle.fotos.hp} HP`}
+          alCerrar={() => setQuitando(null)}
+          alConfirmar={() =>
+            cambiarFoto(
+              () => quitarFotoModelo(detalle, quitando),
+              `Listo. ${fila.codigo} vuelve a usar la foto de ${detalle.fotos.hp} HP.`,
+            )
+          }
+        />
+      )}
 
       {archivando && (
         <DialogoArchivar

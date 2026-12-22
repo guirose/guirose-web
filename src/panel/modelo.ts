@@ -12,6 +12,8 @@ import {
   type EstadoModelo,
   type FilaModelo,
 } from "./modelos";
+import { REGLAS, subirArchivo, type CualFoto } from "./fotosPotencia";
+import { mensajeDeBase, type TipoPotencia } from "./potencias";
 import { clientePanel } from "./supabase";
 
 // ---------- Tipos ----------
@@ -35,6 +37,14 @@ export type DatosModelo = {
   sinEquipamiento: boolean;
 };
 
+type ParDeFotos = { foto: string | null; fotoLancha: string | null };
+
+export type FotosDelModelo = ParDeFotos & {
+  tipo: TipoPotencia;
+  hp: number;
+  dePotencia: ParDeFotos;
+};
+
 export type DetalleModelo = {
   fila: FilaModelo; // el mismo formato de la lista: así se reusan las acciones
   titulo: string; // "Mercury SeaPro - 115 HP - 4 tiempos"
@@ -43,6 +53,7 @@ export type DetalleModelo = {
   usos: UsoDelModelo[];
   accesorios: number;
   piezas: Pieza[];
+  fotos: FotosDelModelo;
 };
 
 export type Errores = Partial<Record<"erp" | "peso" | "nota", string>>;
@@ -65,7 +76,15 @@ type Crudo = {
   mando: string;
   elevacion: string;
   actualizado_en: string;
-  motores: { tipo: string; hp: number; linea: string } | null;
+  foto: string | null;
+  foto_lancha: string | null;
+  motores: {
+    tipo: TipoPotencia;
+    hp: number;
+    linea: string;
+    foto: string | null;
+    foto_lancha: string | null;
+  } | null;
 };
 
 export async function cargarDetalle(id: number): Promise<DetalleModelo> {
@@ -80,7 +99,7 @@ export async function cargarDetalle(id: number): Promise<DetalleModelo> {
     supabase
       .from("modelos")
       .select(
-        "id, codigo, erp_id, peso_kg, peso_por_confirmar, disponibilidad, nota_interna, sin_equipamiento, activo, ofrecido, arranque, cola, mando, elevacion, actualizado_en, motores(tipo, hp, linea)",
+        "id, codigo, erp_id, peso_kg, peso_por_confirmar, disponibilidad, nota_interna, sin_equipamiento, activo, ofrecido, arranque, cola, mando, elevacion, actualizado_en, foto, foto_lancha, motores(tipo, hp, linea, foto, foto_lancha)",
       )
       .eq("id", id)
       .maybeSingle(),
@@ -174,6 +193,16 @@ export async function cargarDetalle(id: number): Promise<DetalleModelo> {
     usos: listaUsos,
     accesorios: piezas.length,
     piezas,
+    fotos: {
+      tipo: m.motores.tipo,
+      hp: m.motores.hp,
+      foto: m.foto,
+      fotoLancha: m.foto_lancha,
+      dePotencia: {
+        foto: m.motores.foto,
+        fotoLancha: m.motores.foto_lancha,
+      },
+    },
   };
 }
 
@@ -323,6 +352,45 @@ export async function guardarModelo(
       );
   }
   return "guardado";
+}
+
+// ---------- Fotos propias ----------
+
+async function guardarRuta(
+  original: DetalleModelo,
+  cual: CualFoto,
+  ruta: string | null,
+): Promise<ResultadoGuardado> {
+  const supabase = clientePanel();
+  if (!supabase)
+    throw new ErrorPanel(
+      "El panel no está configurado en esta copia del sitio.",
+    );
+  const { data, error } = await supabase
+    .from("modelos")
+    .update({ [REGLAS[cual].columna]: ruta })
+    .eq("id", original.fila.id)
+    // Candado: si otra persona lo cambió antes, no se guarda nada
+    .eq("actualizado_en", original.fila.actualizadoEn)
+    .select("id");
+  if (error) throw new ErrorPanel(mensajeDeBase(error));
+  return !data || data.length === 0 ? "conflicto" : "guardado";
+}
+
+export async function subirFotoModelo(
+  original: DetalleModelo,
+  cual: CualFoto,
+  archivo: File,
+): Promise<ResultadoGuardado> {
+  const ruta = await subirArchivo(`modelo-${original.fila.id}`, cual, archivo);
+  return guardarRuta(original, cual, ruta);
+}
+
+export function quitarFotoModelo(
+  original: DetalleModelo,
+  cual: CualFoto,
+): Promise<ResultadoGuardado> {
+  return guardarRuta(original, cual, null);
 }
 
 // ---------- Cambiar el estado (mostrar, quitar, archivar, restaurar) ----------

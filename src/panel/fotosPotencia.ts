@@ -157,13 +157,13 @@ function mensajeDeSubida(error: unknown): string {
   return "No se pudo subir la foto. Revisa tu conexión e inténtalo de nuevo.";
 }
 
-export async function subirFoto(
-  potencia: FilaPotencia,
+export async function subirArchivo(
+  dueno: `potencia-${number}` | `modelo-${number}`,
   cual: CualFoto,
   archivo: File,
-): Promise<ResultadoGuardado> {
+): Promise<string> {
   const copia = await prepararFoto(archivo, cual);
-  const ruta = `motores/potencia-${potencia.id}-${cual}-${alAzar()}.${EXTENSION[copia.type]}`;
+  const ruta = `motores/${dueno}-${cual}-${alAzar()}.${EXTENSION[copia.type]}`;
 
   const { error } = await clientePotencias()
     .storage.from("catalogo")
@@ -173,7 +173,15 @@ export async function subirFoto(
       upsert: false, // nunca reemplaza un archivo que ya existe
     });
   if (error) throw new ErrorPanel(mensajeDeSubida(error));
+  return ruta;
+}
 
+export async function subirFoto(
+  potencia: FilaPotencia,
+  cual: CualFoto,
+  archivo: File,
+): Promise<ResultadoGuardado> {
+  const ruta = await subirArchivo(`potencia-${potencia.id}`, cual, archivo);
   return actualizarPotencia(potencia, { [REGLAS[cual].columna]: ruta });
 }
 
