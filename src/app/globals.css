@@ -612,3 +612,63 @@ html {
 @media (prefers-reduced-motion: reduce) {
   .gracias-ok { animation: none; }
 }
+
+@keyframes foto-sale {
+  0%,
+  45% {
+    opacity: 1;
+    filter: blur(0);
+  }
+  52%,
+  95% {
+    opacity: 0;
+    filter: blur(4px);
+  }
+  100% {
+    opacity: 1;
+    filter: blur(0);
+  }
+}
+
+@keyframes foto-entra {
+  0%,
+  45% {
+    opacity: 0;
+    filter: blur(4px);
+  }
+  52%,
+  95% {
+    opacity: 1;
+    filter: blur(0);
+  }
+  100% {
+    opacity: 0;
+    filter: blur(4px);
+  }
+}
+
+.foto-motor,
+.foto-lancha,
+.punto-1,
+.punto-2 {
+  transition: opacity 200ms ease-out;
+}
+
+.foto-lancha,
+.punto-2,
+[data-foto="2"] :is(.foto-motor, .punto-1) {
+  opacity: 0;
+}
+
+[data-foto="2"] :is(.foto-lancha, .punto-2) {
+  opacity: 1;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  [data-foto="auto"] :is(.foto-motor, .punto-1) {
+    animation: foto-sale 10s var(--ease-out) infinite;
+  }
+  [data-foto="auto"] :is(.foto-lancha, .punto-2) {
+    animation: foto-entra 10s var(--ease-out) infinite;
+  }
+}

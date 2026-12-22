@@ -6,6 +6,7 @@ import PasosCotizacion from "@/ui/PasosCotizacion";
 import {
   fichaDe,
   fotoDe,
+  fotoLanchaDe,
   infoTipo,
   pesoDe,
   rutaDe,
@@ -18,6 +19,7 @@ import {
 } from "@/contenido/motores";
 import { ruta } from "@/ruta";
 import BannerFicha from "./BannerFicha";
+import FotosFicha from "./FotosFicha";
 import TablaFicha from "./TablaFicha";
 import TarjetaModelo from "./TarjetaModelo";
 
@@ -40,6 +42,9 @@ export default function HojaModelo({ motor, variante }: Props) {
   const { anterior, siguiente } = vecinosDe(motor);
   const dosMandos = tieneDosMandos(motor);
   const hrefEquipamiento = ruta(`/equipamiento/${tipo}/${variante.codigo}`);
+
+  const alt = `Motor Mercury ${motor.linea} de ${motor.hp} HP, ${variante.control.toLowerCase()}`;
+  const fotoLancha = fotoLanchaDe(motor, variante);
 
   const claves = [
     { valor: motor.datos.cilindrada, etiqueta: "Cilindrada" },
@@ -79,24 +84,34 @@ export default function HojaModelo({ motor, variante }: Props) {
         <AnimarAlVer className="mt-4 grid gap-6 pb-10 lg:grid-cols-2 lg:items-start lg:gap-14 lg:pb-12">
           {/* foto fija al bajar */}
           <div className="rounded-[28px] bg-guirose-espuma p-4 sm:p-5 lg:sticky lg:top-40">
-            <div className="relative isolate flex items-center justify-center overflow-hidden rounded-2xl bg-white px-4 py-8 lg:h-[min(620px,calc(100vh-13rem))] lg:py-6">
-              <span
-                aria-hidden="true"
-                className="ficha-numero pointer-events-none absolute -bottom-[0.12em] -left-[0.04em] -z-10 select-none text-[190px] font-extrabold leading-none tracking-[-0.04em] text-guirose-accion/10 lg:text-[300px]"
-              >
-                {motor.hp}
-              </span>
-              <div className="ficha-foto relative mx-auto aspect-square w-full max-w-[560px] lg:h-full lg:w-auto lg:max-w-full">
-                <Image
-                  src={fotoDe(motor, variante)}
-                  alt={`Motor Mercury ${motor.linea} de ${motor.hp} HP, ${variante.control.toLowerCase()}`}
-                  fill
-                  preload
-                  sizes="(min-width: 1024px) 640px, 90vw"
-                  className="object-contain mix-blend-multiply"
-                />
+            {fotoLancha ? (
+              <FotosFicha
+                hp={motor.hp}
+                foto={fotoDe(motor, variante)}
+                fotoLancha={fotoLancha}
+                alt={alt}
+                altLancha={`Motor Mercury ${motor.linea} de ${motor.hp} HP puesto en una lancha`}
+              />
+            ) : (
+              <div className="relative isolate flex items-center justify-center overflow-hidden rounded-2xl bg-white px-4 py-8 lg:h-[min(620px,calc(100vh-13rem))] lg:py-6">
+                <span
+                  aria-hidden="true"
+                  className="ficha-numero pointer-events-none absolute -bottom-[0.12em] -left-[0.04em] -z-10 select-none text-[190px] font-extrabold leading-none tracking-[-0.04em] text-guirose-accion/10 lg:text-[300px]"
+                >
+                  {motor.hp}
+                </span>
+                <div className="ficha-foto relative mx-auto aspect-square w-full max-w-[560px] lg:h-full lg:w-auto lg:max-w-full">
+                  <Image
+                    src={fotoDe(motor, variante)}
+                    alt={alt}
+                    fill
+                    preload
+                    sizes="(min-width: 1024px) 640px, 90vw"
+                    className="object-contain mix-blend-multiply"
+                  />
+                </div>
               </div>
-            </div>
+            )}
             <p className="mt-3 px-1 text-[13px] text-guirose-texto">
               *Imagen referencial.
             </p>

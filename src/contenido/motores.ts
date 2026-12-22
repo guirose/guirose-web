@@ -18,6 +18,7 @@ export type Variante = {
   control: Control;
   inclinacion: Inclinacion;
   foto?: string;
+  fotoLancha?: string;
 };
 
 // Datos que comparten los modelos de una misma potencia
@@ -45,6 +46,7 @@ export type Motor = {
   datos: DatosMotor;
   variantes: Variante[];
   foto?: string;
+  fotoLancha?: string;
 };
 
 export const TIPOS_MOTOR: TipoMotor[] = ["2-tiempos", "4-tiempos"];
@@ -68,9 +70,11 @@ function esUno<T>(lista: readonly T[], valor: unknown): valor is T {
 
 type VarianteCruda = (typeof catalogo.motores)[number]["variantes"][number] & {
   foto?: string;
+  fotoLancha?: string;
 };
 type MotorCrudo = Omit<(typeof catalogo.motores)[number], "variantes"> & {
   foto?: string;
+  fotoLancha?: string;
   variantes: VarianteCruda[];
 };
 
@@ -100,6 +104,7 @@ function leerMotor(m: MotorCrudo): Motor {
       control: x.control,
       inclinacion: x.inclinacion,
       ...(x.foto ? { foto: x.foto } : {}),
+      ...(x.fotoLancha ? { fotoLancha: x.fotoLancha } : {}),
     };
   });
 
@@ -111,6 +116,7 @@ function leerMotor(m: MotorCrudo): Motor {
     datos: { ...m.datos, arranque: m.datos.arranque },
     variantes,
     ...(m.foto ? { foto: m.foto } : {}),
+    ...(m.fotoLancha ? { fotoLancha: m.fotoLancha } : {}),
   };
 }
 
@@ -164,6 +170,13 @@ export const fotoDe = (motor: Motor, variante?: Variante): string =>
   fotoStorage(variante?.foto) ??
   fotoStorage(motor.foto) ??
   `/imagenes/${carpetaFotos[motor.tipo]}/${slugDe(motor)}.png`;
+
+// Segunda foto de la ficha
+export const fotoLanchaDe = (
+  motor: Motor,
+  variante: Variante,
+): string | undefined =>
+  fotoStorage(variante.fotoLancha) ?? fotoStorage(motor.fotoLancha);
 
 // Características base
 export const fichaDe = (motor: Motor): FilaFicha[] => {

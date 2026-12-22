@@ -1,4 +1,5 @@
 import { createClient } from "@supabase/supabase-js";
+import { existsSync } from "node:fs";
 import { writeFile } from "node:fs/promises";
 import { pathToFileURL } from "node:url";
 
@@ -7,9 +8,9 @@ const SALIDA_VERSION = "public/version-catalogo.json";
 
 const CONSULTA = `
   tipo, hp, linea, descripcion, datos_tipo, cilindros, valvulas, cilindrada,
-  rango_rpm, relacion, aceite, orden, foto,
+  rango_rpm, relacion, aceite, orden, foto, foto_lancha,
   modelos (
-    codigo, arranque, cola, mando, elevacion, peso_kg, disponibilidad, orden, foto,
+    codigo, arranque, cola, mando, elevacion, peso_kg, disponibilidad, orden, foto, foto_lancha,
     modelo_accesorios (
       categoria, grupo, cantidad, orden,
       accesorios ( 
@@ -65,8 +66,13 @@ export function armarCatalogo(filas, filasUsos = []) {
         control: CONTROL[m.mando],
         inclinacion: INCLINACION[m.elevacion],
         ...(m.foto ? { foto: m.foto } : {}),
+        ...(m.foto_lancha ? { fotoLancha: m.foto_lancha } : {}),
       };
     });
+    // sin foto en la base, la web usa la del sitio: si tampoco existe, se vería rota
+    const delSitio = `public/imagenes/${mo.tipo[0]}T/${mo.hp}-hp.png`;
+    if (!existsSync(delSitio) && !mo.foto && modelos.some((m) => !m.foto))
+      avisos.push(`${nombre}: no tiene foto 1, súbela en el panel (Potencias)`);
     motores.push({
       tipo: mo.tipo,
       hp: mo.hp,
@@ -83,6 +89,7 @@ export function armarCatalogo(filas, filasUsos = []) {
         ...(mo.aceite ? { aceite: mo.aceite } : {}),
       },
       ...(mo.foto ? { foto: mo.foto } : {}),
+      ...(mo.foto_lancha ? { fotoLancha: mo.foto_lancha } : {}),
       variantes,
     });
 
