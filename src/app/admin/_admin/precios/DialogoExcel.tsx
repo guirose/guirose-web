@@ -83,6 +83,17 @@ export default function DialogoExcel({
           Tipo de cambio del archivo:{" "}
           <strong>{vista.tipoCambio.toFixed(2)}</strong>. Cada precio en dólares
           se multiplica por ese número y queda en soles con IGV.
+          {vista.conEspecial > 0 && (
+            <>
+              {" "}
+              {plural(
+                vista.conEspecial,
+                "producto trae precio especial",
+                "productos traen precio especial",
+              )}
+              : se guarda ese precio en lugar del normal.
+            </>
+          )}
         </p>
 
         {nada ? (
@@ -185,6 +196,10 @@ function Avisos({
         : `El archivo trae ${totalFuera} productos que no están en el catálogo y se ignoran (${detalle}).`,
     );
   }
+  if (vista.especialesDescartados > 0)
+    avisos.push(
+      `${plural(vista.especialesDescartados, "precio especial no es menor", "precios especiales no son menores")} al normal y se ignoró: se usó el precio normal.`,
+    );
   if (vista.repetidos > 0)
     avisos.push(
       `${plural(vista.repetidos, "código repetido", "códigos repetidos")} en el archivo: se usó la primera fila de cada uno.`,
@@ -243,6 +258,18 @@ function FilaCambio({ cambio: c }: { cambio: Cambio }) {
               {" "}
               ({c.porcentaje > 0 ? "+" : ""}
               {c.porcentaje.toFixed(1)}%)
+            </span>
+          )}
+        </p>
+      )}
+      {c.especial && (
+        <p className="text-[14px] leading-normal font-semibold text-guirose-marino tabular-nums">
+          Precio especial
+          {c.especial.normal !== null && c.especial.descuento !== null && (
+            <span className="font-normal text-[#4B5D70]">
+              {" "}
+              (normal {soles(c.especial.normal)},{" "}
+              {c.especial.descuento.toFixed(1)}% menos)
             </span>
           )}
         </p>

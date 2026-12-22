@@ -7,6 +7,8 @@ export type FilaExcel = {
   codigo: string;
   familia: string;
   precioUsd: number | null; // null = precio vacío o 0
+  especialUsd: number | null;
+  especialDescartado: boolean;
   stock: number | null; // null = sin dato ("NO COMPRADO" o vacío)
 };
 
@@ -70,6 +72,7 @@ export function interpretar(datos: Celda[][]): ArchivoPrecios {
   const cStock = columna("STOCK");
   const cMoneda = columna("MN");
   const cFamilia = columna("FAMILIA");
+  const cEspecial = columna("PRECIO ESPECIAL");
   const faltan = [cPrecio === -1 && "PRECIO", cStock === -1 && "STOCK"].filter(
     Boolean,
   );
@@ -117,10 +120,19 @@ export function interpretar(datos: Celda[][]): ArchivoPrecios {
 
     const precio = fila[cPrecio];
     const stock = fila[cStock];
+    const precioUsd = esNumero(precio) && precio > 0 ? precio : null;
+
+    const especial = cEspecial === -1 ? null : fila[cEspecial];
+    const hayEspecial = esNumero(especial) && especial > 0;
+    const especialValido =
+      hayEspecial && (precioUsd === null || especial < precioUsd);
+
     filas.push({
       codigo,
       familia: cFamilia === -1 ? "" : String(fila[cFamilia] ?? "").trim(),
-      precioUsd: esNumero(precio) && precio > 0 ? precio : null,
+      precioUsd,
+      especialUsd: especialValido ? especial : null,
+      especialDescartado: hayEspecial && !especialValido,
       stock: esNumero(stock) && stock >= 0 ? Math.floor(stock) : null,
     });
   }
@@ -142,7 +154,13 @@ export type Cambio = {
   stockAntes: number | null;
   stockNuevo: number | null; // null = sin dato: el stock actual no se toca
   porcentaje: number | null; // variación del precio, si había uno antes
+  especial: PrecioEspecial | null;
   alerta: string | null; // por qué merece una mirada
+};
+
+export type PrecioEspecial = {
+  normal: number | null;
+  descuento: number | null;
 };
 
 export type VistaPrevia = {
@@ -151,6 +169,8 @@ export type VistaPrevia = {
   sinCambios: number; // coinciden con lo que ya está guardado
   faltanEnArchivo: FilaPrecio[]; // están en el catálogo con código ERP pero no en el archivo
   sinCodigoErp: number; // productos del catálogo sin código: no se pueden cruzar
+  conEspecial: number;
+  especialesDescartados: number;
   fueraDelCatalogo: Record<string, number>; // del archivo, por familia
   repetidos: number;
   otraMoneda: number;
@@ -173,6 +193,8 @@ export function armarVista(
   const faltanEnArchivo: FilaPrecio[] = [];
   let sinCambios = 0;
   let sinCodigoErp = 0;
+  let conEspecial = 0;
+  let especialesDescartados = 0;
 
   for (const fila of catalogo) {
     if (!fila.erpId) {
@@ -187,10 +209,26 @@ export function armarVista(
     }
     usados.add(codigo);
 
+    // Si hay precio especial válido, ese es el precio; si no, el normal
+    const precioUsd = excel.especialUsd ?? excel.precioUsd;
     const precioNuevo =
+      precioUsd === null ? null : aSoles(precioUsd, archivo.tipoCambio);
+    const normal =
       excel.precioUsd === null
         ? null
         : aSoles(excel.precioUsd, archivo.tipoCambio);
+    const especial: PrecioEspecial | null =
+      excel.especialUsd === null
+        ? null
+        : {
+            normal,
+            descuento:
+              excel.precioUsd === null
+                ? null
+                : (1 - excel.especialUsd / excel.precioUsd) * 100,
+          };
+    if (especial) conEspecial++;
+    if (excel.especialDescartado) especialesDescartados++;
     const precioCambia =
       precioNuevo !== null &&
       (fila.precio === null || Math.abs(fila.precio - precioNuevo) >= 0.005);
@@ -217,7 +255,7 @@ export function armarVista(
       alerta = `El precio ${porcentaje > 0 ? "sube" : "baja"} ${Math.abs(
         Math.round(porcentaje),
       )}%`;
-    else if (excel.precioUsd === null && fila.precio === null)
+    else if (precioUsd === null && fila.precio === null)
       alerta = "El archivo no trae precio y el producto sigue sin precio";
 
     cambios.push({
@@ -227,6 +265,7 @@ export function armarVista(
       stockAntes: fila.stock,
       stockNuevo: stockCambia ? excel.stock : null,
       porcentaje,
+      especial,
       alerta,
     });
   }
@@ -244,6 +283,8 @@ export function armarVista(
     sinCambios,
     faltanEnArchivo,
     sinCodigoErp,
+    conEspecial,
+    especialesDescartados,
     fueraDelCatalogo,
     repetidos: archivo.repetidos,
     otraMoneda: archivo.otraMoneda,
