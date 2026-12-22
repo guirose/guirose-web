@@ -200,6 +200,10 @@ function Avisos({
     avisos.push(
       `${plural(vista.especialesDescartados, "precio especial no es menor", "precios especiales no son menores")} al normal y se ignoró: se usó el precio normal.`,
     );
+  if (vista.sinLargo.length > 0)
+    avisos.push(
+      `Se venden por pie, pero les falta el largo y no se cambió su precio: ${vista.sinLargo.map((f) => f.nombre).join(", ")}. Complétalo en Accesorios y vuelve a cargar el archivo.`,
+    );
   if (vista.repetidos > 0)
     avisos.push(
       `${plural(vista.repetidos, "código repetido", "códigos repetidos")} en el archivo: se usó la primera fila de cada uno.`,
@@ -260,6 +264,11 @@ function FilaCambio({ cambio: c }: { cambio: Cambio }) {
               {c.porcentaje.toFixed(1)}%)
             </span>
           )}
+        </p>
+      )}
+      {c.porPie && c.precioNuevo !== null && (
+        <p className="text-[14px] leading-normal font-semibold text-guirose-marino tabular-nums">
+          Se vende por pie: {soles(c.porPie.precio)} x {c.porPie.pies} pies
         </p>
       )}
       {c.especial && (

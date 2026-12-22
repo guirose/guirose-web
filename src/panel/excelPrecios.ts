@@ -10,6 +10,7 @@ export type FilaExcel = {
   especialUsd: number | null;
   especialDescartado: boolean;
   stock: number | null; // null = sin dato ("NO COMPRADO" o vacío)
+  porPie: boolean; // el precio y el stock son de un solo pie: "(x pie)" en el nombre
 };
 
 export type ArchivoPrecios = {
@@ -72,6 +73,7 @@ export function interpretar(datos: Celda[][]): ArchivoPrecios {
   const cStock = columna("STOCK");
   const cMoneda = columna("MN");
   const cFamilia = columna("FAMILIA");
+  const cNombre = columna("ART_NOMBRE");
   const cEspecial = columna("PRECIO ESPECIAL");
   const faltan = [cPrecio === -1 && "PRECIO", cStock === -1 && "STOCK"].filter(
     Boolean,
@@ -134,6 +136,7 @@ export function interpretar(datos: Celda[][]): ArchivoPrecios {
       especialUsd: especialValido ? especial : null,
       especialDescartado: hayEspecial && !especialValido,
       stock: esNumero(stock) && stock >= 0 ? Math.floor(stock) : null,
+      porPie: cNombre !== -1 && /\b(X|POR) PIE\b/.test(limpiar(fila[cNombre])),
     });
   }
 
@@ -155,6 +158,7 @@ export type Cambio = {
   stockNuevo: number | null; // null = sin dato: el stock actual no se toca
   porcentaje: number | null; // variación del precio, si había uno antes
   especial: PrecioEspecial | null;
+  porPie: { pies: number; precio: number } | null; // soles por pie
   alerta: string | null; // por qué merece una mirada
 };
 
@@ -171,6 +175,7 @@ export type VistaPrevia = {
   sinCodigoErp: number; // productos del catálogo sin código: no se pueden cruzar
   conEspecial: number;
   especialesDescartados: number;
+  sinLargo: FilaPrecio[]; // se venden por pie, pero al accesorio le falta el largo
   fueraDelCatalogo: Record<string, number>; // del archivo, por familia
   repetidos: number;
   otraMoneda: number;
@@ -191,6 +196,7 @@ export function armarVista(
   const usados = new Set<string>();
   const cambios: Cambio[] = [];
   const faltanEnArchivo: FilaPrecio[] = [];
+  const sinLargo: FilaPrecio[] = [];
   let sinCambios = 0;
   let sinCodigoErp = 0;
   let conEspecial = 0;
@@ -209,14 +215,23 @@ export function armarVista(
     }
     usados.add(codigo);
 
+    // Lo que se vende por pie se multiplica por el largo del accesorio
+    if (excel.porPie && !fila.pies) {
+      sinLargo.push(fila);
+      continue;
+    }
+    const veces = excel.porPie && fila.pies ? fila.pies : 1;
+    const stockNuevo =
+      excel.stock === null ? null : Math.floor(excel.stock / veces);
+
     // Si hay precio especial válido, ese es el precio; si no, el normal
     const precioUsd = excel.especialUsd ?? excel.precioUsd;
     const precioNuevo =
-      precioUsd === null ? null : aSoles(precioUsd, archivo.tipoCambio);
+      precioUsd === null ? null : aSoles(precioUsd * veces, archivo.tipoCambio);
     const normal =
       excel.precioUsd === null
         ? null
-        : aSoles(excel.precioUsd, archivo.tipoCambio);
+        : aSoles(excel.precioUsd * veces, archivo.tipoCambio);
     const especial: PrecioEspecial | null =
       excel.especialUsd === null
         ? null
@@ -232,7 +247,7 @@ export function armarVista(
     const precioCambia =
       precioNuevo !== null &&
       (fila.precio === null || Math.abs(fila.precio - precioNuevo) >= 0.005);
-    const stockCambia = excel.stock !== null && excel.stock !== fila.stock;
+    const stockCambia = stockNuevo !== null && stockNuevo !== fila.stock;
 
     // Un producto sin precio ni stock nuevo no aporta nada que guardar
     if (!precioCambia && !stockCambia) {
@@ -263,9 +278,13 @@ export function armarVista(
       precioAntes: fila.precio,
       precioNuevo: precioCambia ? precioNuevo : null,
       stockAntes: fila.stock,
-      stockNuevo: stockCambia ? excel.stock : null,
+      stockNuevo: stockCambia ? stockNuevo : null,
       porcentaje,
       especial,
+      porPie:
+        excel.porPie && precioUsd !== null
+          ? { pies: veces, precio: aSoles(precioUsd, archivo.tipoCambio) }
+          : null,
       alerta,
     });
   }
@@ -285,6 +304,7 @@ export function armarVista(
     sinCodigoErp,
     conEspecial,
     especialesDescartados,
+    sinLargo,
     fueraDelCatalogo,
     repetidos: archivo.repetidos,
     otraMoneda: archivo.otraMoneda,
