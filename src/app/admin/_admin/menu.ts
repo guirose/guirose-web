@@ -47,6 +47,8 @@ export function esActivo(href: string, ruta: string): boolean {
     );
   if (href === "/admin/cotizaciones")
     return ruta === href || ruta.startsWith("/admin/cotizacion");
+  if (href === "/admin/potencias")
+    return ruta === href || ruta === "/admin/potencia";
   if (href === "/admin/accesorios")
     return ruta === href || ruta === "/admin/accesorio";
   return ruta === href || ruta.startsWith(`${href}/`);

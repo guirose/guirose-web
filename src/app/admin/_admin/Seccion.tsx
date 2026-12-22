@@ -5,9 +5,9 @@ import { elementoDe } from "./menu";
 import ListaAccesorios from "./accesorios/ListaAccesorios";
 import PantallaCotizaciones from "./cotizaciones/PantallaCotizaciones";
 import PantallaKits from "./kits/PantallaKits";
+import ListaPotencias from "./potencias/ListaPotencias";
 import PantallaPrecios from "./precios/PantallaPrecios";
 
-// Marcador de las secciones que todavía no se programan
 export default function Seccion({ clave }: { clave: string }) {
   const { miembro } = useMiembro();
   const elemento = elementoDe(clave);
@@ -15,6 +15,7 @@ export default function Seccion({ clave }: { clave: string }) {
 
   const sinPermiso = elemento.soloAdmin && miembro.rol !== "admin";
 
+  if (clave === "potencias" && !sinPermiso) return <ListaPotencias />;
   if (clave === "accesorios" && !sinPermiso) return <ListaAccesorios />;
   if (clave === "precios" && !sinPermiso) return <PantallaPrecios />;
   if (clave === "cotizaciones" && !sinPermiso) return <PantallaCotizaciones />
