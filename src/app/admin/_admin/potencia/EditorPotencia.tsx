@@ -3,7 +3,7 @@
 import { useMemo, useState, type FormEvent } from "react";
 import Link from "next/link";
 import { mensajeDe } from "@/panel/acceso";
-import { quitarFoto, subirFoto, type CualFoto } from "@/panel/fotosPotencia";
+import { quitarFoto, subirFoto, type LugarFoto } from "@/panel/fotosPotencia";
 import type { Aviso } from "@/panel/loteModelos";
 import { tituloTipo } from "@/panel/modelos";
 import {
@@ -28,7 +28,7 @@ import DialogoConfirmar from "../DialogoConfirmar";
 import { Campo, CampoTexto, Tarjeta } from "../editar/piezasEditor";
 import { EtiquetaEstado } from "../modelos/piezas";
 import { BOTON_PRINCIPAL, BOTON_SECUNDARIO, CAMPO } from "../precios/clases";
-import FotosPotencia from "./FotosPotencia";
+import FotosPotencia, { NOMBRE_MANDO } from "./FotosPotencia";
 
 type Props = {
   fila: FilaPotencia | null; // null = potencia nueva
@@ -48,7 +48,7 @@ const LINEAS: LineaPotencia[] = ["SeaPro", "FourStroke", "TwoStroke"];
 const TIPOS: TipoPotencia[] = ["2-tiempos", "4-tiempos"];
 const SELECTOR = `${CAMPO} disabled:cursor-not-allowed disabled:bg-[#F4F6F8]`;
 
-type Pregunta = { clase: "archivar" } | { clase: "quitar"; cual: CualFoto };
+type Pregunta = { clase: "archivar" } | { clase: "quitar"; lugar: LugarFoto };
 
 export default function EditorPotencia({
   fila,
@@ -64,7 +64,7 @@ export default function EditorPotencia({
   const [datos, setDatos] = useState<DatosPotencia>(inicial);
   const [errores, setErrores] = useState<ErroresPotencia>({});
   const [ocupado, setOcupado] = useState(false);
-  const [subiendo, setSubiendo] = useState<CualFoto | null>(null);
+  const [subiendo, setSubiendo] = useState<LugarFoto | null>(null);
   const [pregunta, setPregunta] = useState<Pregunta | null>(null);
 
   const sinGuardar = fila === null || !mismosDatos(inicial, datos);
@@ -131,11 +131,11 @@ export default function EditorPotencia({
     }
   }
 
-  function subir(cual: CualFoto, archivo: File) {
+  function subir(lugar: LugarFoto, archivo: File) {
     if (!fila) return;
-    setSubiendo(cual);
+    setSubiendo(lugar);
     ejecutar(
-      () => subirFoto(fila, cual, archivo),
+      () => subirFoto(fila, lugar, archivo),
       "Foto guardada. Ya se ve en la web.",
     );
   }
@@ -146,8 +146,8 @@ export default function EditorPotencia({
       ejecutar(() => cambiarActivo(fila, false), "Potencia archivada.");
     else
       ejecutar(
-        () => quitarFoto(fila, pregunta.cual),
-        "Foto quitada. Ya no sale en la ficha ni en el catálogo",
+        () => quitarFoto(fila, pregunta.lugar),
+        "Foto quitada. Ya no sale en la web.",
       );
   }
 
@@ -244,7 +244,7 @@ export default function EditorPotencia({
               bloqueado={ocupado}
               sinGuardar={sinGuardar}
               alSubir={subir}
-              alQuitar={(cual) => setPregunta({ clase: "quitar", cual })}
+              alQuitar={(lugar) => setPregunta({ clase: "quitar", lugar })}
             />
           )}
 
@@ -410,14 +410,14 @@ export default function EditorPotencia({
           titulo={
             pregunta.clase === "archivar"
               ? `¿Archivar ${fila.hp} HP de ${tituloTipo(fila.tipo)}?`
-              : `¿Quitar la foto ${pregunta.cual === "motor" ? "1" : "2"}?`
+              : `¿Quitar la foto ${pregunta.lugar.cual === "motor" ? "1" : "2"} de ${NOMBRE_MANDO[pregunta.lugar.mando].toLowerCase()}?`
           }
           texto={
             pregunta.clase === "archivar"
               ? "Deja de salir en el catálogo. No se borra nada y se puede restaurar cuando quieras."
-              : pregunta.cual === "motor"
-                ? "La ficha, el catálogo y el PDF volverán a usar la imagen que viene con el sitio, si existe."
-                : "La ficha mostrará solo la foto 1 y dejará de alternar."
+              : pregunta.lugar.cual === "motor"
+                ? "Los modelos con este mando volverán a usar la imagen que viene con el sitio, si existe."
+                : "La ficha mostrará solo la foto 1 y la pantalla de elegir mando usará la foto general."
           }
           boton={pregunta.clase === "archivar" ? "Archivar" : "Quitar foto"}
           alCerrar={() => setPregunta(null)}

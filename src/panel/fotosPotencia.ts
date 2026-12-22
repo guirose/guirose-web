@@ -3,13 +3,13 @@ import {
   actualizarPotencia,
   clientePotencias,
   type FilaPotencia,
+  type Mando,
   type ResultadoGuardado,
 } from "./potencias";
 
 export type CualFoto = "motor" | "lancha";
 
 type Regla = {
-  columna: "foto" | "foto_lancha";
   acepta: string[]; // formatos que se pueden elegir
   ladoMaximo: number; // la foto se achica hasta este tamaño
   respaldo: "image/png" | "image/jpeg"; // si el navegador no sabe crear WebP
@@ -17,13 +17,11 @@ type Regla = {
 
 export const REGLAS: Record<CualFoto, Regla> = {
   motor: {
-    columna: "foto",
     acepta: ["image/png", "image/webp"],
     ladoMaximo: 800,
     respaldo: "image/png",
   },
   lancha: {
-    columna: "foto_lancha",
     acepta: ["image/jpeg", "image/webp"],
     ladoMaximo: 1000,
     respaldo: "image/jpeg",
@@ -176,18 +174,28 @@ export async function subirArchivo(
   return ruta;
 }
 
+// Un recuadro del panel de Potencias: de qué mando y cuál de las dos fotos
+export type LugarFoto = { mando: Mando; cual: CualFoto };
+
+const columnaDe = ({ mando, cual }: LugarFoto) =>
+  `${cual === "motor" ? "foto" : "lancha"}_${mando}`;
+
 export async function subirFoto(
   potencia: FilaPotencia,
-  cual: CualFoto,
+  lugar: LugarFoto,
   archivo: File,
 ): Promise<ResultadoGuardado> {
-  const ruta = await subirArchivo(`potencia-${potencia.id}`, cual, archivo);
-  return actualizarPotencia(potencia, { [REGLAS[cual].columna]: ruta });
+  const ruta = await subirArchivo(
+    `potencia-${potencia.id}`,
+    lugar.cual,
+    archivo,
+  );
+  return actualizarPotencia(potencia, { [columnaDe(lugar)]: ruta });
 }
 
 export function quitarFoto(
   potencia: FilaPotencia,
-  cual: CualFoto,
+  lugar: LugarFoto,
 ): Promise<ResultadoGuardado> {
-  return actualizarPotencia(potencia, { [REGLAS[cual].columna]: null });
+  return actualizarPotencia(potencia, { [columnaDe(lugar)]: null });
 }

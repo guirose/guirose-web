@@ -7,9 +7,9 @@ const ESPERA_MAXIMA_MS = 5000;
 
 type FilaVariante = {
   codigo: string;
+  mando: "popero" | "remoto";
   peso_kg: number | null;
   foto: string | null;
-  foto_lancha: string | null;
 };
 
 export type FilaMotor = {
@@ -24,13 +24,15 @@ export type FilaMotor = {
   rango_rpm: string;
   relacion: string;
   aceite: string | null;
-  foto: string | null;
-  foto_lancha: string | null;
+  foto_popero: string | null;
+  lancha_popero: string | null;
+  foto_remoto: string | null;
+  lancha_remoto: string | null;
   modelos: FilaVariante[];
 };
 
 const COLUMNAS =
-  "tipo,hp,linea,descripcion,datos_tipo,cilindros,valvulas,cilindrada,rango_rpm,relacion,aceite,foto,foto_lancha,modelos(codigo,peso_kg,foto,foto_lancha)";
+  "tipo,hp,linea,descripcion,datos_tipo,cilindros,valvulas,cilindrada,rango_rpm,relacion,aceite,foto_popero,lancha_popero,foto_remoto,lancha_remoto,modelos(codigo,mando,peso_kg,foto)";
 
 // Pide los datos de hoy. Si algo falla devuelve una lista vacía y la web sigue con lo publicado
 export async function leerMotoresVivos(
@@ -57,14 +59,28 @@ export async function leerMotoresVivos(
   }
 }
 
-function fusionarVariante(v: Variante, fila?: FilaVariante): Variante {
+function fusionarVariante(
+  v: Variante,
+  motor: FilaMotor,
+  fila?: FilaVariante,
+): Variante {
   if (!fila) return v;
   return {
     ...v,
     peso: Number(fila.peso_kg) || v.peso,
-    foto: fila.foto ?? undefined,
-    fotoLancha: fila.foto_lancha ?? undefined,
+    foto: fila.foto ?? motor[`foto_${fila.mando}`] ?? undefined,
+    fotoLancha: motor[`lancha_${fila.mando}`] ?? undefined,
   };
+}
+
+// La de la tarjeta del catálogo: la del popero y, si no hay, la del remoto
+function fotoTarjeta(fila: FilaMotor): string | undefined {
+  const mandos = (["popero", "remoto"] as const).filter((mando) =>
+    fila.modelos.some((m) => m.mando === mando),
+  );
+  return (
+    mandos.map((mando) => fila[`foto_${mando}`]).find(Boolean) ?? undefined
+  );
 }
 
 // Toma el motor publicado y le pone encima los datos de hoy
@@ -83,11 +99,11 @@ export function fusionar(motor: Motor, fila: FilaMotor): Motor {
       relacion: fila.relacion,
       aceite: fila.aceite ?? undefined,
     },
-    foto: fila.foto ?? undefined,
-    fotoLancha: fila.foto_lancha ?? undefined,
+    foto: fotoTarjeta(fila),
     variantes: motor.variantes.map((v) =>
       fusionarVariante(
         v,
+        fila,
         fila.modelos.find((m) => m.codigo === v.codigo),
       ),
     ),
@@ -95,8 +111,8 @@ export function fusionar(motor: Motor, fila: FilaMotor): Motor {
 }
 
 const fotosDe = (motor: Motor): string[] =>
-  [motor, ...motor.variantes]
-    .flatMap((x) => [fotoStorage(x.foto), fotoStorage(x.fotoLancha)])
+  [motor.foto, ...motor.variantes.flatMap((v) => [v.foto, v.fotoLancha])]
+    .map(fotoStorage)
     .filter((direccion) => direccion !== undefined);
 
 // Descarga las fotos nuevas antes de mostrarlas, para que el cambio no deje un hueco en blanco

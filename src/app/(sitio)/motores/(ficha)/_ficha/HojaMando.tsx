@@ -5,6 +5,7 @@ import { ArrowRightIcon } from "@phosphor-icons/react/ssr";
 import BarraFicha from "@/ui/BarraFicha";
 import PasosCotizacion from "@/ui/PasosCotizacion";
 import {
+  fotoLanchaDe,
   infoTipo,
   ofrecidas,
   rutaDe,
@@ -21,12 +22,12 @@ import BannerFicha from "./BannerFicha";
 const MANDO: Record<Control, { foto: string; alt: string; texto: string }> = {
   "Mando popero": {
     foto: "/imagenes/mandos/mando-popero.webp",
-    alt: "Caña de mando popero",
+    alt: "Pescador sentado junto al motor, manejando con la caña",
     texto: "Se maneja desde el motor, con la caña.",
   },
   "Control remoto": {
     foto: "/imagenes/mandos/mando-remoto.webp",
-    alt: "Palanca de control remoto",
+    alt: "Capitán en la cabina, manejando con el timón y la palanca",
     texto: "Se maneja desde el timón, con palanca y cables.",
   },
 };
@@ -101,19 +102,25 @@ export default function HojaMando({ motor: publicado }: { motor: Motor }) {
         >
           {modelos.map((v) => {
             const m = MANDO[v.control];
+            const propia = fotoLanchaDe(v);
             return (
               <li key={v.codigo}>
                 <a
                   href={ruta(rutaModelo(motor, v))}
                   className="group flex h-full touch-manipulation flex-col overflow-hidden rounded-[20px] border-2 border-guirose-espuma-fuerte bg-white transition duration-150 ease-out hover:border-guirose-accion hover:shadow-[0_8px_24px_rgba(8,43,76,0.08)] active:scale-[0.985] focus-visible:outline-3 focus-visible:outline-offset-3 focus-visible:outline-guirose-azul"
                 >
-                  <span className="relative block h-[200px] bg-[#F5FAFF] lg:h-[280px]">
+                  <span className="relative block aspect-3/2 bg-guirose-espuma">
                     <Image
-                      src={m.foto}
-                      alt={m.alt}
+                      src={propia ?? m.foto}
+                      alt={
+                        propia
+                          ? `Motor Mercury ${motor.linea} de ${motor.hp} HP con ${v.control.toLowerCase()}, en una embarcación`
+                          : m.alt
+                      }
                       fill
+                      loading="eager"
                       sizes="(min-width: 640px) 45vw, 90vw"
-                      className="object-contain p-3 mix-blend-multiply"
+                      className="object-cover"
                     />
                   </span>
                   <span className="flex items-center justify-between gap-3 p-4 lg:px-6 lg:py-5">

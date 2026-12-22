@@ -21,14 +21,16 @@ function textoModelos(p: FilaPotencia): string {
 }
 
 function Fotos({ potencia }: { potencia: FilaPotencia }) {
-  const n = cuantasFotos(potencia);
-  return (
+  const { cargadas, total } = cuantasFotos(potencia);
+    return (
     <span
       className={`inline-flex h-[26px] items-center rounded-full px-2.5 text-[13px] font-semibold whitespace-nowrap ${
-        n === 2 ? "bg-[#E3F3EA] text-[#0F6B40]" : "bg-[#FFF4DB] text-[#5C3B00]"
+        cargadas === total
+          ? "bg-[#E3F3EA] text-[#0F6B40]"
+          : "bg-[#FFF4DB] text-[#5C3B00]"
       }`}
     >
-      {n} de 2
+      {cargadas} de {total}
     </span>
   );
 }
@@ -63,8 +65,8 @@ export default function ListaPotencias() {
         <div className="flex max-w-2xl flex-col gap-1.5">
           <h1 className="text-3xl leading-tight font-bold">Potencias</h1>
           <p className="text-[15px] leading-normal text-[#3D4F63]">
-            Cada potencia tiene su ficha técnica, su texto y sus dos fotos, que
-            comparten todos sus modelos.
+            Cada potencia tiene su ficha técnica, su texto y dos fotos por cada
+            mando, que comparten sus modelos.
           </p>
         </div>
         <Link href="/admin/potencia?nuevo=1" className={BOTON_PRINCIPAL}>

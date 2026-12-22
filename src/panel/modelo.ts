@@ -12,8 +12,8 @@ import {
   type EstadoModelo,
   type FilaModelo,
 } from "./modelos";
-import { REGLAS, subirArchivo, type CualFoto } from "./fotosPotencia";
-import { mensajeDeBase, type TipoPotencia } from "./potencias";
+import { subirArchivo } from "./fotosPotencia";
+import { mensajeDeBase, type Mando, type TipoPotencia } from "./potencias";
 import { clientePanel } from "./supabase";
 
 // ---------- Tipos ----------
@@ -37,12 +37,12 @@ export type DatosModelo = {
   sinEquipamiento: boolean;
 };
 
-type ParDeFotos = { foto: string | null; fotoLancha: string | null };
-
-export type FotosDelModelo = ParDeFotos & {
+export type FotoDelModelo = {
   tipo: TipoPotencia;
   hp: number;
-  dePotencia: ParDeFotos;
+  mando: Mando;
+  propia: string | null;
+  deSuMando: string | null; // la que usa si no tiene una propia
 };
 
 export type DetalleModelo = {
@@ -53,7 +53,7 @@ export type DetalleModelo = {
   usos: UsoDelModelo[];
   accesorios: number;
   piezas: Pieza[];
-  fotos: FotosDelModelo;
+  foto: FotoDelModelo;
 };
 
 export type Errores = Partial<Record<"erp" | "peso" | "nota", string>>;
@@ -73,17 +73,16 @@ type Crudo = {
   ofrecido: boolean;
   arranque: string;
   cola: number;
-  mando: string;
+  mando: Mando;
   elevacion: string;
   actualizado_en: string;
   foto: string | null;
-  foto_lancha: string | null;
   motores: {
     tipo: TipoPotencia;
     hp: number;
     linea: string;
-    foto: string | null;
-    foto_lancha: string | null;
+    foto_popero: string | null;
+    foto_remoto: string | null;
   } | null;
 };
 
@@ -99,7 +98,7 @@ export async function cargarDetalle(id: number): Promise<DetalleModelo> {
     supabase
       .from("modelos")
       .select(
-        "id, codigo, erp_id, peso_kg, peso_por_confirmar, disponibilidad, nota_interna, sin_equipamiento, activo, ofrecido, arranque, cola, mando, elevacion, actualizado_en, foto, foto_lancha, motores(tipo, hp, linea, foto, foto_lancha)",
+        "id, codigo, erp_id, peso_kg, peso_por_confirmar, disponibilidad, nota_interna, sin_equipamiento, activo, ofrecido, arranque, cola, mando, elevacion, actualizado_en, foto, motores(tipo, hp, linea, foto_popero, foto_remoto)",
       )
       .eq("id", id)
       .maybeSingle(),
@@ -193,15 +192,12 @@ export async function cargarDetalle(id: number): Promise<DetalleModelo> {
     usos: listaUsos,
     accesorios: piezas.length,
     piezas,
-    fotos: {
+    foto: {
       tipo: m.motores.tipo,
       hp: m.motores.hp,
-      foto: m.foto,
-      fotoLancha: m.foto_lancha,
-      dePotencia: {
-        foto: m.motores.foto,
-        fotoLancha: m.motores.foto_lancha,
-      },
+      mando: m.mando,
+      propia: m.foto,
+      deSuMando: m.motores[`foto_${m.mando}`],
     },
   };
 }
@@ -354,11 +350,10 @@ export async function guardarModelo(
   return "guardado";
 }
 
-// ---------- Fotos propias ----------
+// ---------- Foto propia del motor ----------
 
 async function guardarRuta(
   original: DetalleModelo,
-  cual: CualFoto,
   ruta: string | null,
 ): Promise<ResultadoGuardado> {
   const supabase = clientePanel();
@@ -368,7 +363,7 @@ async function guardarRuta(
     );
   const { data, error } = await supabase
     .from("modelos")
-    .update({ [REGLAS[cual].columna]: ruta })
+    .update({ foto: ruta })
     .eq("id", original.fila.id)
     // Candado: si otra persona lo cambió antes, no se guarda nada
     .eq("actualizado_en", original.fila.actualizadoEn)
@@ -379,18 +374,20 @@ async function guardarRuta(
 
 export async function subirFotoModelo(
   original: DetalleModelo,
-  cual: CualFoto,
   archivo: File,
 ): Promise<ResultadoGuardado> {
-  const ruta = await subirArchivo(`modelo-${original.fila.id}`, cual, archivo);
-  return guardarRuta(original, cual, ruta);
+  const ruta = await subirArchivo(
+    `modelo-${original.fila.id}`,
+    "motor",
+    archivo,
+  );
+  return guardarRuta(original, ruta);
 }
 
 export function quitarFotoModelo(
   original: DetalleModelo,
-  cual: CualFoto,
 ): Promise<ResultadoGuardado> {
-  return guardarRuta(original, cual, null);
+  return guardarRuta(original, null);
 }
 
 // ---------- Cambiar el estado (mostrar, quitar, archivar, restaurar) ----------

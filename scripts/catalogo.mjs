@@ -8,9 +8,9 @@ const SALIDA_VERSION = "public/version-catalogo.json";
 
 const CONSULTA = `
   tipo, hp, linea, descripcion, datos_tipo, cilindros, valvulas, cilindrada,
-  rango_rpm, relacion, aceite, orden, foto, foto_lancha,
+  rango_rpm, relacion, aceite, orden, foto_popero, lancha_popero, foto_remoto, lancha_remoto,
   modelos (
-    codigo, arranque, cola, mando, elevacion, peso_kg, disponibilidad, orden, foto, foto_lancha,
+    codigo, arranque, cola, mando, elevacion, peso_kg, disponibilidad, orden, foto,
     modelo_accesorios (
       categoria, grupo, cantidad, orden,
       accesorios ( 
@@ -56,7 +56,20 @@ export function armarCatalogo(filas, filasUsos = []) {
     if (arranques.size > 1)
       errores.push(`${nombre}: sus modelos tienen arranques distintos`);
 
+    // Cada mando tiene su foto del motor y su foto en la embarcación
+    const FOTOS = {
+      popero: { motor: mo.foto_popero, lancha: mo.lancha_popero },
+      remoto: { motor: mo.foto_remoto, lancha: mo.lancha_remoto },
+    };
+    // La tarjeta del catálogo usa la del popero y, si no hay, la del remoto
+    const fotoTarjeta = ["popero", "remoto"]
+      .filter((mando) => modelos.some((m) => m.mando === mando))
+      .map((mando) => FOTOS[mando].motor)
+      .find(Boolean);
+
     const variantes = modelos.map((m) => {
+      const foto = m.foto ?? FOTOS[m.mando].motor;
+      const fotoLancha = FOTOS[m.mando].lancha;
       if (m.peso_kg == null)
         errores.push(`${mo.tipo} ${m.codigo}: falta el peso`);
       return {
@@ -65,13 +78,13 @@ export function armarCatalogo(filas, filasUsos = []) {
         peso: Number(m.peso_kg),
         control: CONTROL[m.mando],
         inclinacion: INCLINACION[m.elevacion],
-        ...(m.foto ? { foto: m.foto } : {}),
-        ...(m.foto_lancha ? { fotoLancha: m.foto_lancha } : {}),
+        ...(foto ? { foto } : {}),
+        ...(fotoLancha ? { fotoLancha } : {}),
       };
     });
     // sin foto en la base, la web usa la del sitio: si tampoco existe, se vería rota
     const delSitio = `public/imagenes/${mo.tipo[0]}T/${mo.hp}-hp.png`;
-    if (!existsSync(delSitio) && !mo.foto && modelos.some((m) => !m.foto))
+    if (!existsSync(delSitio) && variantes.some((v) => !v.foto))
       avisos.push(`${nombre}: no tiene foto 1, súbela en el panel (Potencias)`);
     motores.push({
       tipo: mo.tipo,
@@ -88,8 +101,7 @@ export function armarCatalogo(filas, filasUsos = []) {
         relacion: mo.relacion,
         ...(mo.aceite ? { aceite: mo.aceite } : {}),
       },
-      ...(mo.foto ? { foto: mo.foto } : {}),
-      ...(mo.foto_lancha ? { fotoLancha: mo.foto_lancha } : {}),
+      ...(fotoTarjeta ? { foto: fotoTarjeta } : {}),
       variantes,
     });
 

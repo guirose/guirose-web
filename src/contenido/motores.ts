@@ -17,8 +17,8 @@ export type Variante = {
   peso: number; // kg
   control: Control;
   inclinacion: Inclinacion;
-  foto?: string;
-  fotoLancha?: string;
+  foto?: string; // la propia del modelo o la de su mando
+  fotoLancha?: string; // en la embarcación: siempre la de su mando
 };
 
 // Datos que comparten los modelos de una misma potencia
@@ -45,8 +45,7 @@ export type Motor = {
   descripcion: string; // propio de cada potencia
   datos: DatosMotor;
   variantes: Variante[];
-  foto?: string;
-  fotoLancha?: string;
+  foto?: string; // la de la tarjeta del catálogo
 };
 
 export const TIPOS_MOTOR: TipoMotor[] = ["2-tiempos", "4-tiempos"];
@@ -74,7 +73,6 @@ type VarianteCruda = (typeof catalogo.motores)[number]["variantes"][number] & {
 };
 type MotorCrudo = Omit<(typeof catalogo.motores)[number], "variantes"> & {
   foto?: string;
-  fotoLancha?: string;
   variantes: VarianteCruda[];
 };
 
@@ -116,7 +114,6 @@ function leerMotor(m: MotorCrudo): Motor {
     datos: { ...m.datos, arranque: m.datos.arranque },
     variantes,
     ...(m.foto ? { foto: m.foto } : {}),
-    ...(m.fotoLancha ? { fotoLancha: m.fotoLancha } : {}),
   };
 }
 
@@ -161,22 +158,16 @@ const carpetaFotos: Record<TipoMotor, string> = {
   "4-tiempos": "4T",
 };
 
-// Foto de cada motor
-// Orden:
-// 1. foto del modelo
-// 2. foto del motor
-// 3. foto del repositorio (local)
+// Foto del motor
+// Con un modelo: la propia o la de su mando. Sin modelo: la de la tarjeta del catálogo
+// Si no hay ninguna, la imagen que viene con el sitio
 export const fotoDe = (motor: Motor, variante?: Variante): string =>
-  fotoStorage(variante?.foto) ??
-  fotoStorage(motor.foto) ??
+  fotoStorage(variante ? variante.foto : motor.foto) ??
   `/imagenes/${carpetaFotos[motor.tipo]}/${slugDe(motor)}.png`;
 
-// Segunda foto de la ficha
-export const fotoLanchaDe = (
-  motor: Motor,
-  variante: Variante,
-): string | undefined =>
-  fotoStorage(variante.fotoLancha) ?? fotoStorage(motor.fotoLancha);
+// Foto en la embarcación: es la segunda de la ficha y la de la pantalla de elegir mando
+export const fotoLanchaDe = (variante: Variante): string | undefined =>
+  fotoStorage(variante.fotoLancha);
 
 // Características base
 export const fichaDe = (motor: Motor): FilaFicha[] => {

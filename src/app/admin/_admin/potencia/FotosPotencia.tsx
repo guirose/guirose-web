@@ -3,23 +3,21 @@
 import { useEffect, useRef, useState, type DragEvent } from "react";
 import Image from "next/image";
 import { fotoStorage } from "@/contenido/fotos";
-import { REGLAS, type CualFoto } from "@/panel/fotosPotencia";
+import { REGLAS, type CualFoto, type LugarFoto } from "@/panel/fotosPotencia";
+import type { FotoDelModelo } from "@/panel/modelo";
 import { siglaTipo } from "@/panel/modelos";
-import type { FilaPotencia } from "@/panel/potencias";
+import {
+  mandosDe,
+  type FilaPotencia,
+  type Mando,
+  type TipoPotencia,
+} from "@/panel/potencias";
 import { BOTON_PRINCIPAL, BOTON_SECUNDARIO } from "../precios/clases";
 import { Tarjeta } from "../editar/piezasEditor";
 
-type Fotos = Pick<FilaPotencia, "foto" | "fotoLancha">;
-
-type Props = {
-  fila: Pick<FilaPotencia, "tipo" | "hp"> & Fotos;
-  // Solo al editar un modelo: las fotos de su potencia, que usa si no tiene propias
-  dePotencia?: Fotos;
-  subiendo: CualFoto | null;
-  bloqueado: boolean;
-  sinGuardar: boolean;
-  alSubir: (cual: CualFoto, archivo: File) => void;
-  alQuitar: (cual: CualFoto) => void;
+export const NOMBRE_MANDO: Record<Mando, string> = {
+  popero: "Mando popero",
+  remoto: "Control remoto",
 };
 
 const TEXTOS: Record<CualFoto, { titulo: string; ayuda: string }> = {
@@ -29,16 +27,21 @@ const TEXTOS: Record<CualFoto, { titulo: string; ayuda: string }> = {
       "PNG o WebP con fondo transparente, de 500 px o más. Una JPG no sirve aquí porque no guarda la transparencia.",
   },
   lancha: {
-    titulo: "Foto 2: en la lancha",
-    ayuda: "JPG o WebP horizontal, parecida a 4:3, de 800 x 500 px o más.",
+    titulo: "Foto 2: en la embarcación",
+    ayuda:
+      "JPG o WebP horizontal, de 800 x 500 px o más. Sale en la ficha y al elegir el mando.",
   },
 };
+
+const VERDE = "bg-[#E3F3EA] text-[#0F6B40]";
+const CELESTE = "bg-guirose-espuma text-[#0B4F8A]";
+const AMBAR = "bg-[#FFF4DB] text-[#5C3B00]";
 
 const traeArchivo = (e: { dataTransfer: DataTransfer | null }) =>
   e.dataTransfer?.types.includes("Files") ?? false;
 
-export default function FotosPotencia(p: Props) {
-  // Si la foto cae fuera de un recuadro, el navegador la abriría y se perdería la pantalla
+// Si la foto cae fuera de un recuadro, el navegador la abriría y se perdería la pantalla
+function useFrenarSoltar() {
   useEffect(() => {
     const frenar = (e: globalThis.DragEvent) => {
       if (traeArchivo(e)) e.preventDefault();
@@ -50,59 +53,184 @@ export default function FotosPotencia(p: Props) {
       window.removeEventListener("drop", frenar);
     };
   }, []);
-
-  const esModelo = p.dePotencia !== undefined;
-
-  return (
-    <Tarjeta
-      titulo={esModelo ? "Fotos propias (opcional)" : "Fotos de la ficha"}
-      ayuda={
-        esModelo
-          ? `Este modelo ya usa las fotos de ${p.fila.hp} HP. Sube una propia solo si se ve distinto, por ejemplo por la caña o la cola más larga.`
-          : `La ficha de cada modelo alterna estas dos fotos. Las usan todos los modelos de ${p.fila.hp} HP que no tengan fotos propias. Si falta la foto 2, la ficha muestra solo la 1.`
-      }
-    >
-      <div className="grid gap-4 sm:grid-cols-2">
-        {/* al cambiar la foto, el casillero empieza de cero */}
-        <Casillero key={`motor-${p.fila.foto}`} cual="motor" {...p} />
-        <Casillero key={`lancha-${p.fila.fotoLancha}`} cual="lancha" {...p} />
-      </div>
-      <p className="text-[13px] leading-snug text-[#4B5D70]">
-        {p.sinGuardar
-          ? "Guarda o descarta los cambios para poder cambiar las fotos."
-          : "Arrastra cada foto a su recuadro o usa el botón. Se guardan al instante. El panel las achica solo para que la web cargue rápido."}
-      </p>
-    </Tarjeta>
-  );
 }
 
-function Casillero({
-  cual,
+const imagenDelSitio = (tipo: TipoPotencia, hp: number) =>
+  `/imagenes/${siglaTipo(tipo)}/${hp}-hp.png`;
+
+// ---------- Panel de Potencias: dos fotos por cada mando ----------
+
+type PropsPotencia = {
+  fila: FilaPotencia;
+  subiendo: LugarFoto | null;
+  bloqueado: boolean;
+  sinGuardar: boolean;
+  alSubir: (lugar: LugarFoto, archivo: File) => void;
+  alQuitar: (lugar: LugarFoto) => void;
+};
+
+export default function FotosPotencia({
   fila,
-  dePotencia,
   subiendo,
   bloqueado,
   sinGuardar,
   alSubir,
   alQuitar,
-}: Props & { cual: CualFoto }) {
+}: PropsPotencia) {
+  useFrenarSoltar();
+
+  // Lo que comparten los dos recuadros de un mando
+  const recuadro = (mando: Mando, cual: CualFoto) => ({
+    cual,
+    grupo: NOMBRE_MANDO[mando],
+    cargada: fila.fotos[mando][cual === "motor" ? "foto" : "fotoLancha"],
+    enCurso: subiendo?.mando === mando && subiendo.cual === cual,
+    inactivo: bloqueado || sinGuardar,
+    alSubir: (archivo: File) => alSubir({ mando, cual }, archivo),
+    alQuitar: () => alQuitar({ mando, cual }),
+  });
+
+  return (
+    <Tarjeta
+      titulo={`Fotos de ${fila.hp} HP`}
+      ayuda="Cada mando tiene sus dos fotos. Los modelos usan las de su mando, salvo que tengan una foto propia del motor."
+    >
+      {mandosDe(fila).map((mando) => {
+        const modelos = fila.modelos
+          .filter((m) => m.mando === mando && m.estado !== "archivado")
+          .map((m) => m.codigo);
+        const { foto, fotoLancha } = fila.fotos[mando];
+        return (
+          <section
+            key={mando}
+            aria-labelledby={`fotos-${mando}`}
+            className="flex flex-col gap-3 rounded-2xl border border-guirose-espuma-fuerte bg-[#F9FCFF] p-4"
+          >
+            <div>
+              <h3 id={`fotos-${mando}`} className="text-[17px] font-bold">
+                {NOMBRE_MANDO[mando]}
+              </h3>
+              <p className="text-[14px] text-[#4B5D70]">
+                {modelos.length > 0
+                  ? `Lo usan: ${modelos.join(", ")}`
+                  : "Todavía no tiene modelos con este mando."}
+              </p>
+            </div>
+            <div className="grid gap-4 sm:grid-cols-2">
+              {/* al cambiar la foto, el casillero empieza de cero */}
+              <Casillero
+                key={`motor-${foto}`}
+                {...recuadro(mando, "motor")}
+                respaldo={imagenDelSitio(fila.tipo, fila.hp)}
+                textoRespaldo="La del sitio"
+              />
+              <Casillero
+                key={`lancha-${fotoLancha}`}
+                {...recuadro(mando, "lancha")}
+              />
+            </div>
+          </section>
+        );
+      })}
+      <PieDeFotos sinGuardar={sinGuardar} />
+    </Tarjeta>
+  );
+}
+
+// ---------- Editar un modelo: solo la foto del motor, y es opcional ----------
+
+type PropsPropia = {
+  foto: FotoDelModelo;
+  subiendo: boolean;
+  bloqueado: boolean;
+  sinGuardar: boolean;
+  alSubir: (archivo: File) => void;
+  alQuitar: () => void;
+};
+
+export function FotoPropia({
+  foto,
+  subiendo,
+  bloqueado,
+  sinGuardar,
+  alSubir,
+  alQuitar,
+}: PropsPropia) {
+  useFrenarSoltar();
+  const mando = NOMBRE_MANDO[foto.mando].toLowerCase();
+  const deSuMando = fotoStorage(foto.deSuMando);
+
+  return (
+    <Tarjeta
+      titulo="Foto propia del motor (opcional)"
+      ayuda={`Si no subes nada, este modelo usa la foto de ${foto.hp} HP con ${mando}. Sube una propia solo si se ve distinto, por ejemplo por una cola más larga. La foto en la embarcación siempre es la de su mando y se cambia en Potencias.`}
+    >
+      <div className="sm:max-w-[380px]">
+        <Casillero
+          key={foto.propia}
+          cual="motor"
+          grupo="Foto propia"
+          titulo="El motor"
+          opcional
+          cargada={foto.propia}
+          respaldo={deSuMando ?? imagenDelSitio(foto.tipo, foto.hp)}
+          textoRespaldo={deSuMando ? "La de su mando" : "La del sitio"}
+          enCurso={subiendo}
+          inactivo={bloqueado || sinGuardar}
+          alSubir={alSubir}
+          alQuitar={alQuitar}
+        />
+      </div>
+      <PieDeFotos sinGuardar={sinGuardar} />
+    </Tarjeta>
+  );
+}
+
+// ---------- Piezas que usan las dos pantallas ----------
+
+function PieDeFotos({ sinGuardar }: { sinGuardar: boolean }) {
+  return (
+    <p className="text-[13px] leading-snug text-[#4B5D70]">
+      {sinGuardar
+        ? "Guarda o descarta los cambios para poder cambiar las fotos."
+        : "Arrastra la foto a su recuadro o usa el botón. Se guarda al instante. El panel la achica solo para que la web cargue rápido."}
+    </p>
+  );
+}
+
+type PropsCasillero = {
+  cual: CualFoto;
+  grupo: string; // para que un lector de pantalla distinga los recuadros
+  titulo?: string;
+  opcional?: boolean;
+  cargada: string | null; // la ruta guardada en la base
+  respaldo?: string; // la dirección de la imagen que se usa si no hay una cargada
+  textoRespaldo?: string;
+  enCurso: boolean;
+  inactivo: boolean;
+  alSubir: (archivo: File) => void;
+  alQuitar: () => void;
+};
+
+function Casillero({
+  cual,
+  grupo,
+  titulo = TEXTOS[cual].titulo,
+  opcional = false,
+  cargada,
+  respaldo,
+  textoRespaldo,
+  enCurso,
+  inactivo,
+  alSubir,
+  alQuitar,
+}: PropsCasillero) {
   const campo = useRef<HTMLInputElement>(null);
   const [fallo, setFallo] = useState(false);
   const [encima, setEncima] = useState(false);
-  const { titulo, ayuda } = TEXTOS[cual];
 
-  const clave = cual === "motor" ? "foto" : "fotoLancha";
-  const esModelo = dePotencia !== undefined;
-  const cargada = fotoStorage(fila[clave]);
-  const heredada = fotoStorage(dePotencia?.[clave]);
-  // Sin foto 1 cargada, la web usa la imagen que ya viene con el sitio
-  const delSitio =
-    cual === "motor"
-      ? `/imagenes/${siglaTipo(fila.tipo)}/${fila.hp}-hp.png`
-      : undefined;
-  const imagen = fallo ? undefined : (cargada ?? heredada ?? delSitio);
-  const enCurso = subiendo === cual;
-  const inactivo = bloqueado || sinGuardar;
+  const imagen = fallo ? undefined : (fotoStorage(cargada) ?? respaldo);
+  const nombre = `${grupo}, ${titulo.toLowerCase()}`;
 
   function alArrastrar(e: DragEvent) {
     if (!traeArchivo(e)) return;
@@ -121,29 +249,19 @@ function Casillero({
     e.preventDefault();
     setEncima(false);
     const archivo = e.dataTransfer.files[0];
-    if (archivo && !inactivo) alSubir(cual, archivo);
+    if (archivo && !inactivo) alSubir(archivo);
   }
 
   const etiqueta = cargada
-    ? {
-        texto: esModelo ? "Propia" : "Cargada",
-        color: "bg-[#E3F3EA] text-[#0F6B40]",
-      }
-    : heredada
-      ? {
-          texto: `La de ${fila.hp} HP`,
-          color: "bg-guirose-espuma text-[#0B4F8A]",
-        }
-      : imagen
-        ? { texto: "La del sitio", color: "bg-guirose-espuma text-[#0B4F8A]" }
-        : esModelo
-          ? { texto: "Sin foto", color: "bg-[#EEF2F6] text-[#3D4F63]" }
-          : { texto: "Falta", color: "bg-[#FFF4DB] text-[#5C3B00]" };
+    ? { texto: opcional ? "Propia" : "Cargada", color: VERDE }
+    : imagen
+      ? { texto: textoRespaldo, color: CELESTE }
+      : { texto: "Falta", color: AMBAR };
 
   return (
     <div
       role="group"
-      aria-label={titulo}
+      aria-label={nombre}
       onDragOver={alArrastrar}
       onDragLeave={alSalir}
       onDrop={alSoltar}
@@ -151,12 +269,12 @@ function Casillero({
         encima
           ? "border-guirose-accion bg-guirose-espuma ring-3 ring-guirose-azul/25"
           : cargada
-            ? "border-guirose-espuma-fuerte"
-            : "border-dashed border-[#B9D3EE] bg-[#FBFDFF]"
+            ? "border-guirose-espuma-fuerte bg-white"
+            : "border-dashed border-[#B9D3EE] bg-white"
       }`}
     >
-      <div className="flex flex-wrap items-center justify-between gap-2">
-        <h3 className="text-[16px] font-bold">{titulo}</h3>
+      <div className="flex flex-col items-start gap-1.5">
+        <h4 className="text-[16px] font-bold">{titulo}</h4>
         <span
           className={`inline-flex h-[26px] items-center rounded-full px-2.5 text-[13px] font-semibold ${etiqueta.color}`}
         >
@@ -174,7 +292,7 @@ function Casillero({
         {imagen ? (
           <Image
             src={imagen}
-            alt={`${titulo}, ${fila.hp} HP`}
+            alt={nombre}
             fill
             sizes="(min-width: 640px) 360px, 90vw"
             onError={() => setFallo(true)}
@@ -182,9 +300,7 @@ function Casillero({
           />
         ) : (
           <p className="absolute inset-0 grid place-items-center text-[14px] text-[#3D4F63]">
-            {cargada || heredada
-              ? "No se pudo mostrar la foto"
-              : "Arrastra la foto aquí"}
+            {cargada ? "No se pudo mostrar la foto" : "Arrastra la foto aquí"}
           </p>
         )}
         {encima && (
@@ -207,41 +323,43 @@ function Casillero({
           ref={campo}
           type="file"
           accept={REGLAS[cual].acepta.join(",")}
-          aria-label={`Elegir ${titulo.toLowerCase()}`}
+          aria-label={`Elegir archivo: ${nombre}`}
           tabIndex={-1}
           className="sr-only"
           onChange={(e) => {
             const archivo = e.target.files?.[0];
             e.target.value = ""; // permite volver a elegir el mismo archivo
-            if (archivo) alSubir(cual, archivo);
+            if (archivo) alSubir(archivo);
           }}
         />
         <button
           type="button"
           disabled={inactivo}
           onClick={() => campo.current?.click()}
-          className={cargada || esModelo ? BOTON_SECUNDARIO : BOTON_PRINCIPAL}
+          className={cargada || opcional ? BOTON_SECUNDARIO : BOTON_PRINCIPAL}
         >
           {cargada
             ? "Cambiar foto"
-            : esModelo
+            : opcional
               ? "Subir foto propia"
               : "Subir foto"}
-          <span className="sr-only"> {cual === "motor" ? "1" : "2"}</span>
+          <span className="sr-only"> ({nombre})</span>
         </button>
         {cargada && (
           <button
             type="button"
             disabled={inactivo}
-            onClick={() => alQuitar(cual)}
+            onClick={alQuitar}
             className="inline-flex min-h-12 touch-manipulation items-center px-2.5 text-[15px] font-semibold text-guirose-accion underline disabled:cursor-not-allowed disabled:opacity-60 focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-guirose-azul"
           >
-            {esModelo ? `Usar la de ${fila.hp} HP` : "Quitar"}
-            <span className="sr-only"> {titulo.toLowerCase()}</span>
+            {opcional ? "Quitar foto propia" : "Quitar"}
+            <span className="sr-only"> ({nombre})</span>
           </button>
         )}
       </div>
-      <p className="text-[13px] leading-snug text-[#4B5D70]">{ayuda}</p>
+      <p className="text-[13px] leading-snug text-[#4B5D70]">
+        {TEXTOS[cual].ayuda}
+      </p>
     </div>
   );
 }

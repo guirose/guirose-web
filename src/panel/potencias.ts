@@ -7,6 +7,14 @@ import { clientePanel } from "./supabase";
 export type TipoPotencia = "2-tiempos" | "4-tiempos";
 export type LineaPotencia = "SeaPro" | "FourStroke" | "TwoStroke";
 
+export type Mando = "popero" | "remoto";
+export const MANDOS: readonly Mando[] = ["popero", "remoto"];
+
+export type ParDeFotos = {
+  foto: string | null; // foto 1: el motor con fondo transparente
+  fotoLancha: string | null; // foto 2: en la embarcación
+};
+
 export type FilaPotencia = {
   id: number;
   tipo: TipoPotencia;
@@ -22,8 +30,7 @@ export type FilaPotencia = {
   aceite: string | null;
   orden: number;
   activo: boolean;
-  foto: string | null; // foto 1: el motor con fondo transparente
-  fotoLancha: string | null; // foto 2: el motor en la lancha
+  fotos: Record<Mando, ParDeFotos>;
   actualizadoEn: string;
   modelos: ModeloDePotencia[];
 };
@@ -31,6 +38,7 @@ export type FilaPotencia = {
 export type ModeloDePotencia = {
   id: number;
   codigo: string;
+  mando: Mando;
   estado: EstadoModelo;
 };
 
@@ -51,12 +59,15 @@ type FilaCruda = {
   aceite: string | null;
   orden: number;
   activo: boolean;
-  foto: string | null;
-  foto_lancha: string | null;
+  foto_popero: string | null;
+  lancha_popero: string | null;
+  foto_remoto: string | null;
+  lancha_remoto: string | null;
   actualizado_en: string;
   modelos: {
     id: number;
     codigo: string;
+    mando: Mando;
     activo: boolean;
     ofrecido: boolean;
     orden: number;
@@ -64,7 +75,7 @@ type FilaCruda = {
 };
 
 const COLUMNAS =
-  "id, tipo, hp, linea, descripcion, datos_tipo, cilindros, valvulas, cilindrada, rango_rpm, relacion, aceite, orden, activo, foto, foto_lancha, actualizado_en, modelos(id, codigo, activo, ofrecido, orden)";
+  "id, tipo, hp, linea, descripcion, datos_tipo, cilindros, valvulas, cilindrada, rango_rpm, relacion, aceite, orden, activo, foto_popero, lancha_popero, foto_remoto, lancha_remoto, actualizado_en, modelos(id, codigo, mando, activo, ofrecido, orden)";
 
 export function clientePotencias() {
   const supabase = clientePanel();
@@ -91,14 +102,17 @@ function filaDe(c: FilaCruda): FilaPotencia {
     aceite: c.aceite,
     orden: c.orden,
     activo: c.activo,
-    foto: c.foto,
-    fotoLancha: c.foto_lancha,
+    fotos: {
+      popero: { foto: c.foto_popero, fotoLancha: c.lancha_popero },
+      remoto: { foto: c.foto_remoto, fotoLancha: c.lancha_remoto },
+    },
     actualizadoEn: c.actualizado_en,
     modelos: [...c.modelos]
       .sort((a, b) => a.orden - b.orden || a.codigo.localeCompare(b.codigo))
       .map((m) => ({
         id: m.id,
         codigo: m.codigo,
+        mando: m.mando,
         estado: !m.activo ? "archivado" : m.ofrecido ? "web" : "borrador",
       })),
   };
@@ -138,8 +152,27 @@ export function enLaWeb(p: FilaPotencia): number {
   return p.modelos.filter((m) => m.estado === "web").length;
 }
 
-export function cuantasFotos(p: FilaPotencia): number {
-  return (p.foto ? 1 : 0) + (p.fotoLancha ? 1 : 0);
+// Los mandos que se muestran en el panel: los de sus modelos sin archivar y los que ya tienen foto
+// Una potencia sin modelos muestra los dos, porque todavía no se sabe cuál tendrá
+export function mandosDe(p: FilaPotencia): Mando[] {
+  const usados = MANDOS.filter(
+    (mando) =>
+      p.modelos.some((m) => m.mando === mando && m.estado !== "archivado") ||
+      p.fotos[mando].foto !== null ||
+      p.fotos[mando].fotoLancha !== null,
+  );
+  return usados.length > 0 ? usados : [...MANDOS];
+}
+
+export function cuantasFotos(p: FilaPotencia): {
+  cargadas: number;
+  total: number;
+} {
+  const rutas = mandosDe(p).flatMap((mando) => [
+    p.fotos[mando].foto,
+    p.fotos[mando].fotoLancha,
+  ]);
+  return { cargadas: rutas.filter(Boolean).length, total: rutas.length };
 }
 
 // ---------- Formulario ----------

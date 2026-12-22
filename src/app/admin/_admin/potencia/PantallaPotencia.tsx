@@ -43,7 +43,7 @@ export default function PantallaPotencia() {
       alCrear={(nuevo) => {
         setAviso({
           tipo: "ok",
-          lineas: ["Potencia creada. Ahora sube sus dos fotos."],
+          lineas: ["Potencia creada. Ahora sube sus fotos."],
         });
         router.replace(`/admin/potencia?id=${nuevo}`);
       }}

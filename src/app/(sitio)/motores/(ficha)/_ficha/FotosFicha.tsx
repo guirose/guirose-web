@@ -6,7 +6,7 @@ import Image from "next/image";
 type Props = {
   hp: number;
   foto: string; // el motor con fondo transparente
-  fotoLancha: string; // el motor puesto en una lancha
+  fotoLancha?: string; // el motor en la embarcación, si la hay
   alt: string;
   altLancha: string;
 };
@@ -15,7 +15,7 @@ type Modo = "auto" | 1 | 2;
 
 const PUNTOS: { foto: 1 | 2; texto: string }[] = [
   { foto: 1, texto: "Ver la foto 1: el motor" },
-  { foto: 2, texto: "Ver la foto 2: el motor en la lancha" },
+  { foto: 2, texto: "Ver la foto 2: en la embarcación" },
 ];
 
 const TAMANOS = "(min-width: 1024px) 640px, 90vw";
@@ -29,12 +29,14 @@ export default function FotosFicha({
 }: Props) {
   const nombre = useId();
   const [modo, setModo] = useState<Modo>("auto");
-  // La animación espera a que la segunda foto termine de cargar
-  const [segunda, setSegunda] = useState<"cargando" | "lista" | "fallo">(
-    "cargando",
+  // Cómo terminó de cargar la segunda foto. Guarda cuál era: si llega otra, empieza de nuevo
+  const [carga, setCarga] = useState<{ foto: string; bien: boolean } | null>(
+    null,
   );
-
-  const visible = segunda === "lista" ? modo : 1;
+  const resultado = carga?.foto === fotoLancha ? carga : null;
+  const conLancha = fotoLancha !== undefined && resultado?.bien !== false;
+  // La animación espera a que la segunda foto esté lista
+  const visible = resultado?.bien ? modo : 1;
 
   return (
     <div role="group" aria-label="Fotos del motor" data-foto={visible}>
@@ -57,8 +59,8 @@ export default function FotosFicha({
             />
           </div>
         </div>
-        {segunda !== "fallo" && (
-          <div className="foto-lancha absolute inset-0">
+        {conLancha && (
+          <div key={fotoLancha} className="foto-lancha absolute inset-0">
             <Image
               src={fotoLancha}
               alt={altLancha}
@@ -66,15 +68,15 @@ export default function FotosFicha({
               loading="eager"
               fetchPriority="low"
               sizes={TAMANOS}
-              onLoad={() => setSegunda("lista")}
-              onError={() => setSegunda("fallo")}
+              onLoad={() => setCarga({ foto: fotoLancha, bien: true })}
+              onError={() => setCarga({ foto: fotoLancha, bien: false })}
               className="object-cover"
             />
           </div>
         )}
       </div>
 
-      {segunda !== "fallo" && (
+      {conLancha && (
         <div className="mt-2 flex min-h-11 items-center">
           {PUNTOS.map((p) => (
             <label
