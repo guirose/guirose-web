@@ -20,12 +20,12 @@ import BannerFicha from "./BannerFicha";
 
 const MANDO: Record<Control, { foto: string; alt: string; texto: string }> = {
   "Mando popero": {
-    foto: "/imagenes/mandos/mando-popero.jpg",
+    foto: "/imagenes/mandos/mando-popero.webp",
     alt: "Caña de mando popero",
     texto: "Se maneja desde el motor, con la caña.",
   },
   "Control remoto": {
-    foto: "/imagenes/mandos/mando-remoto.jpg",
+    foto: "/imagenes/mandos/mando-remoto.webp",
     alt: "Palanca de control remoto",
     texto: "Se maneja desde el timón, con palanca y cables.",
   },
