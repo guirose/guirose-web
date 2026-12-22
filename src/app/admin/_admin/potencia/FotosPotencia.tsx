@@ -1,6 +1,6 @@
 "use client";
 
-import { useRef, useState } from "react";
+import { useEffect, useRef, useState, type DragEvent } from "react";
 import Image from "next/image";
 import { fotoStorage } from "@/contenido/fotos";
 import { REGLAS, type CualFoto } from "@/panel/fotosPotencia";
@@ -31,7 +31,23 @@ const TEXTOS: Record<CualFoto, { titulo: string; ayuda: string }> = {
   },
 };
 
+const traeArchivo = (e: { dataTransfer: DataTransfer | null }) =>
+  e.dataTransfer?.types.includes("Files") ?? false;
+
 export default function FotosPotencia(p: Props) {
+  // Si la foto cae fuera de un recuadro, el navegador la abriría y se perdería la pantalla
+  useEffect(() => {
+    const frenar = (e: globalThis.DragEvent) => {
+      if (traeArchivo(e)) e.preventDefault();
+    };
+    window.addEventListener("dragover", frenar);
+    window.addEventListener("drop", frenar);
+    return () => {
+      window.removeEventListener("dragover", frenar);
+      window.removeEventListener("drop", frenar);
+    };
+  }, []);
+
   return (
     <Tarjeta
       titulo="Fotos de la ficha"
@@ -45,7 +61,7 @@ export default function FotosPotencia(p: Props) {
       <p className="text-[13px] leading-snug text-[#4B5D70]">
         {p.sinGuardar
           ? "Guarda o descarta los cambios para poder cambiar las fotos."
-          : "Las fotos se guardan al elegirlas. El panel las achica solo para que la web cargue rápido."}
+          : "Arrastra cada foto a su recuadro o usa el botón. Se guardan al instante. El panel las achica solo para que la web cargue rápido."}
       </p>
     </Tarjeta>
   );
@@ -62,6 +78,7 @@ function Casillero({
 }: Props & { cual: CualFoto }) {
   const campo = useRef<HTMLInputElement>(null);
   const [fallo, setFallo] = useState(false);
+  const [encima, setEncima] = useState(false);
   const { titulo, ayuda } = TEXTOS[cual];
 
   const cargada = fotoStorage(cual === "motor" ? fila.foto : fila.fotoLancha);
@@ -74,6 +91,26 @@ function Casillero({
   const enCurso = subiendo === cual;
   const inactivo = bloqueado || sinGuardar;
 
+  function alArrastrar(e: DragEvent) {
+    if (!traeArchivo(e)) return;
+    e.preventDefault(); // sin esto el navegador no deja soltar aquí
+    e.dataTransfer.dropEffect = inactivo ? "none" : "copy";
+    setEncima(!inactivo);
+  }
+
+  function alSalir(e: DragEvent) {
+    // pasar por encima de un botón de adentro no cuenta como salir
+    if (!e.currentTarget.contains(e.relatedTarget as Node | null))
+      setEncima(false);
+  }
+
+  function alSoltar(e: DragEvent) {
+    e.preventDefault();
+    setEncima(false);
+    const archivo = e.dataTransfer.files[0];
+    if (archivo && !inactivo) alSubir(cual, archivo);
+  }
+
   const etiqueta = cargada
     ? { texto: "Cargada", color: "bg-[#E3F3EA] text-[#0F6B40]" }
     : imagen
@@ -84,10 +121,15 @@ function Casillero({
     <div
       role="group"
       aria-label={titulo}
-      className={`flex flex-col gap-3 rounded-[14px] border p-4 ${
-        cargada
-          ? "border-guirose-espuma-fuerte"
-          : "border-dashed border-[#B9D3EE] bg-[#FBFDFF]"
+      onDragOver={alArrastrar}
+      onDragLeave={alSalir}
+      onDrop={alSoltar}
+      className={`flex flex-col gap-3 rounded-[14px] border p-4 transition-colors duration-150 ${
+        encima
+          ? "border-guirose-accion bg-guirose-espuma ring-3 ring-guirose-azul/25"
+          : cargada
+            ? "border-guirose-espuma-fuerte"
+            : "border-dashed border-[#B9D3EE] bg-[#FBFDFF]"
       }`}
     >
       <div className="flex flex-wrap items-center justify-between gap-2">
@@ -102,8 +144,7 @@ function Casillero({
       <div
         className={`relative aspect-4/3 overflow-hidden rounded-xl ${
           cual === "motor" && imagen
-            ?
-              "bg-[repeating-conic-gradient(#E3ECF5_0_25%,#fff_0_50%)] bg-[length:16px_16px]"
+            ? "bg-[repeating-conic-gradient(#E3ECF5_0_25%,#fff_0_50%)] bg-[length:16px_16px]"
             : "bg-guirose-espuma"
         }`}
       >
@@ -118,7 +159,12 @@ function Casillero({
           />
         ) : (
           <p className="absolute inset-0 grid place-items-center text-[14px] text-[#3D4F63]">
-            {cargada ? "No se pudo mostrar la foto" : "Sin foto todavía"}
+            {cargada ? "No se pudo mostrar la foto" : "Arrastra la foto aquí"}
+          </p>
+        )}
+        {encima && (
+          <p className="absolute inset-0 grid place-items-center bg-white/85 text-[15px] font-semibold text-guirose-accion">
+            Suelta la foto aquí
           </p>
         )}
         {enCurso && (
