@@ -116,7 +116,7 @@ export default function EditorPotencia({
     if (fila) {
       await ejecutar(
         () => guardarPotencia(fila, datos),
-        "Cambios guardados. Salen en la web en 5 a 15 minutos.",
+        "Cambios guardados. Ya se ven en la web.",
       );
       return;
     }
@@ -136,7 +136,7 @@ export default function EditorPotencia({
     setSubiendo(cual);
     ejecutar(
       () => subirFoto(fila, cual, archivo),
-      "Foto guardada. Sale en la web en 5 a 15 minutos.",
+      "Foto guardada. Ya se ve en la web.",
     );
   }
 
@@ -147,7 +147,7 @@ export default function EditorPotencia({
     else
       ejecutar(
         () => quitarFoto(fila, pregunta.cual),
-        "Foto quitada. Sale de la web en 5 a 15 minutos.",
+        "Foto quitada. Ya no sale en la ficha ni en el catálogo",
       );
   }
 

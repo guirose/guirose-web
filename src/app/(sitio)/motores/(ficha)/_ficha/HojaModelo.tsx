@@ -1,3 +1,5 @@
+"use client";
+
 import Image from "next/image";
 import AnimarAlVer from "@/ui/AnimarAlVer";
 import BarraFicha from "@/ui/BarraFicha";
@@ -17,6 +19,7 @@ import {
   type TipoMotor,
   type Variante,
 } from "@/contenido/motores";
+import { useMotoresVivos } from "@/contenido/useMotoresVivos";
 import { ruta } from "@/ruta";
 import BannerFicha from "./BannerFicha";
 import FotosFicha from "./FotosFicha";
@@ -36,7 +39,15 @@ const COLOR_TIPO: Record<TipoMotor, string> = {
 
 type Props = { motor: Motor; variante: Variante };
 
-export default function HojaModelo({ motor, variante }: Props) {
+export default function HojaModelo({
+  motor: publicado,
+  variante: variantePublicada,
+}: Props) {
+  // los datos publicados, con los cambios de hoy encima
+  const [motor] = useMotoresVivos([publicado]);
+  const variante =
+    motor.variantes.find((v) => v.codigo === variantePublicada.codigo) ??
+    variantePublicada;
   const tipo = motor.tipo;
   const info = infoTipo[tipo];
   const { anterior, siguiente } = vecinosDe(motor);
@@ -86,6 +97,7 @@ export default function HojaModelo({ motor, variante }: Props) {
           <div className="rounded-[28px] bg-guirose-espuma p-4 sm:p-5 lg:sticky lg:top-40">
             {fotoLancha ? (
               <FotosFicha
+                key={fotoLancha}
                 hp={motor.hp}
                 foto={fotoDe(motor, variante)}
                 fotoLancha={fotoLancha}

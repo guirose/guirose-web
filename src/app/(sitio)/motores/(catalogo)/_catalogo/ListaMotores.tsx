@@ -1,3 +1,5 @@
+"use client";
+
 import Image from "next/image";
 import TarjetaCatalogo from "@/ui/TarjetaCatalogo";
 import AnimarAlVer from "@/ui/AnimarAlVer";
@@ -9,6 +11,7 @@ import {
   rutaDe,
   type TipoMotor,
 } from "@/contenido/motores";
+import { useMotoresVivos } from "@/contenido/useMotoresVivos";
 import { ruta } from "@/ruta";
 
 const colorPastilla: Record<TipoMotor, string> = {
@@ -18,6 +21,7 @@ const colorPastilla: Record<TipoMotor, string> = {
 
 export default function ListaMotores({ tipo }: { tipo: TipoMotor }) {
   const info = infoTipo[tipo];
+  const lista = useMotoresVivos(motoresDe(tipo));
 
   return (
     <section aria-labelledby="titulo-lista">
@@ -40,7 +44,7 @@ export default function ListaMotores({ tipo }: { tipo: TipoMotor }) {
       </header>
 
       <AnimarAlVer className="grid grid-cols-2 gap-x-3 gap-y-6 sm:gap-x-5 md:grid-cols-3 xl:grid-cols-4 min-[1400px]:grid-cols-5 min-[1400px]:gap-x-4">
-        {motoresDe(tipo).map((m, i) => (
+        {lista.map((m, i) => (
           <TarjetaCatalogo
             key={idDe(m)}
             indice={i}

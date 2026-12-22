@@ -1,3 +1,5 @@
+"use client";
+
 import Image from "next/image";
 import { ArrowRightIcon } from "@phosphor-icons/react/ssr";
 import BarraFicha from "@/ui/BarraFicha";
@@ -12,6 +14,7 @@ import {
   type Motor,
   type TipoMotor,
 } from "@/contenido/motores";
+import { useMotoresVivos } from "@/contenido/useMotoresVivos";
 import { ruta } from "@/ruta";
 import BannerFicha from "./BannerFicha";
 
@@ -36,7 +39,8 @@ const COLOR_TIPO: Record<TipoMotor, string> = {
 };
 
 // el cliente elige el mando
-export default function HojaMando({ motor }: { motor: Motor }) {
+export default function HojaMando({ motor: publicado }: { motor: Motor }) {
+  const [motor] = useMotoresVivos([publicado]);
   const tipo = motor.tipo;
   const info = infoTipo[tipo];
   const { anterior, siguiente } = vecinosDe(motor);

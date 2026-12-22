@@ -54,7 +54,7 @@ export const TIPOS_MOTOR: TipoMotor[] = ["2-tiempos", "4-tiempos"];
 export const esTipoMotor = (valor: string): valor is TipoMotor =>
   TIPOS_MOTOR.some((tipo) => tipo === valor);
 
-const LINEAS: readonly Linea[] = ["SeaPro", "FourStroke", "TwoStroke"];
+export const LINEAS: readonly Linea[] = ["SeaPro", "FourStroke", "TwoStroke"];
 const CONTROLES: readonly Control[] = ["Mando popero", "Control remoto"];
 const INCLINACIONES: readonly Inclinacion[] = [
   "Manual",
