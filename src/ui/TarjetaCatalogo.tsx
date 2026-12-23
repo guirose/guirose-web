@@ -42,7 +42,7 @@ export default function TarjetaCatalogo({
             {fotos.map((f, i) => (
               <div
                 key={f.nota}
-                className={`absolute inset-0 transition-opacity duration-[450ms] ease-out motion-reduce:transition-none ${opacidad(i)}`}
+                className={`absolute inset-0 mix-blend-plus-lighter transition-opacity duration-1000 ease-in-out motion-reduce:transition-none ${opacidad(i)}`}
               >
                 {f.imagen}
               </div>
@@ -55,7 +55,7 @@ export default function TarjetaCatalogo({
           {fotos.map((f, i) => (
             <span
               key={f.nota}
-              className={`col-start-1 row-start-1 transition-opacity duration-300 ease-out motion-reduce:transition-none ${opacidad(i)}`}
+              className={`col-start-1 row-start-1 transition-opacity duration-500 ease-in-out motion-reduce:transition-none ${i === visible ? "opacity-100 delay-500" : "opacity-0"}`}
             >
               {f.nota}
             </span>
