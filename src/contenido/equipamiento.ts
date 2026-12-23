@@ -81,11 +81,12 @@ export type BloqueSistema = {
   medidas: GrupoDeMedidas[]; // lo que el cliente elige (cable, llave, extensiones)
   opcionales: ItemEquipamiento[]; // lo que puede agregar (batería)
   elegibles: GrupoDeOpciones[]; // lo que puede agregar eligiendo una opcion (por ejemplo batería)
-  incluidos: ItemEquipamiento[]; // lo que ya viene con el motor
+  incluidos: ItemEquipamiento[]; // lo que ya viene con el motor, sin costo
+  necesarios: ItemEquipamiento[]; // lo obligatorio: el motor lo necesita y se cotiza aparte
 };
 
 export type EquipamientoPorSistema = {
-  motor: { medidas: GrupoDeMedidas[]; elegibles: GrupoDeOpciones[]; incluidos: ItemEquipamiento[] };
+  motor: Pick<BloqueSistema, "medidas" | "elegibles" | "incluidos" | "necesarios">;
   sistemas: BloqueSistema[];
 };
 
@@ -223,7 +224,8 @@ function agruparPorSistema(
   agregar: ItemEquipamiento[],
   elegibles: GrupoDeOpciones[],
 ): EquipamientoPorSistema {
-  const fijos = [...ofrece.incluido, ...ofrece.obligatorio];
+  const de = (items: ItemEquipamiento[], sistema?: Sistema) =>
+    items.filter((i) => i.sistema === sistema).sort(porFamilia);
 
   const sistemas: BloqueSistema[] = SISTEMAS.map((sistema) => ({
     sistema,
@@ -231,9 +233,10 @@ function agruparPorSistema(
     medidas: ofrece.medidas.filter((g) => g.opciones[0].sistema === sistema),
     opcionales: agregar.filter((i) => i.sistema === sistema).sort(porFamilia),
     elegibles: elegibles.filter((g) => g.opciones[0].sistema === sistema),
-    incluidos: fijos.filter((i) => i.sistema === sistema).sort(porFamilia),
+    incluidos: de(ofrece.incluido, sistema),
+    necesarios: de(ofrece.obligatorio, sistema),
   })).filter(
-    (b) => b.medidas.length + b.opcionales.length + b.elegibles.length + b.incluidos.length > 0,
+    (b) => b.medidas.length + b.opcionales.length + b.elegibles.length + b.incluidos.length + b.necesarios.length > 0,
   );
 
   return {
@@ -241,7 +244,8 @@ function agruparPorSistema(
     motor: {
       medidas: ofrece.medidas.filter((g) => !g.opciones[0].sistema),
       elegibles: elegibles.filter((g) => !g.opciones[0].sistema),
-      incluidos: fijos.filter((i) => !i.sistema).sort(porFamilia),
+      incluidos: de(ofrece.incluido),
+      necesarios: de(ofrece.obligatorio),
     },
     sistemas,
   };

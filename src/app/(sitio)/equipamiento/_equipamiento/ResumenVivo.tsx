@@ -15,7 +15,7 @@ import {
   type ResumenCotizacion,
 } from "@/cotizacion/resolver";
 import { useCotizacion } from "@/cotizacion/useCotizacion";
-import { textoCorto } from "@/app/(sitio)/cotizacion/_cotizacion/PanelCotizacion";
+import { textoCorto, textoSinElegir } from "@/app/(sitio)/cotizacion/_cotizacion/PanelCotizacion";
 import {
   botonPrincipal,
   plural,
@@ -64,7 +64,7 @@ function armarGrupos(r: ResumenCotizacion): Grupo[] {
     });
   }
 
-  const soloIncluido: Fila[] = [];
+  const loDemas: Fila[] = [];
   for (const bloque of r.sistemas) {
     const href = `#sistema-${bloque.sistema}`;
     if (bloque.elegidas.length > 0) {
@@ -73,20 +73,31 @@ function armarGrupos(r: ResumenCotizacion): Grupo[] {
         filas: bloque.elegidas.map((l) => fila(l, href)),
       });
     } else {
-      soloIncluido.push({
+      loDemas.push({
         clave: href,
         etiqueta: bloque.titulo,
-        valor: ["Todo incluido"],
+        valor: [textoSinElegir(bloque)],
         href,
       });
     }
   }
-  soloIncluido.push({
-    clave: "incluido-por-guirose",
-    etiqueta: "Incluido por GUIROSE",
-    valor: [plural(r.totalIncluidos, "ítem", "ítems")],
-  });
-  grupos.push({ titulo: "Lo demás viene con tu motor", filas: soloIncluido });
+  if (r.totalIncluidos > 0) {
+    loDemas.push({
+      clave: "incluido-con-tu-motor",
+      etiqueta: "Incluido con tu motor",
+      valor: [plural(r.totalIncluidos, "ítem", "ítems")],
+    });
+  }
+  if (r.totalNecesarios > 0) {
+    loDemas.push({
+      clave: "necesario-para-tu-motor",
+      etiqueta: "Necesario para tu motor",
+      valor: [plural(r.totalNecesarios, "ítem", "ítems")],
+    });
+  }
+  if (loDemas.length > 0) {
+    grupos.push({ titulo: "Lo demás de tu equipo", filas: loDemas });
+  }
   return grupos;
 }
 

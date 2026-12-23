@@ -90,8 +90,8 @@ export default function EquipoPorSistemas({
         Arma tu equipo por sistemas
       </h2>
       <p className="mt-3 max-w-[640px] text-lg text-guirose-texto">
-        En cada sistema ves lo que GUIROSE incluye y eliges lo que falta. Si
-        tienes dudas, tu asesor te ayuda por WhatsApp.
+        En cada sistema ves lo que viene incluido, lo que tu motor necesita y lo
+        que eliges tú. Si tienes dudas, tu asesor te ayuda por WhatsApp.
       </p>
 
       <div
@@ -118,12 +118,8 @@ export default function EquipoPorSistemas({
           />
         ))}
       </div>
-      {delMotor.incluidos.length > 0 && (
-        <h3 className="mt-6 text-xl font-bold text-guirose-marino">
-          También viene con tu motor
-        </h3>
-      )}
       <Incluidos items={delMotor.incluidos} />
+      <Incluidos items={delMotor.necesarios} necesario />
 
       {sistemas.length > 1 && (
         <nav

@@ -13,6 +13,13 @@ function lineaDe(l: LineaResumen): string {
   return `- ${texto}${cantidad}`;
 }
 
+// un título con su lista. Si no hay nada, no se escribe
+function seccion(titulo: string, lista: string[]): string[] {
+  if (lista.length === 0) return [];
+  const cantidad = `${lista.length} ${lista.length === 1 ? "ítem" : "ítems"}`;
+  return ["", `*${titulo} (${cantidad}):*`, ...lista.map((n) => `- ${n}`)];
+}
+
 // documento
 const NOMBRE_DOCUMENTO: Record<TipoDocumento, string> = {
   dni: "DNI",
@@ -39,9 +46,11 @@ export function armarMensaje(r: ResumenCotizacion, d: DatosCliente, ubicacion?: 
       : [
           "*Lo que elegí:*",
           ...[...r.medidas, ...r.extensiones, ...r.opcionales].map(lineaDe),
-          "",
-          `*Lo que incluye GUIROSE (${r.totalIncluidos} ítems):*`,
-          ...r.listaIncluidos.map((nombre) => `- ${nombre}`),
+          ...seccion("Incluido con el motor", r.listaIncluidos),
+          ...seccion(
+            "Necesario para el motor, se cotiza aparte",
+            r.listaNecesarios,
+          ),
         ]),
     "",
     "*Mis datos:*",

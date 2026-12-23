@@ -14,18 +14,23 @@ type Props = {
 const plural = (n: number, uno: string, varios: string) =>
   `${n} ${n === 1 ? uno : varios}`;
 
-// Un sistema del motor: primero lo incluido, luego lo que se elige
+// Un sistema del motor: lo incluido, lo necesario y luego lo que se elige
 export default function SeccionSistema({ bloque, seleccion }: Props) {
   const { sel, cambiarMedida, cambiarExtension } = seleccion;
   const conBarra = bloque.medidas.filter((g) => g.grupo !== "extension");
   const extension = bloque.medidas.find((g) => g.grupo === "extension");
-  const hayQueElegir = conBarra.length > 0 || bloque.opcionales.length > 0 || bloque.elegibles.length > 0;
+  const hayQueElegir =
+    conBarra.length > 0 ||
+    bloque.opcionales.length > 0 ||
+    bloque.elegibles.length > 0;
   const idTitulo = `titulo-sistema-${bloque.sistema}`;
 
-  // resumen de la derecha: "3 incluidos - 3 por elegir"
+  // resumen de la derecha: "1 incluido - 5 necesarios - 3 por elegir"
   const resumen = [
     bloque.incluidos.length > 0 &&
       plural(bloque.incluidos.length, "incluido", "incluidos"),
+    bloque.necesarios.length > 0 &&
+      plural(bloque.necesarios.length, "necesario", "necesarios"),
     bloque.medidas.length > 0 && `${bloque.medidas.length} por elegir`,
     bloque.opcionales.length + bloque.elegibles.length > 0 &&
       plural(
@@ -60,6 +65,8 @@ export default function SeccionSistema({ bloque, seleccion }: Props) {
       </div>
 
       <Incluidos items={bloque.incluidos} />
+
+      <Incluidos items={bloque.necesarios} necesario />
 
       {hayQueElegir && (
         <>
@@ -111,7 +118,9 @@ export default function SeccionSistema({ bloque, seleccion }: Props) {
 
       {!hayQueElegir && !extension && (
         <p className="mt-4 text-base text-guirose-texto">
-          En este sistema no hay nada que elegir: todo viene con tu motor.
+          {bloque.necesarios.length > 0
+            ? "En este sistema no hay nada que elegir."
+            : "En este sistema no hay nada que elegir: todo viene con tu motor."}
         </p>
       )}
     </section>

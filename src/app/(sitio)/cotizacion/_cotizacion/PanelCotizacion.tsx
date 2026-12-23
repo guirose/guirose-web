@@ -15,11 +15,26 @@ export function textoCorto(r: ResumenCotizacion): string {
       : plural(elegidos, "elegido", "elegidos"),
     r.sinEquipamiento
       ? undefined
-      : plural(r.totalIncluidos, "incluido", "incluidos"),
+      : r.totalNecesarios > 0
+        ? plural(r.totalNecesarios, "necesario", "necesarios")
+        : plural(r.totalIncluidos, "incluido", "incluidos"),
     r.extConsultar ? "extensiones por consultar" : undefined,
   ]
     .filter(Boolean)
-    .join(" · ");
+    .join(" - ");
+}
+
+// lo que se dice de un sistema donde el cliente no eligió nada
+export function textoSinElegir(b: BloqueResumen): string {
+  if (b.necesarios.length === 0) return "Todo incluido";
+  return [
+    b.incluidos.length > 0
+      ? plural(b.incluidos.length, "incluido", "incluidos")
+      : undefined,
+    plural(b.necesarios.length, "necesario", "necesarios"),
+  ]
+    .filter(Boolean)
+    .join(" - ");
 }
 
 function valorDeSistema(b: BloqueResumen): string {
@@ -29,7 +44,7 @@ function valorDeSistema(b: BloqueResumen): string {
     elegidas > 0 ? plural(elegidas, "elegido", "elegidos") : undefined,
     porConsultar > 0 ? "por consultar" : undefined,
   ].filter(Boolean);
-  return partes.length > 0 ? partes.join(" - ") : "Todo incluido";
+  return partes.length > 0 ? partes.join(" - ") : textoSinElegir(b);
 }
 
 type Props = {
@@ -73,10 +88,18 @@ export default function PanelCotizacion({
       etiqueta: b.titulo,
       valor: valorDeSistema(b),
     })),
-    {
-      etiqueta: "Incluido por GUIROSE",
-      valor: plural(resumen.totalIncluidos, "ítem", "ítems"),
-    },
+        ...(resumen.totalIncluidos > 0
+      ? [{
+          etiqueta: "Incluido con tu motor",
+          valor: plural(resumen.totalIncluidos, "ítem", "ítems"),
+        }]
+      : []),
+    ...(resumen.totalNecesarios > 0
+      ? [{
+          etiqueta: "Necesario para tu motor",
+          valor: plural(resumen.totalNecesarios, "ítem", "ítems"),
+        }]
+      : []),
   ];
 
   return (

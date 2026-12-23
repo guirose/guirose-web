@@ -41,6 +41,7 @@ export type BloqueResumen = {
   titulo: string;
   elegidas: LineaResumen[];
   incluidos: ItemEquipamiento[];
+  necesarios: ItemEquipamiento[];
 };
 
 export type ResumenCotizacion = {
@@ -57,6 +58,8 @@ export type ResumenCotizacion = {
   opcionales: LineaResumen[];
   listaIncluidos: string[];
   totalIncluidos: number;
+  listaNecesarios: string[],
+  totalNecesarios: number;
   sinEquipamiento: boolean;
   motorBloque: BloqueResumen;
   sistemas: BloqueResumen[];
@@ -211,8 +214,10 @@ export function resolverCotizacion(
       opcionales: [],
       listaIncluidos: [],
       totalIncluidos: 0,
+      listaNecesarios: [],
+      totalNecesarios: 0,
       sinEquipamiento: true,
-      motorBloque: { titulo: "Tu motor", elegidas: [], incluidos: [] },
+      motorBloque: { titulo: "Tu motor", elegidas: [], incluidos: [], necesarios: [] },
       sistemas: [],
     };
   }
@@ -256,7 +261,7 @@ export function resolverCotizacion(
       .map(lineaDeOpcional),
   ];
 
-  const incluidos = [...equipo.ofrece.incluido, ...equipo.ofrece.obligatorio];
+  const { incluido, obligatorio } = equipo.ofrece;
 
   return {
     ...base,
@@ -266,8 +271,10 @@ export function resolverCotizacion(
     totalExtensiones,
     extConsultar,
     opcionales,
-    listaIncluidos: incluidos.map(textoIncluido),
-    totalIncluidos: incluidos.length,
+    listaIncluidos: incluido.map(textoIncluido),
+    totalIncluidos: incluido.length,
+    listaNecesarios: obligatorio.map(textoIncluido),
+    totalNecesarios: obligatorio.length,
     sinEquipamiento: false,
     ...agruparResumen(equipo.porSistema, [
       ...medidas,
@@ -277,7 +284,7 @@ export function resolverCotizacion(
   };
 }
 
-// reparte lo elegido en «Tu motor» y en cada sistema, junto a lo que ya viene incluido
+// reparte lo elegido en «Tu motor» y en cada sistema, junto a lo incluido y lo necesario
 function agruparResumen(
   porSistema: Equipamiento["porSistema"],
   elegidas: LineaResumen[],
@@ -287,6 +294,7 @@ function agruparResumen(
       titulo: "Tu motor",
       elegidas: elegidas.filter((l) => !l.sistema),
       incluidos: porSistema.motor.incluidos,
+      necesarios: porSistema.motor.necesarios,
     },
     sistemas: porSistema.sistemas
       .map((b) => ({
@@ -294,8 +302,11 @@ function agruparResumen(
         titulo: b.titulo,
         elegidas: elegidas.filter((l) => l.sistema === b.sistema),
         incluidos: b.incluidos,
+        necesarios: b.necesarios,
       }))
-      // un sistema donde no se eligió nada y nada viene incluido no se muestra
-      .filter((b) => b.elegidas.length + b.incluidos.length > 0),
+      // un sistema vacío no se muestra
+      .filter(
+        (b) => b.elegidas.length + b.incluidos.length + b.necesarios.length > 0,
+      ),
   };
 }
