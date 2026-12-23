@@ -294,6 +294,7 @@ function Casillero({
             src={imagen}
             alt={nombre}
             fill
+            draggable={false}
             sizes="(min-width: 640px) 360px, 90vw"
             onError={() => setFallo(true)}
             className={cual === "motor" ? "object-contain p-3" : "object-cover"}
