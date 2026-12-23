@@ -1,9 +1,9 @@
 "use client";
 
-import { useEffect, useState, type ReactNode } from "react";
+import { useEffect, useRef, useState, type ReactNode } from "react";
 import {
   CheckIcon,
-  DownloadSimpleIcon,
+  EyeIcon,
   FilePdfIcon,
   HouseIcon,
   WarningIcon,
@@ -19,6 +19,7 @@ import {
 import type { Envio, EnvioPdf } from "@/cotizacion/envio";
 import { ruta } from "@/ruta";
 import { botonPrincipal, enlace, plural } from "./estilos";
+import VentanaPdf, { type Fallo } from "./VentanaPdf";
 
 type Props = {
   envio: Envio;
@@ -31,15 +32,19 @@ type Carga =
   | { estado: "cargando" }
   | { estado: "listo"; datos: DatosPdf }
   | { estado: "sin-pdf" };
-type Descarga = "lista" | "armando" | "error";
 
 const botonSecundario =
   "flex w-full min-h-14 touch-manipulation select-none items-center justify-center gap-2.5 rounded-xl border-2 border-[#0B5E54] px-6 text-base font-semibold text-[#0B5E54] transition duration-150 ease-out hover:bg-[#E8F4F1] active:scale-[0.97] focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-guirose-azul sm:text-[17px]";
 
 export default function GraciasPdf({ envio, pdf, respaldo }: Props) {
   const [carga, setCarga] = useState<Carga>({ estado: "cargando" });
-  const [descarga, setDescarga] = useState<Descarga>("lista");
-
+  const [abierta, setAbierta] = useState(false);
+  const [hojas, setHojas] = useState<string[] | null>(null);
+  const [fallo, setFallo] = useState<Fallo>(null);
+  // el archivo se arma una sola vez, aunque se abra y se cierre la ventana
+  const archivo = useRef<Promise<Blob> | null>(null);
+  const trabajando = useRef(false);
+  
   // pide los precios a la base una sola vez
   useEffect(() => {
     let vigente = true;
@@ -66,16 +71,44 @@ export default function GraciasPdf({ envio, pdf, respaldo }: Props) {
   const { datos } = carga;
   const { elegidos, incluidos, porConfirmar } = resumenPantalla(datos);
 
-  const descargar = async () => {
-    if (descarga === "armando") return;
-    setDescarga("armando");
+  const pedirArchivo = () => {
+    archivo.current ??= import("@/cotizacion/pdf/descargar")
+      .then(({ armarPdf }) => armarPdf(datos, pdf.nombreMotor, pdf.detalle))
+      .catch((error) => {
+        archivo.current = null; // para poder intentarlo otra vez
+        throw error;
+      });
+    return archivo.current;
+  };
+
+  const ver = async () => {
+    setAbierta(true);
+    // ya está lista, o todavía se está armando desde la vez anterior
+    if (hojas || trabajando.current) return;
+    trabajando.current = true;
+    setFallo(null);
+    let paso: Fallo = "armar";
     try {
-      const { descargarPdf } = await import("@/cotizacion/pdf/descargar");
-      await descargarPdf(datos, pdf.nombreMotor, pdf.detalle);
-      setDescarga("lista");
+      const listo = await pedirArchivo();
+      paso = "mostrar";
+      const { dibujarPdf } = await import("@/cotizacion/pdf/dibujarPdf");
+      setHojas(await dibujarPdf(listo));
+    } catch (error) {
+      console.error("No se pudo mostrar la cotización:", error);
+      setFallo(paso);
+    } finally {
+      trabajando.current = false;
+    }
+  };
+
+  const descargar = async () => {
+    try {
+      const listo = await pedirArchivo();
+      const { guardarPdf } = await import("@/cotizacion/pdf/descargar");
+      guardarPdf(listo, datos.codigo);
     } catch (error) {
       console.error("No se pudo armar el PDF:", error);
-      setDescarga("error");
+      setFallo("armar");
     }
   };
 
@@ -106,9 +139,9 @@ export default function GraciasPdf({ envio, pdf, respaldo }: Props) {
             Tu cotización está lista
           </h1>
           <p className="mt-3 max-w-[600px] text-lg leading-normal text-guirose-texto lg:text-[19px]">
-            Los precios de tu motor y de cada accesorio están en el PDF.
-            Descárgalo para revisarlo con calma o compartirlo. Tu asesor ya
-            recibió tu cotización y te escribirá.
+            Ábrela para ver el precio de tu motor y de cada accesorio. Desde ahí
+            puedes descargarla en PDF. Tu asesor ya recibió tu cotización y te
+            escribirá.
           </p>
 
           <p className="mt-5 inline-flex flex-wrap items-center gap-x-2.5 gap-y-1 rounded-[10px] bg-guirose-espuma px-3.5 py-2 text-base text-guirose-marino">
@@ -125,12 +158,11 @@ export default function GraciasPdf({ envio, pdf, respaldo }: Props) {
           <div className="mt-7 flex flex-col gap-3.5 sm:flex-row sm:flex-wrap">
             <button
               type="button"
-              onClick={descargar}
-              disabled={descarga === "armando"}
-              className={`${botonPrincipal} disabled:cursor-wait disabled:opacity-70 sm:inline-flex sm:w-auto`}
+              onClick={ver}
+              className={`${botonPrincipal} sm:inline-flex sm:w-auto`}
             >
-              <DownloadSimpleIcon aria-hidden="true" className="h-6 w-6" />
-              {descarga === "armando" ? "Armando tu PDF..." : "Descargar PDF"}
+              <EyeIcon aria-hidden="true" className="h-6 w-6" />
+              Ver mi cotización
             </button>
             <a
               href={envio.enlace}
@@ -148,18 +180,9 @@ export default function GraciasPdf({ envio, pdf, respaldo }: Props) {
               <span className="sm:hidden">Escribir por WhatsApp</span>
             </a>
           </div>
-          <p
-            role="status"
-            className="mt-3 max-w-[600px] text-[15px] leading-normal text-guirose-texto"
-          >
-            {descarga === "error" ? (
-              <span className="font-semibold text-[#8A1C1C]">
-                No se pudo armar el PDF. Inténtalo otra vez o escríbenos por
-                WhatsApp con tu código.
-              </span>
-            ) : (
-              "El PDF se arma en tu teléfono o computadora y se guarda en «Descargas». Si prefieres, escríbenos por WhatsApp con tu código y te respondemos ahí."
-            )}
+          <p className="mt-3 max-w-[600px] text-[15px] leading-normal text-guirose-texto">
+            Si prefieres, escríbenos por WhatsApp con tu código y te respondemos
+            ahí.
           </p>
 
           <section aria-labelledby="titulo-sigue" className="mt-10">
@@ -277,6 +300,16 @@ export default function GraciasPdf({ envio, pdf, respaldo }: Props) {
           Ver otros motores
         </a>
       </div>
+      {abierta && (
+        <VentanaPdf
+          codigo={datos.codigo}
+          hojas={hojas}
+          fallo={fallo}
+          alDescargar={descargar}
+          alReintentar={ver}
+          alCerrar={() => setAbierta(false)}
+        />
+      )}
     </div>
   );
 }

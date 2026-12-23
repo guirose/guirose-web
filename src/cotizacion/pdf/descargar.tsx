@@ -74,12 +74,12 @@ function registrarFuentes() {
   fuentesListas = true;
 }
 
-// arma el PDF en el navegador y lo guarda en Descargas
-export async function descargarPdf(
+// arma el PDF en el navegador y devuelve el archivo, sin guardarlo
+export async function armarPdf(
   datos: DatosPdf,
   nombreMotor: string,
   detalle: string,
-) {
+): Promise<Blob> {
   registrarFuentes();
 
   // una foto por línea (clave: el nombre de la línea) y la del motor
@@ -110,14 +110,17 @@ export async function descargarPdf(
       fotoMotor={fotoMotor}
     />
   );
-  const archivo = await pdf(documento).toBlob();
+  return pdf(documento).toBlob();
+}
+
+// guarda en Descargas un PDF que ya está armado
+export function guardarPdf(archivo: Blob, codigo: string) {
   const enlace = document.createElement("a");
   const direccion = URL.createObjectURL(archivo);
   enlace.href = direccion;
-  enlace.download = `Cotizacion-GUIROSE-${datos.codigo}.pdf`;
+  enlace.download = `Cotizacion-GUIROSE-${codigo}.pdf`;
   document.body.appendChild(enlace);
   enlace.click();
   enlace.remove();
-  // se libera después, para no cortar la descarga en algunos navegadores
   setTimeout(() => URL.revokeObjectURL(direccion), 60_000);
 }
