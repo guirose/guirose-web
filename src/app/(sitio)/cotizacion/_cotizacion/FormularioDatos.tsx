@@ -77,7 +77,7 @@ export default function FormularioDatos() {
   const { equipo, estado } = useEquipoVivo(guardada?.tipo, guardada?.modelo);
   const seleccion = useMemo(
     () =>
-      guardada && estado == "vivo"
+      guardada && estado === "vivo"
       ? seleccionVigente(guardada, equipo)
       : guardada,
     [guardada, equipo, estado],

@@ -789,11 +789,11 @@ export default function DocumentoCotizacion({
     ? fechaHora(datos.preciosAl)
     : fechaCorta(datos.creadaEn);
 
-  // cada incluido lleva su número, el mismo de su foto en la hoja de fotos
+  // primero la cantidad que se entrega y al final el número de su foto en la hoja de fotos
   const textoIncluidos = enLista(
     incluidos.map(
       (l) =>
-        `${l.n} ${limpiar(nombreSinAviso(l.nombre))}${l.cantidad && l.cantidad > 1 ? ` (${l.cantidad})` : ""}`,
+        `${l.cantidad ?? 1} x ${limpiar(nombreSinAviso(l.nombre))} (foto N° ${l.n})`,
     ),
   );
 
