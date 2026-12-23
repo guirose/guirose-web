@@ -13,13 +13,16 @@ import {
   PiezaAusente,
   TIPOS,
   agregarPieza,
-  avisoDeGrupo,
   buscarAccesorios,
   cambiarPieza,
-  decidir,
+  cantidadInicial,
   filaDeBorrador,
+  grupoDe,
   grupoDeFamilia,
+  igualarOpciones,
+  motivoNoPuede,
   opcionesDelGrupo,
+  porIgualar,
   textoGrupo,
   textoSistema,
   textoTipo,
@@ -42,6 +45,7 @@ import { Campo, CampoTexto } from "./piezasEditor";
 type Elegido = {
   id: number;
   nombre: string;
+  descripcion: string;
   detalle: string | null;
   erpId: string | null;
   familia: string;
@@ -59,6 +63,7 @@ type Props = {
 const deLaPieza = (p: Pieza): Elegido => ({
   id: p.accesorioId,
   nombre: p.nombre,
+  descripcion: p.descripcion,
   detalle: p.detalle,
   erpId: p.erpId,
   familia: p.familia,
@@ -68,6 +73,7 @@ const deLaPieza = (p: Pieza): Elegido => ({
 const deElCandidato = (c: Candidato): Elegido => ({
   id: c.id,
   nombre: c.nombre,
+  descripcion: c.descripcion,
   detalle: c.detalle,
   erpId: c.erpId,
   familia: c.familia,
@@ -75,12 +81,10 @@ const deElCandidato = (c: Candidato): Elegido => ({
 });
 
 function borradorInicial(pieza: Pieza | null): BorradorPieza {
-  if (!pieza) return { categoria: "", cantidad: "1", elige: null };
+  if (!pieza) return { categoria: "", cantidad: "1" };
   return {
     categoria: pieza.categoria,
     cantidad: pieza.cantidad === null ? "" : String(pieza.cantidad),
-    // En un opcional que ya existe, la casilla refleja lo que está guardado
-    elige: pieza.categoria === "opcional" ? pieza.grupo !== null : null,
   };
 }
 
@@ -156,20 +160,37 @@ export default function DialogoAccesorio({
       ? hallazgo.error
       : null;
 
-  // ---------- Lo que se deduce del accesorio elegido ----------
-
   const grupoPosible = elegido ? grupoDeFamilia(elegido.familia) : null;
   const otras =
     elegido && grupoPosible
       ? opcionesDelGrupo(piezas, grupoPosible, elegido.id)
       : [];
-  const decision = decidir(borrador, grupoPosible, otras.length > 0);
-  const avisoGrupo = avisoDeGrupo(otras, borrador.categoria, decision.grupo);
+  const grupo = grupoDe(borrador.categoria, grupoPosible, otras.length > 0);
+  const motivo =
+    elegido && borrador.categoria !== ""
+      ? motivoNoPuede(borrador.categoria, elegido, piezas)
+      : null;
+  const cambiaran =
+    borrador.categoria !== "" && !motivo
+      ? porIgualar(otras, filaDeBorrador(borrador, grupo))
+      : [];
   const siguienteOrden = piezas.reduce((m, p) => Math.max(m, p.orden), -1) + 1;
 
   function elegir(c: Candidato) {
-    setElegido(deElCandidato(c));
-    setBorrador((b) => ({ ...b, elige: null }));
+    const nuevo = deElCandidato(c);
+    const suGrupo = grupoDeFamilia(c.familia);
+    const posibles = TIPOS.filter(
+      (t) => !motivoNoPuede(t.clave, nuevo, piezas),
+    );
+    setElegido(nuevo);
+    setBorrador({
+      // si solo hay una forma de llevarlo, queda marcada
+      categoria: posibles.length === 1 ? posibles[0].clave : "",
+      cantidad: cantidadInicial(
+        suGrupo,
+        suGrupo ? opcionesDelGrupo(piezas, suGrupo, c.id) : [],
+      ),
+    });
     setErrores({});
     setError(null);
   }
@@ -185,14 +206,23 @@ export default function DialogoAccesorio({
   async function enviar(e: FormEvent) {
     e.preventDefault();
     if (!elegido) return;
-    const encontrados = validarPieza(borrador, decision);
+    const encontrados = validarPieza(borrador, grupo, motivo);
     setErrores(encontrados);
     if (Object.keys(encontrados).length > 0) return;
 
-    const fila = filaDeBorrador(borrador, decision);
+    const fila = filaDeBorrador(borrador, grupo);
     setOcupado(true);
     setError(null);
     try {
+      // primero las otras opciones: así el grupo nunca queda a medias
+      if (cambiaran.length > 0) {
+        const ids = cambiaran.map((o) => o.accesorioId);
+        await igualarOpciones(
+          modelo.id,
+          editando ? [elegido.id, ...ids] : ids,
+          fila,
+        );
+      }
       if (editando) await cambiarPieza(modelo.id, elegido.id, fila);
       else await agregarPieza(modelo.id, elegido.id, siguienteOrden, fila);
     } catch (falla) {
@@ -207,9 +237,10 @@ export default function DialogoAccesorio({
       return;
     }
 
-    const como = decision.elige
-      ? "Opcional, con opciones a elegir"
-      : textoTipo(fila.categoria);
+    const como =
+      fila.categoria === "opcional" && fila.grupo
+        ? "Opcional, con opciones a elegir"
+        : textoTipo(fila.categoria);
     const web = modelo.enWeb ? " Ya se ve en la web." : "";
     ventana.current?.close();
     await alGuardar({
@@ -368,13 +399,12 @@ export default function DialogoAccesorio({
               </legend>
               <div className="grid gap-2.5 sm:grid-cols-2">
                 {TIPOS.map((t) => {
-                  const sinGrupo =
-                    t.clave === "medida" && grupoPosible === null;
+                  const noPuede = motivoNoPuede(t.clave, elegido, piezas);
                   return (
                     <label
                       key={t.clave}
                       className={`flex items-start gap-2.5 rounded-xl border-[1.5px] border-guirose-espuma-fuerte px-3.5 py-3 has-[:checked]:border-guirose-accion has-[:checked]:bg-guirose-espuma has-[:focus-visible]:outline-3 has-[:focus-visible]:outline-offset-2 has-[:focus-visible]:outline-guirose-azul ${
-                        sinGrupo
+                        noPuede
                           ? "cursor-not-allowed bg-[#F7F9FB] text-[#6B7A89]"
                           : "cursor-pointer bg-white"
                       }`}
@@ -384,7 +414,7 @@ export default function DialogoAccesorio({
                         name={`${id}-tipo`}
                         value={t.clave}
                         checked={borrador.categoria === t.clave}
-                        disabled={sinGrupo}
+                        disabled={noPuede !== null}
                         onChange={() => cambiar("categoria", t.clave)}
                         className="mt-0.5 h-[18px] w-[18px] shrink-0 accent-guirose-accion"
                       />
@@ -398,9 +428,7 @@ export default function DialogoAccesorio({
                           )}
                         </span>
                         <span className="text-[13px] leading-snug text-[#4B5D70]">
-                          {sinGrupo
-                            ? "Este accesorio no pertenece a un grupo de medidas."
-                            : t.ayuda}
+                          {noPuede ?? t.ayuda}
                         </span>
                       </span>
                     </label>
@@ -417,84 +445,74 @@ export default function DialogoAccesorio({
               )}
             </fieldset>
 
-            {/* 3. Opciones a elegir (solo en Opcional) */}
-            {borrador.categoria === "opcional" && (
-              <div className="flex flex-col gap-1">
-                <label
-                  htmlFor={`${id}-elige`}
-                  className={`flex min-h-11 items-center gap-3 text-[15px] font-semibold ${
-                    grupoPosible === null
-                      ? "cursor-not-allowed opacity-60"
-                      : "cursor-pointer"
-                  }`}
-                >
-                  <input
-                    id={`${id}-elige`}
-                    type="checkbox"
-                    checked={decision.elige}
-                    disabled={grupoPosible === null}
-                    aria-describedby={`${id}-elige-ayuda`}
-                    onChange={(e) => cambiar("elige", e.target.checked)}
-                    className="h-5 w-5 shrink-0 accent-guirose-accion focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-guirose-azul"
-                  />
-                  El cliente elige una opción de un grupo
-                </label>
-                <p
-                  id={`${id}-elige-ayuda`}
-                  className="text-[13px] leading-snug text-[#4B5D70]"
-                >
-                  {grupoPosible === null
-                    ? "Este accesorio no tiene opciones para elegir."
-                    : otras.length === 0
-                      ? `Todavía no hay otra opción del grupo ${textoGrupo(grupoPosible)} en este modelo; agrega la otra para que el cliente pueda elegir.`
-                      : `Este modelo ya tiene otra opción del grupo ${textoGrupo(grupoPosible)}: ${otras
-                          .map(
-                            (o) =>
-                              o.nombre + (o.detalle ? ` (${o.detalle})` : ""),
-                          )
-                          .join(", ")}.`}
-                </p>
-              </div>
-            )}
-
-            {decision.grupo && (
+            {grupo && (
               <p className="text-[14px] text-[#3D4F63]">
-                Grupo: <strong>{textoGrupo(decision.grupo)}</strong>
+                {otras.length === 0 ? (
+                  <>
+                    Grupo: <strong>{textoGrupo(grupo)}</strong>. Por ahora es la
+                    única opción de este modelo.
+                  </>
+                ) : (
+                  <>
+                    El cliente elegirá entre esta y:{" "}
+                    {otras
+                      .map(
+                        (o) => o.nombre + (o.detalle ? ` (${o.detalle})` : ""),
+                      )
+                      .join(", ")}
+                    .
+                  </>
+                )}
               </p>
             )}
 
-            {avisoGrupo && (
+            {cambiaran.length > 0 && borrador.categoria !== "" && (
               <p
                 role="note"
                 className="rounded-lg bg-[#FFF4DB] px-3 py-2.5 text-[14px] leading-snug text-[#5C3B00]"
               >
-                {avisoGrupo}
+                Al guardar también{" "}
+                {cambiaran.length === 1 ? "cambiará" : "cambiarán"} a «
+                {textoTipo(borrador.categoria)}»:{" "}
+                {cambiaran
+                  .map((o) => o.nombre + (o.detalle ? ` (${o.detalle})` : ""))
+                  .join(", ")}
+                . Las opciones de un mismo grupo van todas igual.
               </p>
             )}
 
             <div className="flex flex-wrap items-start gap-x-6 gap-y-4">
-              <div className="w-40">
-                <Campo
-                  id={`${id}-cantidad`}
-                  etiqueta="Cantidad"
-                  ayuda={
-                    borrador.categoria === "medida"
-                      ? "Vacía = la elige el cliente."
-                      : undefined
-                  }
-                  error={errores.cantidad}
-                >
-                  <CampoTexto
+              {grupoPosible === "extension" ? (
+                <div className="flex min-h-12 w-40 flex-col gap-0.5 sm:pt-0.5">
+                  <span className="text-[14px] font-semibold">Cantidad</span>
+                  <span className="text-[14px] text-[#3D4F63]">
+                    La elige el cliente
+                  </span>
+                </div>
+              ) : (
+                <div className="w-40">
+                  <Campo
                     id={`${id}-cantidad`}
-                    valor={borrador.cantidad}
-                    alCambiar={(v) => cambiar("cantidad", v)}
+                    etiqueta="Cantidad"
+                    ayuda={
+                      grupoPosible === "cable"
+                        ? "Van 2: aceleración y cambios."
+                        : undefined
+                    }
                     error={errores.cantidad}
-                    inputMode="numeric"
-                    autoComplete="off"
-                    maxLength={2}
-                  />
-                </Campo>
-              </div>
+                  >
+                    <CampoTexto
+                      id={`${id}-cantidad`}
+                      valor={borrador.cantidad}
+                      alCambiar={(v) => cambiar("cantidad", v)}
+                      error={errores.cantidad}
+                      inputMode="numeric"
+                      autoComplete="off"
+                      maxLength={2}
+                    />
+                  </Campo>
+                </div>
+              )}
               <div className="flex min-h-12 flex-col gap-0.5 sm:pt-0.5">
                 <span className="text-[14px] font-semibold">
                   Se mostrará en

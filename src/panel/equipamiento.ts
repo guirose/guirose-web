@@ -1,3 +1,4 @@
+import { claveDe } from "@/contenido/armarItems.mjs";
 import { ErrorPanel } from "./acceso";
 import { clientePanel } from "./supabase";
 
@@ -76,6 +77,7 @@ export type Pieza = {
   accesorioId: number;
   erpId: string | null;
   nombre: string;
+  descripcion: string;
   detalle: string | null; // marca, medida o variante
   familia: string;
   sistema: string; // control | electrico | alimentacion | otros
@@ -157,6 +159,7 @@ export async function cargarPiezas(modeloId: number): Promise<Pieza[]> {
       accesorioId: f.accesorio_id,
       erpId: f.accesorios.erp_id,
       nombre: f.accesorios.nombre ?? f.accesorios.descripcion,
+      descripcion: f.accesorios.descripcion,
       detalle: detalleDe(f.accesorios),
       familia: f.accesorios.familia,
       sistema: familia?.sistema ?? "otros",
@@ -200,14 +203,16 @@ export function agruparPorSistema(piezas: Pieza[]): GrupoDeSistema[] {
   return grupos;
 }
 
-// Las otras piezas del modelo que son opciones del mismo grupo
+// Las otras piezas del modelo de la misma familia, vayan como vayan
 export function opcionesDelGrupo(
   piezas: Pieza[],
   grupo: Grupo,
   exceptoAccesorioId: number,
 ): Pieza[] {
   return piezas.filter(
-    (p) => p.grupo === grupo && p.accesorioId !== exceptoAccesorioId,
+    (p) =>
+      grupoDeFamilia(p.familia) === grupo &&
+      p.accesorioId !== exceptoAccesorioId,
   );
 }
 
@@ -216,11 +221,7 @@ export function opcionesDelGrupo(
 export type BorradorPieza = {
   categoria: Categoria | "";
   cantidad: string;
-  // true/false si la persona tocó la casilla; null = que decida el panel
-  elige: boolean | null;
 };
-
-export type Decision = { grupo: Grupo | null; elige: boolean };
 
 export type ErroresPieza = Partial<Record<"categoria" | "cantidad", string>>;
 
@@ -233,34 +234,95 @@ export function leerCantidad(texto: string): number | null | undefined {
   return n >= 1 && n <= 99 ? n : undefined;
 }
 
-// Qué grupo le toca a la pieza y si el cliente elegirá entre opciones
-// Solo "medida" y "opcional con opciones" llevan grupo, y el grupo lo dice la familia
-export function decidir(
-  b: BorradorPieza,
-  grupoPosible: Grupo | null,
-  hayOtrasOpciones: boolean,
-): Decision {
-  const elige =
-    b.categoria === "opcional" && grupoPosible !== null
-      ? (b.elige ?? hayOtrasOpciones)
-      : false;
-  const grupo = b.categoria === "medida" || elige ? grupoPosible : null;
-  return { grupo, elige };
+// Cómo puede ir cada grupo y qué decir cuando no se puede
+const PERMITIDO: Record<Grupo, { como: Categoria[]; motivo: string }> = {
+  helice: {
+    como: ["medida", "incluido"],
+    motivo: "El paso depende de la embarcación: el cliente lo elige.",
+  },
+  cable: {
+    como: ["medida"],
+    motivo: "El largo depende de la embarcación: el cliente lo elige.",
+  },
+  llave: {
+    como: ["medida"],
+    motivo: "El largo depende de la embarcación: el cliente lo elige.",
+  },
+  extension: {
+    como: ["medida"],
+    motivo: "El cliente elige cuáles y cuántas necesita.",
+  },
+  bateria: {
+    como: ["obligatorio", "medida", "opcional"],
+    motivo: "La batería no va incluida con el motor.",
+  },
+};
+
+const ELIGE = (c: Categoria) => c === "medida" || c === "opcional";
+
+// Por qué este accesorio no puede ir así en este modelo. null = sí puede
+export function motivoNoPuede(
+  categoria: Categoria,
+  accesorio: { id: number; familia: string; descripcion: string },
+  piezas: Pieza[],
+): string | null {
+  const grupo = grupoDeFamilia(accesorio.familia);
+
+  const igual = piezas.find(
+    (p) =>
+      p.accesorioId !== accesorio.id &&
+      claveDe(p.descripcion) === claveDe(accesorio.descripcion),
+  );
+  if (igual && (ELIGE(categoria) || ELIGE(igual.categoria)))
+    return "Ya hay otro con la misma descripción y el cliente no podría distinguirlos.";
+
+  if (grupo === null)
+    return categoria === "medida"
+      ? "Este accesorio no tiene medidas para elegir."
+      : null;
+
+  if (!PERMITIDO[grupo].como.includes(categoria))
+    return PERMITIDO[grupo].motivo;
+
+  const otras = opcionesDelGrupo(piezas, grupo, accesorio.id);
+  if (otras.length > 0 && !ELIGE(categoria))
+    return "Este modelo ya tiene otra opción: con dos o más, el cliente elige.";
+  return null;
 }
 
-export function validarPieza(b: BorradorPieza, d: Decision): ErroresPieza {
+// Solo "medida" y "opcional con otras opciones" llevan grupo, y el grupo lo dice la familia
+export function grupoDe(
+  categoria: Categoria | "",
+  grupoPosible: Grupo | null,
+  hayOtras: boolean,
+): Grupo | null {
+  return categoria === "medida" || (categoria === "opcional" && hayOtras)
+    ? grupoPosible
+    : null;
+}
+
+// La cantidad con la que empieza un accesorio nuevo
+export function cantidadInicial(
+  grupo: Grupo | null,
+  otras: Pieza[],
+): string {
+  if (grupo === "extension") return "";
+  const deOtra = otras.find((o) => o.cantidad !== null)?.cantidad;
+  // el cable va de a dos: uno para la aceleración y otro para los cambios
+  return String(deOtra ?? (grupo === "cable" ? 2 : 1));
+}
+
+export function validarPieza(
+  b: BorradorPieza,
+  grupo: Grupo | null,
+  motivo: string | null,
+): ErroresPieza {
   const errores: ErroresPieza = {};
-  if (b.categoria === "") {
-    errores.categoria = "Elige cómo va en este modelo.";
-  } else if (b.categoria === "medida" && d.grupo === null) {
-    errores.categoria = "Este accesorio no pertenece a un grupo de medidas.";
-  }
-  const cantidad = leerCantidad(b.cantidad);
-  if (cantidad === undefined) {
-    errores.cantidad = "Escribe un número entero de 1 a 99.";
-  } else if (cantidad === null && b.categoria !== "medida") {
-    errores.cantidad = "Escribe la cantidad, de 1 a 99.";
-  }
+  if (b.categoria === "") errores.categoria = "Elige cómo va en este modelo.";
+  else if (motivo) errores.categoria = motivo;
+  // en las extensiones la cantidad la elige el cliente
+  if (grupo !== "extension" && !leerCantidad(b.cantidad))
+    errores.cantidad = "Escribe la cantidad, un número de 1 a 99.";
   return errores;
 }
 
@@ -271,24 +333,23 @@ export type FilaNueva = {
 };
 
 // Solo se usa después de validar
-export function filaDeBorrador(b: BorradorPieza, d: Decision): FilaNueva {
+export function filaDeBorrador(
+  b: BorradorPieza,
+  grupo: Grupo | null,
+): FilaNueva {
   return {
     categoria: b.categoria as Categoria,
-    grupo: d.grupo,
-    cantidad: leerCantidad(b.cantidad) ?? null,
+    grupo,
+    cantidad:
+      grupo === "extension" ? null : (leerCantidad(b.cantidad) ?? null),
   };
 }
 
-// Si las otras opciones del grupo van de otra manera, el cliente vería algo raro
-export function avisoDeGrupo(
-  otras: Pieza[],
-  categoria: Categoria | "",
-  grupo: Grupo | null,
-): string | null {
-  if (grupo === null || categoria === "") return null;
-  const distinta = otras.find((o) => o.categoria !== categoria);
-  if (!distinta) return null;
-  return `Las otras opciones del grupo ${textoGrupo(grupo)} van como «${textoTipo(distinta.categoria)}». Para que el cliente vea lo mismo, cámbialas también.`;
+// Las otras opciones que hay que cambiar para que todas vayan igual
+export function porIgualar(otras: Pieza[], fila: FilaNueva): Pieza[] {
+  return otras.filter(
+    (o) => o.categoria !== fila.categoria || o.grupo !== fila.grupo,
+  );
 }
 
 // ---------- Buscar accesorios para agregar ----------
@@ -297,6 +358,7 @@ export type Candidato = {
   id: number;
   erpId: string | null;
   nombre: string;
+  descripcion: string;
   detalle: string | null;
   familia: string;
   sistema: string;
@@ -359,6 +421,7 @@ export async function buscarAccesorios(
     id: a.id,
     erpId: a.erp_id,
     nombre: a.nombre ?? a.descripcion,
+    descripcion: a.descripcion,
     detalle: detalleDe({ ...a, activo: true }),
     familia: a.familia,
     sistema: porFamilia.get(a.familia)?.sistema ?? "otros",
@@ -382,6 +445,19 @@ function mensajeDeError(error: { code?: string; message: string }): string {
   if (error.code === "23514")
     return "La base no aceptó esa combinación de tipo, cantidad y grupo. Revísala.";
   return "No se pudo guardar.";
+}
+
+export async function igualarOpciones(
+  modeloId: number,
+  accesorioIds: number[],
+  fila: FilaNueva,
+): Promise<void> {
+  const { error } = await cliente()
+    .from("modelo_accesorios")
+    .update({ categoria: fila.categoria, grupo: fila.grupo })
+    .eq("modelo_id", modeloId)
+    .in("accesorio_id", accesorioIds);
+  if (error) throw new ErrorPanel(mensajeDeError(error));
 }
 
 export async function agregarPieza(

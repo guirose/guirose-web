@@ -6,7 +6,7 @@ const normal = (t) =>
     .replace(/[\u0300-\u036f]/g, "")
     .toUpperCase();
 
-const claveDe = (descripcion) =>
+export const claveDe = (descripcion) =>
   normal(descripcion)
     .toLowerCase()
     .replace(/[^a-z0-9]+/g, "-")
