@@ -210,7 +210,7 @@ export default function DialogoAccesorio({
     const como = decision.elige
       ? "Opcional, con opciones a elegir"
       : textoTipo(fila.categoria);
-    const web = modelo.enWeb ? " Sale en la web en 5 a 15 minutos." : "";
+    const web = modelo.enWeb ? " Ya se ve en la web." : "";
     ventana.current?.close();
     await alGuardar({
       tipo: "ok",

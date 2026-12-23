@@ -130,7 +130,7 @@ export default function EditorModelo({
         tipo: "ok",
         lineas: [
           fila.estado === "web"
-            ? "Cambios guardados. Salen en la web en 5 a 15 minutos."
+            ? "Cambios guardados. Ya se ven en la web."
             : "Cambios guardados.",
         ],
       });
@@ -212,7 +212,7 @@ export default function EditorModelo({
         tipo: "ok",
         lineas: [
           `Quitaste ${pieza.nombre} de ${fila.codigo}.${
-            fila.estado === "web" ? " Sale en la web en 5 a 15 minutos." : ""
+            fila.estado === "web" ? " Ya se ve en la web." : ""
           }`,
         ],
       });
@@ -529,7 +529,8 @@ export default function EditorModelo({
           )}
 
           <p className="text-[13px] leading-snug text-[#4B5D70]">
-            Los cambios guardados salen en la web en 5 a 15 minutos.
+            Los datos, las fotos y el equipamiento se ven al momento en la web.
+            Mostrar o quitar el modelo tarda de 5 a 15 minutos.
           </p>
         </aside>
       </div>

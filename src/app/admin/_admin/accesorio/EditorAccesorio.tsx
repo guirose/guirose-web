@@ -116,7 +116,7 @@ export default function EditorAccesorio({
           ? { tipo: "aviso", lineas: [CONFLICTO] }
           : {
               tipo: "ok",
-              lineas: ["Cambios guardados. Salen en la web en 5 a 15 minutos."],
+              lineas: ["Cambios guardados. Ya se ven en la web."],
             },
       );
     } catch (error) {
@@ -140,7 +140,7 @@ export default function EditorAccesorio({
               lineas: [
                 activo
                   ? "Accesorio restaurado."
-                  : "Accesorio archivado. Sale de la web en 5 a 15 minutos.",
+                  : "Accesorio archivado. Ya no se ve en la web.",
               ],
             },
       );
@@ -484,7 +484,7 @@ export default function EditorAccesorio({
             </>
           )}
           <p className="text-[13px] leading-snug text-[#4B5D70]">
-            Los cambios guardados salen en la web en 5 a 15 minutos.
+            Los cambios guardados se ven al momento en la web.
           </p>
         </aside>
       </div>

@@ -75,7 +75,7 @@ function Contenido({
           <h1 className="text-3xl leading-tight font-bold">Accesorios</h1>
           <p className="text-[15px] leading-normal text-[#3D4F63]">
             {cuentas.todos} accesorios en {familias.length} familias. Los
-            cambios salen en la web en 5 a 15 minutos.
+            cambios se ven al momento en la web.
           </p>
         </div>
         <Link href="/admin/accesorio?nuevo=1" className={BOTON_PRINCIPAL}>
