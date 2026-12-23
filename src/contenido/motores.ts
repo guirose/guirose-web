@@ -165,6 +165,29 @@ export const fotoDe = (motor: Motor, variante?: Variante): string =>
   fotoStorage(variante ? variante.foto : motor.foto) ??
   `/imagenes/${carpetaFotos[motor.tipo]}/${slugDe(motor)}.png`;
 
+
+export type FotoTarjeta = { nota: string; foto: string };
+export const NOTA_DOS_MANDOS = "Popero o remoto";
+
+export function fotosTarjeta(motor: Motor): FotoTarjeta[] {
+  const mandos = CONTROLES.filter((mando) =>
+    ofrecidas(motor).some((v) => v.control === mando),
+  );
+  const fotos = mandos.flatMap((mando) => {
+    const foto = fotoStorage(
+      ofrecidas(motor).find((v) => v.control === mando && v.foto)?.foto,
+    );
+    return foto ? [{ nota: mando, foto }] : [];
+  });
+  if (mandos.length > 1 && fotos.length === mandos.length) return fotos;
+  return [
+    {
+      nota: mandos.length > 1 ? NOTA_DOS_MANDOS : mandos[0],
+      foto: fotoDe(motor),
+    },
+  ];
+}
+
 // Foto en la embarcación: es la segunda de la ficha y la de la pantalla de elegir mando
 export const fotoLanchaDe = (variante: Variante): string | undefined =>
   fotoStorage(variante.fotoLancha);
