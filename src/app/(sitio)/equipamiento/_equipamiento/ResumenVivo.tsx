@@ -7,7 +7,8 @@ import {
   CaretUpIcon,
   CheckIcon,
 } from "@phosphor-icons/react/ssr";
-import { fotoDe, type TipoMotor } from "@/contenido/motores";
+import type { Equipamiento } from "@/contenido/equipamiento";
+import { type TipoMotor } from "@/contenido/motores";
 import {
   resolverCotizacion,
   type LineaResumen,
@@ -34,6 +35,7 @@ type Grupo = { titulo?: string; filas: Fila[] };
 type Props = {
   tipo: TipoMotor;
   modelo: string;
+  equipo: Equipamiento;
   hrefDatos: string;
 };
 
@@ -89,15 +91,19 @@ function armarGrupos(r: ResumenCotizacion): Grupo[] {
 }
 
 // lee lo que el cliente va eligiendo y lo convierte en resumen
-function useResumenVivo(tipo: TipoMotor, modelo: string) {
+function useResumenVivo(
+  tipo: TipoMotor, 
+  modelo: string,
+  equipo: Equipamiento,
+) {
   const { seleccion } = useCotizacion();
   return useMemo(() => {
     if (!seleccion || seleccion.tipo !== tipo || seleccion.modelo !== modelo) {
       return null;
     }
-    const resumen = resolverCotizacion(seleccion);
+    const resumen = resolverCotizacion(seleccion, equipo);
     return resumen && !resumen.sinEquipamiento ? resumen : null;
-  }, [seleccion, tipo, modelo]);
+  }, [seleccion, tipo, modelo, equipo]);
 }
 
 function Filas({
@@ -176,9 +182,14 @@ function Estado({ resumen }: { resumen: ResumenCotizacion }) {
 }
 
 // panel fijo a la derecha, solo en pantallas anchas
-export function PanelVivo({ tipo, modelo, hrefDatos }: Props) {
-  const resumen = useResumenVivo(tipo, modelo);
-
+export function PanelVivo({
+  tipo,
+  modelo,
+  equipo,
+  foto,
+  hrefDatos,
+}: Props & { foto: string }) {
+  const resumen = useResumenVivo(tipo, modelo, equipo);
   // reserva el lugar mientras se lee lo guardado para que la página no salte
   if (!resumen) {
     return (
@@ -209,7 +220,7 @@ export function PanelVivo({ tipo, modelo, hrefDatos }: Props) {
           <div className="mt-4 flex items-center gap-3 rounded-xl bg-white p-3">
             <div className="relative h-14 w-14 shrink-0 rounded-lg bg-guirose-espuma">
               <Image
-                src={fotoDe(resumen.motor, resumen.variante)}
+                src={foto}
                 alt=""
                 fill
                 sizes="56px"
@@ -239,7 +250,6 @@ export function PanelVivo({ tipo, modelo, hrefDatos }: Props) {
             Continuar con mis datos
             <ArrowRightIcon aria-hidden="true" className="h-5 w-5" />
           </a>
-        
         </div>
       </aside>
     </div>
@@ -247,8 +257,8 @@ export function PanelVivo({ tipo, modelo, hrefDatos }: Props) {
 }
 
 // barra fija de abajo, para celular y pantallas medianas
-export function BarraVivo({ tipo, modelo, hrefDatos }: Props) {
-  const resumen = useResumenVivo(tipo, modelo);
+export function BarraVivo({ tipo, modelo, equipo, hrefDatos }: Props) {
+  const resumen = useResumenVivo(tipo, modelo, equipo);
   if (!resumen) return null;
 
   // al elegir una fila se cierra el detalle para ver lo que se va a cambiar

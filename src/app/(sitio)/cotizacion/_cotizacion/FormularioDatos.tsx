@@ -11,6 +11,7 @@ import {
   WhatsappLogoIcon,
 } from "@phosphor-icons/react/ssr";
 import { WHATSAPP_ASESOR } from "@/contenido/contacto";
+import { useEquipoVivo } from "@/contenido/useEquipoVivo";
 import {
   DOCUMENTOS,
   ORDEN,
@@ -27,6 +28,7 @@ import { guardarCotizacion } from "@/cotizacion/guardar";
 import { armarMensaje, enlaceWhatsApp } from "@/cotizacion/mensaje";
 import { leerModo, type Modo } from "@/cotizacion/modo";
 import { resolverCotizacion } from "@/cotizacion/resolver";
+import { seleccionVigente } from "@/cotizacion/seleccion";
 import {
   cargarUbigeo,
   ubicacionDe,
@@ -71,10 +73,18 @@ const CONFIANZA = [
 ];
 
 export default function FormularioDatos() {
-  const { seleccion, listo, vaciar } = useCotizacion();
+  const { seleccion: guardada, listo, vaciar } = useCotizacion ();
+  const { equipo, estado } = useEquipoVivo(guardada?.tipo, guardada?.modelo);
+  const seleccion = useMemo(
+    () =>
+      guardada && estado == "vivo"
+      ? seleccionVigente(guardada, equipo)
+      : guardada,
+    [guardada, equipo, estado],
+  );
   const resumen = useMemo(
-    () => (seleccion ? resolverCotizacion(seleccion) : null),
-    [seleccion],
+    () => (seleccion ? resolverCotizacion(seleccion, equipo) : null),
+    [seleccion, equipo],
   );
   const [datos, setDatos] = useState<DatosCliente>(datosVacios);
   const [sugerenciaCorreo, setSugerenciaCorreo] = useState<string>();

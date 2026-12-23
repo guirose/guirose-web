@@ -167,7 +167,7 @@ function leerItem(item: ItemCrudo, modelo: string): ItemEquipamiento {
   return leido;
 }
 
-function leerModelo(m: ModeloCrudo): EquipamientoModelo {
+export function leerModelo(m: ModeloCrudo): EquipamientoModelo {
   if (!esTipoMotor(m.tipo))
     throw new Error(`catalogo.json: tipo "${m.tipo}" desconocido`);
   return {
@@ -247,14 +247,8 @@ function agruparPorSistema(
   };
 }
 
-// búsqueda
-export const equipamientoDe = (
-  tipo: TipoMotor,
-  codigo: string,
-): Equipamiento | undefined => {
-  const m = equipamientos.find((e) => e.tipo === tipo && e.modelo === codigo);
-  if (!m) return undefined;
-
+//Ordena la lista de un modelo en lo que ya viene, lo que se elige y lo que se puede agregar
+export function armarEquipamiento(m: EquipamientoModelo): Equipamiento {
   const de = (categoria: Categoria) =>
     m.items.filter((i) => i.categoria === categoria);
 
@@ -290,7 +284,15 @@ export const equipamientoDe = (
     elegibles,
     porSistema: agruparPorSistema(ofrece, agregar, elegibles),
   };
-};
+}
+
+export const equipamientoDe = (
+  tipo: TipoMotor,
+  codigo: string,
+): Equipamiento | undefined => {
+  const m = equipamientos.find((e) => e.tipo === tipo && e.modelo === codigo);
+  return m && armarEquipamiento(m);
+}
 
 export const tieneEquipamiento = (tipo: TipoMotor, codigo: string): boolean =>
   equipamientos.some((e) => e.tipo === tipo && e.modelo === codigo);

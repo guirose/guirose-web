@@ -31,6 +31,7 @@ type Props = {
   opcionales: ItemEquipamiento[]; // todos los opcionales del modelo
   elegibles: GrupoDeOpciones[]; // los opcionales con opciones a elegir
   porSistema: EquipamientoPorSistema;
+  alDia: boolean;
 };
 
 // Nombre corto para el botón: "Sistema de control" -> "Control"
@@ -78,8 +79,9 @@ export default function EquipoPorSistemas({
   opcionales,
   elegibles,
   porSistema,
+  alDia,
 }: Props) {
-  const seleccion = useSeleccionEquipo(tipo, modelo, grupos, opcionales, elegibles);
+  const seleccion = useSeleccionEquipo(tipo, modelo, grupos, opcionales, elegibles, alDia,);
   const { motor: delMotor, sistemas } = porSistema;
 
   return (

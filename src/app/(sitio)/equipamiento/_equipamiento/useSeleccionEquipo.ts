@@ -22,6 +22,7 @@ export function useSeleccionEquipo(
   grupos: GrupoDeMedidas[],
   opcionales: ItemEquipamiento[],
   elegibles: GrupoDeOpciones[],
+  alDia: boolean,
 ) {
   const { seleccion: guardada, listo, guardar } = useCotizacion();
 
@@ -37,6 +38,13 @@ export function useSeleccionEquipo(
   useEffect(() => {
     if (listo && !esDeEsteModelo) guardar(inicial);
   }, [listo, esDeEsteModelo, inicial, guardar]);
+
+  const cambio =
+    alDia && esDeEsteModelo && JSON.stringify(sel) !== JSON.stringify(guardada);
+  useEffect(() => {
+    if (cambio) guardar(sel);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [cambio]);
 
   const cambiar = (cambios: Partial<Seleccion>) =>
     guardar({ ...sel, ...cambios });

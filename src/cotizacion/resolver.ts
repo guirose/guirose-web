@@ -7,7 +7,7 @@ import {
   tamanoOpcion,
 } from "@/contenido/accesorios";
 import {
-  equipamientoDe,
+  type Equipamiento,
   type GrupoDeMedidas,
   type ItemEquipamiento,
   type GrupoDeOpciones,
@@ -182,8 +182,11 @@ function textoIncluido(item: ItemEquipamiento): string {
   return [nombre, ...partes].join(" - ");
 }
 
-// el unico lugar que lee datos del catalogo, cambiar esto cuando vengan de Supabase(u otro proveedor)
-export function resolverCotizacion(sel: Seleccion): ResumenCotizacion | null {
+// Arma el resumen de lo elegido
+export function resolverCotizacion(
+  sel: Seleccion,
+  equipo: Equipamiento | undefined,
+): ResumenCotizacion | null {
   const encontrado = buscarVariante(sel.tipo, sel.modelo);
   if (!encontrado) return null;
   const { motor, variante } = encontrado;
@@ -202,7 +205,6 @@ export function resolverCotizacion(sel: Seleccion): ResumenCotizacion | null {
     uso: nombreDeUso(sel.uso),
   };
 
-  const equipo = equipamientoDe(sel.tipo, sel.modelo);
   // sin lista de equipamiento
   if (!equipo) {
     return {
@@ -283,7 +285,7 @@ export function resolverCotizacion(sel: Seleccion): ResumenCotizacion | null {
 
 // reparte lo elegido en «Tu motor» y en cada sistema, junto a lo que ya viene incluido
 function agruparResumen(
-  porSistema: NonNullable<ReturnType<typeof equipamientoDe>>["porSistema"],
+  porSistema: Equipamiento["porSistema"],
   elegidas: LineaResumen[],
 ): Pick<ResumenCotizacion, "motorBloque" | "sistemas"> {
   return {

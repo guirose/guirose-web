@@ -2,6 +2,7 @@ import { createClient } from "@supabase/supabase-js";
 import { existsSync } from "node:fs";
 import { writeFile } from "node:fs/promises";
 import { pathToFileURL } from "node:url";
+import { armarItems, COLUMNAS_EQUIPO } from "../src/contenido/armarItems.mjs";
 
 const SALIDA = "src/contenido/catalogo.json";
 const SALIDA_VERSION = "public/version-catalogo.json";
@@ -11,25 +12,13 @@ const CONSULTA = `
   rango_rpm, relacion, aceite, orden, foto_popero, lancha_popero, foto_remoto, lancha_remoto,
   modelos (
     codigo, arranque, cola, mando, elevacion, peso_kg, disponibilidad, orden, foto,
-    modelo_accesorios (
-      categoria, grupo, cantidad, orden,
-      accesorios ( 
-        descripcion, nombre, foto, familia, pies, marca, material, variante,
-        familias ( sistema, orden )
-      )
-    )
+    ${COLUMNAS_EQUIPO}
   )`;
 
 // Valores de la base -> textos que ya usa la web
 const CONTROL = { popero: "Mando popero", remoto: "Control remoto" };
 const INCLINACION = { manual: "Manual", electrica: "Eléctrica", gas: "Gas Asistido" };
 const ARRANQUE = { M: "Manual", E: "Eléctrico" };
-
-const normal = (t) => t.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toUpperCase();
-const claveDe = (descripcion) =>
-  normal(descripcion).toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
-
-const ES_ELEGIBLE = new Set(["medida", "opcional"]);
 
 const porOrden = (a, b) => a.orden - b.orden;
 
@@ -107,43 +96,8 @@ export function armarCatalogo(filas, filasUsos = []) {
 
     for (const m of modelos) {
       if (m.modelo_accesorios.length === 0) continue;
-      const vistas = new Map();
-      const items = [...m.modelo_accesorios].sort(porOrden).map((ma) => {
-        const a = ma.accesorios;
-        let clave = claveDe(a.descripcion);
-        if (!a.familias)
-          errores.push(
-            `${mo.tipo} ${m.codigo}: "${a.descripcion}" no tiene su famiia en la tabla familias`,
-          );
-        const elegible = ES_ELEGIBLE.has(ma.categoria);
-        if (vistas.has(clave)) {
-          // Dos piezas con la misma descripción solo se aceptan si el cliente no elige entre ellas
-          if (elegible || vistas.get(clave))
-            errores.push(
-              `${mo.tipo} ${m.codigo}: "${a.descripcion}" está repetido`,
-            );
-          let n = 2;
-          while (vistas.has(`${clave}-${n}`)) n++;
-          clave = `${clave}-${n}`;
-        }
-        vistas.set(clave, elegible);
-        return {
-          clave,
-          descripcion: a.descripcion,
-          categoria: ma.categoria,
-          cantidad: ma.cantidad ?? "elige",
-          ...(ma.grupo ? { grupo: ma.grupo } : {}),
-          familia: a.familia,
-          ...(a.familias?.sistema ? { sistema: a.familias.sistema } : {}),
-          ordenFamilia: a.familias?.orden ?? 100,
-          ...(a.nombre ? { nombre: a.nombre } : {}),
-          ...(a.foto ? { foto: a.foto } : {}),
-          ...(a.marca ? { marca: a.marca } : {}),
-          ...(a.variante ? { variante: a.variante } : {}),
-          ...(a.material ? { material: a.material } : {}),
-          ...(a.pies != null ? { pies: Number(a.pies) } : {}),
-        };
-      });
+      const { items, errores: fallas } = armarItems(m.modelo_accesorios);
+      errores.push(...fallas.map((f) => `${mo.tipo} ${m.codigo}: ${f}`));
       equipamiento.push({ tipo: mo.tipo, modelo: m.codigo, items });
     }
   }

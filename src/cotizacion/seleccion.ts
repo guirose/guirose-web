@@ -1,5 +1,5 @@
 import { masGrande } from "@/contenido/accesorios";
-import type { GrupoDeMedidas, GrupoDeOpciones, ItemEquipamiento } from "@/contenido/equipamiento";
+import type { Equipamiento, GrupoDeMedidas, GrupoDeOpciones, ItemEquipamiento } from "@/contenido/equipamiento";
 import type { TipoMotor } from "@/contenido/motores";
 import { USO_UNICO } from "@/contenido/usos";
 
@@ -87,4 +87,37 @@ export function ajustarSeleccion(
   const agregados = guardada.agregados.filter((c) => clavesOpcionales.has(c));
 
   return { ...guardada, medidas, extensiones, agregados, uso: guardada.uso ?? base.uso };
+}
+
+
+// Lo que el cliente eligió, revisado contra el equipamiento de hoy, para la pantalla de datos
+// Ahí ya no se elige: si una medida dejó de existir queda "por consultar", nunca se cambia por otra
+export function seleccionVigente(
+  guardada: Seleccion,
+  equipo: Equipamiento | undefined,
+): Seleccion {
+  const grupos = equipo?.ofrece.medidas ?? [];
+  const elegibles = equipo?.elegibles ?? [];
+  const inicial = seleccionInicial(
+    guardada.tipo,
+    guardada.modelo,
+    grupos,
+    elegibles,
+  );
+  const base: Seleccion = {
+    ...inicial,
+    medidas: Object.fromEntries(
+      Object.entries(inicial.medidas).map(([grupo, valor]) => [
+        grupo,
+        valor === SIN ? SIN : CONSULTAR,
+      ]),
+    ),
+  };
+  return ajustarSeleccion(
+    guardada,
+    base,
+    grupos,
+    equipo?.agregar ?? [],
+    elegibles,
+  );
 }
