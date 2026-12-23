@@ -201,9 +201,13 @@ export const medidaTexto = (pies: number) =>
 const datosBateria = (item: ItemEquipamiento) =>
   item.variante?.match(/(\d+)\s?A\s*\/\s*(\d+)\s+placas\s*\/\s*(\d+)\s?CCA/i);
 
+// "(3X16X11)" de la hélice: aspas, diámetro y paso
+const medidaHelice = (item: ItemEquipamiento) =>
+  item.descripcion.match(/\(([\d.]+)X([\d.]+)X([\d.]+)\)/i);
+
 // Opciones de medida
 export function etiquetaOpcion(item: ItemEquipamiento): string {
-  const paso = item.descripcion.match(/\(([\d.]+)X([\d.]+)X([\d.]+)\)/);
+  const paso = medidaHelice(item);
   if (paso)
     return paso
       .slice(1, 4)
@@ -230,7 +234,7 @@ export function detalleBateria(item: ItemEquipamiento): string | undefined {
 }
 
 export function tamanoOpcion(item: ItemEquipamiento): number {
-  const paso = item.descripcion.match(/\(([\d.]+)X([\d.]+)X([\d.]+)\)/);
+  const paso = medidaHelice(item);
   if (paso) return Number(paso[2]) * 100 + Number(paso[3]);
   const bateria = datosBateria(item);
   if (bateria) return Number(bateria[2]);
@@ -273,10 +277,15 @@ export function detalleIncluido(item: ItemEquipamiento): {
       partes: medida ? [medida] : [],
     };
   }
-  const calibre = item.familia === "cable-bateria" ? item.variante : undefined;
+  const variante = item.variante ?? "";
+  const dato = medidaHelice(item)
+    ? etiquetaOpcion(item)
+    : nombre.toLowerCase().includes(variante.toLocaleLowerCase())
+      ? undefined
+      : variante;
   return {
     nombre,
-    partes: [calibre, medida].filter((p): p is string => Boolean(p)),
+    partes: [dato, medida].filter((p): p is string => Boolean(p)),
   };
 }
 

@@ -1,6 +1,5 @@
 import {
   describirItem,
-  detalleBateria,
   detalleIncluido,
   esBateria,
   etiquetaCompleta,
@@ -81,9 +80,6 @@ function buscarVariante(tipo: TipoMotor, modelo: string) {
   return undefined;
 }
 
-const unir = (partes: (string | undefined)[], separador: string) =>
-  partes.filter(Boolean).join(separador);
-
 function lineaDeMedida(
   g: GrupoDeMedidas,
   valor: string | undefined,
@@ -142,16 +138,14 @@ function lineaDeExtensiones(
 }
 
 function lineaDeOpcional(item: ItemEquipamiento): LineaResumen {
-  const datos = describirItem(item);
-  const partes = detalleBateria(item)?.split(" - ");
+  const { nombre, partes } = detalleIncluido(item);
   return {
     clave: claveDe(item),
     sistema: item.sistema,
     etiqueta: "Opcional",
-    nombre: unir([datos.nombre, partes?.[0]], " "),
-    detalle:
-      partes && partes.length > 1 ? partes.slice(1).join(" - ") : undefined,
-    foto: datos.foto,
+    nombre,
+    detalle: partes.length > 0 ? partes.join(" - ") : undefined,
+    foto: describirItem(item).foto,
     cantidad: 1,
   };
 }

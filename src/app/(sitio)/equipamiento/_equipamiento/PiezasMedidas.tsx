@@ -18,6 +18,7 @@ import type {
 import {
   describirItem,
   detalleBateria,
+  detalleIncluido,
   etiquetaCompleta,
   etiquetaOpcion,
   marcaCable,
@@ -68,7 +69,7 @@ const NOMBRE_MATERIAL: Record<Material, string> = {
 // línea de ayuda bajo la lista (solo la hélice, lo demás ya está en la lista)
 function detalleCorto(grupo: GrupoMedida, o: ItemEquipamiento) {
   if (grupo !== "helice") return undefined;
-  const aspas = o.descripcion.match(/\((\d+)X[\d.]+X[\d.]+\)/);
+  const aspas = o.descripcion.match(/\((\d+)X[\d.]+X[\d.]+\)/i);
   const material = o.material ? NOMBRE_MATERIAL[o.material] : undefined;
   return [material, aspas ? `${aspas[1]} aspas` : undefined]
     .filter(Boolean)
@@ -465,7 +466,7 @@ export function TarjetaOpcional({
   horizontal?: boolean;
 }) {
   const datos = describirItem(item);
-  const detalle = detalleBateria(item)?.split(" - ");
+  const { nombre, partes } = detalleIncluido(item);
 
   return (
     <article className={`${tarjeta} ${horizontal ? "sm:flex-row sm:items-center" : ""}`}>
@@ -481,11 +482,11 @@ export function TarjetaOpcional({
 
       <div className="flex flex-1 flex-col p-4.5">
         <h3 className="text-xl font-bold leading-tight text-guirose-marino">
-          {datos.nombre} {detalle?.[0]}
+          {nombre}
         </h3>
-        {detalle && detalle.length > 1 && (
+        {partes.length > 0 && (
           <p className="mt-1.5 text-[15px] leading-snug text-guirose-texto">
-            {detalle.slice(1).join(" - ")}
+            {partes.join(" - ")}
           </p>
         )}
 
