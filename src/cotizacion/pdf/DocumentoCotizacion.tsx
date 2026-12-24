@@ -395,6 +395,7 @@ function Fila({ linea }: { linea: LineaNumerada }) {
       <Text style={e.colN}>{linea.n}</Text>
       <Text style={e.colDescripcion}>
         {limpiar(medida ? quitarAviso(linea.nombre) : linea.nombre)}
+        .medida && <Text style={e.etiqueta}>{"  MEDIDA POR CONFIRMAR"}</Text>
         {esIncluido(linea) && <Asterisco />}
       </Text>
       <Text style={e.colCantidad}>{linea.cantidad ?? "-"}</Text>
