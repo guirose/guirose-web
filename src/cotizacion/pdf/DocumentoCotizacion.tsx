@@ -20,6 +20,7 @@ import {
   enLista,
   fechaCorta,
   fechaHora,
+  nombreConLargo,
   nombreSinAviso,
   numeroPdf,
   organizarLineas,
@@ -512,7 +513,7 @@ function Tarjeta({
   linea: LineaNumerada;
   fotoLinea: Props["fotoLinea"];
 }) {
-  const nombre = limpiar(quitarAviso(linea.nombre));
+  const nombre = limpiar(quitarAviso(nombreConLargo(linea)));
   const src = fotoLinea(linea.nombre);
   return (
     <View style={e.tarjeta} wrap={false}>

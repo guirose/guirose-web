@@ -219,6 +219,9 @@ export const porConfirmar = (l: LineaPdf) =>
 export const quitarAviso = (nombre: string) =>
   nombre.replace(/\s*\((medida|largo y cantidad) por confirmar\)$/, "");
 
+export const nombreConLargo = (l: LineaPdf) =>
+  l.nombre.replace(/ \(por pie\)$/, `, ${l.cantidad} pies`);
+
 // "Arnés de control (medida por confirmar)" -> "arnés de control"
 export function nombreSinAviso(nombre: string): string {
   const limpio = quitarAviso(nombre);
