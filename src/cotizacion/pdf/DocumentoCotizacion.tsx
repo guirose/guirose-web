@@ -118,7 +118,7 @@ const e = StyleSheet.create({
   },
   fila: {
     flexDirection: "row",
-    paddingVertical: 1.8,
+    paddingVertical: 1.3,
     paddingHorizontal: 6,
     borderBottomWidth: 0.75,
     borderBottomColor: "#E4ECF4",
@@ -133,23 +133,16 @@ const e = StyleSheet.create({
   aConfirmar: { color: AMBAR, fontWeight: 600 },
   etiqueta: { color: AMBAR, fontSize: 7.5, fontWeight: 700 },
   filaSubtotal: { flexDirection: "row", paddingTop: 4, paddingHorizontal: 6 },
-  incluido: {
-    marginTop: 8,
-    paddingVertical: 7,
-    paddingHorizontal: 10,
-    borderRadius: 6,
-    backgroundColor: FONDO,
-    borderWidth: 0.75,
-    borderColor: BORDE,
-  },
+    asterisco: { color: AZUL_CLARO, fontWeight: 700 },
+  notaIncluido: { paddingHorizontal: 6, color: "#2B3F55" },
   cierre: {
     marginTop: 10,
     flexDirection: "row",
     gap: 14,
     alignItems: "flex-start",
   },
+  cierreNotas: { flex: 1, gap: 6 },
   confirmar: {
-    flex: 1,
     paddingVertical: 6,
     paddingHorizontal: 9,
     borderRadius: 6,
@@ -293,11 +286,6 @@ const e = StyleSheet.create({
     borderRadius: 4,
     backgroundColor: MARINO,
   },
-  romanoMas: {
-    backgroundColor: "#FFFFFF",
-    borderWidth: 1,
-    borderColor: MARINO,
-  },
   insignia: { alignItems: "center", justifyContent: "center" },
   insigniaTexto: {
     color: "#FFFFFF",
@@ -310,7 +298,7 @@ const e = StyleSheet.create({
   tituloSistemaFotos: { fontSize: 9.5, fontWeight: 700, lineHeight: 1.3 },
   tarjetas: { flexDirection: "row", flexWrap: "wrap", gap: 5 },
   tarjeta: {
-    width: 69,
+    width: 61,
     minHeight: 88,
     alignItems: "center",
     gap: 3,
@@ -381,6 +369,21 @@ const suma = (lineas: LineaNumerada[]) =>
     0,
   );
 
+const esIncluido = (l: LineaNumerada) => l.estado === "incluido";
+
+function Asterisco() {
+  return <Text style={e.asterisco}>*</Text>;
+}
+
+function NotaIncluido() {
+  return (
+    <Text style={e.notaIncluido}>
+      <Text style={e.asterisco}>* </Text>
+      Viene incluido con tu motor, sin costo adicional.
+    </Text>
+  );
+}
+
 function Fila({ linea }: { linea: LineaNumerada }) {
   const pendiente =
     linea.estado === "a_confirmar" || linea.estado === "sin_precio";
@@ -392,7 +395,7 @@ function Fila({ linea }: { linea: LineaNumerada }) {
       <Text style={e.colN}>{linea.n}</Text>
       <Text style={e.colDescripcion}>
         {limpiar(medida ? quitarAviso(linea.nombre) : linea.nombre)}
-        {medida && <Text style={e.etiqueta}>{"  MEDIDA POR CONFIRMAR"}</Text>}
+        {esIncluido(linea) && <Asterisco />}
       </Text>
       <Text style={e.colCantidad}>{linea.cantidad ?? "-"}</Text>
       {pendiente ? (
@@ -406,7 +409,11 @@ function Fila({ linea }: { linea: LineaNumerada }) {
             {linea.precio === null ? "-" : numeroPdf(linea.precio)}
           </Text>
           <Text style={e.colImporte}>
-            {linea.importe === null ? "-" : numeroPdf(linea.importe)}
+            {esIncluido(linea)
+              ? "Incluido"
+              : linea.importe === null
+                ? "-"
+                : numeroPdf(linea.importe)}
           </Text>
         </>
       )}
@@ -448,15 +455,20 @@ function Sistema({
       {lineas.slice(1).map((l, i) => (
         <Fila key={`${l.n}-${i}`} linea={l} />
       ))}
-      <View style={e.filaSubtotal} wrap={false}>
-        <Text style={e.colN} />
-        <Text style={[e.colDescripcion, e.negrita]}>
-          {faltan ? "Subtotal (sin lo que falta confirmar)" : "Subtotal"}
-        </Text>
-        <Text style={e.colCantidad} />
-        <Text style={e.colPrecio} />
-        <Text style={[e.colImporte, e.negrita]}>{numeroPdf(suma(lineas))}</Text>
-      </View>
+      {/* si todo viene incluido no hay nada que sumar */}
+      {!lineas.every(esIncluido) && (
+        <View style={e.filaSubtotal} wrap={false}>
+          <Text style={e.colN} />
+          <Text style={[e.colDescripcion, e.negrita]}>
+            {faltan ? "Subtotal (sin lo que falta confirmar)" : "Subtotal"}
+          </Text>
+          <Text style={e.colCantidad} />
+          <Text style={e.colPrecio} />
+          <Text style={[e.colImporte, e.negrita]}>
+            {numeroPdf(suma(lineas))}
+          </Text>
+        </View>
+      )}
     </View>
   );
 }
@@ -515,7 +527,10 @@ function Tarjeta({
       <View style={[e.tarjetaNumero, e.insignia]}>
         <Text style={[e.insigniaTexto, { fontSize: 7.5 }]}>{linea.n}</Text>
       </View>
-      <Text style={e.tarjetaNombre}>{nombre}</Text>
+      <Text style={e.tarjetaNombre}>
+        {nombre}
+        {esIncluido(linea) && <Asterisco />}
+      </Text>
     </View>
   );
 }
@@ -534,16 +549,8 @@ function SeccionFotos({
   return (
     <View style={e.seccionFotos} wrap={false}>
       <View style={e.encabezadoSistema}>
-        <View style={[e.romano, e.insignia, romano === "+" ? e.romanoMas : {}]}>
-          <Text
-            style={[
-              e.insigniaTexto,
-              { fontSize: 8.5 },
-              romano === "+" ? { color: MARINO } : {},
-            ]}
-          >
-            {romano}
-          </Text>
+        <View style={[e.romano, e.insignia]}>
+          <Text style={[e.insigniaTexto, { fontSize: 8.5 }]}>{romano}</Text>
         </View>
         <Text style={e.tituloSistemaFotos}>{titulo}</Text>
       </View>
@@ -749,7 +756,8 @@ export default function DocumentoCotizacion({
   const titulo = datos.parcial
     ? "Cotización preliminar"
     : "Cotización referencial";
-  const { sistemas, incluidos } = organizarLineas(datos);
+  const sistemas = organizarLineas(datos);
+  const hayIncluidos = sistemas.some((s) => s.lineas.some(esIncluido));
   const faltan = sistemas
     .flatMap((s) => s.lineas)
     .filter((l) => l.estado === "a_confirmar" || l.estado === "sin_precio");
@@ -768,14 +776,6 @@ export default function DocumentoCotizacion({
   const preciosAl = datos.preciosAl
     ? fechaHora(datos.preciosAl)
     : fechaCorta(datos.creadaEn);
-
-  // primero la cantidad que se entrega y al final el número de su foto en la hoja de fotos
-  const textoIncluidos = enLista(
-    incluidos.map(
-      (l) =>
-        `${l.cantidad ?? 1} x ${limpiar(nombreSinAviso(l.nombre))} (foto N° ${l.n})`,
-    ),
-  );
 
   return (
     <Document
@@ -863,35 +863,25 @@ export default function DocumentoCotizacion({
             <Sistema key={grupo.sistema} grupo={grupo} conColumnas={i === 0} />
           ))}
 
-          {incluidos.length > 0 && (
-            <View style={e.incluido} wrap={false}>
-              <Text>
-                <Text style={e.negrita}>
-                  Incluido con el motor, sin costo:{" "}
-                </Text>
-                {textoIncluidos}. Sus fotos están en la hoja {hojaFotos}.
-              </Text>
-            </View>
-          )}
-
           <View style={e.cierre} wrap={false}>
-            {pendientes.length > 0 ? (
-              <View style={e.confirmar}>
-                <Text>
-                  <Text style={e.negrita}>
-                    {pendientes.length === 1
-                      ? "1 ítem por confirmar: "
-                      : `${pendientes.length} ítems por confirmar: `}
+            <View style={e.cierreNotas}>
+              {hayIncluidos && <NotaIncluido />}
+              {pendientes.length > 0 && (
+                <View style={e.confirmar}>
+                  <Text>
+                    <Text style={e.negrita}>
+                      {pendientes.length === 1
+                        ? "1 ítem por confirmar: "
+                        : `${pendientes.length} ítems por confirmar: `}
+                    </Text>
+                    {`${enLista(pendientes)}. `}
+                    {pendientes.length > 1
+                      ? "Tu asesor te dirá su precio cuando los confirmen, no están sumados en el total."
+                      : "Tu asesor te dirá su precio cuando lo confirmen, no está sumado en el total."}
                   </Text>
-                  {`${enLista(pendientes)}. `}
-                  {pendientes.length > 1
-                    ? "Tu asesor te dirá su precio cuando los confirmen; no están sumados en el total."
-                    : "Tu asesor te dirá su precio cuando lo confirmen; no está sumado en el total."}
-                </Text>
-              </View>
-            ) : (
-              <View style={{ flex: 1 }} />
-            )}
+                </View>
+              )}
+            </View>
             <View style={e.totales}>
               <View style={e.total}>
                 <Text>Motor</Text>
@@ -987,14 +977,9 @@ export default function DocumentoCotizacion({
             </View>
           ))}
 
-          {incluidos.length > 0 && (
-            <View style={e.filaSistemas}>
-              <SeccionFotos
-                romano="+"
-                titulo="Incluido con el motor, sin costo"
-                lineas={incluidos}
-                fotoLinea={fotoLinea}
-              />
+          {hayIncluidos && (
+            <View style={{ marginTop: 10 }}>
+              <NotaIncluido />
             </View>
           )}
         </View>

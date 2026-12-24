@@ -9,11 +9,14 @@ export type EstadoLinea =
 
 export type Seccion =
   | "motor"
+  | "propulsion"
   | "control"
   | "electrico"
   | "alimentacion"
   | "otros"
   | "incluido";
+
+export type Sistema = Exclude<Seccion, "motor" | "incluido">;
 
 export type LineaPdf = {
   seccion: Seccion;
@@ -23,6 +26,7 @@ export type LineaPdf = {
   importe: number | null;
   estado: EstadoLinea;
   foto: string | null;
+  sistema: Sistema | null;
 };
 
 export type DatosPdf = {
@@ -51,6 +55,7 @@ export type DatosPdf = {
 const ESPERA_MAXIMA_MS = 8000;
 const SECCIONES: Seccion[] = [
   "motor",
+  "propulsion",
   "control",
   "electrico",
   "alimentacion",
@@ -76,6 +81,9 @@ function leerLinea(valor: unknown): LineaPdf | null {
   const estado = ESTADOS.find((s) => s === l.estado);
   const nombre = texto(l.nombre);
   if (!seccion || !estado || !nombre) return null;
+  
+  const dondeVa = l.sistema ?? (seccion === "incluido" ? "otros" : seccion);
+
   return {
     seccion,
     estado,
@@ -84,6 +92,7 @@ function leerLinea(valor: unknown): LineaPdf | null {
     precio: numero(l.precio),
     importe: numero(l.importe),
     foto: texto(l.foto),
+    sistema: ORDEN_SISTEMAS.find((s) => s === dondeVa) ?? null,
   };
 }
 
@@ -157,14 +166,16 @@ export async function leerCotizacionPdf(id: string): Promise<Lectura> {
 
 // --- ayudas para la pantalla y el PDF ---
 
-export const TITULOS: Record<Exclude<Seccion, "motor" | "incluido">, string> = {
+export const TITULOS: Record<Sistema, string> = {
+  propulsion: "Sistema de propulsión",
   control: "Sistema de control",
   electrico: "Sistema eléctrico",
   alimentacion: "Sistema de alimentación",
-  otros: "Hélice y otros",
+  otros: "Otros accesorios",
 };
 
 export const ORDEN_SISTEMAS = [
+  "propulsion",
   "control",
   "electrico",
   "alimentacion",
@@ -252,23 +263,20 @@ const ROMANOS = ["I", "II", "III", "IV", "V", "VI"];
 export type LineaNumerada = LineaPdf & { n: number };
 
 export type GrupoSistema = {
-  sistema: (typeof ORDEN_SISTEMAS)[number];
+  sistema: Sistema;
   romano: string;
   titulo: string;
   lineas: LineaNumerada[];
 };
 
-export function organizarLineas(datos: DatosPdf): {
-  sistemas: GrupoSistema[];
-  incluidos: LineaNumerada[];
-} {
+export function organizarLineas(datos: DatosPdf): GrupoSistema[] {
   let n = 0;
   const numerar = (lineas: LineaPdf[]): LineaNumerada[] =>
     lineas.map((l) => ({ ...l, n: ++n }));
 
-  const sistemas = ORDEN_SISTEMAS.map((sistema) => ({
+  return ORDEN_SISTEMAS.map((sistema) => ({
     sistema,
-    lineas: datos.lineas.filter((l) => l.seccion === sistema),
+    lineas: datos.lineas.filter((l) => l.sistema === sistema),
   }))
     .filter((s) => s.lineas.length > 0)
     .map((s, i) => ({
@@ -277,9 +285,6 @@ export function organizarLineas(datos: DatosPdf): {
       titulo: TITULOS[s.sistema],
       lineas: numerar(s.lineas),
     }));
-
-  const incluidos = numerar(datos.lineas.filter((l) => l.seccion === "incluido"));
-  return { sistemas, incluidos };
 }
 
 export function textoMotor(nombreMotor: string, modelo: string, detalle: string) {

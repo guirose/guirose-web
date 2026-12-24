@@ -385,10 +385,11 @@ export const TEXTO_KOMMO: Record<EstadoKommo, string> = {
 
 export const TEXTO_SECCION: Record<string, string> = {
   motor: "Motor",
+  propulsion: "Sistema de propulsión",
   control: "Sistema de control",
   electrico: "Sistema eléctrico",
   alimentacion: "Sistema de alimentación",
-  otros: "Hélice y otros",
+  otros: "Otros accesorios",
   incluido: "Incluido con el motor",
 };
 

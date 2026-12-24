@@ -19,7 +19,7 @@ export type Cantidad = number | "elige";
 export const MATERIALES = ["aluminio", "acero-inox"] as const;
 export type Material = (typeof MATERIALES)[number];
 
-export const SISTEMAS = ["control", "alimentacion", "electrico"] as const;
+export const SISTEMAS = ["propulsion", "control", "alimentacion", "electrico"] as const;
 export type Sistema = (typeof SISTEMAS)[number];
 
 export type ItemEquipamiento = {
@@ -30,7 +30,7 @@ export type ItemEquipamiento = {
   grupo?: GrupoMedida;
   // datos ordenados del accesorio (los llena el asesor en la base)
   familia?: string; // helice, cable-aceleracion, chapa, tacometro…
-  sistema?: Sistema; // control, electrico o alimentacion
+  sistema?: Sistema; // propulsion, control, electrico o alimentacion
   ordenFamilia: number; // orden de la familia dentro de su sistema
   nombre?: string; // nombre para la web ("Hélice de acero inoxidable")
   marca?: string;
@@ -210,6 +210,7 @@ const TITULO_OPCIONES: Record<GrupoMedida, string> = {
 
 // sistemas
 const INFO_SISTEMA: Record<Sistema, { titulo: string }> = {
+  propulsion: { titulo: "Sistema de propulsión" },
   control: { titulo: "Sistema de control" },
   electrico: { titulo: "Sistema eléctrico" },
   alimentacion: { titulo: "Sistema de alimentación" },

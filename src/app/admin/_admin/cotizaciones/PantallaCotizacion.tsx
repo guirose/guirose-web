@@ -25,6 +25,7 @@ import { Etiqueta, EtiquetaEstado, EtiquetaKommo } from "./etiquetas";
 
 const ORDEN_SECCION = [
   "motor",
+  "propulsion",
   "control",
   "electrico",
   "alimentacion",

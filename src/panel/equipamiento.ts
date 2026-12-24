@@ -60,12 +60,13 @@ export function grupoDeFamilia(familia: string): Grupo | null {
 }
 
 const SISTEMAS: Record<string, string> = {
+  propulsion: "Sistema de propulsión",
   control: "Sistema de control",
   electrico: "Sistema eléctrico",
   alimentacion: "Sistema de alimentación",
-  otros: "Hélice y otros",
+  otros: "Otros accesorios",
 };
-const ORDEN_SISTEMA = ["control", "electrico", "alimentacion", "otros"];
+const ORDEN_SISTEMA = ["propulsion", "control", "electrico", "alimentacion", "otros"];
 
 export function textoSistema(sistema: string): string {
   return SISTEMAS[sistema] ?? SISTEMAS.otros;

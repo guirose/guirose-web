@@ -96,6 +96,7 @@ export function tituloSistema(sistema: string | null): string {
 
 const ORDEN_SISTEMAS: (string | null)[] = [
   null,
+  "propulsion",
   "control",
   "electrico",
   "alimentacion",

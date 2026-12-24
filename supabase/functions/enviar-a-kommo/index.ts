@@ -769,6 +769,7 @@ type EstadoLinea =
   | "sin_precio";
 type SeccionPrecio =
   | "motor"
+  | "propulsion"
   | "control"
   | "electrico"
   | "alimentacion"
@@ -794,6 +795,7 @@ type OpcionMedida = { erp_id: string | null; texto: string; precio: number | nul
 
 const SECCIONES_PRECIO: SeccionPrecio[] = [
   "motor",
+  "propulsion",
   "control",
   "electrico",
   "alimentacion",
@@ -808,10 +810,11 @@ const ESTADOS_LINEA: EstadoLinea[] = [
   "sin_precio",
 ];
 const SISTEMAS: [SeccionPrecio, string][] = [
+  ["propulsion", "SISTEMA DE PROPULSIÓN"],
   ["control", "SISTEMA DE CONTROL"],
   ["electrico", "SISTEMA ELÉCTRICO"],
   ["alimentacion", "SISTEMA DE ALIMENTACIÓN"],
-  ["otros", "HÉLICE Y OTROS"],
+  ["otros", "OTROS ACCESORIOS"],
 ];
 
 const textoDe = (v: unknown) => (typeof v === "string" ? v : null);

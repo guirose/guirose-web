@@ -39,12 +39,13 @@ export type Pestana =
   | "a-mano";
 
 const SISTEMAS: Record<string, string> = {
+  propulsion: "Sistema de propulsión",
   control: "Sistema de control",
   electrico: "Sistema eléctrico",
   alimentacion: "Sistema de alimentación",
-  otros: "Hélice y otros",
+  otros: "Otros accesorios",
 };
-const ORDEN_SISTEMA = ["control", "electrico", "alimentacion", "otros"];
+const ORDEN_SISTEMA = ["propulsion", "control", "electrico", "alimentacion", "otros"];
 
 // Los errores que la persona sí debe leer tal cual vienen de la base
 function errorDeLaBase(
