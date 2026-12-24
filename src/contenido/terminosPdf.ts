@@ -1,74 +1,86 @@
 import { EMPRESA } from "./legal";
 
 // Texto de la hoja de términos del PDF de la cotización
-// PROVISIONAL: lo que dice [entre corchetes] lo confirman ventas y el asesor legal antes de usar precios reales
+// Son las condiciones de GUIROSE: aquí no se nombra ninguna marca
+// PROVISIONAL: el asesor legal lo revisa antes de usar precios reales
 
 export type PuntoPdf = { titulo: string; texto: string };
 
-export type TablaGarantia = {
-  encabezados: string[];
-  filas: string[][];
-};
+export type GrupoTerminos = { tema: string; puntos: PuntoPdf[] };
 
-// garantía de Mercury según el tipo de motor y el uso (misma información que la página /garantia)
-export const TABLA_GARANTIA: TablaGarantia = {
-  encabezados: ["Motor", "Uso comercial", "Uso recreacional"],
-  filas: [
-    ["4 tiempos", "2 años o 1,000 horas", "3 años"],
-    ["2 tiempos", "1 año o 500 horas", "1 año"],
-  ],
-};
+export const TERMINOS: GrupoTerminos[] = [
+  {
+    tema: "Pagos",
+    puntos: [
+      {
+        titulo: "Cómo pagar",
+        texto:
+          "Es responsabilidad del cliente realizar sus pagos a través de los medios de pago establecidos por la ley, directamente en las cuentas bancarias de GUIROSE.",
+      },
+      {
+        titulo: "Pagos que no se aceptan",
+        texto:
+          "No se aceptan ni tendrán validez los depósitos, transferencias y/o entregas de dinero realizados directamente a personal de GUIROSE o a terceros. GUIROSE no se hace responsable de tales transacciones y, en consecuencia, la operación será considerada como NO CANCELADA.",
+      },
+    ],
+  },
+  {
+    tema: "Entrega",
+    puntos: [
+      {
+        titulo: "Cuándo empieza el plazo",
+        texto:
+          "El plazo de entrega comenzará a contarse a partir de la conformidad de GUIROSE respecto a la forma de pago establecida según lo acordado entre el cliente y el distribuidor.",
+      },
+      {
+        titulo: "Si falta un accesorio",
+        texto:
+          "Los reclamos por falta de algún accesorio del motor solo serán válidos hasta 15 días calendarios después de la entrega del producto.",
+      },
+    ],
+  },
+  {
+    tema: "Garantía",
+    puntos: [
+      {
+        titulo: "Qué política se aplica",
+        texto:
+          "GUIROSE se compromete a adherirse a las políticas de garantía establecidas por el representante oficial de la marca en el Perú.",
+      },
+      {
+        titulo: "Qué hacer si hay una falla",
+        texto:
+          "Para que la garantía pueda aplicarse, el propietario debe ingresar el producto, de manera inmediata, a un servicio técnico autorizado e informar sobre la falla detectada.",
+      },
+      {
+        titulo: "Cuándo se pierde",
+        texto:
+          "La garantía se inhabilita si se efectuaron modificaciones o cambios sobre los sistemas, mecanismos o partes del producto original.",
+      },
+    ],
+  },
+  {
+    tema: "Instalación",
+    puntos: [
+      {
+        titulo: "A cargo del cliente",
+        texto:
+          "El cliente asume plena responsabilidad, a su exclusivo costo, riesgo y cargo, por la instalación o transformación del motor fuera de borda.",
+      },
+      {
+        titulo: "Alcance de GUIROSE",
+        texto:
+          "GUIROSE no será responsable, bajo ninguna circunstancia, de los aspectos relacionados con el diseño, los aspectos técnicos ni la garantía vinculada a dicha instalación o transformación.",
+      },
+    ],
+  },
+];
 
-// el punto de la garantía lleva la tabla debajo de su texto
-export const PUNTO_CON_TABLA = 6;
+// cuántos puntos hay antes de cada tema, para numerar del 1 al 9 sin reiniciar
+export const puntosAntes = (grupo: number) =>
+  TERMINOS.slice(0, grupo).reduce((t, g) => t + g.puntos.length, 0);
 
-const contacto = EMPRESA.correo
-  ? `Escríbenos por WhatsApp ${EMPRESA.whatsapp} o al correo ${EMPRESA.correo}.`
-  : `Escríbenos por WhatsApp ${EMPRESA.whatsapp}.`;
-
-export function puntosTerminos(diasValidez: number): PuntoPdf[] {
-  return [
-    {
-      titulo: "Qué es esta cotización",
-      texto:
-        "Es un precio de referencia, no una venta ni una reserva. Cotizar es gratis y no te obliga a comprar. Antes de que pagues, tu asesor te confirma por escrito el precio, el stock y la entrega.",
-    },
-    {
-      titulo: "Precios",
-      texto:
-        "Los precios están en soles e incluyen IGV. Son los de la fecha y hora que dice la hoja 1 y pueden cambiar sin aviso. [Confirmar con ventas: soles o dólares]",
-    },
-    {
-      titulo: "Vigencia",
-      texto: `La cotización vale hasta la fecha que dice la hoja 1 (${diasValidez} días desde que la pediste). Pasada esa fecha, pide una nueva.`,
-    },
-    {
-      titulo: "Stock y entrega",
-      texto:
-        "El stock se confirma al momento de pagar. El plazo de entrega se cuenta desde que GUIROSE confirma tu pago y te lo indica tu asesor por escrito. El envío y la instalación no están incluidos.",
-    },
-    {
-      titulo: "Cómo pagar",
-      texto: `Paga solo a cuentas a nombre de ${EMPRESA.razonSocial}: [banco, número de cuenta y CCI por confirmar]. Ningún trabajador te pedirá depositar en una cuenta personal. Si alguien lo hace, no pagues y avísanos. Recibirás boleta o factura.`,
-    },
-    {
-      titulo: "Garantía Mercury",
-      texto:
-        "Los motores tienen garantía de Mercury Marine según su uso, sumada a la garantía legal del Código del Consumidor. Para pedirla necesitas el comprobante, el número de serie y la fecha de compra.",
-    },
-    {
-      titulo: "Cambios y devoluciones",
-      texto:
-        "Si el producto no tiene defecto, puedes pedir un cambio dentro de los 7 días con el producto sin uso y completo. Si tiene un defecto, se aplica la garantía.",
-    },
-    {
-      titulo: "Atención y reclamos",
-      texto: `${contacto} También puedes usar el Libro de Reclamaciones virtual. Estos términos se rigen por las leyes del Perú.`,
-    },
-  ];
-}
-
-// línea de datos de la empresa que va al pie de las hojas 2 y 3 (sin la web si todavía no existe)
+// línea de datos de la empresa que va al pie de las hojas 2, 3 y 4 (sin la web si todavía no existe)
 export const DATOS_EMPRESA = [
   EMPRESA.razonSocial,
   `RUC ${EMPRESA.ruc}`,

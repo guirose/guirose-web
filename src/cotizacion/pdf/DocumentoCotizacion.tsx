@@ -10,12 +10,7 @@ import {
   View,
 } from "@react-pdf/renderer";
 import { EMPRESA } from "@/contenido/legal";
-import {
-  DATOS_EMPRESA,
-  PUNTO_CON_TABLA,
-  TABLA_GARANTIA,
-  puntosTerminos,
-} from "@/contenido/terminosPdf";
+import { DATOS_EMPRESA, TERMINOS, puntosAntes } from "@/contenido/terminosPdf";
 import {
   enLista,
   fechaCorta,
@@ -345,7 +340,18 @@ const e = StyleSheet.create({
     lineHeight: 1.25,
     textAlign: "center",
   },
-  punto: { marginTop: 9, flexDirection: "row", gap: 8 },
+  // cada tema: su nombre a la izquierda y sus puntos a la derecha
+  tema: {
+    flexDirection: "row",
+    gap: 14,
+    paddingVertical: 12,
+    borderTopWidth: 0.75,
+    borderTopColor: BORDE,
+  },
+  temaPrimero: { borderTopWidth: 0 },
+  temaTitulo: { width: 84, fontSize: 12, fontWeight: 700, lineHeight: 1.3 },
+  temaPuntos: { flex: 1, gap: 9 },
+  punto: { flexDirection: "row", gap: 8 },
   puntoNumero: {
     width: 16,
     height: 16,
@@ -353,16 +359,13 @@ const e = StyleSheet.create({
     backgroundColor: MARINO,
   },
   puntoCuerpo: { flex: 1 },
-  puntoTitulo: { fontSize: 9.5, fontWeight: 700, lineHeight: 1.3 },
-  puntoTexto: { marginTop: 2, color: "#2B3F55" },
-  tabla: { marginTop: 5, borderWidth: 0.75, borderColor: BORDE },
-  tablaFila: {
-    flexDirection: "row",
-    borderBottomWidth: 0.75,
-    borderBottomColor: BORDE,
+  puntoTitulo: { fontSize: 10.5, fontWeight: 600, lineHeight: 1.4 },
+  puntoTexto: {
+    marginTop: 2,
+    fontSize: 9.75,
+    lineHeight: 1.45,
+    color: "#2B3F55",
   },
-  tablaCelda: { flex: 1, paddingVertical: 2.5, paddingHorizontal: 6 },
-  tablaCabecera: { backgroundColor: FONDO, fontWeight: 600, color: TEXTO },
   numeroPagina: {
     position: "absolute",
     left: 36,
@@ -702,9 +705,7 @@ function HojaFicha({
             <Text style={e.fichaCuadroTitulo}>Con GUIROSE tienes</Text>
             <ServicioFicha texto="Envíos a nivel nacional" />
             <ServicioFicha texto="Asesoramiento técnico" />
-            <ServicioFicha
-              texto={`${ficha.garantia}, según los términos de Mercury (hoja 4)`}
-            />
+            <ServicioFicha texto={ficha.garantia} />
             <ServicioFicha texto="Asesoría sobre financiamiento" />
           </View>
           <View style={[e.fichaCuadro, e.fichaCuadroExtra]}>
@@ -770,14 +771,6 @@ export default function DocumentoCotizacion({
   const ficha = fichaDelModelo(datos.tipoMotor, datos.modelo);
   const hojaFotos = ficha ? 3 : 2;
   const hojaTerminos = ficha ? 4 : 3;
-  const diasValidez = Math.max(
-    1,
-    Math.round(
-      (new Date(datos.validaHasta).getTime() -
-        new Date(datos.creadaEn).getTime()) /
-        86_400_000,
-    ),
-  );
   const motorSinPrecio = datos.motor === null;
   // lo que no está sumado: el motor sin precio y las líneas por confirmar
   const pendientes = [
@@ -1040,35 +1033,27 @@ export default function DocumentoCotizacion({
             titulo="Términos y condiciones de GUIROSE"
             codigo={datos.codigo}
           />
-          {puntosTerminos(diasValidez).map((p, i) => (
-            <View key={p.titulo} style={e.punto} wrap={false}>
-              <View style={[e.puntoNumero, e.insignia]}>
-                <Text style={[e.insigniaTexto, { fontSize: 8 }]}>{i + 1}</Text>
-              </View>
-              <View style={e.puntoCuerpo}>
-                <Text style={e.puntoTitulo}>{p.titulo}</Text>
-                <Text style={e.puntoTexto}>{p.texto}</Text>
-                {i + 1 === PUNTO_CON_TABLA && (
-                  <View style={e.tabla}>
-                    {[TABLA_GARANTIA.encabezados, ...TABLA_GARANTIA.filas].map(
-                      (celdas, f) => (
-                        <View key={f} style={e.tablaFila}>
-                          {celdas.map((c) => (
-                            <Text
-                              key={c}
-                              style={[
-                                e.tablaCelda,
-                                f === 0 ? e.tablaCabecera : {},
-                              ]}
-                            >
-                              {c}
-                            </Text>
-                          ))}
-                        </View>
-                      ),
-                    )}
+          {TERMINOS.map((g, i) => (
+            <View
+              key={g.tema}
+              style={[e.tema, i === 0 ? e.temaPrimero : {}]}
+              wrap={false}
+            >
+              <Text style={e.temaTitulo}>{g.tema}</Text>
+              <View style={e.temaPuntos}>
+                {g.puntos.map((p, j) => (
+                  <View key={p.titulo} style={e.punto}>
+                    <View style={[e.puntoNumero, e.insignia]}>
+                      <Text style={[e.insigniaTexto, { fontSize: 8 }]}>
+                        {puntosAntes(i) + j + 1}
+                      </Text>
+                    </View>
+                    <View style={e.puntoCuerpo}>
+                      <Text style={e.puntoTitulo}>{p.titulo}</Text>
+                      <Text style={e.puntoTexto}>{p.texto}</Text>
+                    </View>
                   </View>
-                )}
+                ))}
               </View>
             </View>
           ))}
