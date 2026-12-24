@@ -10,7 +10,7 @@ import {
   View,
 } from "@react-pdf/renderer";
 import { EMPRESA } from "@/contenido/legal";
-import { DATOS_EMPRESA, TERMINOS, puntosAntes } from "@/contenido/terminosPdf";
+import { DATOS_EMPRESA, TERMINOS } from "@/contenido/terminosPdf";
 import {
   enLista,
   fechaCorta,
@@ -344,28 +344,14 @@ const e = StyleSheet.create({
   tema: {
     flexDirection: "row",
     gap: 14,
-    paddingVertical: 12,
+    paddingVertical: 14,
     borderTopWidth: 0.75,
     borderTopColor: BORDE,
   },
   temaPrimero: { borderTopWidth: 0 },
   temaTitulo: { width: 84, fontSize: 12, fontWeight: 700, lineHeight: 1.3 },
-  temaPuntos: { flex: 1, gap: 9 },
-  punto: { flexDirection: "row", gap: 8 },
-  puntoNumero: {
-    width: 16,
-    height: 16,
-    borderRadius: 8,
-    backgroundColor: MARINO,
-  },
-  puntoCuerpo: { flex: 1 },
-  puntoTitulo: { fontSize: 10.5, fontWeight: 600, lineHeight: 1.4 },
-  puntoTexto: {
-    marginTop: 2,
-    fontSize: 9.75,
-    lineHeight: 1.45,
-    color: "#2B3F55",
-  },
+  temaPuntos: { flex: 1, gap: 10 },
+  puntoTexto: { fontSize: 10, lineHeight: 1.5, color: "#2B3F55" },
   numeroPagina: {
     position: "absolute",
     left: 36,
@@ -663,7 +649,7 @@ function HojaFicha({
       <View style={e.contenido}>
         <Cabecera
           logo={logo}
-          titulo="Ficha técnica de tu motor"
+          titulo="Especificaciones Técnicas"
           codigo={codigo}
         />
         <View style={e.fichaArriba} wrap={false}>
@@ -935,8 +921,8 @@ export default function DocumentoCotizacion({
             {datos.prueba
               ? " Documento de prueba: los precios son de ejemplo."
               : ""}{" "}
-            {ficha ? `Ficha técnica: hoja 2. ` : ""}Fotos: hoja {hojaFotos}.
-            Condiciones de GUIROSE: hoja {hojaTerminos}.
+            {ficha ? `Especificaciones técnicas: hoja 2. ` : ""}Accesorios: hoja{" "}
+            {hojaFotos}. Condiciones de GUIROSE: hoja {hojaTerminos}.
           </Text>
           <Text style={e.pieEmpresa}>
             {EMPRESA.razonSocial} - RUC {EMPRESA.ruc} - WhatsApp{" "}
@@ -971,11 +957,7 @@ export default function DocumentoCotizacion({
       {/* hoja 3: fotos de los accesorios, con el mismo número de la tabla */}
       <Page size="A4" style={e.pagina}>
         <View style={e.contenido}>
-          <Cabecera
-            logo={logo}
-            titulo="Los accesorios de tu cotización"
-            codigo={datos.codigo}
-          />
+          <Cabecera logo={logo} titulo="Accesorios" codigo={datos.codigo} />
           <View style={e.motorFoto} wrap={false}>
             {fotoMotor && (
               // eslint-disable-next-line jsx-a11y/alt-text -- react-pdf no usa alt
@@ -985,7 +967,8 @@ export default function DocumentoCotizacion({
               <Text style={e.motorTitulo}>{limpiar(motor.titulo)}</Text>
               <Text style={e.motorDetalle}>{limpiar(motor.detalle)}</Text>
               <Text style={{ marginTop: 4, fontWeight: 600 }}>
-                Aquí puedes ver los accesorios que llegan en tu compra.
+                Aquí puedes revisar en detalle los accesorios que llegarán con
+                tu motor
               </Text>
             </View>
           </View>
@@ -1041,18 +1024,10 @@ export default function DocumentoCotizacion({
             >
               <Text style={e.temaTitulo}>{g.tema}</Text>
               <View style={e.temaPuntos}>
-                {g.puntos.map((p, j) => (
-                  <View key={p.titulo} style={e.punto}>
-                    <View style={[e.puntoNumero, e.insignia]}>
-                      <Text style={[e.insigniaTexto, { fontSize: 8 }]}>
-                        {puntosAntes(i) + j + 1}
-                      </Text>
-                    </View>
-                    <View style={e.puntoCuerpo}>
-                      <Text style={e.puntoTitulo}>{p.titulo}</Text>
-                      <Text style={e.puntoTexto}>{p.texto}</Text>
-                    </View>
-                  </View>
+                {g.puntos.map((texto) => (
+                  <Text key={texto} style={e.puntoTexto}>
+                    {texto}
+                  </Text>
                 ))}
               </View>
             </View>
