@@ -11,6 +11,7 @@ export type FilaPrecio = {
   nombre: string; // código del modelo o nombre del accesorio
   detalle: string; // potencia o el sistema del accesorio
   pies: number | null; // largo del accesorio, para lo que se vende por pie
+  porPie: boolean;
   erpId: string | null;
   precio: number | null; // soles con IGV
   stock: number | null;
@@ -98,7 +99,7 @@ export async function cargarPrecios(): Promise<{
   const [lista, cargas, largos] = await Promise.all([
     supabase.rpc("precios_panel"),
     supabase.rpc("precios_cargas", { p_limite: 10 }),
-    supabase.from("accesorios").select("id, pies").not("pies", "is", null),
+    supabase.from("accesorios").select("id, pies, por_pie").not("pies", "is", null),
   ]);
   if (lista.error)
     throw errorDeLaBase(lista.error, "No se pudieron cargar los precios.");
@@ -108,11 +109,10 @@ export async function cargarPrecios(): Promise<{
   if (largos.error)
     throw errorDeLaBase(largos.error, "No se pudieron cargar los precios.");
 
-  const piesDe = new Map(
-    (largos.data as { id: number; pies: number | string }[]).map((a) => [
-      a.id,
-      Number(a.pies),
-    ]),
+  const largoDe = new Map(
+    (
+      largos.data as { id: number; pies: number | string; por_pie: boolean }[]
+    ).map((a) => [a.id, { pies: Number(a.pies), porPie: a.por_pie }]),
   );
 
   const filas = (lista.data as FilaBase[])
@@ -128,7 +128,12 @@ export async function cargarPrecios(): Promise<{
             ? (SISTEMAS[f.detalle ?? "otros"] ?? SISTEMAS.otros)
             : (f.detalle ?? ""),
         pies:
-          f.tipo === "accesorio" ? (piesDe.get(f.producto_id) ?? null) : null,
+          f.tipo === "accesorio"
+            ? (largoDe.get(f.producto_id)?.pies ?? null)
+            : null,
+        porPie:
+          f.tipo === "accesorio" &&
+          (largoDe.get(f.producto_id)?.porPie ?? false),
         erpId: f.erp_id,
         precio: f.precio === null ? null : Number(f.precio),
         stock: f.stock,

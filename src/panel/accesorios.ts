@@ -15,6 +15,7 @@ export type FilaAccesorio = {
   marca: string | null;
   variante: string | null;
   pies: number | null;
+  porPie: boolean;
   material: Material | null;
   familia: string;
   sistema: string | null; // null = "Tu motor"
@@ -149,6 +150,7 @@ type FilaCruda = {
   marca: string | null;
   variante: string | null;
   pies: number | string | null;
+  por_pie: boolean;
   material: Material | null;
   familia: string;
   activo: boolean;
@@ -158,8 +160,8 @@ type FilaCruda = {
 };
 
 const COLUMNAS =
-  "id, erp_id, nombre, descripcion, marca, variante, pies, material, familia, activo, origen, nota_interna, actualizado_en";
-
+  "id, erp_id, nombre, descripcion, marca, variante, pies, por_pie, material, familia, activo, origen, nota_interna, actualizado_en";
+  
 function cliente() {
   const supabase = clientePanel();
   if (!supabase)
@@ -183,6 +185,7 @@ function filaDe(
     marca: c.marca,
     variante: c.variante,
     pies,
+    porPie: c.por_pie,
     material: c.material,
     familia: c.familia,
     sistema: familias.get(c.familia)?.sistema ?? null,
@@ -382,6 +385,7 @@ export type DatosAccesorio = {
   marca: string;
   variante: string;
   pies: string;
+  porPie: boolean,
   material: "" | Material;
   nota: string;
 };
@@ -396,6 +400,7 @@ export const DATOS_VACIOS: DatosAccesorio = {
   marca: "",
   variante: "",
   pies: "",
+  porPie: false,
   material: "",
   nota: "",
 };
@@ -409,6 +414,7 @@ export function datosDe(f: FilaAccesorio): DatosAccesorio {
     marca: f.marca ?? "",
     variante: f.variante ?? "",
     pies: f.pies === null ? "" : numeroLimpio(f.pies),
+    porPie: f.porPie,
     material: f.material ?? "",
     nota: f.notaInterna ?? "",
   };
@@ -433,7 +439,7 @@ export function mismosDatos(a: DatosAccesorio, b: DatosAccesorio): boolean {
     a.familia === b.familia &&
     a.marca.trim() === b.marca.trim() &&
     a.variante.trim() === b.variante.trim() &&
-    a.pies.trim().replace(",", ".") === b.pies.trim().replace(",", ".") &&
+    a.porPie === b.porPie &&
     a.material === b.material &&
     a.nota.trim() === b.nota.trim()
   );
@@ -457,8 +463,11 @@ export function validar(d: DatosAccesorio, esNuevo: boolean): Errores {
   if (d.marca.trim().length > 40) e.marca = "La marca admite hasta 40 letras.";
   if (d.variante.trim().length > 60)
     e.variante = "Este dato admite hasta 60 letras.";
-  if (leerPies(d.pies) === undefined)
-    e.pies = "Escribe un número mayor que 0, por ejemplo 12 o 4.92.";
+  const pies = leerPies(d.pies);
+  if (pies === undefined)
+    e.pies = "Escribe un número mayor que 0, por ejemplo 12 o 4.92";
+  else if (d.porPie && pies === null)
+    e.pies = "Se vende por pie: escribe cuántos pies lleva.";
   if (d.nota.trim().length > 1000) e.nota = "La nota admite hasta 1000 letras.";
   return e;
 }
@@ -484,7 +493,7 @@ function columnas(d: DatosAccesorio) {
     nombre: d.nombre.trim(),
     marca: d.marca.trim() === "" ? null : d.marca.trim(),
     variante: d.variante.trim() === "" ? null : d.variante.trim(),
-    pies: leerPies(d.pies) ?? null,
+    por_pie: d.porPie,
     // El material solo existe para hélices
     material: d.familia === "helice" && d.material !== "" ? d.material : null,
     familia: d.familia,

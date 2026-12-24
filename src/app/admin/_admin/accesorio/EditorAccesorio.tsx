@@ -26,7 +26,7 @@ import type { Aviso } from "@/panel/loteModelos";
 import { siglaTipo } from "@/panel/modelos";
 import { BOTON_PRINCIPAL, BOTON_SECUNDARIO, CAMPO } from "../precios/clases";
 import { EtiquetaActivo } from "../accesorios/FilaAccesorios";
-import { Campo, CampoTexto, Opciones, Tarjeta } from "../editar/piezasEditor";
+import { Campo, CampoTexto, CasillaTexto, Opciones, Tarjeta } from "../editar/piezasEditor";
 import DialogoArchivarAccesorio from "./DialogoArchivarAccesorio";
 
 type Props = {
@@ -94,7 +94,11 @@ export default function EditorAccesorio({
       if (campo === "familia" && valor !== "helice") nuevo.material = "";
       return nuevo;
     });
-    setErrores((antes) => ({ ...antes, [campo]: undefined }));
+    setErrores((antes) => ({ 
+      ...antes, 
+      [campo]: undefined,
+      ...(campo === "porPie" ? { pies: undefined } : {}),
+    }));
   }
 
   async function guardar(e: FormEvent) {
@@ -240,6 +244,25 @@ export default function EditorAccesorio({
                 />
               </div>
             </Campo>
+            <div
+              className={`flex flex-col rounded-[10px] border-2 px-4 py-2.5 ${
+                datos.porPie
+                  ? "border-guirose-azul"
+                  : "border-guirose-espuma-fuerte"
+              }`}
+            >
+              <CasillaTexto
+                id="por-pie"
+                marcada={datos.porPie}
+                alCambiar={(v) => cambiar("porPie", v)}
+                texto="Se vende por pie"
+              />
+              <p className="text-[13px] leading-snug text-[#4B5D70]">
+                {datos.porPie && pies
+                  ? `En la cotización saldrá con cantidad ${pies} y el precio de un pie.`
+                  : "Márcalo solo si el ERP le pone precio a cada pie. Un cable que se vende por pieza no va marcado."}
+              </p>
+            </div>
             <div className="rounded-[10px] bg-guirose-espuma px-4 py-3">
               <p className="text-[13px] font-semibold text-[#3D4F63]">
                 Así se verá en la web

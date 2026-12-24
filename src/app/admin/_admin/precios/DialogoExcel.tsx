@@ -204,6 +204,10 @@ function Avisos({
     avisos.push(
       `Se venden por pie, pero les falta el largo y no se cambió su precio: ${vista.sinLargo.map((f) => f.nombre).join(", ")}. Complétalo en Accesorios y vuelve a cargar el archivo.`,
     );
+  if (vista.sinMarcar.length > 0)
+    avisos.push(
+      `El archivo les pone precio por pie, pero no están marcados así: ${vista.sinMarcar.map((f) => f.nombre).join(", ")}. Marca «Se vende por pie» en Accesorios para que la cotización muestre los pies en la cantidad.`,
+    );
   if (vista.repetidos > 0)
     avisos.push(
       `${plural(vista.repetidos, "código repetido", "códigos repetidos")} en el archivo: se usó la primera fila de cada uno.`,

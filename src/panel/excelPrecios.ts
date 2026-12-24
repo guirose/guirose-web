@@ -176,6 +176,7 @@ export type VistaPrevia = {
   conEspecial: number;
   especialesDescartados: number;
   sinLargo: FilaPrecio[]; // se venden por pie, pero al accesorio le falta el largo
+  sinMarcar: FilaPrecio[];
   fueraDelCatalogo: Record<string, number>; // del archivo, por familia
   repetidos: number;
   otraMoneda: number;
@@ -197,6 +198,7 @@ export function armarVista(
   const cambios: Cambio[] = [];
   const faltanEnArchivo: FilaPrecio[] = [];
   const sinLargo: FilaPrecio[] = [];
+  const sinMarcar: FilaPrecio[] = [];
   let sinCambios = 0;
   let sinCodigoErp = 0;
   let conEspecial = 0;
@@ -220,6 +222,7 @@ export function armarVista(
       sinLargo.push(fila);
       continue;
     }
+    if (excel.porPie && !fila.porPie) sinMarcar.push(fila);
     const veces = excel.porPie && fila.pies ? fila.pies : 1;
     const stockNuevo =
       excel.stock === null ? null : Math.floor(excel.stock / veces);
@@ -305,6 +308,7 @@ export function armarVista(
     conEspecial,
     especialesDescartados,
     sinLargo,
+    sinMarcar,
     fueraDelCatalogo,
     repetidos: archivo.repetidos,
     otraMoneda: archivo.otraMoneda,
