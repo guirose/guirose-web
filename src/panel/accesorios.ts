@@ -161,7 +161,7 @@ type FilaCruda = {
 
 const COLUMNAS =
   "id, erp_id, nombre, descripcion, marca, variante, pies, por_pie, material, familia, activo, origen, nota_interna, actualizado_en";
-  
+
 function cliente() {
   const supabase = clientePanel();
   if (!supabase)
@@ -439,6 +439,7 @@ export function mismosDatos(a: DatosAccesorio, b: DatosAccesorio): boolean {
     a.familia === b.familia &&
     a.marca.trim() === b.marca.trim() &&
     a.variante.trim() === b.variante.trim() &&
+    a.pies.trim().replace(",", ".") === b.pies.trim().replace(",", ".") &&
     a.porPie === b.porPie &&
     a.material === b.material &&
     a.nota.trim() === b.nota.trim()
@@ -493,6 +494,7 @@ function columnas(d: DatosAccesorio) {
     nombre: d.nombre.trim(),
     marca: d.marca.trim() === "" ? null : d.marca.trim(),
     variante: d.variante.trim() === "" ? null : d.variante.trim(),
+    pies: leerPies(d.pies) ?? null,
     por_pie: d.porPie,
     // El material solo existe para hélices
     material: d.familia === "helice" && d.material !== "" ? d.material : null,
