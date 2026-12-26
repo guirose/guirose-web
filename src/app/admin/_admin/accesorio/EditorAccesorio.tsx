@@ -1,6 +1,6 @@
 "use client";
 
-import { useMemo, useState, type FormEvent } from "react";
+import { useEffect, useMemo, useState, type FormEvent } from "react";
 import Link from "next/link";
 import { mensajeDe } from "@/panel/acceso";
 import {
@@ -28,6 +28,15 @@ import { BOTON_PRINCIPAL, BOTON_SECUNDARIO, CAMPO } from "../precios/clases";
 import { EtiquetaActivo } from "../accesorios/FilaAccesorios";
 import { Campo, CampoTexto, CasillaTexto, Opciones, Tarjeta } from "../editar/piezasEditor";
 import DialogoArchivarAccesorio from "./DialogoArchivarAccesorio";
+import { fotoDelSitio } from "@/contenido/accesorios";
+import { fotoStorage } from "@/contenido/fotos";
+import {
+  ponerFotoAlNuevo,
+  prepararFotoAccesorio,
+  quitarFotoAccesorio,
+  subirFotoAccesorio,
+} from "@/panel/fotoAccesorio";
+import TarjetaFoto, { type EstadoFoto } from "./TarjetaFoto";
 
 type Props = {
   detalle: DetalleAccesorio;
@@ -37,7 +46,7 @@ type Props = {
   // Vuelve a leer el accesorio y muestra el mensaje
   alTerminar: (aviso: Aviso) => Promise<void>;
   // Un accesorio nuevo ya se creó: la pantalla pasa a editarlo
-  alCrear: (id: number) => void;
+  alCrear: (id: number, fotoFallida?: string) => void;
 };
 
 const CONFLICTO =
@@ -67,6 +76,24 @@ export default function EditorAccesorio({
   const [ocupado, setOcupado] = useState(false);
   const [archivando, setArchivando] = useState(false);
 
+  const [fotoNueva, setFotoNueva] = useState<{
+    copia: Blob;
+    vista: string;
+  } | null>(null);
+  const [trabajoFoto, setTrabajoFoto] = useState<string | null>(null);
+  const [errorFoto, setErrorFoto] = useState<string | null>(null);
+  const vistaNueva = fotoNueva?.vista;
+
+  useEffect(
+    () => () => {
+      if (vistaNueva) URL.revokeObjectURL(vistaNueva);
+    },
+    [vistaNueva],
+  );
+
+  // La imagen que ya trae el sitio para este accesorio, si tiene
+  const delSitio = fotoDelSitio(fila?.descripcion ?? datos.descripcion.trim());
+
   const sinGuardar = useMemo(
     () => (fila ? !mismosDatos(datosDe(fila), datos) : true),
     [fila, datos],
@@ -94,8 +121,8 @@ export default function EditorAccesorio({
       if (campo === "familia" && valor !== "helice") nuevo.material = "";
       return nuevo;
     });
-    setErrores((antes) => ({ 
-      ...antes, 
+    setErrores((antes) => ({
+      ...antes,
       [campo]: undefined,
       ...(campo === "porPie" ? { pies: undefined } : {}),
     }));
@@ -112,6 +139,17 @@ export default function EditorAccesorio({
     try {
       if (fila === null) {
         alCrear(await crearAccesorio(datos));
+        const id = await crearAccesorio(datos);
+        let fotoFallida: string | undefined;
+        if (fotoNueva) {
+          try {
+            await ponerFotoAlNuevo(id, fotoNueva.copia);
+          } catch (error) {
+            // el accesorio ya existe se avisa y la foto se sube al editarlo
+            fotoFallida = mensajeDe(error);
+          }
+        }
+        alCrear(id, fotoFallida);
         return;
       }
       const r = await guardarAccesorio(fila, datos);
@@ -126,6 +164,62 @@ export default function EditorAccesorio({
     } catch (error) {
       alAviso({ tipo: "aviso", lineas: [mensajeDe(error)] });
     } finally {
+      setOcupado(false);
+    }
+  }
+
+  async function elegirFoto(archivo: File) {
+    setErrorFoto(null);
+    setTrabajoFoto(fila ? "Subiendo foto…" : "Revisando foto…");
+    setOcupado(true);
+    alEmpezar();
+    try {
+      if (!fila) {
+        const copia = await prepararFotoAccesorio(archivo);
+        setFotoNueva({ copia, vista: URL.createObjectURL(copia) });
+        return;
+      }
+      const r = await subirFotoAccesorio(fila, archivo);
+      await alTerminar(
+        r === "conflicto"
+          ? { tipo: "aviso", lineas: [CONFLICTO] }
+          : { tipo: "ok", lineas: ["Foto guardada. Ya se ve en la web."] },
+      );
+    } catch (error) {
+      setErrorFoto(mensajeDe(error));
+    } finally {
+      setTrabajoFoto(null);
+      setOcupado(false);
+    }
+  }
+
+  async function quitarFoto() {
+    setErrorFoto(null);
+    if (!fila) {
+      setFotoNueva(null);
+      return;
+    }
+    setTrabajoFoto("Quitando foto…");
+    setOcupado(true);
+    alEmpezar();
+    try {
+      const r = await quitarFotoAccesorio(fila);
+      await alTerminar(
+        r === "conflicto"
+          ? { tipo: "aviso", lineas: [CONFLICTO] }
+          : {
+              tipo: "ok",
+              lineas: [
+                delSitio
+                  ? "Foto quitada. Vuelve a verse la del sitio."
+                  : "Foto quitada. Ahora se ve un ícono de caja.",
+              ],
+            },
+      );
+    } catch (error) {
+      setErrorFoto(mensajeDe(error));
+    } finally {
+      setTrabajoFoto(null);
       setOcupado(false);
     }
   }
@@ -159,6 +253,14 @@ export default function EditorAccesorio({
     setDatos(fila ? datosDe(fila) : DATOS_VACIOS);
     setErrores({});
   }
+
+  const estadoFoto: EstadoFoto = fotoNueva
+    ? "lista"
+    : fila?.foto
+      ? "cargada"
+      : delSitio
+        ? "sitio"
+        : "falta";
 
   return (
     <div className="flex flex-col gap-5">
@@ -276,6 +378,19 @@ export default function EditorAccesorio({
               </p>
             </div>
           </Tarjeta>
+
+          <TarjetaFoto
+            esNuevo={esNuevo}
+            imagen={vistaNueva ?? fotoStorage(fila?.foto) ?? delSitio}
+            estado={estadoFoto}
+            hayDelSitio={delSitio !== undefined}
+            trabajando={trabajoFoto}
+            bloqueado={ocupado}
+            sinGuardar={!esNuevo && sinGuardar}
+            error={errorFoto}
+            alElegir={elegirFoto}
+            alQuitar={quitarFoto}
+          />
 
           <Tarjeta
             titulo="Registro y familia"

@@ -40,13 +40,23 @@ export default function PantallaAccesorio() {
       id={id}
       aviso={aviso}
       alCambiarAviso={setAviso}
-      alCrear={(nuevo) => {
-        setAviso({
-          tipo: "ok",
-          lineas: [
-            "Accesorio creado. Agrégalo al equipamiento de los modelos que lo llevan.",
-          ],
-        });
+      alCrear={(nuevo, fotoFallida) => {
+        setAviso(
+          fotoFallida
+            ? {
+                tipo: "aviso",
+                lineas: [
+                  `El accesorio se creó, pero sin su foto: ${fotoFallida}`,
+                  "Vuelve a subirla aquí, en «Foto del accesorio».",
+                ],
+              }
+            : {
+                tipo: "ok",
+                lineas: [
+                  "Accesorio creado. Agrégalo al equipamiento de los modelos que lo llevan.",
+                ],
+              },
+        );
         router.replace(`/admin/accesorio?id=${nuevo}`);
       }}
     />
@@ -62,7 +72,7 @@ function Cargador({
   id: number | null;
   aviso: Aviso | null;
   alCambiarAviso: (aviso: Aviso | null) => void;
-  alCrear: (id: number) => void;
+  alCrear: (id: number, fotoFallida?: string) => void;
 }) {
   const { carga, recargar, refrescar } = useAccesorio(id);
 

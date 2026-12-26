@@ -17,6 +17,7 @@ export type FilaAccesorio = {
   pies: number | null;
   porPie: boolean;
   material: Material | null;
+  foto: string | null;
   familia: string;
   sistema: string | null; // null = "Tu motor"
   activo: boolean;
@@ -153,6 +154,7 @@ type FilaCruda = {
   pies: number | string | null;
   por_pie: boolean;
   material: Material | null;
+  foto: string | null;
   familia: string;
   activo: boolean;
   origen: string;
@@ -161,7 +163,7 @@ type FilaCruda = {
 };
 
 const COLUMNAS =
-  "id, erp_id, nombre, descripcion, marca, variante, pies, por_pie, material, familia, activo, origen, nota_interna, actualizado_en";
+  "id, erp_id, nombre, descripcion, marca, variante, pies, por_pie, material, foto, familia, activo, origen, nota_interna, actualizado_en";
 
 function cliente() {
   const supabase = clientePanel();
@@ -188,6 +190,7 @@ function filaDe(
     pies,
     porPie: c.por_pie,
     material: c.material,
+    foto: c.foto,
     familia: c.familia,
     sistema: familias.get(c.familia)?.sistema ?? null,
     activo: c.activo,
@@ -547,6 +550,19 @@ export async function cambiarActivo(
     .eq("id", original.id)
     .eq("actualizado_en", original.actualizadoEn)
     .select("id");
+  if (error) throw new ErrorPanel(mensajeDeError(error));
+  return !data || data.length === 0 ? "conflicto" : "guardado";
+}
+
+export async function cambiarFoto(
+  id: number,
+  foto: string | null,
+  actualizadoEn?: string,
+): Promise<ResultadoGuardado> {
+  const pedido = cliente().from("accesorios").update({ foto }).eq("id", id);
+  const { data, error } = await (
+    actualizadoEn ? pedido.eq("actualizado_en", actualizadoEn) : pedido
+  ).select("id");
   if (error) throw new ErrorPanel(mensajeDeError(error));
   return !data || data.length === 0 ? "conflicto" : "guardado";
 }

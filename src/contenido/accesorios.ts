@@ -163,6 +163,11 @@ export type DatosAccesorio = {
 const aTitulo = (texto: string) =>
   texto.charAt(0) + texto.slice(1).toLowerCase();
 
+export function fotoDelSitio(descripcion: string): string | undefined {
+  const foto = REGLAS.find((r) => r.patron.test(descripcion))?.foto;
+  return foto ? `/imagenes/accesorios/${foto}.${EXTENSION_FOTOS}` : undefined;
+}
+
 export function describirItem(item: ItemEquipamiento): DatosAccesorio {
   const regla = REGLAS.find((r) => r.patron.test(item.descripcion));
   const fotoBase = fotoStorage(item.foto);
@@ -177,11 +182,7 @@ export function describirItem(item: ItemEquipamiento): DatosAccesorio {
   }
   return {
     nombre: conMarca(item.nombre ?? regla.nombre),
-    foto:
-      fotoBase ??
-      (regla.foto
-        ? `/imagenes/accesorios/${regla.foto}.${EXTENSION_FOTOS}`
-        : undefined),
+    foto: fotoBase ?? fotoDelSitio(item.descripcion),
     conocido: true,
   };
 }

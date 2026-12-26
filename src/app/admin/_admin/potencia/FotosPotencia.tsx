@@ -33,15 +33,15 @@ const TEXTOS: Record<CualFoto, { titulo: string; ayuda: string }> = {
   },
 };
 
-const VERDE = "bg-[#E3F3EA] text-[#0F6B40]";
-const CELESTE = "bg-guirose-espuma text-[#0B4F8A]";
-const AMBAR = "bg-[#FFF4DB] text-[#5C3B00]";
+export const VERDE = "bg-[#E3F3EA] text-[#0F6B40]";
+export const CELESTE = "bg-guirose-espuma text-[#0B4F8A]";
+export const AMBAR = "bg-[#FFF4DB] text-[#5C3B00]";
 
-const traeArchivo = (e: { dataTransfer: DataTransfer | null }) =>
+export const traeArchivo = (e: { dataTransfer: DataTransfer | null }) =>
   e.dataTransfer?.types.includes("Files") ?? false;
 
 // Si la foto cae fuera de un recuadro, el navegador la abriría y se perdería la pantalla
-function useFrenarSoltar() {
+export function useFrenarSoltar() {
   useEffect(() => {
     const frenar = (e: globalThis.DragEvent) => {
       if (traeArchivo(e)) e.preventDefault();

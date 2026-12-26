@@ -161,8 +161,11 @@ export async function subirArchivo(
   archivo: File,
 ): Promise<string> {
   const copia = await prepararFoto(archivo, cual);
-  const ruta = `motores/${dueno}-${cual}-${alAzar()}.${EXTENSION[copia.type]}`;
+  return subirCopia(`motores/${dueno}-${cual}`, copia);
+}
 
+export async function subirCopia(inicio: string, copia: Blob): Promise<string> {
+  const ruta = `${inicio}-${alAzar()}.${EXTENSION[copia.type]}`;
   const { error } = await clientePotencias()
     .storage.from("catalogo")
     .upload(ruta, copia, {
