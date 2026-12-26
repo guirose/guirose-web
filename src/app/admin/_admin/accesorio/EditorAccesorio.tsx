@@ -138,7 +138,6 @@ export default function EditorAccesorio({
     alEmpezar();
     try {
       if (fila === null) {
-        alCrear(await crearAccesorio(datos));
         const id = await crearAccesorio(datos);
         let fotoFallida: string | undefined;
         if (fotoNueva) {
