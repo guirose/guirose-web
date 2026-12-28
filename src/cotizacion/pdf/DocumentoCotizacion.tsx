@@ -732,9 +732,9 @@ function HojaFicha({
         <View style={e.fichaServicios} wrap={false}>
           <View style={e.fichaCuadro}>
             <Text style={e.fichaCuadroTitulo}>Con GUIROSE tienes</Text>
-            <ServicioFicha texto="Envíos a nivel nacional" />
+            <ServicioFicha texto="Entrega personalizada según tu ubicación" />
             <ServicioFicha texto="Asesoramiento técnico" />
-            <ServicioFicha texto={ficha.garantia} />
+            <ServicioFicha texto="Atención y orientación posventa" />
             <ServicioFicha texto="Asesoría sobre financiamiento" />
           </View>
           <View style={[e.fichaCuadro, e.fichaCuadroExtra]}>
@@ -984,7 +984,7 @@ export default function DocumentoCotizacion({
           fotoMotor={fotoMotor}
           tituloPie={titulo}
           conInstalacion={datos.cortesias.some((k) =>
-            /instalacio[oó]n/i.test(k.nombre),
+            /instalaci[oó]n/i.test(k.nombre),
           )}
         />
       )}

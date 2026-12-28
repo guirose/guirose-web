@@ -1,4 +1,3 @@
-import { garantias } from "@/contenido/garantia";
 import {
   buscarVariante,
   esTipoMotor,
@@ -15,7 +14,6 @@ export type FichaPdf = {
   etiquetas: string[];
   motor: FilaFichaPdf[];
   instalacion: FilaFichaPdf[];
-  garantia: string;
 };
 
 const COLA: Record<Altura, string> = {
@@ -29,19 +27,6 @@ const ELEVACION: Record<Inclinacion, string> = {
   Eléctrica: "Elevación eléctrica",
   "Gas Asistido": "Elevación a gas asistido",
 };
-
-// "Garantía de 2 años o 1,000 horas de uso", con el periodo de uso comercial de /garantia
-function textoGarantia(tipo: string): string {
-  const comercial = garantias
-    .find((g) => g.tipo === tipo)
-    ?.periodos.find((p) => p.uso === "comercial");
-  if (!comercial) return "Garantía de Mercury, según sus términos";
-  const anios = `${comercial.anios} ${comercial.anios === 1 ? "año" : "años"}`;
-  const horas = comercial.horasMaximas
-    ? ` o ${comercial.horasMaximas.toLocaleString("en-US")} horas de uso`
-    : "";
-  return `Garantía de ${anios}${horas}`;
-}
 
 export function fichaDelModelo(
   tipoMotor: string | null,
@@ -84,6 +69,5 @@ export function fichaDelModelo(
       { etiqueta: "Inclinación", valor: variante.inclinacion },
       ...(d.aceite ? [{ etiqueta: "Aceite de motor", valor: d.aceite }] : []),
     ],
-    garantia: textoGarantia(tiempos),
   };
 }
