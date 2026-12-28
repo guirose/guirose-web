@@ -15,8 +15,8 @@ export type AvisoPdf = { tono: "info" | "aviso" | "ok"; texto: string };
 
 const TONO: Record<AvisoPdf["tono"], string> = {
   info: "bg-guirose-espuma text-[#0B3A66]",
-  aviso: "bg-[#FFF4DB] texto-[#5C3B00]",
-  "ok": "bg-[#E3F3EA] text-[#8B4F30]",
+  aviso: "bg-[#FFF4DB] text-[#5C3B00]",
+  ok: "bg-[#E3F3EA] text-[#0B4F30]",
 };
 
 type Props = {
