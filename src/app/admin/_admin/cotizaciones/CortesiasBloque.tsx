@@ -100,7 +100,7 @@ function Contenido({
       <p className="text-[14px] leading-normal text-[#3D4F63]">
         En vez de rebajar el precio, el asesor puede ofrecer un kit o el envío
         sin costo. Entre todas no pueden pasar del 1.5 % del total. El cliente
-        no ve esto.
+        las ve en su PDF como «Sin costo», sin su valor.{" "}
       </p>
 
       {c.motivo ? (

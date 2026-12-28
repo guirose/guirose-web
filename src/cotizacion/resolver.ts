@@ -75,6 +75,18 @@ const ALTURAS: Record<Altura, string> = {
   25: "Cola extra larga 25″",
 };
 
+// el nombre y las características del motor: en la web, en WhatsApp y en el PDF
+export function describirMotor(motor: Motor, variante: Variante) {
+  return {
+    nombreMotor: `Mercury ${motor.linea} ${motor.hp} HP`,
+    caracteristicas: [
+      variante.control,
+      ALTURAS[variante.altura],
+      `Elevación ${variante.inclinacion.toLowerCase()}`,
+    ],
+  };
+}
+
 function buscarVariante(tipo: TipoMotor, modelo: string) {
   for (const motor of motoresDe(tipo)) {
     const variante = motor.variantes.find((v) => v.codigo === modelo);
@@ -193,12 +205,7 @@ export function resolverCotizacion(
   const base = {
     motor,
     variante,
-    nombreMotor: `Mercury ${motor.linea} ${motor.hp} HP`,
-    caracteristicas: [
-      variante.control,
-      ALTURAS[variante.altura],
-      `Elevación ${variante.inclinacion.toLowerCase()}`,
-    ],
+    ...describirMotor(motor, variante),
     uso: nombreDeUso(sel.uso),
   };
 

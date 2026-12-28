@@ -22,6 +22,7 @@ import {
   quitarAviso,
   soles,
   textoMotor,
+  type CortesiaPdf,
   type DatosPdf,
   type GrupoSistema,
   type LineaNumerada,
@@ -151,6 +152,18 @@ const e = StyleSheet.create({
     borderColor: "#F2D49A",
     color: "#5C3B00",
   },
+  cortesia: {
+    flexDirection: "row",
+    justifyContent: "space-between",
+    alignItems: "center",
+    gap: 12,
+    paddingVertical: 3,
+    paddingHorizontal: 6,
+    borderBottomWidth: 0.75,
+    borderBottomColor: "#E4ECF4",
+  },
+  cortesiaTrae: { fontSize: 7.5, color: TEXTO },
+  sinCosto: { color: "#0F6B40", fontWeight: 700 },
   totales: { marginLeft: "auto", width: 230, gap: 3 },
   total: { flexDirection: "row", justifyContent: "space-between", gap: 10 },
   totalFinal: {
@@ -474,6 +487,26 @@ function Sistema({
   );
 }
 
+// Lo que regala el asesor
+function Cortesias({ cortesias }: { cortesias: CortesiaPdf[] }) {
+  return (
+    <View style={e.sistema} wrap={false}>
+      <Text style={e.sistemaTitulo}>Cortesías para ti</Text>
+      {cortesias.map((k) => (
+        <View key={k.nombre} style={e.cortesia}>
+          <View style={{ flex: 1 }}>
+            <Text>{limpiar(k.nombre)}</Text>
+            {k.trae.length > 0 && (
+              <Text style={e.cortesiaTrae}>{limpiar(enLista(k.trae))}</Text>
+            )}
+          </View>
+          <Text style={e.sinCosto}>Sin costo</Text>
+        </View>
+      ))}
+    </View>
+  );
+}
+
 function Cabecera({
   logo,
   titulo,
@@ -643,6 +676,7 @@ function HojaFicha({
   logo,
   fotoMotor,
   tituloPie,
+  conInstalacion,
 }: {
   ficha: FichaPdf;
   antesDelModelo: string;
@@ -651,6 +685,7 @@ function HojaFicha({
   logo: string;
   fotoMotor?: string;
   tituloPie: string;
+  conInstalacion: boolean;
 }) {
   return (
     <Page size="A4" style={e.pagina}>
@@ -709,7 +744,9 @@ function HojaFicha({
               texto="Aceite, repuestos y accesorios originales"
               extra
             />
-            <ServicioFicha texto="Servicio de instalación" extra />
+            {!conInstalacion && (
+              <ServicioFicha texto="Servicio de instalación" extra />
+            )}
             <ServicioFicha texto="Mantenimiento preventivo" extra />
           </View>
         </View>
@@ -864,6 +901,10 @@ export default function DocumentoCotizacion({
             <Sistema key={grupo.sistema} grupo={grupo} conColumnas={i === 0} />
           ))}
 
+          {datos.cortesias.length > 0 && (
+            <Cortesias cortesias={datos.cortesias} />
+          )}
+
           <View style={e.cierre} wrap={false}>
             <View style={e.cierreNotas}>
               {hayIncluidos && <NotaIncluido />}
@@ -942,6 +983,9 @@ export default function DocumentoCotizacion({
           logo={logo}
           fotoMotor={fotoMotor}
           tituloPie={titulo}
+          conInstalacion={datos.cortesias.some((k) =>
+            /instalacio[oó]n/i.test(k.nombre),
+          )}
         />
       )}
 

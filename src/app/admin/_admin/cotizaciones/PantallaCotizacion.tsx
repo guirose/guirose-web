@@ -20,8 +20,11 @@ import {
   BOTON_PRINCIPAL,
   BOTON_SECUNDARIO,
 } from "../precios/clases";
+import { useMedidas, type UsoMedidas } from "@/panel/useMedidas";
+import BotonPdf from "./BotonPdf";
 import CortesiasBloque from "./CortesiasBloque";
 import { Etiqueta, EtiquetaEstado, EtiquetaKommo } from "./etiquetas";
+import MedidasBloque from "./MedidasBloque";
 
 const ORDEN_SECCION = [
   "motor",
@@ -72,6 +75,7 @@ function Detalle({
   const [guardando, setGuardando] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const atendida = c.estado === "cerrada";
+  const medidas = useMedidas(c.id);
 
   async function cambiar() {
     setGuardando(true);
@@ -92,18 +96,25 @@ function Detalle({
         <Link href="/admin/cotizaciones" className={BOTON_SECUNDARIO}>
           Volver a cotizaciones
         </Link>
-        <button
-          type="button"
-          onClick={cambiar}
-          disabled={guardando}
-          className={atendida ? BOTON_SECUNDARIO : BOTON_PRINCIPAL}
-        >
-          {guardando
-            ? "Guardando…"
-            : atendida
-              ? "Volver a nueva"
-              : "Marcar como atendida"}
-        </button>
+        <div className="flex flex-wrap gap-3">
+          <BotonPdf
+            c={c}
+            cambios={medidas.cambios}
+            confirmadas={fueronConfirmadas(medidas)}
+          />
+          <button
+            type="button"
+            onClick={cambiar}
+            disabled={guardando}
+            className={atendida ? BOTON_SECUNDARIO : BOTON_PRINCIPAL}
+          >
+            {guardando
+              ? "Guardando…"
+              : atendida
+                ? "Volver a nueva"
+                : "Marcar como atendida"}
+          </button>
+        </div>
       </div>
 
       {error && (
@@ -133,6 +144,8 @@ function Detalle({
         </p>
       </header>
 
+      <MedidasBloque c={c} m={medidas} alGuardar={refrescar} />
+
       <div className="grid items-start gap-6 xl:grid-cols-2">
         <div className="flex flex-col gap-6">
           <ClienteBloque c={c} />
@@ -140,14 +153,20 @@ function Detalle({
           <KommoBloque c={c} />
         </div>
         <div className="flex flex-col gap-6">
-          <MotorBloque c={c} />
+          <MotorBloque c={c} confirmadas={fueronConfirmadas(medidas)} />
           <PreciosBloque c={c} />
-          <CortesiasBloque cotizacionId={c.id} />
+          <CortesiasBloque
+            key={`${c.precios?.total}-${c.precios?.parcial}`}
+            cotizacionId={c.id}
+          />
         </div>
       </div>
     </div>
   );
 }
+
+const fueronConfirmadas = (m: UsoMedidas) =>
+  m.medidas?.grupos.some((g) => g.cambio !== null) ?? false;
 
 function Bloque({ titulo, children }: { titulo: string; children: ReactNode }) {
   return (
@@ -305,7 +324,18 @@ function KommoBloque({ c }: { c: Cotizacion }) {
   );
 }
 
-function MotorBloque({ c }: { c: Cotizacion }) {
+function MotorBloque({
+  c,
+  confirmadas,
+}: {
+  c: Cotizacion;
+  confirmadas: boolean;
+}) {
+  const porConfirmar = c.precios
+    ? c.precios.lineas.some((l) =>
+        ["a_confirmar", "medida_por_confirmar"].includes(l.estado),
+      )
+    : c.extConsultar;
   return (
     <Bloque titulo="Motor pedido">
       <Filas
@@ -315,10 +345,12 @@ function MotorBloque({ c }: { c: Cotizacion }) {
           ["Uso", c.uso ?? "No indicó"],
           [
             "Medidas",
-            c.extConsultar ? (
+            porConfirmar ? (
               <Etiqueta key="m" tono="aviso">
                 Por confirmar
               </Etiqueta>
+            ) : confirmadas ? (
+              "Confirmadas por el asesor"
             ) : (
               "Elegidas por el cliente"
             ),
@@ -383,9 +415,10 @@ function PreciosBloque({ c }: { c: Cotizacion }) {
         </span>
       </div>
       <p className="text-[13px] leading-normal text-[#4B5D70]">
-        Es la foto de precios que se guardó con la cotización
+        Son los precios que se guardaron con la cotización
         {p.preciosAl ? ` (precios al ${fechaHoraLima(p.preciosAl)})` : ""}; no
-        cambia aunque hoy el precio sea otro.
+        cambian aunque hoy el precio sea otro. Una medida que confirma el asesor
+        usa el precio del día en que la guarda.
         {p.parcial
           ? ` Es parcial: ${p.pendientes === 1 ? "1 línea queda" : `${p.pendientes} líneas quedan`} como «Precio a confirmar» y no suman al total.`
           : ""}

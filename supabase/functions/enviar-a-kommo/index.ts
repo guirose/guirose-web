@@ -31,6 +31,7 @@ type Cotizacion = {
   precios: unknown;
   kommo_estado: "pendiente" | "procesando" | "enviado" | "error";
   kommo_intentos: number;
+  kommo_lead_id: number | null;
 };
 
 const MAX_INTENTOS = 5;
@@ -884,9 +885,9 @@ async function preciosDePrueba(avisos: string[]): Promise<boolean> {
     return de("precios_visibles") !== true || de("precios_de_prueba") === true;
   } catch (error) {
     avisos.push(
-      `Precios: no se pudo leer si son de prueba (${mensajeDe(error).slice(0, 150)}); se marcaron como de prueba`,
+      `Precios: no se pudo leer si son de prueba (${mensajeDe(error).slice(0, 150)})`,
     );
-    return true;
+    return false;
   }
 }
 
@@ -1802,6 +1803,201 @@ async function procesar(
   }
 }
 
+// Cambios que el asesor hizo en el panel: medidas confirmadas y cortesías
+type LineaCambio = {
+  erp_id: string | null;
+  nombre: string;
+  cantidad: number | null;
+  precio: number | null;
+  importe: number | null;
+};
+type CambioPanel = {
+  id: number;
+  cotizacion_id: string;
+  tipo: "medidas" | "cortesia" | "cortesia_quitada";
+  hecho_en: string;
+  detalle: {
+    por?: string | null;
+    // medidas
+    cambios?: {
+      grupo: string;
+      nombre: string;
+      antes: string;
+      ahora: string;
+      lineas?: LineaCambio[];
+    }[];
+    total_antes?: number;
+    total_ahora?: number;
+    parcial?: boolean;
+    // cortesías
+    nombre?: string;
+    codigo?: string;
+    valor?: number;
+  };
+};
+
+// qué campos del lead se vuelven a llenar según la medida que cambió
+const CAMPOS_DE_MEDIDA: Record<string, string[]> = {
+  cable: ["Longitud cables aceleración/cambios (pies) (marca)"],
+  llave: ["Longitud arnés eléctrico (pies)", "Longitud total de arnés (pies)"],
+  extension: ["Extensión de arnés (pies)", "Longitud total de arnés (pies)"],
+  helice: ["Medida de hélice", "Material de la hélice"],
+  bateria: ["Batería Bosch"],
+};
+
+const fechaHoraLima = (iso: string) =>
+  new Intl.DateTimeFormat("es-PE", {
+    day: "numeric",
+    month: "long",
+    hour: "2-digit",
+    minute: "2-digit",
+    hour12: false,
+    timeZone: "America/Lima",
+  }).format(new Date(iso));
+
+function notaDeCambio(
+  c: Cotizacion,
+  cambio: CambioPanel,
+  avisos: string[],
+): string {
+  const d = cambio.detalle;
+  const quien = `Lo hizo ${d.por ?? "el equipo"} en el panel el ${fechaHoraLima(cambio.hecho_en)}`;
+  if (cambio.tipo !== "medidas")
+    return [
+      `Cotización web ${codigoDe(c.id)}: ${cambio.tipo === "cortesia" ? "CORTESÍA AGREGADA" : "CORTESÍA QUITADA"}`,
+      quien,
+      "",
+      `${d.codigo} - ${d.nombre} - vale S/ ${monto(d.valor ?? 0)}`,
+      cambio.tipo === "cortesia"
+        ? "El cliente la ve en su PDF como «Sin costo», sin su valor."
+        : "Ya no sale en el PDF.",
+    ].join("\n");
+
+  const total = (n: number | undefined) => `S/ ${monto(n ?? 0)}`;
+  return [
+    `Cotización web ${codigoDe(c.id)}: MEDIDAS ACTUALIZADAS`,
+    quien,
+    ...(d.cambios ?? []).flatMap((k) => [
+      "",
+      `${k.nombre}: ${k.ahora} (antes: ${k.antes.toLowerCase()})`,
+      ...(k.lineas ?? [])
+        .filter((l) => l.importe !== null)
+        .map(
+          (l) =>
+            `${conCodigo(l.erp_id)} ${l.nombre} - ${l.cantidad ?? 1} x ${monto(l.precio ?? 0)} = ${monto(l.importe ?? 0)}`,
+        ),
+    ]),
+    "",
+    `Total anterior: ${total(d.total_antes)}`,
+    `${d.parcial ? "TOTAL PARCIAL NUEVO" : "TOTAL NUEVO"}: ${total(d.total_ahora)}`,
+    lineaAvisos(avisos),
+  ]
+    .filter((x) => x !== null)
+    .join("\n");
+}
+
+// el valor de la cotización, los campos de lo que cambió y la etiqueta del lead
+async function actualizarLead(
+  c: Cotizacion,
+  leadId: number,
+  cambio: CambioPanel,
+  defs: Definiciones | undefined,
+  avisos: string[],
+) {
+  try {
+    const precios = leerPrecios(c.precios);
+    const tocados = new Set(
+      (cambio.detalle.cambios ?? []).flatMap(
+        (k) => CAMPOS_DE_MEDIDA[k.grupo] ?? [],
+      ),
+    );
+    const equipo = await prepararEquipo(c, avisos);
+    const campos = construirCampos(defs?.leads, [
+      {
+        etiqueta: "Valor de cotización (S/)",
+        nombres: ["valor de cotizacion s", "valor de cotizacion"],
+        valor: precios && precios.total > 0 ? precios.total : undefined,
+      },
+      ...(equipo ? camposDeEquipamiento(equipo) : []).filter((e) =>
+        tocados.has(e.etiqueta),
+      ),
+    ]);
+    avisos.push(...campos.faltan);
+    const completa = precios && !precios.lineas.some(porConfirmarLinea);
+    await enviarSeguro(campos.valores, [], "lead", avisos, (valores) =>
+      kommo(`/leads/${leadId}`, {
+        method: "PATCH",
+        body: JSON.stringify({
+          ...(valores.length ? { custom_fields_values: datos(valores) } : {}),
+          ...(completa
+            ? { tags_to_delete: [{ name: ETIQUETA_MEDIDAS }] }
+            : { tags_to_add: [{ name: ETIQUETA_MEDIDAS }] }),
+        }),
+      }),
+    );
+  } catch (error) {
+    // la nota igual se escribe, con el motivo
+    avisos.push(
+      `No se pudieron actualizar los campos del lead: ${mensajeDe(error).slice(0, 200)}`,
+    );
+  }
+}
+
+async function enviarCambio(
+  cambio: CambioPanel,
+  definiciones: () => Promise<Definiciones | undefined>,
+): Promise<string> {
+  const guardar = (datos: Record<string, unknown>) =>
+    supabase(`cotizaciones_cambios?id=eq.${cambio.id}`, {
+      method: "PATCH",
+      headers: { Prefer: "return=minimal" },
+      body: JSON.stringify(datos),
+    });
+  try {
+    const c = await leerCotizacion(cambio.cotizacion_id);
+    if (!c?.kommo_lead_id) throw new Error("La cotización no tiene lead");
+    const avisos: string[] = [];
+    if (cambio.tipo === "medidas")
+      await actualizarLead(
+        c,
+        c.kommo_lead_id,
+        cambio,
+        await definiciones(),
+        avisos,
+      );
+    await kommo("/leads/notes", {
+      method: "POST",
+      body: JSON.stringify([
+        {
+          entity_id: c.kommo_lead_id,
+          note_type: "common",
+          params: { text: notaDeCambio(c, cambio, avisos) },
+        },
+      ]),
+    });
+    await guardar({ kommo_estado: "enviado", kommo_error: null });
+    return `cambio ${cambio.id}: enviado (lead ${c.kommo_lead_id})`;
+  } catch (error) {
+    const motivo = mensajeDe(error);
+    console.error(`Cambio ${cambio.id} con error:`, motivo);
+    await guardar({ kommo_estado: "error", kommo_error: motivo.slice(0, 500) });
+    return `cambio ${cambio.id}: error (${motivo.slice(0, 300)})`;
+  }
+}
+
+// los cambios pendientes; si no se pueden leer, las cotizaciones siguen igual
+async function tomarCambios(): Promise<CambioPanel[]> {
+  try {
+    const cambios: CambioPanel[] = await (
+      await supabase("rpc/tomar_cambios_kommo", { method: "POST", body: "{}" })
+    ).json();
+    return cambios.sort((a, b) => a.id - b.id);
+  } catch (error) {
+    console.error("No se pudieron leer los cambios del panel:", mensajeDe(error));
+    return [];
+  }
+}
+
 Deno.serve(async (req: Request) => {
   // solo el Database Webhook y pg_cron conocen este secreto
   if (req.headers.get("x-guirose-secreto") !== env("WEBHOOK_SECRETO")) {
@@ -1841,6 +2037,10 @@ async function atender(req: Request): Promise<Response> {
   const resultados: string[] = [];
   for (const c of cotizaciones)
     resultados.push(await procesar(c, definiciones, avisosBase));
+
+  if(!id)
+    for (const cambio of await tomarCambios())
+      resultados.push(await enviarCambio(cambio, definiciones));
 
   if (resultados.length) console.log(JSON.stringify(resultados)); // se ve en la pestaña Logs
   return Response.json({ procesadas: resultados.length, resultados });

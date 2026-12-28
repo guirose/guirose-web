@@ -13,7 +13,7 @@ import {
 import { soles } from "@/panel/precios";
 import { fechaHoraLima } from "@/panel/publicacion";
 import { useCotizaciones } from "@/panel/useCotizaciones";
-import { BOTON_SECUNDARIO } from "../precios/clases";
+import { BOTON_FILA, BOTON_SECUNDARIO } from "../precios/clases";
 import { Etiqueta, EtiquetaEstado, EtiquetaKommo } from "./etiquetas";
 
 const POR_PAGINA = 25;
@@ -231,9 +231,36 @@ function enlace(fila: FilaCotizacion) {
 const ENLACE =
   "font-semibold text-guirose-accion tabular-nums hover:underline focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-guirose-azul";
 
+function Medidas({ fila }: { fila: FilaCotizacion }) {
+  if (fila.porConfirmar)
+    return (
+      <span className="flex flex-wrap items-center gap-2">
+        <Etiqueta tono="aviso">{fila.medidasFaltan} por confirmar</Etiqueta>
+        {/* sin precios guardados no se pueden cambiar desde el panel */}
+        {fila.total !== null && (
+          <Link href={`${enlace(fila)}#medidas`} className={BOTON_FILA}>
+            Confirmar
+            <span className="sr-only"> las medidas de {fila.codigo}</span>
+          </Link>
+        )}
+      </span>
+    );
+  if (fila.medidasCambio)
+    return (
+      <span>
+        <Etiqueta tono="ok">Confirmadas</Etiqueta>
+        <span className="mt-0.5 block text-[12px] text-[#3D4F63]">
+          {fila.medidasCambio.por ?? "El equipo"},{" "}
+          {fechaHoraLima(fila.medidasCambio.en)}
+        </span>
+      </span>
+    );
+  return <span className="text-[13px] text-[#4B5D70]">Completas</span>;
+}
+
 function Tabla({ filas }: { filas: FilaCotizacion[] }) {
   return (
-    <div className="hidden overflow-hidden rounded-xl border border-guirose-espuma-fuerte bg-white lg:block">
+    <div className="hidden overflow-hidden rounded-xl border border-guirose-espuma-fuerte bg-white xl:block">
       <table className="w-full border-collapse text-left text-[14px] leading-snug">
         <caption className="sr-only">Cotizaciones de clientes</caption>
         <thead>
@@ -252,6 +279,9 @@ function Tabla({ filas }: { filas: FilaCotizacion[] }) {
             </th>
             <th scope="col" className="px-3 py-2.5 text-right font-semibold">
               Total
+            </th>
+            <th scope="col" className="px-3 py-2.5 font-semibold">
+              Medidas
             </th>
             <th scope="col" className="px-3 py-2.5 font-semibold">
               Estado
@@ -302,12 +332,10 @@ function Tabla({ filas }: { filas: FilaCotizacion[] }) {
                 <Total fila={f} />
               </td>
               <td className="px-3 py-3">
-                <div className="flex flex-col items-start gap-1">
-                  <EtiquetaEstado estado={f.estado} />
-                  {f.porConfirmar && (
-                    <Etiqueta tono="aviso">Medidas por confirmar</Etiqueta>
-                  )}
-                </div>
+                <Medidas fila={f} />
+              </td>
+              <td className="px-3 py-3">
+                <EtiquetaEstado estado={f.estado} />
               </td>
               <td className="px-3 py-3">
                 <EtiquetaKommo estado={f.kommoEstado} />
@@ -329,7 +357,7 @@ function Tabla({ filas }: { filas: FilaCotizacion[] }) {
 
 function Tarjetas({ filas }: { filas: FilaCotizacion[] }) {
   return (
-    <ul className="grid gap-3 md:grid-cols-2 lg:hidden">
+    <ul className="grid gap-3 md:grid-cols-2 xl:hidden">
       {filas.map((f) => (
         <li key={f.id}>
           <Link
@@ -359,7 +387,11 @@ function Tarjetas({ filas }: { filas: FilaCotizacion[] }) {
             </span>
             {f.porConfirmar && (
               <span>
-                <Etiqueta tono="aviso">Medidas por confirmar</Etiqueta>
+                <Etiqueta tono="aviso">
+                  {f.medidasFaltan === 1
+                    ? "1 medida por confirmar"
+                    : `${f.medidasFaltan} medidas por confirmar`}
+                </Etiqueta>
               </span>
             )}
             <span className="flex items-center justify-between gap-2">

@@ -29,6 +29,8 @@ export type LineaPdf = {
   sistema: Sistema | null;
 };
 
+export type CortesiaPdf = { nombre: string; trae: string[] };
+
 export type DatosPdf = {
   prueba: boolean;
   codigo: string;
@@ -50,6 +52,7 @@ export type DatosPdf = {
   parcial: boolean;
   preciosAl: string | null;
   lineas: LineaPdf[];
+  cortesias: CortesiaPdf[];
 };
 
 const ESPERA_MAXIMA_MS = 8000;
@@ -96,6 +99,16 @@ function leerLinea(valor: unknown): LineaPdf | null {
   };
 }
 
+function leerCortesias(valor: unknown): CortesiaPdf[] {
+  if (!Array.isArray(valor)) return [];
+  return valor.flatMap((v) => {
+    const nombre = texto(v?.nombre);
+    if (!nombre) return [];
+    const trae: unknown[] = Array.isArray(v.trae) ? v.trae : [];
+    return [{ nombre, trae: trae.filter((t) => typeof t === "string") }];
+  });
+}
+
 // revisa todo lo que llega si algo no cuadra devuelve null y la pantalla usa WhatsApp
 export function interpretarPdf(valor: unknown): DatosPdf | null {
   if (typeof valor !== "object" || valor === null) return null;
@@ -137,6 +150,7 @@ export function interpretarPdf(valor: unknown): DatosPdf | null {
     parcial: p.parcial === true,
     preciosAl: texto(p.precios_al),
     lineas: lineas as LineaPdf[],
+    cortesias: leerCortesias(d.cortesias),
   };
 }
 

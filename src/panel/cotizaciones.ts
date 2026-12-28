@@ -23,6 +23,8 @@ export type FilaCotizacion = {
   total: number | null;
   parcial: boolean;
   porConfirmar: boolean;
+  medidasFaltan: number,
+  medidasCambio: { por: string | null; en: string} | null;
   estado: EstadoCotizacion;
   kommoEstado: EstadoKommo;
   kommoLead: string | null;
@@ -125,6 +127,8 @@ type FilaBase = {
   total: number | string | null;
   parcial: boolean;
   por_confirmar: boolean;
+  medidas_faltan: number | null;
+  medidas_cambio: { por: string | null; en: string } | null;
   estado: EstadoCotizacion;
   kommo_estado: EstadoKommo;
   kommo_lead_id: number | string | null;
@@ -153,6 +157,8 @@ export async function cargarCotizaciones(): Promise<FilaCotizacion[]> {
       total: f.total === null ? null : Number(f.total),
       parcial: f.parcial,
       porConfirmar: f.por_confirmar,
+      medidasFaltan: f.medidas_faltan ?? 0,
+      medidasCambio: f.medidas_cambio ?? null,
       estado: f.estado,
       kommoEstado: f.kommo_estado,
       kommoLead: f.kommo_lead_id === null ? null : String(f.kommo_lead_id),
