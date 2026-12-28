@@ -140,7 +140,7 @@ export default function BotonPdf({ c, cambios, confirmadas }: Props) {
 }
 
 export function DescargarPdf( { c }: { c: Cotizacion }) {
-  const [armando, setArmado] = useState(false);
+  const [armando, setArmando] = useState(false);
   const [error, setError] = useState<string | null>(null);
 
   async function descargar() {
