@@ -277,11 +277,14 @@ type Especificacion = {
   opciones?: string[];
   // si el contacto o la empresa ya tienen ese campo lleno, no se pisa
   soloSiVacio?: boolean;
+  // si no hay valor, se borra lo que tenga el campo
+  vaciar?: boolean;
 };
 type Entrada = {
   etiqueta: string;
   soloSiVacio?: boolean;
-  dato: { field_id: number; values: Record<string, unknown>[] };
+  // con values en null, Kommo vacía el campo
+  dato: { field_id: number; values: Record<string, unknown>[] | null };
 };
 
 const datos = (entradas: Entrada[]) => entradas.map((e) => e.dato);
@@ -402,7 +405,7 @@ function entradaDe(campo: CampoKommo, esp: Especificacion): Entrada | string {
   }
 }
 
-// los campos sin valor se saltan: el lead es nuevo, no hay nada que vaciar
+// los campos sin valor se saltan, salvo los que piden vaciarse (un accesorio que se quitó)
 function construirCampos(
   campos: CampoKommo[] | undefined,
   especificaciones: Especificacion[],
@@ -410,11 +413,19 @@ function construirCampos(
   const valores: Entrada[] = [];
   const faltan: string[] = [];
   for (const esp of especificaciones) {
-    if (esp.valor === null || esp.valor === undefined || esp.valor === "")
-      continue;
+    const vacio =
+      esp.valor === null || esp.valor === undefined || esp.valor === "";
+    if (vacio && !esp.vaciar) continue;
     const campo = campos ? buscarCampo(campos, esp.nombres) : undefined;
     if (!campo) {
       faltan.push(`${esp.etiqueta} (no se encontró el campo)`);
+      continue;
+    }
+    if (vacio) {
+      valores.push({
+        etiqueta: esp.etiqueta,
+        dato: { field_id: campo.id, values: null },
+      });
       continue;
     }
     const resultado = entradaDe(campo, esp);
@@ -792,7 +803,11 @@ type PreciosCotizacion = {
   precios_al: string | null;
   lineas: LineaPrecio[];
 };
-type OpcionMedida = { erp_id: string | null; texto: string; precio: number | null };
+type OpcionMedida = {
+  erp_id: string | null;
+  texto: string;
+  precio: number | null;
+};
 
 const SECCIONES_PRECIO: SeccionPrecio[] = [
   "motor",
@@ -987,8 +1002,8 @@ type DatosNota = {
 };
 
 function camposDelLead(
-  c: Cotizacion, 
-  actividad: string, 
+  c: Cotizacion,
+  actividad: string,
   equipo?: Equipo,
   valorCotizacion?: number,
 ): Especificacion[] {
@@ -1579,7 +1594,7 @@ async function prepararEmpresa(
     const actual = textoDeCampo(existente, e.dato.field_id);
     if (!actual) nuevos.push(e);
     else {
-      const enviado = String(e.dato.values[0]?.value ?? "");
+      const enviado = String(e.dato.values?.[0]?.value ?? "");
       if (normalizar(actual) !== normalizar(enviado))
         avisos.push(
           `Empresa: ${e.etiqueta} en Kommo "${actual}" y en la web "${enviado}" (no se cambió)`,
@@ -1649,7 +1664,10 @@ async function crearTarea(c: Cotizacion, leadId: number, avisos: string[]) {
   }
 }
 
-async function nombreDelRubro(c: Cotizacion, avisos: string[]): Promise<string> {
+async function nombreDelRubro(
+  c: Cotizacion,
+  avisos: string[],
+): Promise<string> {
   const slug = c.seleccion?.uso;
   if (!slug) return ACTIVIDAD_ECONOMICA;
   try {
@@ -1821,6 +1839,7 @@ type CambioPanel = {
     // medidas
     cambios?: {
       grupo: string;
+      familia?: string | null;
       nombre: string;
       antes: string;
       ahora: string;
@@ -1844,6 +1863,16 @@ const CAMPOS_DE_MEDIDA: Record<string, string[]> = {
   helice: ["Medida de hélice", "Material de la hélice"],
   bateria: ["Batería Bosch"],
 };
+// y según la familia del accesorio opcional que se agregó o se quitó
+const CAMPOS_DE_FAMILIA: Record<string, string[]> = {
+  bateria: ["Batería Bosch"],
+  "protector-terminal": ["Protector de terminal de batería"],
+  "interruptor-bateria": ["Interruptor de batería"],
+  bornes: ["Set de bornes de batería"],
+  tacometro: ["Tacómetro"],
+  "caja-empalmes": ["Caja de empalmes de 5 entradas"],
+  "sensor-presion": ["Sensor de presión de agua"],
+};
 
 const fechaHoraLima = (iso: string) =>
   new Intl.DateTimeFormat("es-PE", {
@@ -1854,6 +1883,8 @@ const fechaHoraLima = (iso: string) =>
     hour12: false,
     timeZone: "America/Lima",
   }).format(new Date(iso));
+
+const antes = (t: string) => (/^(por|no|sí) /i.test(t) ? t.toLowerCase() : t);
 
 function notaDeCambio(
   c: Cotizacion,
@@ -1875,11 +1906,11 @@ function notaDeCambio(
 
   const total = (n: number | undefined) => `S/ ${monto(n ?? 0)}`;
   return [
-    `Cotización web ${codigoDe(c.id)}: MEDIDAS ACTUALIZADAS`,
+    `Cotización web ${codigoDe(c.id)}: EQUIPAMIENTO ACTUALIZADO`,
     quien,
     ...(d.cambios ?? []).flatMap((k) => [
       "",
-      `${k.nombre}: ${k.ahora} (antes: ${k.antes.toLowerCase()})`,
+      `${k.nombre}: ${k.ahora} (antes: ${antes(k.antes)})`,
       ...(k.lineas ?? [])
         .filter((l) => l.importe !== null)
         .map(
@@ -1908,7 +1939,8 @@ async function actualizarLead(
     const precios = leerPrecios(c.precios);
     const tocados = new Set(
       (cambio.detalle.cambios ?? []).flatMap(
-        (k) => CAMPOS_DE_MEDIDA[k.grupo] ?? [],
+        (k) =>
+          CAMPOS_DE_MEDIDA[k.grupo] ?? CAMPOS_DE_FAMILIA[k.familia ?? ""] ?? [],
       ),
     );
     const equipo = await prepararEquipo(c, avisos);
@@ -1918,9 +1950,9 @@ async function actualizarLead(
         nombres: ["valor de cotizacion s", "valor de cotizacion"],
         valor: precios && precios.total > 0 ? precios.total : undefined,
       },
-      ...(equipo ? camposDeEquipamiento(equipo) : []).filter((e) =>
-        tocados.has(e.etiqueta),
-      ),
+      ...(equipo ? camposDeEquipamiento(equipo) : [])
+        .filter((e) => tocados.has(e.etiqueta))
+        .map((e) => ({ ...e, vaciar: true })),
     ]);
     avisos.push(...campos.faltan);
     const completa = precios && !precios.lineas.some(porConfirmarLinea);
@@ -1993,7 +2025,10 @@ async function tomarCambios(): Promise<CambioPanel[]> {
     ).json();
     return cambios.sort((a, b) => a.id - b.id);
   } catch (error) {
-    console.error("No se pudieron leer los cambios del panel:", mensajeDe(error));
+    console.error(
+      "No se pudieron leer los cambios del panel:",
+      mensajeDe(error),
+    );
     return [];
   }
 }
@@ -2038,7 +2073,7 @@ async function atender(req: Request): Promise<Response> {
   for (const c of cotizaciones)
     resultados.push(await procesar(c, definiciones, avisosBase));
 
-  if(!id)
+  if (!id)
     for (const cambio of await tomarCambios())
       resultados.push(await enviarCambio(cambio, definiciones));
 

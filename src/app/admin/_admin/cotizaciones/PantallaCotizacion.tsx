@@ -350,7 +350,7 @@ function MotorBloque({
                 Por confirmar
               </Etiqueta>
             ) : confirmadas ? (
-              "Confirmadas por el asesor"
+              "Revisadas por el asesor"
             ) : (
               "Elegidas por el cliente"
             ),
@@ -390,7 +390,7 @@ function PreciosBloque({ c }: { c: Cotizacion }) {
               {g.lineas.map((l, i) => (
                 <li
                   key={`${l.nombre}-${i}`}
-                  className="flex items-start justify-between gap-3 border-b border-[#EEF3F8] px-3 py-2.5 last:border-b-0"
+                  className={`flex items-start justify-between gap-3 border-b border-[#EEF3F8] px-3 py-2.5 last:border-b-0 ${l.cambiada ? "bg-[#EEF8F2]" : ""}`}
                 >
                   <span className="min-w-0">
                     {l.nombre}
@@ -417,8 +417,8 @@ function PreciosBloque({ c }: { c: Cotizacion }) {
       <p className="text-[13px] leading-normal text-[#4B5D70]">
         Son los precios que se guardaron con la cotización
         {p.preciosAl ? ` (precios al ${fechaHoraLima(p.preciosAl)})` : ""}; no
-        cambian aunque hoy el precio sea otro. Una medida que confirma el asesor
-        usa el precio del día en que la guarda.
+        cambian aunque hoy el precio sea otro. Lo que cambia el asesor (en
+        verde) usa el precio del día en que lo guarda.
         {p.parcial
           ? ` Es parcial: ${p.pendientes === 1 ? "1 línea queda" : `${p.pendientes} líneas quedan`} como «Precio a confirmar» y no suman al total.`
           : ""}

@@ -3,33 +3,26 @@
 import { useEffect, useRef, useState } from "react";
 import {
   CheckCircleIcon,
-  MinusIcon,
   PencilSimpleIcon,
-  PlusIcon,
   WhatsappLogoIcon,
 } from "@phosphor-icons/react/ssr";
-import { CONSULTAR } from "@/cotizacion/seleccion";
+import { fechaLarga } from "@/cotizacion/cotizacionPdf";
 import { mensajeDe } from "@/panel/acceso";
 import type { Cotizacion } from "@/panel/cotizaciones";
 import {
-  contarExtensiones,
+  enFrase,
+  esAgregado,
   estaPendiente,
-  importeDe,
   type GrupoMedida,
   type Valor,
 } from "@/panel/medidas";
 import { soles } from "@/panel/precios";
 import { fechaHoraLima } from "@/panel/publicacion";
 import type { UsoMedidas } from "@/panel/useMedidas";
-import {
-  BOTON_FILA,
-  BOTON_PRINCIPAL,
-  BOTON_SECUNDARIO,
-  CAMPO,
-} from "../precios/clases";
+import { BOTON_PRINCIPAL, BOTON_SECUNDARIO } from "../precios/clases";
+import { DescargarPdf } from "./BotonPdf";
 import { Etiqueta } from "./etiquetas";
-
-const MAXIMO_POR_LARGO = 9;
+import FilaMedida from "./FilaMedida";
 
 type Props = {
   c: Cotizacion;
@@ -37,18 +30,24 @@ type Props = {
   alGuardar: () => Promise<void>;
 };
 
-// El cuadro para confirmar las medidas que el cliente no sabía.
-// Una cotización completa no tiene medidas por confirmar y no lo muestra
+type Modo = "cerrado" | "pendientes" | "todo";
+
+const BORDE = {
+  aviso: "border-2 border-[#E9B949]",
+  editando: "border-2 border-guirose-accion",
+  cambiada: "border-2 border-[#BFE3CF]",
+  normal: "border border-guirose-espuma-fuerte",
+};
+
+// El cuadro para confirmar o cambiar las medidas y los opcionales de una cotización
 export default function MedidasBloque({ c, m, alGuardar }: Props) {
-  const [editando, setEditando] = useState<boolean | null>(null);
-  const [enfocar, setEnfocar] = useState<string | null>(null);
+  const [elegido, setElegido] = useState<Modo | null>(null);
   const [guardando, setGuardando] = useState(false);
-  const [guardado, setGuardado] = useState(false);
+  const [recien, setRecien] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const seccion = useRef<HTMLElement>(null);
   const hayMedidas = (m.medidas?.grupos.length ?? 0) > 0;
 
-  // desde la lista, «Confirmar» abre la cotización en esta parte
   useEffect(() => {
     if (hayMedidas && window.location.hash === "#medidas")
       seccion.current?.scrollIntoView();
@@ -65,11 +64,29 @@ export default function MedidasBloque({ c, m, alGuardar }: Props) {
     );
   if (!m.medidas || !hayMedidas) return null;
 
-  const { grupos } = m.medidas;
+  const { grupos, vencioEl } = m.medidas;
   const valorDe = (g: GrupoMedida): Valor => m.cambios[g.grupo] ?? g.valor;
+  const pendientes = grupos.filter((g) => g.pendiente);
   const faltan = grupos.filter((g) => estaPendiente(valorDe(g))).length;
-  const pendientes = grupos.filter((g) => g.pendiente).length;
-  const abierto = editando ?? pendientes > 0;
+  const cambiada = grupos.some((g) => g.cambio !== null);
+  const modo = elegido ?? (pendientes.length > 0 ? "pendientes" : "cerrado");
+  const abierto = modo !== "cerrado";
+  const filas = modo === "pendientes" ? pendientes : grupos;
+  const sueltos = filas.filter(esAgregado);
+  const conOpcionales = grupos.some((g) => g.opcional);
+
+  const titulo =
+    modo === "pendientes" || (!abierto && pendientes.length > 0)
+      ? "Medidas por confirmar"
+      : `${abierto ? "Cambiar medidas" : "Medidas"}${conOpcionales ? " y opcionales" : ""}`;
+  const borde =
+    modo === "todo"
+      ? BORDE.editando
+      : pendientes.length > 0
+        ? BORDE.aviso
+        : cambiada
+          ? BORDE.cambiada
+          : BORDE.normal;
 
   async function guardar() {
     setGuardando(true);
@@ -77,8 +94,8 @@ export default function MedidasBloque({ c, m, alGuardar }: Props) {
     try {
       await m.guardar();
       await alGuardar();
-      setEditando(false);
-      setGuardado(true);
+      setElegido("cerrado");
+      setRecien(true);
     } catch (e) {
       setError(mensajeDe(e));
     } finally {
@@ -86,93 +103,96 @@ export default function MedidasBloque({ c, m, alGuardar }: Props) {
     }
   }
 
-  function cambiar(grupo: string) {
-    setEnfocar(grupo);
-    setGuardado(false);
-    setEditando(true);
-  }
-
   function descartar() {
     m.descartar();
     setError(null);
-    setEditando(null);
+    setElegido(null);
   }
+
+  const fila = (g: GrupoMedida, i: number) => (
+    <FilaMedida
+      key={g.grupo}
+      g={g}
+      valor={valorDe(g)}
+      enfocar={modo === "todo" && i === 0}
+      bloqueado={guardando}
+      poner={(v) => m.poner(g.grupo, v)}
+    />
+  );
 
   return (
     <section
       ref={seccion}
       id="medidas"
       aria-labelledby="titulo-medidas"
-      className={`flex scroll-mt-6 flex-col gap-4 rounded-2xl border-2 bg-white px-5 py-5 sm:px-7 sm:py-6 ${
-        pendientes > 0 ? "border-[#E9B949]" : "border-[#BFE3CF]"
-      }`}
+      className={`flex scroll-mt-6 flex-col gap-4 rounded-2xl bg-white px-5 py-5 sm:px-7 sm:py-6 ${borde}`}
     >
       <div className="flex flex-wrap items-center justify-between gap-3">
         <h2 id="titulo-medidas" className="text-xl font-bold">
-          {pendientes > 0 ? "Medidas por confirmar" : "Medidas confirmadas"}
+          {titulo}
         </h2>
-        <Etiqueta tono={faltan > 0 || m.hayCambios ? "aviso" : "ok"}>
-          {faltan > 0
-            ? faltan === 1
-              ? "Falta 1"
-              : `Faltan ${faltan}`
-            : m.hayCambios
-              ? "Listas para guardar"
-              : "Todas confirmadas"}
-        </Etiqueta>
+        <div className="flex flex-wrap items-center gap-3">
+          {(faltan > 0 || modo === "pendientes") && (
+            <Etiqueta tono="aviso">
+              {faltan === 0
+                ? "Listas para guardar"
+                : faltan === 1
+                  ? "Falta 1"
+                  : `Faltan ${faltan}`}
+            </Etiqueta>
+          )}
+          {modo !== "todo" &&
+            (modo === "cerrado" || grupos.length > pendientes.length) && (
+              <button
+                type="button"
+                onClick={() => {
+                  setRecien(false);
+                  setElegido("todo");
+                }}
+                disabled={guardando}
+                className={BOTON_SECUNDARIO}
+              >
+                <PencilSimpleIcon aria-hidden="true" className="h-4 w-4" />
+                {modo === "cerrado" ? "Cambiar" : "Cambiar otras"}
+              </button>
+            )}
+        </div>
       </div>
 
       {abierto ? (
         <>
           <p className="max-w-[760px] text-[15px] leading-normal text-[#3D4F63]">
-            Conversa con el cliente y elige la medida que decidió. Si todavía no
-            sabe una, déjala en «Por confirmar» y guarda las demás.
+            {modo === "pendientes"
+              ? "Conversa con el cliente y elige la medida que decidió. Si todavía no sabe una, déjala en «Por confirmar» y guarda las demás."
+              : "Lo que cambies usa el precio de hoy. El motor y los accesorios obligatorios no se cambian aquí: si el cliente quiere otro motor, haz una cotización nueva."}
           </p>
+          {vencioEl && (
+            <p className="rounded-xl bg-[#FFF4DB] px-4 py-3 text-[15px] leading-normal text-[#5C3B00]">
+              Esta cotización venció el {fechaLarga(vencioEl)}. Lo que no
+              cambies conserva su precio de entonces: confírmalo antes de
+              guardar.
+            </p>
+          )}
           <div>
-            {grupos.map((g) => (
-              <Medida
-                key={g.grupo}
-                g={g}
-                valor={valorDe(g)}
-                enfocar={enfocar === g.grupo}
-                bloqueado={guardando}
-                poner={(v) => m.poner(g.grupo, v)}
-              />
-            ))}
+            {filas.filter((g) => !esAgregado(g)).map(fila)}
+            {sueltos.length > 0 && (
+              <h3 className="pt-5 pb-2 text-[15px] font-semibold text-[#3D4F63]">
+                Accesorios opcionales
+              </h3>
+            )}
+            {sueltos.map((g, i) => fila(g, filas.length - sueltos.length + i))}
           </div>
           <div className="flex flex-col gap-4 border-t border-guirose-espuma-fuerte pt-4 lg:flex-row lg:items-center lg:justify-between">
-            <dl className="flex flex-wrap gap-x-9 gap-y-3">
-              <Total
-                texto={
-                  c.precios?.parcial
-                    ? "Total parcial de ahora"
-                    : "Total de ahora"
-                }
-                valor={soles(c.precios?.total ?? 0)}
-              />
-              {m.hayCambios && (
-                <Total
-                  nuevo
-                  texto="Total con estas medidas"
-                  valor={
-                    m.previa === null
-                      ? "Calculando…"
-                      : m.previa.total === null
-                        ? "-"
-                        : soles(m.previa.total)
-                  }
-                />
-              )}
-            </dl>
+            <Totales c={c} m={m} />
             <div className="flex flex-col-reverse gap-3 sm:flex-row">
-              {(m.hayCambios || pendientes === 0) && (
+              {(m.hayCambios || modo === "todo") && (
                 <button
                   type="button"
                   onClick={descartar}
                   disabled={guardando}
                   className={BOTON_SECUNDARIO}
                 >
-                  Descartar
+                  {m.hayCambios ? "Descartar" : "Cancelar"}
                 </button>
               )}
               <button
@@ -181,7 +201,7 @@ export default function MedidasBloque({ c, m, alGuardar }: Props) {
                 disabled={guardando || !m.hayCambios}
                 className={BOTON_PRINCIPAL}
               >
-                {guardando ? "Guardando…" : "Guardar medidas"}
+                {guardando ? "Guardando…" : "Guardar cambios"}
               </button>
             </div>
           </div>
@@ -196,55 +216,25 @@ export default function MedidasBloque({ c, m, alGuardar }: Props) {
         </>
       ) : (
         <>
-          {guardado && (
-            <div
-              role="status"
-              className="flex flex-col gap-3 rounded-xl bg-[#E3F3EA] px-4 py-3.5 text-[15px] leading-normal text-[#0B4F30] sm:flex-row sm:items-center"
-            >
-              <CheckCircleIcon
-                aria-hidden="true"
-                className="hidden h-6 w-6 shrink-0 sm:block"
-              />
-              <p className="flex-1">
-                <b>Medidas guardadas.</b> El total y el PDF ya están
-                actualizados.
-              </p>
-              <a
-                href={`https://wa.me/51${c.celular}`}
-                target="_blank"
-                rel="noopener noreferrer"
-                className={BOTON_SECUNDARIO}
-              >
-                <WhatsappLogoIcon aria-hidden="true" className="h-5 w-5" />
-                Escribir al cliente
-              </a>
-            </div>
-          )}
-          <ul>
+          {cambiada && <PdfNuevo c={c} recien={recien} />}
+          <ul className="grid gap-x-10 md:grid-cols-2">
             {grupos.map((g) => (
               <li
                 key={g.grupo}
-                className="flex flex-wrap items-center justify-between gap-x-5 gap-y-2 border-t border-guirose-espuma-fuerte py-3.5 last:pb-0"
+                className="border-t border-guirose-espuma-fuerte py-3"
               >
-                <span className="min-w-0">
-                  <span className="block font-semibold">
-                    {g.nombre}: {g.pendiente ? "por confirmar" : g.texto}
-                  </span>
-                  <span className="block text-[14px] text-[#3D4F63]">
-                    {g.cambio
-                      ? `Antes: ${g.cambio.antes.toLowerCase()}. Cambio de ${g.cambio.por ?? "el equipo"}, ${fechaHoraLima(g.cambio.en)}`
-                      : "El cliente todavía no decide"}
-                  </span>
+                <span className="block font-semibold">
+                  {g.nombre}: {enFrase(g.texto)}
                 </span>
-                <button
-                  type="button"
-                  onClick={() => cambiar(g.grupo)}
-                  className={`${BOTON_FILA} gap-2`}
+                <span
+                  className={`block text-[14px] ${g.cambio ? "text-[#0B4F30]" : "text-[#3D4F63]"}`}
                 >
-                  <PencilSimpleIcon aria-hidden="true" className="h-4 w-4" />
-                  Cambiar
-                  <span className="sr-only"> {g.nombre}</span>
-                </button>
+                  {g.cambio
+                    ? `Antes: ${enFrase(g.cambio.antes)}. Lo cambió ${g.cambio.por ?? "el equipo"} el ${fechaHoraLima(g.cambio.en)}`
+                    : g.pendiente
+                      ? "El cliente todavía no decide"
+                      : "Lo eligió el cliente"}
+                </span>
               </li>
             ))}
           </ul>
@@ -254,171 +244,70 @@ export default function MedidasBloque({ c, m, alGuardar }: Props) {
   );
 }
 
-function Total({
-  texto,
-  valor,
-  nuevo = false,
-}: {
-  texto: string;
-  valor: string;
-  nuevo?: boolean;
-}) {
+// El cliente se quedó con el PDF de antes: aquí se descarga el nuevo para enviárselo
+function PdfNuevo({ c, recien }: { c: Cotizacion; recien: boolean }) {
   return (
-    <div>
-      <dt className="text-[14px] text-[#3D4F63]">{texto}</dt>
-      <dd
-        aria-live={nuevo ? "polite" : undefined}
-        className={`text-[22px] leading-snug font-bold tabular-nums ${nuevo ? "text-[#0F6B40]" : ""}`}
-      >
-        {valor}
-      </dd>
-    </div>
-  );
-}
-
-function Medida({
-  g,
-  valor,
-  enfocar,
-  bloqueado,
-  poner,
-}: {
-  g: GrupoMedida;
-  valor: Valor;
-  enfocar: boolean;
-  bloqueado: boolean;
-  poner: (valor: Valor) => void;
-}) {
-  const [conLargos, setConLargos] = useState(false);
-  const esExtension = g.grupo === "extension";
-  const total = contarExtensiones(valor);
-  const verLargos = esExtension && (conLargos || total > 0);
-  const importe = importeDe(g, valor);
-  const campo = `medida-${g.grupo}`;
-
-  function elegir(texto: string) {
-    if (!esExtension) return poner(texto);
-    setConLargos(texto === "si");
-    if (texto === "no") poner({});
-    else if (texto === CONSULTAR || total === 0) poner(CONSULTAR);
-  }
-
-  function sumar(clave: string, cuanto: number) {
-    const actual = typeof valor === "string" ? {} : valor;
-    const cantidad = Math.min(
-      MAXIMO_POR_LARGO,
-      Math.max(0, (actual[clave] ?? 0) + cuanto),
-    );
-    const nuevo = { ...actual, [clave]: cantidad };
-    setConLargos(true);
-    poner(contarExtensiones(nuevo) > 0 ? nuevo : CONSULTAR);
-  }
-
-  const elegido = esExtension
-    ? verLargos
-      ? "si"
-      : typeof valor === "string"
-        ? CONSULTAR
-        : "no"
-    : String(valor);
-
-  return (
-    <div className="flex flex-col gap-3 border-t border-guirose-espuma-fuerte py-4">
-      <div className="grid items-center gap-x-6 gap-y-2 md:grid-cols-[minmax(0,1fr)_minmax(0,340px)_130px]">
-        <label htmlFor={campo}>
-          <span className="block font-semibold">{g.nombre}</span>
-          <span className="block text-[14px] text-[#3D4F63]">
-            {esExtension
-              ? "Puede llevar varias, de distinto largo"
-              : g.cantidad > 1
-                ? `Lleva ${g.cantidad}, de la misma medida`
-                : "Lleva 1"}
-          </span>
-        </label>
-        <select
-          id={campo}
-          autoFocus={enfocar}
-          value={elegido}
-          disabled={bloqueado}
-          onChange={(e) => elegir(e.target.value)}
-          className={CAMPO}
+    <div className="flex flex-col gap-3 rounded-xl bg-[#E3F3EA] px-4 py-3.5 text-[15px] leading-normal text-[#0B4F30] lg:flex-row lg:items-center">
+      <CheckCircleIcon
+        aria-hidden="true"
+        className="hidden h-6 w-6 shrink-0 lg:block"
+      />
+      <p role={recien ? "status" : undefined} className="flex-1">
+        <b>
+          {recien ? "Cambios guardados." : "Esta cotización tiene cambios."}
+        </b>{" "}
+        Si el cliente tiene el PDF anterior, envíale el nuevo.
+      </p>
+      <div className="flex flex-col gap-3 sm:flex-row sm:flex-wrap">
+        <DescargarPdf c={c} />
+        <a
+          href={`https://wa.me/51${c.celular}`}
+          target="_blank"
+          rel="noopener noreferrer"
+          className={BOTON_SECUNDARIO}
         >
-          <option value={CONSULTAR}>Por confirmar</option>
-          {esExtension ? (
-            <>
-              <option value="no">No necesita</option>
-              <option value="si">Sí necesita: elegir largos</option>
-            </>
-          ) : (
-            <>
-              {g.opcional && <option value="sin">No necesita</option>}
-              {g.opciones.map((o) => (
-                <option key={o.clave} value={o.clave}>
-                  {o.texto}
-                </option>
-              ))}
-            </>
-          )}
-        </select>
-        <p className="font-semibold tabular-nums md:text-right">
-          {estaPendiente(valor)
-            ? ""
-            : importe === null
-              ? "Falta precio"
-              : importe === 0
-                ? "Sin costo"
-                : soles(importe)}
-        </p>
+          <WhatsappLogoIcon aria-hidden="true" className="h-5 w-5" />
+          Escribir al cliente
+        </a>
       </div>
-
-      {verLargos && (
-        <ul
-          aria-label="Largo y cantidad de extensiones"
-          className="grid grid-cols-2 gap-2.5 sm:grid-cols-3 xl:grid-cols-6"
-        >
-          {g.opciones.map((o) => {
-            const n = typeof valor === "string" ? 0 : (valor[o.clave] ?? 0);
-            return (
-              <li
-                key={o.clave}
-                className={`flex flex-col items-center gap-1 rounded-xl border px-1.5 pt-2.5 pb-1.5 font-semibold transition-colors duration-150 ${
-                  n > 0
-                    ? "border-guirose-accion bg-guirose-espuma"
-                    : "border-guirose-espuma-fuerte bg-[#F9FBFD]"
-                }`}
-              >
-                {o.texto}
-                <span className="flex items-center">
-                  <button
-                    type="button"
-                    aria-label={`Quitar una de ${o.texto}`}
-                    disabled={bloqueado || n === 0}
-                    onClick={() => sumar(o.clave, -1)}
-                    className={MAS_MENOS}
-                  >
-                    <MinusIcon aria-hidden="true" weight="bold" />
-                  </button>
-                  <output className="min-w-6 text-center text-[17px] tabular-nums">
-                    {n}
-                  </output>
-                  <button
-                    type="button"
-                    aria-label={`Agregar una de ${o.texto}`}
-                    disabled={bloqueado || n === MAXIMO_POR_LARGO}
-                    onClick={() => sumar(o.clave, 1)}
-                    className={MAS_MENOS}
-                  >
-                    <PlusIcon aria-hidden="true" weight="bold" />
-                  </button>
-                </span>
-              </li>
-            );
-          })}
-        </ul>
-      )}
     </div>
   );
 }
 
-const MAS_MENOS =
-  "flex h-11 w-11 touch-manipulation items-center justify-center rounded-[10px] text-[18px] text-guirose-accion transition-colors duration-150 hover:bg-guirose-espuma-fuerte focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-guirose-azul disabled:text-[#9DB0C3] disabled:hover:bg-transparent";
+function Totales({ c, m }: { c: Cotizacion; m: UsoMedidas }) {
+  const ahora = c.precios?.total ?? 0;
+  const nuevo = m.previa?.total ?? null;
+  const diferencia = nuevo === null ? 0 : nuevo - ahora;
+  return (
+    <dl className="flex flex-wrap items-end gap-x-9 gap-y-3">
+      <div>
+        <dt className="text-[14px] text-[#3D4F63]">
+          {c.precios?.parcial ? "Total parcial de ahora" : "Total de ahora"}
+        </dt>
+        <dd className="text-[22px] leading-snug font-bold tabular-nums">
+          {soles(ahora)}
+        </dd>
+      </div>
+      {m.hayCambios && (
+        <div>
+          <dt className="text-[14px] text-[#3D4F63]">Total con los cambios</dt>
+          <dd
+            aria-live="polite"
+            className="text-[22px] leading-snug font-bold text-[#0F6B40] tabular-nums"
+          >
+            {m.previa === null
+              ? "Calculando…"
+              : nuevo === null
+                ? "-"
+                : soles(nuevo)}
+            {Math.abs(diferencia) >= 0.01 && (
+              <span className="ml-3 text-[15px] font-semibold text-[#3D4F63]">
+                {diferencia > 0 ? "Sube" : "Baja"} {soles(Math.abs(diferencia))}
+              </span>
+            )}
+          </dd>
+        </div>
+      )}
+    </dl>
+  );
+}

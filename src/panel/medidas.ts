@@ -13,34 +13,47 @@ export type OpcionMedida = {
 };
 
 export type GrupoMedida = {
-  grupo: string;
+  grupo: string; // los opcionales sueltos empiezan con "agregado:"
   nombre: string;
   cantidad: number;
   opcional: boolean;
   valor: Valor;
   texto: string;
   pendiente: boolean;
+  importe: number | null; // lo que cuesta en la cotización guardada
   cambio: { antes: string; por: string | null; en: string } | null;
   opciones: OpcionMedida[];
 };
 
-export type Medidas = { version: string; grupos: GrupoMedida[] };
+export type Medidas = {
+  version: string;
+  vencioEl: string | null; // vacío si todavía es válida
+  grupos: GrupoMedida[];
+};
 
-type GrupoBase = Omit<GrupoMedida, "opciones"> & {
+type GrupoBase = Omit<GrupoMedida, "opciones" | "importe"> & {
+  importe: number | string | null;
   opciones: { clave: string; texto: string; precio: number | string | null }[];
 };
 
-// Las medidas que el asesor puede confirmar o cambiar en esta cotización
+// Las medidas y los opcionales que el asesor puede cambiar en esta cotización
 export async function cargarMedidas(id: string): Promise<Medidas> {
   const { data, error } = await cliente().rpc("cotizacion_medidas", {
     p_id: id,
   });
   if (error) throw errorDeLaBase(error, "No se pudieron cargar las medidas.");
-  const d = data as { version: string; grupos: GrupoBase[] };
+  const d = data as {
+    version: string;
+    valida_hasta: string;
+    grupos: GrupoBase[];
+  };
   return {
     version: d.version,
+    vencioEl:
+      new Date(d.valida_hasta).getTime() < Date.now() ? d.valida_hasta : null,
     grupos: d.grupos.map((g) => ({
       ...g,
+      importe: g.importe === null ? null : Number(g.importe),
       opciones: g.opciones.map((o) => ({
         ...o,
         precio: o.precio === null ? null : Number(o.precio),
@@ -63,6 +76,17 @@ export async function pedirPdf(
   return datos;
 }
 
+// El PDF para enviar al cliente: trae su documento completo y la base anota quién lo descargó
+export async function pedirPdfCompleto(id: string): Promise<DatosPdf> {
+  const { data, error } = await cliente().rpc("cotizacion_pdf_panel", {
+    p_id: id,
+  });
+  if (error) throw errorDeLaBase(error, "No se pudo preparar el PDF.");
+  const datos = interpretarPdf(data);
+  if (!datos) throw new ErrorPanel("Esta cotización no tiene un PDF.");
+  return datos;
+}
+
 export async function guardarMedidas(
   id: string,
   cambios: Cambios,
@@ -73,8 +97,10 @@ export async function guardarMedidas(
     p_cambios: cambios,
     p_version: version,
   });
-  if (error) throw errorDeLaBase(error, "No se pudieron guardar las medidas.");
+  if (error) throw errorDeLaBase(error, "No se pudieron guardar los cambios.");
 }
+
+export const esAgregado = (g: GrupoMedida) => g.grupo.startsWith("agregado:");
 
 export const estaPendiente = (valor: Valor) => valor === CONSULTAR;
 
@@ -90,7 +116,7 @@ export function sonIguales(a: Valor, b: Valor): boolean {
   return [...claves].every((k) => (a[k] ?? 0) === (b[k] ?? 0));
 }
 
-// Lo que cuesta lo elegido, vacío si falta elegir o si esa opción no tiene precio
+// Lo que cuesta hoy lo elegido, vacío si falta elegir o si esa opción no tiene precio
 export function importeDe(g: GrupoMedida, valor: Valor): number | null {
   if (typeof valor === "string") {
     if (estaPendiente(valor)) return null;
@@ -107,3 +133,6 @@ export function importeDe(g: GrupoMedida, valor: Valor): number | null {
   }
   return suma;
 }
+
+export const enFrase = (texto: string) =>
+  /^(por|no|sí) /i.test(texto) ? texto.toLowerCase() : texto;

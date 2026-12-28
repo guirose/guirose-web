@@ -1,7 +1,7 @@
 "use client";
 
 import { useRef, useState } from "react";
-import { FilePdfIcon } from "@phosphor-icons/react/ssr";
+import { DownloadSimpleIcon, FilePdfIcon } from "@phosphor-icons/react/ssr";
 import VentanaPdf, {
   type AvisoPdf,
   type Fallo,
@@ -11,13 +11,13 @@ import { enLista, type DatosPdf } from "@/cotizacion/cotizacionPdf";
 import { describirMotor } from "@/cotizacion/resolver";
 import { mensajeDe } from "@/panel/acceso";
 import { textoMotor, type Cotizacion } from "@/panel/cotizaciones";
-import { pedirPdf, type Cambios } from "@/panel/medidas";
+import { pedirPdf, pedirPdfCompleto, type Cambios } from "@/panel/medidas";
 import { BOTON_SECUNDARIO } from "../precios/clases";
 
 type Props = {
   c: Cotizacion;
   cambios: Cambios; // lo elegido y todavía sin guardar
-  confirmadas: boolean; // si el asesor ya guardó alguna medida
+  confirmadas: boolean; // si el asesor ya guardó algún cambio
 };
 
 // El nombre del motor y su detalle, como los pone la web al cotizar
@@ -49,10 +49,10 @@ function avisoDe(
   if (sinGuardar)
     return {
       tono: "aviso",
-      texto: "Así quedaría el PDF. Estas medidas todavía no están guardadas.",
+      texto: "Así quedaría el PDF. Estos cambios todavía no están guardados.",
     };
   const nuevo = [
-    ...(confirmadas ? ["las medidas guardadas"] : []),
+    ...(confirmadas ? ["los cambios guardados"] : []),
     ...(datos.cortesias.length > 0 ? ["las cortesías agregadas"] : []),
   ];
   return nuevo.length > 0
@@ -134,6 +134,47 @@ export default function BotonPdf({ c, cambios, confirmadas }: Props) {
           alReintentar={ver}
           alCerrar={cerrar}
         />
+      )}
+    </>
+  );
+}
+
+export function DescargarPdf( { c }: { c: Cotizacion }) {
+  const [armando, setArmado] = useState(false);
+  const [error, setError] = useState<string | null>(null);
+
+  async function descargar() {
+    setArmando(true);
+    setError(null);
+    try {
+      const datos = await pedirPdfCompleto(c.id);
+      const { nombreMotor, detalle } = textosDelMotor(c);
+      const { armarPdf, guardarPdf } =
+        await import("@/cotizacion/pdf/descargar");
+      guardarPdf(await armarPdf(datos, nombreMotor, detalle), c.codigo);
+    } catch (e) {
+      console.error("No se pudo descargar el PDF:", e);
+      setError(mensajeDe(e));
+    } finally {
+      setArmando(false);
+    }
+  }
+
+  return (
+    <>
+      <button
+        type="button"
+        onClick={descargar}
+        disabled={armando}
+        className={BOTON_SECUNDARIO}
+      >
+        <DownloadSimpleIcon aria-hidden="true" className="h-5 w-5" />
+        {armando ? "Preparando…" : "Descargar PDF"}
+      </button>
+      {error && (
+        <p role="alert" className="w-full font-semibold text-[#B3261E]">
+          {error}
+        </p>
       )}
     </>
   );

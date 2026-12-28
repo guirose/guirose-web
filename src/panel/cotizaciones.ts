@@ -37,6 +37,7 @@ export type LineaPrecio = {
   estado: string;
   cantidad: number;
   importe: number | null;
+  cambiada: boolean;
 };
 
 // El detalle completo de una cotización (el documento viene tapado)
@@ -198,6 +199,7 @@ type DetalleBase = {
       estado: string;
       cantidad: number;
       importe: number | string | null;
+      grupo?: string;
     }[];
   } | null;
   empresa: {
@@ -257,6 +259,7 @@ export async function cargarCotizacion(id: string): Promise<Cotizacion> {
             estado: l.estado,
             cantidad: l.cantidad,
             importe: l.importe == null ? null : Number(l.importe),
+            cambiada: l.grupo !== undefined,
           })),
         }
       : null,
