@@ -3,16 +3,15 @@ import { enlaceAsesor } from "@/contenido/navegacion";
 import Enlace from "@/ui/Enlace";
 import { BOTON_AMARILLO, MARGEN } from "./clases";
 import Horario from "./Horario";
+import Marcas from "./Marcas";
 import Olas from "./Olas";
 import Punto from "./Punto";
-
-const MARCAS = ["Mercury", "Quicksilver", "Bosch", "Moeller"];
 
 export default function Nosotros() {
   return (
     <section aria-labelledby="titulo-nosotros" className="agua-honda">
       <div
-        className={`relative pt-[310px] pb-[120px] lg:pt-[190px] lg:pb-[150px] ${MARGEN}`}
+        className={`relative pt-[310px] pb-[30px] lg:pt-[190px] lg:pb-[38px] ${MARGEN}`}
       >
         {/* celular: el bote sale de las olas y se queda sobre el título */}
         <Punto
@@ -62,18 +61,9 @@ export default function Nosotros() {
           </div>
         </div>
 
-        <div className="mt-14 flex flex-wrap items-center justify-between gap-x-14 gap-y-4 border-t border-white/20 pt-7 lg:mt-[88px] lg:pt-9">
-          <h3 className="text-[17px] font-semibold text-[#DDEBF0]">
-            Marcas con las que trabajamos
-          </h3>
-          <ul className="flex flex-wrap gap-x-7 gap-y-2 text-[21px] font-bold lg:gap-x-[52px] lg:text-[25px]">
-            {MARCAS.map((marca) => (
-              <li key={marca}>{marca}</li>
-            ))}
-          </ul>
-        </div>
+        <Marcas />
 
-        <Olas className="-bottom-px text-guirose-marino" />
+        <Olas className="olas-marcas -bottom-px text-guirose-marino" />
       </div>
     </section>
   );
