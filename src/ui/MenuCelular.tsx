@@ -9,7 +9,6 @@ import Enlace from "./Enlace";
 type Props = {
   menu: EnlaceMenu[];
   asesor: string;
-  direccion: string;
   alCerrar: () => void;
 };
 
@@ -17,7 +16,6 @@ type Props = {
 export default function MenuCelular({
   menu,
   asesor,
-  direccion,
   alCerrar,
 }: Props) {
   const ventana = useRef<HTMLDialogElement>(null);
@@ -74,9 +72,6 @@ export default function MenuCelular({
         >
           Escribir por WhatsApp
         </Enlace>
-        <p className="mt-4 text-[15px] leading-normal text-guirose-texto">
-          {direccion}
-        </p>
       </div>
     </dialog>
   );

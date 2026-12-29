@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useState, useSyncExternalStore } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
@@ -13,14 +13,15 @@ import {
 import type { EnlaceMenu } from "@/contenido/navegacion";
 import { useCotizacion } from "@/cotizacion/useCotizacion";
 import logoBlanco from "@/recursos/logo-guirose-blanco.png";
+import logoMercury from "@/recursos/logo-mercury-blanco.png";
 import BuscadorMotores from "./BuscadorMotores";
 import Enlace from "./Enlace";
+import LogoAlternado from "./LogoAlternado";
 import MenuCelular from "./MenuCelular";
 
 type Props = {
   menu: EnlaceMenu[];
   asesor: string;
-  direccion: string;
 };
 
 const FOCO =
@@ -31,8 +32,14 @@ const esActual = (camino: string, enlace: EnlaceMenu) =>
   enlace.paginas?.some((p) => camino === p || camino.startsWith(`${p}/`)) ??
   false;
 
-// El menú de todas las páginas
-export default function Encabezado({ menu, asesor, direccion }: Props) {
+function alBajar(avisar: () => void) {
+  window.addEventListener("scroll", avisar, { passive: true });
+  return () => window.removeEventListener("scroll", avisar);
+}
+const yaBajo = () => window.scrollY > 24;
+const alInicio = () => false;
+
+export default function Encabezado({ menu, asesor }: Props) {
   const camino = usePathname();
   const enPortada = camino === "/";
   const [abierto, setAbierto] = useState<"buscar" | "menu" | null>(null);
@@ -40,21 +47,26 @@ export default function Encabezado({ menu, asesor, direccion }: Props) {
   const cantidad = seleccion ? 1 : 0;
   const buscando = abierto === "buscar";
   const cerrar = () => setAbierto(null);
+  // en la portada es transparente hasta que se empieza a bajar
+  const bajo = useSyncExternalStore(alBajar, yaBajo, alInicio);
+  const conFondo = !enPortada || bajo || buscando;
 
   return (
     <header
       onKeyDown={(e) => {
         if (e.key === "Escape" && buscando) cerrar();
       }}
-      className={`z-40 text-white ${
-        enPortada
-          ? `absolute inset-x-0 top-0 ${buscando ? "bg-guirose-marino" : ""}`
-          : "sticky top-0 bg-guirose-marino"
+      className={`inset-x-0 top-0 z-40 text-white transition-[background-color,box-shadow] duration-300 ease-out ${
+        enPortada ? "fixed" : "sticky"
+      } ${
+        conFondo
+          ? "bg-guirose-marino shadow-[0_8px_24px_rgb(2_14_28/0.28)]"
+          : ""
       }`}
     >
       <div
-        className={`mx-auto flex h-[72px] max-w-[1440px] items-center gap-2.5 px-4 sm:px-6 lg:gap-7 ${
-          enPortada ? "lg:h-[88px] lg:px-[88px]" : "lg:h-20 lg:px-[67px]"
+        className={`mx-auto flex h-[72px] max-w-[1440px] items-center gap-2.5 px-4 sm:px-6 lg:h-20 lg:gap-7 ${
+          enPortada ? "lg:px-[88px]" : "lg:px-[67px]"
         }`}
       >
         <Link
@@ -62,11 +74,27 @@ export default function Encabezado({ menu, asesor, direccion }: Props) {
           aria-label="GUIROSE, inicio"
           className={`mr-auto shrink-0 rounded-md ${FOCO}`}
         >
-          <Image
-            src={logoBlanco}
-            alt="GUIROSE"
-            preload
-            className="h-11 w-auto lg:h-[54px]"
+          <LogoAlternado
+            principal={
+              <Image
+                src={logoBlanco}
+                alt="GUIROSE"
+                preload
+                className="h-11 w-auto lg:h-[54px]"
+              />
+            }
+            secundario={
+              <div className="flex flex-col items-center gap-1">
+                <span className="text-[11px] leading-none font-medium whitespace-nowrap lg:text-xs">
+                  Distribuidor autorizado de
+                </span>
+                <Image
+                  src={logoMercury}
+                  alt="Mercury"
+                  className="h-6 w-auto lg:h-7"
+                />
+              </div>
+            }
           />
         </Link>
 
@@ -143,12 +171,7 @@ export default function Encabezado({ menu, asesor, direccion }: Props) {
         </div>
       )}
       {abierto === "menu" && (
-        <MenuCelular
-          menu={menu}
-          asesor={asesor}
-          direccion={direccion}
-          alCerrar={cerrar}
-        />
+        <MenuCelular menu={menu} asesor={asesor} alCerrar={cerrar} />
       )}
     </header>
   );
