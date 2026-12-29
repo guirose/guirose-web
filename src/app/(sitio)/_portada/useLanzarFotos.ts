@@ -6,11 +6,19 @@ const VUELO_CELULAR_MS = 650;
 
 function salida(foto: HTMLElement, enCelular: boolean) {
   const lugar = foto.getBoundingClientRect();
-  const bote = document.querySelector("[data-bote")?.getBoundingClientRect();
-  if (enCelular || !bote) return { x: window.innerWidth * 0.8, y: -30 };
+  const orilla = foto.closest("section")?.getBoundingClientRect();
+  const bote = document.querySelector("[data-bote]")?.getBoundingClientRect();
+  if (enCelular || !bote || !orilla)
+    return { x: window.innerWidth * 0.8, y: -30 };
+
+  const seVe = bote.bottom < orilla.top;
+  const x = seVe
+    ? bote.left + bote.width / 2
+    : orilla.left + orilla.width * 0.7;
+  const y = seVe ? bote.bottom : orilla.top;
   return {
-    x: bote.left + bote.width / 2 - (lugar.left + lugar.width / 2),
-    y: bote.bottom - (lugar.top + lugar.height / 2),
+    x: x - (lugar.left + lugar.width / 2),
+    y: y - (lugar.top + lugar.height / 2),
   };
 }
 

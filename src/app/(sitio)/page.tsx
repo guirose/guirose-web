@@ -4,6 +4,7 @@ import Actividades from "./_portada/Actividades";
 import Entregas from "./_portada/Entregas";
 import Inicio from "./_portada/Inicio";
 import Mar from "./_portada/Mar";
+import Nosotros from "./_portada/Nosotros";
 import Pasos from "./_portada/Pasos";
 import "./_portada/portada.css";
 import "./_portada/entregas.css";
@@ -19,11 +20,14 @@ export default function Portada() {
   return (
     <main>
       <Mar>
-        <Inicio />
-        <Actividades actividades={actividades} />
-        <Pasos />
+        <div className="agua">
+          <Inicio />
+          <Actividades actividades={actividades} />
+          <Pasos />
+        </div>
+        <Entregas />
+        <Nosotros />
       </Mar>
-      <Entregas />
     </main>
   );
 }

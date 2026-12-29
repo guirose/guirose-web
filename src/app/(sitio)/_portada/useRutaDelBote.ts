@@ -2,7 +2,7 @@ import { useEffect, type RefObject } from "react";
 
 type Parada = { elemento: HTMLElement; x: number; y: number; escala: number };
 
-const MUESTRAS = 300;
+const MUESTRAS = 600;
 const SUAVIDAD = 0.09; // cuánto se acerca el bote a su lugar en cada cuadro
 const PASO_CELULAR_MS = 1500;
 
@@ -115,13 +115,18 @@ export function useRutaDelBote(ref: RefObject<HTMLDivElement | null>) {
     // 3. hasta dónde tiene que llegar, según lo que se bajó
     function meta(): number {
       if (!mar) return 0;
-      const recorrible = Math.max(
-        1,
-        mar.offsetHeight - window.innerHeight * 0.55,
-      );
-      const bajado = -mar.getBoundingClientRect().top / recorrible;
+      const arriba = mar.getBoundingClientRect().top;
       const y0 = paradas[0].y;
       const y1 = paradas[paradas.length - 1].y;
+      const finDePagina =
+        document.documentElement.scrollHeight -
+        window.innerHeight -
+        (arriba + window.scrollY);
+      const recorrible = Math.max(
+        1,
+        Math.min(y1 - window.innerHeight * 0.55, finDePagina),
+      );
+      const bajado = -arriba / recorrible;
       const y = y0 + (y1 - y0) * Math.min(1, Math.max(0, bajado));
       return alturas.find((h) => h.y >= y)?.largo ?? total;
     }

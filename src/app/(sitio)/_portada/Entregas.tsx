@@ -7,6 +7,8 @@ import { CameraIcon } from "@phosphor-icons/react/ssr";
 import { ENTREGAS } from "@/contenido/entregas";
 import { TITULO } from "./clases";
 import FotoAmpliada from "./FotoAmpliada";
+import Olas from "./Olas";
+import Punto from "./Punto"
 import { useLanzarFotos } from "./useLanzarFotos";
 
 const EN_EL_COLLAGE = 5;
@@ -26,6 +28,10 @@ export default function Entregas() {
       aria-labelledby="titulo-entregas"
       className="relative z-10 flow-root overflow-x-clip bg-guirose-espuma text-guirose-marino"
     >
+      {/* el bote se mete por debajo de estas olas y sale por las de abajo */}
+      <Olas className="bottom-[calc(100%-1px)] text-guirose-espuma" />
+      <Olas className="top-[calc(100%-1px)] -scale-y-100 text-guirose-espuma" />
+      <Punto escala={0.5} className="top-[45%] left-[62%]" />
       <div ref={mesa} className="mesa">
         <svg aria-hidden="true" viewBox="0 0 1264 880" className="mesa-ruta">
           <path d="M905 -64C900 60 560 20 470 260S120 420 150 640 520 800 700 740 960 560 1070 600" />
