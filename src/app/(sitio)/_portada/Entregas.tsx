@@ -1,12 +1,13 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useRef, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { CameraIcon } from "@phosphor-icons/react/ssr";
 import { ENTREGAS } from "@/contenido/entregas";
 import { TITULO } from "./clases";
 import FotoAmpliada from "./FotoAmpliada";
+import { useLanzarFotos } from "./useLanzarFotos";
 
 const EN_EL_COLLAGE = 5;
 
@@ -18,27 +19,12 @@ export default function Entregas() {
       n === null ? n : (n + pasos + ENTREGAS.length) % ENTREGAS.length,
     );
 
-  useEffect(() => {
-    const lugar = mesa.current;
-    if (!lugar || lugar.getBoundingClientRect().top < window.innerHeight)
-      return;
-    lugar.dataset.estado = "espera";
-    const alVerla = new IntersectionObserver(
-      ([entrada]) => {
-        if (!entrada.isIntersecting) return;
-        lugar.dataset.estado = "caen";
-        alVerla.disconnect();
-      },
-      { rootMargin: "0px 0px -25% 0px" },
-    );
-    alVerla.observe(lugar);
-    return () => alVerla.disconnect();
-  }, []);
+  useLanzarFotos(mesa);
 
   return (
     <section
       aria-labelledby="titulo-entregas"
-      className="flow-root overflow-clip bg-guirose-espuma text-guirose-marino"
+      className="relative z-10 flow-root overflow-x-clip bg-guirose-espuma text-guirose-marino"
     >
       <div ref={mesa} className="mesa">
         <svg aria-hidden="true" viewBox="0 0 1264 880" className="mesa-ruta">
@@ -50,19 +36,19 @@ export default function Entregas() {
             Motores que ya tienen dueño
           </h2>
           <p className="mt-4 max-w-[25em] text-[17px] leading-normal text-guirose-texto lg:text-lg lg:leading-[1.55]">
-            Motores, accesorios y repuestos que entregamos a nuestros clientes.
+            Motores Mercury que entregamos a nuestros clientes.
           </p>
           <Link
             href="/comunidad"
             className="mt-2 inline-flex min-h-11 items-center rounded-sm text-[17px] font-semibold text-guirose-accion underline underline-offset-[5px] focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-guirose-azul"
           >
-            Ver más entregas
+            Ver entregas y más
           </Link>
         </div>
 
         <ul className="mesa-fotos">
           {ENTREGAS.slice(0, EN_EL_COLLAGE).map((e, i) => (
-            <li key={e.foto} className="impresa">
+            <li key={e.foto} data-lanzar className="impresa">
               <button
                 type="button"
                 onClick={() => setAmpliada(i)}
@@ -74,7 +60,7 @@ export default function Entregas() {
               </button>
             </li>
           ))}
-          <li className="impresa-tuya">
+          <li data-lanzar data-quieta className="impresa-tuya">
             <CameraIcon
               aria-hidden="true"
               weight="light"

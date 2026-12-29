@@ -92,18 +92,6 @@
   --giro: -2deg;
   --turno: 530ms;
 }
-[data-estado="espera"] .impresa {
-  opacity: 0;
-}
-[data-estado="caen"] .impresa {
-  animation: foto-cae 800ms var(--ease-out) var(--turno) backwards;
-}
-@keyframes foto-cae {
-  from {
-    opacity: 0;
-    transform: translateY(-46px) scale(1.1) rotate(5deg);
-  }
-}
 
 /* el último lugar, vacío: para el próximo cliente */
 .impresa-tuya {
