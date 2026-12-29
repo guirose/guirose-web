@@ -89,7 +89,7 @@
   left: 0;
   width: 200%;
   height: 100%;
-  fill: var(--color-guirose-marino);
+  fill: var(--color-guirose-espuma);
   animation: olas 15s linear infinite;
   opacity: 0.35;
 }

@@ -1,0 +1,325 @@
+.mesa {
+  position: relative;
+  padding: 44px 0 20px;
+}
+.mesa-ruta {
+  display: none;
+}
+.mesa-texto {
+  padding-inline: 20px;
+}
+.mesa-fotos {
+  display: flex;
+  gap: 10px;
+  padding: 36px 13vw 70px;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+}
+
+/* una foto impresa: borde blanco y el nombre abajo */
+.impresa,
+.impresa-tuya {
+  flex: none;
+  width: 74vw;
+  max-width: 340px;
+  scroll-snap-align: center;
+  rotate: var(--giro);
+}
+.impresa {
+  transition:
+    rotate 450ms var(--ease-out),
+    scale 450ms var(--ease-out);
+}
+.impresa button {
+  display: block;
+  width: 100%;
+  padding: 10px 10px 13px;
+  border-radius: 4px;
+  background: #ffffff;
+  text-align: left;
+  cursor: pointer;
+  touch-action: manipulation;
+  box-shadow:
+    0 1px 2px rgb(8 43 76 / 0.18),
+    0 18px 34px -10px rgb(8 43 76 / 0.34);
+}
+.impresa button:focus-visible {
+  outline: 3px solid var(--color-guirose-azul);
+  outline-offset: 4px;
+}
+.impresa img {
+  width: 100%;
+  height: auto;
+  border-radius: 2px;
+}
+.impresa b,
+.impresa small {
+  display: block;
+  padding-inline: 4px;
+}
+.impresa b {
+  padding-top: 11px;
+  font-size: 17px;
+  line-height: 1.3;
+  font-weight: 600;
+}
+.impresa small {
+  padding-top: 2px;
+  font-size: 15px;
+  line-height: 1.4;
+  color: #50667c;
+}
+
+/* cuánto se gira cada foto y cuándo cae */
+.impresa:nth-child(1) {
+  --giro: -1.6deg;
+  --turno: 50ms;
+}
+.impresa:nth-child(2) {
+  --giro: 2deg;
+  --turno: 170ms;
+}
+.impresa:nth-child(3) {
+  --giro: -1.4deg;
+  --turno: 290ms;
+}
+.impresa:nth-child(4) {
+  --giro: 1.8deg;
+  --turno: 410ms;
+}
+.impresa:nth-child(5) {
+  --giro: -2deg;
+  --turno: 530ms;
+}
+[data-estado="espera"] .impresa {
+  opacity: 0;
+}
+[data-estado="caen"] .impresa {
+  animation: foto-cae 800ms var(--ease-out) var(--turno) backwards;
+}
+@keyframes foto-cae {
+  from {
+    opacity: 0;
+    transform: translateY(-46px) scale(1.1) rotate(5deg);
+  }
+}
+
+/* el último lugar, vacío: para el próximo cliente */
+.impresa-tuya {
+  --giro: 1.5deg;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin-left: 8px;
+  padding: 24px;
+  border: 2px dashed #5b8fbf;
+  border-radius: 4px;
+  background: var(--color-guirose-espuma);
+}
+.impresa-tuya b {
+  font-size: 26px;
+  line-height: 1.25;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  text-wrap: balance;
+}
+
+@media (min-width: 1000px) {
+  /* todo se mide en % de la mesa: al achicarla, el collage no se desarma */
+  .mesa {
+    width: min(1264px, calc(100% - 12.2vw));
+    aspect-ratio: 1264 / 880;
+    margin: 64px auto 96px;
+    padding: 0;
+  }
+  .mesa-ruta {
+    position: absolute;
+    inset: 0;
+    display: block;
+    width: 100%;
+    height: 100%;
+    overflow: visible;
+    fill: none;
+    stroke: var(--color-guirose-accion);
+    stroke-opacity: 0.35;
+    stroke-width: 3;
+    stroke-linecap: round;
+    stroke-dasharray: 1 13;
+  }
+  .mesa-texto {
+    position: relative;
+    width: 34%;
+    padding: 0;
+  }
+  .mesa-fotos {
+    display: contents;
+  }
+  .impresa,
+  .impresa-tuya {
+    position: absolute;
+    max-width: none;
+  }
+  .impresa b {
+    font-size: clamp(14px, 1.18vw, 17px);
+  }
+  .impresa small {
+    font-size: clamp(13px, 1.02vw, 15px);
+  }
+  .impresa:nth-child(1) {
+    --giro: -1.4deg;
+    top: 1%;
+    left: 36.8%;
+    z-index: 4;
+    width: 32.5%;
+  }
+  .impresa:nth-child(2) {
+    --giro: 3.2deg;
+    top: -3%;
+    left: 70%;
+    z-index: 2;
+    width: 25.5%;
+  }
+  .impresa:nth-child(3) {
+    --giro: 2.6deg;
+    top: 50.5%;
+    left: 17.4%;
+    z-index: 3;
+    width: 24%;
+  }
+  .impresa:nth-child(4) {
+    --giro: -4deg;
+    top: 38.5%;
+    left: -0.8%;
+    z-index: 1;
+    width: 21.5%;
+  }
+  .impresa:nth-child(5) {
+    --giro: -3deg;
+    top: 52.4%;
+    left: 57.4%;
+    z-index: 5;
+    width: 23.5%;
+  }
+  .impresa-tuya {
+    --giro: 2.4deg;
+    top: 57.5%;
+    left: 82.6%;
+    width: 18.4%;
+    aspect-ratio: 4 / 5.3;
+    margin: 0;
+    padding: clamp(10px, 1.25vw, 18px);
+  }
+  .impresa-tuya b {
+    font-size: clamp(16px, 1.5vw, 21px);
+  }
+}
+/* con el mouse encima, la foto se endereza y sale adelante */
+@media (min-width: 1000px) and (hover: hover) and (pointer: fine) {
+  .impresa:hover {
+    z-index: 9;
+    rotate: 0deg;
+    scale: 1.05;
+  }
+}
+
+/* ---------- foto ampliada ---------- */
+.ampliada {
+  width: 100%;
+  max-width: none;
+  height: 100dvh;
+  max-height: none;
+  margin: 0;
+  padding: 80px 16px 24px;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  background: transparent;
+  color: #50667c;
+}
+.ampliada[open] {
+  display: grid;
+  grid-template-columns: auto auto;
+  place-content: center;
+  justify-items: center;
+  gap: 16px;
+}
+.ampliada::backdrop {
+  background: rgb(5 28 48 / 0.88);
+}
+.ampliada figure {
+  grid-column: 1 / -1;
+  padding: 14px 14px 18px;
+  border-radius: 6px;
+  background: #ffffff;
+}
+.ampliada img {
+  width: min(532px, 100vw - 60px, (100dvh - 280px) * 0.8);
+  min-width: 200px;
+  height: auto;
+  border-radius: 3px;
+  animation: foto-crece 350ms var(--ease-out);
+}
+.ampliada figcaption {
+  padding: 14px 6px 0;
+  font-size: 16px;
+}
+.ampliada figcaption b {
+  display: block;
+  font-size: 20px;
+  line-height: 1.3;
+  color: var(--color-guirose-marino);
+}
+.ampliada-antes {
+  justify-self: end;
+}
+.ampliada-sigue {
+  justify-self: start;
+}
+.ampliada-cerrar {
+  position: fixed;
+  top: 16px;
+  right: 16px;
+}
+@keyframes foto-crece {
+  from {
+    opacity: 0;
+    transform: scale(0.95);
+  }
+}
+@media (min-width: 1000px) {
+  .ampliada {
+    padding-block: 24px;
+  }
+  .ampliada[open] {
+    grid-template-columns: auto auto auto;
+    align-items: center;
+    gap: 28px;
+  }
+  .ampliada figure {
+    grid-column: 2;
+    grid-row: 1;
+  }
+  .ampliada img {
+    width: min(532px, (100dvh - 160px) * 0.8);
+  }
+  .ampliada-antes {
+    grid-column: 1;
+    grid-row: 1;
+  }
+  .ampliada-sigue {
+    grid-column: 3;
+    grid-row: 1;
+  }
+  .ampliada-cerrar {
+    top: 24px;
+    right: 24px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .impresa,
+  .ampliada img {
+    animation: none !important;
+    transition: none;
+  }
+}

@@ -1,10 +1,12 @@
 import { ACTIVIDADES } from "@/contenido/actividades";
 import { enlaceAsesor } from "@/contenido/navegacion";
 import Actividades from "./_portada/Actividades";
+import Entregas from "./_portada/Entregas";
 import Inicio from "./_portada/Inicio";
 import Mar from "./_portada/Mar";
 import Pasos from "./_portada/Pasos";
 import "./_portada/portada.css";
+import "./_portada/entregas.css";
 
 const actividades = ACTIVIDADES.map((a) => ({
   ...a,
@@ -21,6 +23,7 @@ export default function Portada() {
         <Actividades actividades={actividades} />
         <Pasos />
       </Mar>
+      <Entregas />
     </main>
   );
 }

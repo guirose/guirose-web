@@ -63,7 +63,10 @@ export default function Pasos() {
           ))}
         </ol>
       </div>
-      <Punto escala={0.5} className="top-[calc(100%-130px)] left-[70%]" />
+      <Punto
+        escala={0.5}
+        className="top-[calc(100%-130px)] left-[70%] md:top-[calc(100%-210px)]"
+      />
     </section>
   );
 }
