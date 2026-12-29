@@ -92,7 +92,7 @@ export default function HojaModelo({
 
         <AnimarAlVer className="mt-4 grid gap-6 pb-10 lg:grid-cols-2 lg:items-start lg:gap-14 lg:pb-12">
           {/* foto fija al bajar */}
-          <div className="rounded-[28px] bg-guirose-espuma p-4 sm:p-5 lg:sticky lg:top-40">
+          <div className="rounded-[28px] bg-guirose-espuma p-4 sm:p-5 lg:sticky lg:top-26">
             <FotosFicha
               hp={motor.hp}
               foto={fotoDe(motor, variante)}

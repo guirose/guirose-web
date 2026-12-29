@@ -217,7 +217,7 @@ export function PanelVivo({
     <div className="hidden xl:block">
       <aside
         aria-label="Resumen de tu cotización"
-        className="sticky top-[158px] flex max-h-[calc(100vh-178px)] flex-col overflow-hidden rounded-2xl border border-guirose-espuma-fuerte bg-guirose-espuma"
+        className="sticky top-26 flex max-h-[calc(100vh-124px)] flex-col overflow-hidden rounded-2xl border border-guirose-espuma-fuerte bg-guirose-espuma"
       >
         {/* lo elegido se desplaza dentro de esta zona */}
         <div className="min-h-0 flex-1 overflow-y-auto p-6 pb-3">

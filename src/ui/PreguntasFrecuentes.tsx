@@ -36,7 +36,7 @@ export default function PreguntasFrecuentes({
       <div
         role="radiogroup"
         aria-label="Categorías de preguntas"
-        className="-m-1 flex gap-3 overflow-x-auto p-1 lg:sticky lg:top-32 lg:m-0 lg:flex-col lg:overflow-visible lg:p-0"
+        className="-m-1 flex gap-3 overflow-x-auto p-1 lg:sticky lg:top-26 lg:m-0 lg:flex-col lg:overflow-visible lg:p-0"
       >
         {categorias.map((categoria, indice) => {
           const Icono = iconos[categoria.icono ?? "general"];

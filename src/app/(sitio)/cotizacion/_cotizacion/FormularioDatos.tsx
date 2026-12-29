@@ -698,7 +698,7 @@ export default function FormularioDatos() {
         {/* resumen en escritorio */}
         <PanelCotizacion
           resumen={resumen}
-          className="hidden lg:sticky lg:top-[140px] lg:block"
+          className="hidden lg:sticky lg:top-26 lg:block"
         >
           {!resumen.sinEquipamiento && (
             <a

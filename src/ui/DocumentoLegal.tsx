@@ -229,7 +229,7 @@ export default function DocumentoLegal({ doc }: { doc: Documento }) {
       <div className="mt-10 lg:mt-14 lg:grid lg:grid-cols-[280px_minmax(0,720px)] lg:gap-14">
         <nav
           aria-label="Índice"
-          className="hidden self-start lg:sticky lg:top-40 lg:block"
+          className="hidden self-start lg:sticky lg:top-26 lg:block"
         >
           <p className="mb-4 text-sm font-semibold text-guirose-texto">
             En esta página

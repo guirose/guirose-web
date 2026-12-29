@@ -29,7 +29,7 @@ export default function BarraCatalogo({ tipos, enlace: Enlace = "a" }: Props) {
   return (
     <nav
       aria-label="Catálogo de motores"
-      className="lg:sticky lg:top-40 lg:self-start"
+      className="lg:sticky lg:top-26 lg:self-start"
     >
       <h2 className="mb-1 hidden px-4 text-2xl font-bold text-guirose-marino lg:block">
         Catálogo

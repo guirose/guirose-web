@@ -1,0 +1,381 @@
+/* ---------- El mar ---------- */
+.mar {
+  position: relative;
+  overflow: clip;
+  color: #ffffff;
+  background: linear-gradient(#0a4357, #06303f 22%, #052835 70%, #0b4f63);
+}
+
+/* los rizos del agua */
+.mar-rizos {
+  position: absolute;
+  inset: -120px 0 0 -240px;
+  pointer-events: none;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='120'%3E%3Cpath d='M18 30q14-9 28 0t28 0M128 74q12-8 24 0t24 0M66 104q9-6 18 0M190 18q9-6 18 0' fill='none' stroke='%23fff' stroke-opacity='.09' stroke-width='2' stroke-linecap='round'/%3E%3C/svg%3E");
+  animation: mar-deriva 26s linear infinite;
+}
+
+.mar-ruta {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+@keyframes mar-deriva {
+  to {
+    transform: translate(240px, 120px);
+  }
+}
+
+/* ruta */
+.mar-ruta path {
+  fill: none;
+  stroke: #ffffff;
+  stroke-width: 3;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.mar-ruta [data-ruta="puntos"] {
+  stroke-opacity: 0.34;
+  stroke-dasharray: 1 13;
+}
+.mar-ruta [data-ruta="espuma"] {
+  stroke-opacity: 0.08;
+  stroke-width: 44;
+}
+.mar-ruta [data-ruta="estela"] {
+  stroke-opacity: 0.75;
+}
+
+/* el bote */
+.mar-bote {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 300px;
+  margin: -272px 0 0 -150px;
+  pointer-events: none;
+  opacity: 0;
+  will-change: transform;
+  transition: opacity 500ms var(--ease-out);
+}
+.mar-bote[data-listo] {
+  opacity: 1;
+}
+.mar-bote img {
+  width: 100%;
+  height: auto;
+  animation: mar-mece 5.5s ease-in-out infinite alternate;
+}
+@keyframes mar-mece {
+  from {
+    transform: rotate(-1.6deg);
+  }
+  to {
+    transform: rotate(1.6deg) scale(1.018);
+  }
+}
+
+.mar-orilla {
+  position: absolute;
+  inset: auto 0 -1px;
+  height: 92px;
+  overflow: hidden;
+}
+.mar-orilla svg {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 200%;
+  height: 100%;
+  fill: var(--color-guirose-marino);
+  animation: olas 15s linear infinite;
+  opacity: 0.35;
+}
+.mar-orilla svg:nth-child(2) {
+  height: 80%;
+  opacity: 0.6;
+  animation-duration: 21s;
+  animation-direction: reverse;
+}
+.mar-orilla svg:nth-child(3) {
+  height: 58%;
+  opacity: 1;
+  animation-duration: 28s;
+}
+
+/* ---------- Las actividades ---------- */
+.actividad-foto {
+  position: relative;
+  display: block;
+  width: min(232px, 100%);
+  aspect-ratio: 1;
+  margin-inline: auto;
+}
+.actividad-foto img {
+  transition: transform 500ms var(--ease-out);
+}
+.actividad-foto svg {
+  position: absolute;
+  inset: -7%;
+  width: 114%;
+  height: 114%;
+  overflow: visible;
+}
+.actividad-foto circle {
+  fill: none;
+  stroke: #ffffff;
+  stroke-width: 1.6;
+  stroke-dasharray: 1 2;
+  stroke-linecap: round;
+  opacity: 0.55;
+  transition:
+    opacity 300ms,
+    stroke 300ms;
+}
+.actividad input:checked + .actividad-foto img {
+  transform: scale(0.94);
+}
+.actividad input:checked + .actividad-foto circle {
+  stroke: #ffc533;
+  stroke-width: 4;
+  stroke-dasharray: none;
+  opacity: 1;
+}
+.actividad input:focus-visible + .actividad-foto {
+  border-radius: 50%;
+  outline: 3px solid #ffffff;
+  outline-offset: 14px;
+}
+@media (hover: hover) and (pointer: fine) {
+  .actividad:hover .actividad-foto img {
+    transform: scale(0.94);
+  }
+  .actividad:hover .actividad-foto circle {
+    opacity: 1;
+  }
+}
+
+/* ---------- Los 3 pasos ---------- */
+.boya {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 60px;
+  height: 60px;
+  margin-inline: auto;
+  border-radius: 50%;
+  background: #ffc533;
+  color: var(--color-guirose-marino);
+  font-size: 24px;
+  font-weight: 800;
+  animation: boya-flota 4s ease-in-out infinite alternate;
+}
+li:nth-child(2) > .boya {
+  animation-delay: -1.4s;
+}
+li:nth-child(3) > .boya {
+  animation-delay: -2.6s;
+}
+@keyframes boya-flota {
+  from {
+    transform: translateY(-5px) rotate(-3deg);
+  }
+  to {
+    transform: translateY(5px) rotate(3deg);
+  }
+}
+.boya::before,
+.boya::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border: 2px solid #ffffff;
+  border-radius: 50%;
+  opacity: 0;
+}
+.boya[data-pasada]::before,
+.boya[data-pasada]::after {
+  animation: boya-anillo 2.6s var(--ease-out) infinite;
+}
+.boya[data-pasada]::after {
+  animation-delay: -1.3s;
+}
+@keyframes boya-anillo {
+  from {
+    transform: scale(1);
+    opacity: 0.7;
+  }
+  to {
+    transform: scale(2.3);
+    opacity: 0;
+  }
+}
+
+/* la hoja de la cotización */
+.hoja {
+  position: relative;
+  width: min(420px, 100%);
+  margin-inline: auto;
+  padding: 22px;
+  border-radius: 8px;
+  background: #ffffff;
+  color: var(--color-guirose-marino);
+  box-shadow: 0 34px 70px rgb(2 14 28 / 0.5);
+  transform: rotate(-2.2deg);
+  transition: transform 600ms cubic-bezier(0.32, 0.72, 0, 1);
+}
+.hoja-motor {
+  display: grid;
+  grid-template-columns: 96px 1fr;
+  align-items: center;
+  gap: 14px;
+  padding-block: 14px;
+}
+.hoja-motor img {
+  width: 100%;
+  height: 130px;
+}
+.hoja-fila,
+.hoja-total {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+}
+.hoja-fila {
+  min-height: 46px;
+  border-top: 1px solid #dce6f0;
+  font-size: 15px;
+}
+.hoja-total {
+  min-height: 54px;
+  margin-top: 14px;
+  padding-inline: 16px;
+  border-radius: 8px;
+  background: var(--color-guirose-espuma);
+  font-weight: 700;
+}
+.hoja i {
+  width: 62px;
+  height: 10px;
+  border-radius: 5px;
+  background: #c9ddef;
+}
+.hoja-total i {
+  width: 92px;
+  height: 14px;
+  background: var(--color-guirose-accion);
+  transform-origin: 100% 50%;
+}
+.hoja-lista {
+  position: absolute;
+  right: 0;
+  bottom: -22px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 52px;
+  padding-inline: 20px;
+  border-radius: 999px;
+  background: var(--color-guirose-accion);
+  color: #ffffff;
+  font-size: 16px;
+  font-weight: 600;
+}
+
+/* etapas de la cotizacion */
+.hoja-fila > *,
+.hoja-total > *,
+.hoja-lista {
+  transition:
+    opacity 300ms ease,
+    transform 500ms var(--ease-out);
+}
+.hoja-fila:nth-child(2) > * {
+  transition-delay: 70ms;
+}
+.hoja-fila:nth-child(3) > * {
+  transition-delay: 140ms;
+}
+.hoja-fila:nth-child(4) > * {
+  transition-delay: 210ms;
+}
+.pasos[data-etapa="0"] .hoja-fila > * {
+  opacity: 0;
+  transform: translateX(-22px);
+}
+.pasos:not([data-etapa="2"]) .hoja-total i {
+  opacity: 0;
+  transform: scaleX(0.2);
+}
+.pasos:not([data-etapa="2"]) .hoja-lista {
+  opacity: 0;
+  transform: translateY(14px) scale(0.94);
+}
+.pasos[data-etapa="2"] .hoja {
+  transform: scale(1.03);
+}
+
+@media (min-width: 768px) {
+  .pasos-fijo {
+    top: 36px;
+  }
+  .boya {
+    width: 76px;
+    height: 76px;
+    font-size: 30px;
+  }
+  .hoja {
+    margin-top: 30px;
+  }
+}
+@media (min-width: 1024px) {
+  .hoja {
+    padding: 32px;
+  }
+  .hoja-motor {
+    grid-template-columns: 120px 1fr;
+    gap: 18px;
+  }
+  .hoja-lista {
+    right: -18px;
+  }
+}
+@media (min-width: 768px) and (max-height: 800px) {
+  .pasos-fijo {
+    top: 22px;
+  }
+  .pasos-fijo h2 {
+    font-size: clamp(22px, 2.6vw, 34px);
+    white-space: nowrap;
+  }
+  .hoja {
+    margin-top: 22px;
+    padding: 20px 28px;
+  }
+  .hoja-motor {
+    padding-block: 8px;
+  }
+  .hoja-motor img {
+    height: 104px;
+  }
+  .hoja-fila {
+    min-height: 40px;
+  }
+  .hoja-total {
+    min-height: 48px;
+    margin-top: 10px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .mar *,
+  .mar *::before,
+  .mar *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}
