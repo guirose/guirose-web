@@ -17,8 +17,6 @@ export default function PieDePagina() {
           </p>
           <Image src={logoMercury} alt="Mercury" className="mt-2 h-6 w-auto" />
           <address className="mt-6 max-w-[17rem] text-[15px] leading-relaxed text-[#E3ECF5] not-italic">
-            {EMPRESA.domicilio}
-            <br />
             WhatsApp {EMPRESA.whatsapp}
           </address>
         </div>
