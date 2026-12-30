@@ -105,7 +105,7 @@ export default function HojaModelo({
             <FotosFicha
               hp={motor.hp}
               foto={fotoDe(motor, variante)}
-              fotoLancha={fotoLanchaDe(variante)}
+              fotoLancha={fotoLanchaDe(variante, uso)}
               alt={alt}
               altLancha={`${alt}, en una embarcación`}
             />

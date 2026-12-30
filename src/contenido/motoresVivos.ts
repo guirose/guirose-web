@@ -1,4 +1,5 @@
 import { fotoStorage } from "./fotos";
+import { COLUMNAS_LANCHA, lanchasDe } from "./fotosLancha.mjs";
 import { LINEAS, type Motor, type TipoMotor, type Variante } from "./motores";
 
 const URL_SUPABASE = process.env.NEXT_PUBLIC_SUPABASE_URL ?? "";
@@ -25,14 +26,11 @@ export type FilaMotor = {
   relacion: string;
   aceite: string | null;
   foto_popero: string | null;
-  lancha_popero: string | null;
   foto_remoto: string | null;
-  lancha_remoto: string | null;
   modelos: FilaVariante[];
-};
+} & Parameters<typeof lanchasDe>[0];
 
-const COLUMNAS =
-  "tipo,hp,linea,descripcion,datos_tipo,cilindros,valvulas,cilindrada,rango_rpm,relacion,aceite,foto_popero,lancha_popero,foto_remoto,lancha_remoto,modelos(codigo,mando,peso_kg,foto)";
+const COLUMNAS = `tipo,hp,linea,descripcion,datos_tipo,cilindros,valvulas,cilindrada,rango_rpm,relacion,aceite,foto_popero,foto_remoto,${COLUMNAS_LANCHA},modelos(codigo,mando,peso_kg,foto)`;
 
 // Pide los datos de hoy. Si algo falla devuelve una lista vacía y la web sigue con lo publicado
 export async function leerMotoresVivos(
@@ -69,7 +67,7 @@ function fusionarVariante(
     ...v,
     peso: Number(fila.peso_kg) || v.peso,
     foto: fila.foto ?? motor[`foto_${fila.mando}`] ?? undefined,
-    fotoLancha: motor[`lancha_${fila.mando}`] ?? undefined,
+    lanchas: lanchasDe(motor, fila.mando, v.usos),
   };
 }
 
@@ -111,7 +109,7 @@ export function fusionar(motor: Motor, fila: FilaMotor): Motor {
 }
 
 const fotosDe = (motor: Motor): string[] =>
-  [motor.foto, ...motor.variantes.flatMap((v) => [v.foto, v.fotoLancha])]
+  [motor.foto, ...motor.variantes.flatMap((v) => [v.foto, ...v.lanchas.map((l) => l.foto)]),]
     .map(fotoStorage)
     .filter((direccion) => direccion !== undefined);
 

@@ -19,7 +19,7 @@ export type Variante = {
   inclinacion: Inclinacion;
   usos: string[];
   foto?: string; // la propia del modelo o la de su mando
-  fotoLancha?: string; // en la embarcación: siempre la de su mando
+  lanchas: { rubro: string; foto: string }[]; // en la embarcación: una por rubro
 };
 
 // Datos que comparten los modelos de una misma potencia
@@ -70,7 +70,6 @@ function esUno<T>(lista: readonly T[], valor: unknown): valor is T {
 
 type VarianteCruda = (typeof catalogo.motores)[number]["variantes"][number] & {
   foto?: string;
-  fotoLancha?: string;
 };
 type MotorCrudo = Omit<(typeof catalogo.motores)[number], "variantes"> & {
   foto?: string;
@@ -103,8 +102,8 @@ function leerMotor(m: MotorCrudo): Motor {
       control: x.control,
       inclinacion: x.inclinacion,
       usos: x.usos,
+      lanchas: x.lanchas,
       ...(x.foto ? { foto: x.foto } : {}),
-      ...(x.fotoLancha ? { fotoLancha: x.fotoLancha } : {}),
     };
   });
 
@@ -190,9 +189,12 @@ export function fotosTarjeta(motor: Motor): FotoTarjeta[] {
   ];
 }
 
-// Foto en la embarcación: es la segunda de la ficha y la de la pantalla de elegir mando
-export const fotoLanchaDe = (variante: Variante): string | undefined =>
-  fotoStorage(variante.fotoLancha);
+// Es la del rubro elegido. Si falta, no se usa la de otro: se muestra solo el motor
+export const fotoLanchaDe = (
+  variante: Variante,
+  uso: string | null,
+): string | undefined =>
+  fotoStorage(variante.lanchas.find((l) => l.rubro === uso)?.foto);
 
 // Características base
 export const fichaDe = (motor: Motor): FilaFicha[] => {

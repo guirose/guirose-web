@@ -6,6 +6,7 @@ import BarraFicha from "@/ui/BarraFicha";
 import OpcionesActividad from "@/ui/OpcionesActividad";
 import PasosCotizacion from "@/ui/PasosCotizacion";
 import { actividadesDe } from "@/contenido/actividades";
+import { RUBRO_PESCA } from "@/contenido/fotosLancha.mjs";
 import {
   fotoLanchaDe,
   infoTipo,
@@ -138,7 +139,11 @@ export default function HojaMando({ motor: publicado }: { motor: Motor }) {
         >
           {modelos.map((v) => {
             const m = MANDO[v.control];
-            const propia = fotoLanchaDe(v);
+            const rubro = uso ?? v.usos[0];
+            const propia = fotoLanchaDe(v, rubro);
+            const respaldo = rubro === RUBRO_PESCA ? m.foto : undefined;
+            const soloMotor = !propia && !respaldo;
+            const nombre = `Motor Mercury ${motor.linea} de ${motor.hp} HP con ${v.control.toLowerCase()}`;
             return (
               <li key={v.codigo}>
                 <a
@@ -147,16 +152,20 @@ export default function HojaMando({ motor: publicado }: { motor: Motor }) {
                 >
                   <span className="relative block aspect-3/2 bg-guirose-espuma">
                     <Image
-                      src={propia ?? m.foto}
+                      src={propia ?? respaldo ?? fotoDe(motor, v)}
                       alt={
                         propia
-                          ? `Motor Mercury ${motor.linea} de ${motor.hp} HP con ${v.control.toLowerCase()}, en una embarcación`
-                          : m.alt
+                          ? `${nombre}, en una embarcación`
+                          : respaldo
+                            ? m.alt
+                            : nombre
                       }
                       fill
                       loading="eager"
                       sizes="(min-width: 640px) 45vw, 90vw"
-                      className="object-cover"
+                      className={
+                        soloMotor ? "object-contain p-5" : "object-cover"
+                      }
                     />
                   </span>
                   <span className="flex items-center justify-between gap-3 p-4 lg:px-6 lg:py-5">

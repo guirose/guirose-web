@@ -24,8 +24,13 @@
           "usos": [
             "pesca-artesanal"
           ],
-          "foto": "motores/potencia-1-motor-9620cf166a1f.webp",
-          "fotoLancha": "motores/potencia-1-lancha-e057b3c89113.webp"
+          "lanchas": [
+            {
+              "rubro": "pesca-artesanal",
+              "foto": "motores/potencia-1-lancha-e057b3c89113.webp"
+            }
+          ],
+          "foto": "motores/potencia-1-motor-9620cf166a1f.webp"
         },
         {
           "codigo": "15MXLH",
@@ -36,8 +41,13 @@
           "usos": [
             "pesca-artesanal"
           ],
-          "foto": "motores/potencia-1-motor-9620cf166a1f.webp",
-          "fotoLancha": "motores/potencia-1-lancha-e057b3c89113.webp"
+          "lanchas": [
+            {
+              "rubro": "pesca-artesanal",
+              "foto": "motores/potencia-1-lancha-e057b3c89113.webp"
+            }
+          ],
+          "foto": "motores/potencia-1-motor-9620cf166a1f.webp"
         }
       ]
     },
@@ -64,7 +74,12 @@
           "usos": [
             "pesca-artesanal"
           ],
-          "fotoLancha": "motores/potencia-2-lancha-bf85e85404ca.webp"
+          "lanchas": [
+            {
+              "rubro": "pesca-artesanal",
+              "foto": "motores/potencia-2-lancha-bf85e85404ca.webp"
+            }
+          ]
         }
       ]
     },
@@ -91,7 +106,12 @@
           "usos": [
             "pesca-artesanal"
           ],
-          "fotoLancha": "motores/potencia-3-lancha-9ad9bc0c62fd.webp"
+          "lanchas": [
+            {
+              "rubro": "pesca-artesanal",
+              "foto": "motores/potencia-3-lancha-9ad9bc0c62fd.webp"
+            }
+          ]
         }
       ]
     },
@@ -119,7 +139,12 @@
           "usos": [
             "pesca-artesanal"
           ],
-          "fotoLancha": "motores/potencia-4-lancha-14db526cb1cb.webp"
+          "lanchas": [
+            {
+              "rubro": "pesca-artesanal",
+              "foto": "motores/potencia-4-lancha-14db526cb1cb.webp"
+            }
+          ]
         }
       ]
     },
@@ -149,8 +174,13 @@
           "usos": [
             "pesca-artesanal"
           ],
-          "foto": "motores/modelo-16-motor-7b1f6bbce6f8.webp",
-          "fotoLancha": "motores/potencia-6-lancha-2b606cf3c355.webp"
+          "lanchas": [
+            {
+              "rubro": "pesca-artesanal",
+              "foto": "motores/potencia-6-lancha-2b606cf3c355.webp"
+            }
+          ],
+          "foto": "motores/modelo-16-motor-7b1f6bbce6f8.webp"
         },
         {
           "codigo": "60EXLHPT",
@@ -161,7 +191,12 @@
           "usos": [
             "pesca-artesanal"
           ],
-          "fotoLancha": "motores/potencia-6-lancha-47de4d643a0d.webp"
+          "lanchas": [
+            {
+              "rubro": "pesca-artesanal",
+              "foto": "motores/potencia-6-lancha-47de4d643a0d.webp"
+            }
+          ]
         }
       ]
     },
@@ -191,8 +226,13 @@
           "usos": [
             "pesca-artesanal"
           ],
-          "foto": "motores/potencia-7-motor-5145569de9c9.webp",
-          "fotoLancha": "motores/potencia-7-lancha-3fca035ae021.webp"
+          "lanchas": [
+            {
+              "rubro": "pesca-artesanal",
+              "foto": "motores/potencia-7-lancha-3fca035ae021.webp"
+            }
+          ],
+          "foto": "motores/potencia-7-motor-5145569de9c9.webp"
         },
         {
           "codigo": "75ELHPT",
@@ -203,8 +243,13 @@
           "usos": [
             "pesca-artesanal"
           ],
-          "foto": "motores/potencia-7-motor-6f0d96cb8300.webp",
-          "fotoLancha": "motores/potencia-7-lancha-b308414f3460.webp"
+          "lanchas": [
+            {
+              "rubro": "pesca-artesanal",
+              "foto": "motores/potencia-7-lancha-b308414f3460.webp"
+            }
+          ],
+          "foto": "motores/potencia-7-motor-6f0d96cb8300.webp"
         }
       ]
     },
@@ -233,8 +278,13 @@
           "usos": [
             "pesca-artesanal"
           ],
-          "foto": "motores/potencia-8-motor-cc4412916f69.webp",
-          "fotoLancha": "motores/potencia-8-lancha-9b1523a97be8.webp"
+          "lanchas": [
+            {
+              "rubro": "pesca-artesanal",
+              "foto": "motores/potencia-8-lancha-9b1523a97be8.webp"
+            }
+          ],
+          "foto": "motores/potencia-8-motor-cc4412916f69.webp"
         },
         {
           "codigo": "90EXLHPT",
@@ -245,7 +295,12 @@
           "usos": [
             "pesca-artesanal"
           ],
-          "fotoLancha": "motores/potencia-8-lancha-bcf0da083b08.webp"
+          "lanchas": [
+            {
+              "rubro": "pesca-artesanal",
+              "foto": "motores/potencia-8-lancha-bcf0da083b08.webp"
+            }
+          ]
         }
       ]
     },
@@ -275,8 +330,13 @@
           "usos": [
             "pesca-artesanal"
           ],
-          "foto": "motores/potencia-9-motor-fcd7dd6a1249.webp",
-          "fotoLancha": "motores/potencia-9-lancha-3aec4a4c60a0.webp"
+          "lanchas": [
+            {
+              "rubro": "pesca-artesanal",
+              "foto": "motores/potencia-9-lancha-3aec4a4c60a0.webp"
+            }
+          ],
+          "foto": "motores/potencia-9-motor-fcd7dd6a1249.webp"
         },
         {
           "codigo": "115EXLHPT",
@@ -287,7 +347,12 @@
           "usos": [
             "pesca-artesanal"
           ],
-          "fotoLancha": "motores/potencia-9-lancha-59cccec36d91.webp"
+          "lanchas": [
+            {
+              "rubro": "pesca-artesanal",
+              "foto": "motores/potencia-9-lancha-59cccec36d91.webp"
+            }
+          ]
         }
       ]
     },
@@ -317,8 +382,13 @@
           "usos": [
             "pesca-artesanal"
           ],
-          "foto": "motores/potencia-10-motor-2b2dffa15423.webp",
-          "fotoLancha": "motores/potencia-10-lancha-305ba77930dc.webp"
+          "lanchas": [
+            {
+              "rubro": "pesca-artesanal",
+              "foto": "motores/potencia-10-lancha-305ba77930dc.webp"
+            }
+          ],
+          "foto": "motores/potencia-10-motor-2b2dffa15423.webp"
         },
         {
           "codigo": "150EXLHPT",
@@ -329,8 +399,13 @@
           "usos": [
             "pesca-artesanal"
           ],
-          "foto": "motores/potencia-10-motor-54bf8cf2fe2d.webp",
-          "fotoLancha": "motores/potencia-10-lancha-adceb5c5c616.webp"
+          "lanchas": [
+            {
+              "rubro": "pesca-artesanal",
+              "foto": "motores/potencia-10-lancha-adceb5c5c616.webp"
+            }
+          ],
+          "foto": "motores/potencia-10-motor-54bf8cf2fe2d.webp"
         }
       ]
     },
@@ -360,8 +435,13 @@
           "usos": [
             "pesca-artesanal"
           ],
-          "foto": "motores/potencia-11-motor-9ca32baf989e.webp",
-          "fotoLancha": "motores/potencia-11-lancha-ed152fcd0397.webp"
+          "lanchas": [
+            {
+              "rubro": "pesca-artesanal",
+              "foto": "motores/potencia-11-lancha-ed152fcd0397.webp"
+            }
+          ],
+          "foto": "motores/potencia-11-motor-9ca32baf989e.webp"
         }
       ]
     }
