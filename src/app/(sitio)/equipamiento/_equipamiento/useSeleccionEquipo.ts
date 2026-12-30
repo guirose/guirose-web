@@ -15,6 +15,7 @@ import {
   type Seleccion,
 } from "@/cotizacion/seleccion";
 import { useCotizacion } from "@/cotizacion/useCotizacion";
+import { useUsoDelModelo } from "@/cotizacion/useUsoDelModelo";
 
 export function useSeleccionEquipo(
   tipo: TipoMotor,
@@ -25,10 +26,11 @@ export function useSeleccionEquipo(
   alDia: boolean,
 ) {
   const { seleccion: guardada, listo, guardar } = useCotizacion();
+  const { uso, falta } = useUsoDelModelo(tipo, modelo);
 
   const inicial = useMemo(
-    () => seleccionInicial(tipo, modelo, grupos, elegibles),
-    [tipo, modelo, grupos, elegibles],
+    () => seleccionInicial(tipo, modelo, grupos, elegibles, uso),
+    [tipo, modelo, grupos, elegibles, uso],
   );
   const esDeEsteModelo = guardada?.tipo === tipo && guardada.modelo === modelo;
   const sel = esDeEsteModelo
@@ -36,13 +38,15 @@ export function useSeleccionEquipo(
     : inicial;
 
   useEffect(() => {
-    if (listo && !esDeEsteModelo) guardar(inicial);
-  }, [listo, esDeEsteModelo, inicial, guardar]);
+    if (listo && !falta && !esDeEsteModelo) guardar(inicial);
+  }, [listo, falta, esDeEsteModelo, inicial, guardar]);
 
+  // la actividad se guarda siempre; lo demás, cuando ya llegó el equipamiento de hoy
+  const nueva = alDia || !guardada ? sel : { ...guardada, uso: sel.uso };
   const cambio =
-    alDia && esDeEsteModelo && JSON.stringify(sel) !== JSON.stringify(guardada);
+    esDeEsteModelo && JSON.stringify(nueva) !== JSON.stringify(guardada);
   useEffect(() => {
-    if (cambio) guardar(sel);
+    if (cambio) guardar(nueva);
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [cambio]);
 

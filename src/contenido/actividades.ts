@@ -49,3 +49,7 @@ export const ACTIVIDADES: Actividad[] = LISTA.map((a) => {
 });
 
 export const ACTIVAS = ACTIVIDADES.filter((a) => a.activa);
+
+// Las actividades en las que se ofrece un modelo o un motor
+export const actividadesDe = (usos: string[]): Actividad[] =>
+  ACTIVAS.filter((a) => usos.includes(a.slug));

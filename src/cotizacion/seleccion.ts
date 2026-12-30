@@ -1,7 +1,6 @@
 import { masGrande } from "@/contenido/accesorios";
 import type { Equipamiento, GrupoDeMedidas, GrupoDeOpciones, ItemEquipamiento } from "@/contenido/equipamiento";
 import type { TipoMotor } from "@/contenido/motores";
-import { USO_UNICO } from "@/contenido/usos";
 
 export const CONSULTAR = "consultar";
 export const SIN = "sin";
@@ -28,6 +27,7 @@ export function seleccionInicial(
   modelo: string,
   grupos: GrupoDeMedidas[],
   elegibles: GrupoDeOpciones[] = [],
+  uso?: string,
 ): Seleccion {
   return {
     version: VERSION,
@@ -42,7 +42,7 @@ export function seleccionInicial(
     extensiones: {},
     extConsultar: false,
     agregados: [],
-    ...(USO_UNICO ? { uso: USO_UNICO.slug } : {}),
+    ...(uso ? { uso } : {}),
   };
 }
 
@@ -86,7 +86,7 @@ export function ajustarSeleccion(
   const clavesOpcionales = new Set(opcionales.map(claveDe));
   const agregados = guardada.agregados.filter((c) => clavesOpcionales.has(c));
 
-  return { ...guardada, medidas, extensiones, agregados, uso: guardada.uso ?? base.uso };
+  return { ...guardada, medidas, extensiones, agregados, uso: base.uso ?? guardada.uso };
 }
 
 

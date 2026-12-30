@@ -4,11 +4,13 @@ import AnimarAlVer from "@/ui/AnimarAlVer";
 import BarraFicha from "@/ui/BarraFicha";
 import Boton from "@/ui/Boton";
 import PasosCotizacion from "@/ui/PasosCotizacion";
+import { actividadesDe } from "@/contenido/actividades";
 import {
   fichaDe,
   fotoDe,
   fotoLanchaDe,
   infoTipo,
+  motorPara,
   pesoDe,
   rutaDe,
   tieneDosMandos,
@@ -18,7 +20,9 @@ import {
   type TipoMotor,
   type Variante,
 } from "@/contenido/motores";
+import { useActividad } from "@/contenido/useActividad";
 import { useMotoresVivos } from "@/contenido/useMotoresVivos";
+import { useUsoDelModelo } from "@/cotizacion/useUsoDelModelo";
 import { ruta } from "@/ruta";
 import BannerFicha from "./BannerFicha";
 import FotosFicha from "./FotosFicha";
@@ -49,8 +53,13 @@ export default function HojaModelo({
     variantePublicada;
   const tipo = motor.tipo;
   const info = infoTipo[tipo];
-  const { anterior, siguiente } = vecinosDe(motor);
+  const { anterior, siguiente } = vecinosDe(motor, useActividad());
   const dosMandos = tieneDosMandos(motor);
+
+  const { uso = null } = useUsoDelModelo(tipo, variante.codigo);
+  const actividades = actividadesDe(variante.usos);
+  const falta = actividades.length > 1 && !uso;
+  const puedeCambiar = (motorPara(motor, uso) ?? motor).variantes.length > 1;
   const hrefEquipamiento = ruta(`/equipamiento/${tipo}/${variante.codigo}`);
 
   const alt = `Motor Mercury ${motor.linea} de ${motor.hp} HP, ${variante.control.toLowerCase()}`;
@@ -79,13 +88,13 @@ export default function HojaModelo({
           anterior={
             anterior && {
               texto: `${anterior.hp} HP`,
-              href: ruta(rutaDe(anterior)),
+              href: ruta(anterior.href),
             }
           }
           siguiente={
             siguiente && {
               texto: `${siguiente.hp} HP`,
-              href: ruta(rutaDe(siguiente)),
+              href: ruta(siguiente.href),
             }
           }
         />
@@ -149,8 +158,10 @@ export default function HojaModelo({
                 `Elevación ${variante.inclinacion.toLowerCase()}`,
               ]}
               hrefEquipamiento={hrefEquipamiento}
-              hrefCambiar={dosMandos ? ruta(rutaDe(motor)) : undefined}
-              mandoUnico={dosMandos ? undefined : variante.control}
+              hrefCambiar={puedeCambiar ? ruta(rutaDe(motor)) : undefined}
+              mandoUnico={puedeCambiar ? undefined : variante.control}
+              actividades={actividades}
+              uso={uso}
             />
           </div>
         </AnimarAlVer>
@@ -166,13 +177,22 @@ export default function HojaModelo({
             {variante.codigo}
           </span>
         </p>
-        <Boton
-          href={hrefEquipamiento}
-          variante="relleno"
-          className="h-13 shrink-0 justify-center gap-2 px-5 text-base font-semibold"
-        >
-          Continuar
-        </Boton>
+        {falta ? (
+          <a
+            href="#para-que"
+            className="flex min-h-13 items-center rounded-[5px] bg-[#D3DFEB] px-4 text-center text-base leading-tight font-semibold text-[#3D4F63]"
+          >
+            Elige para qué lo usarás
+          </a>
+        ) : (
+          <Boton
+            href={hrefEquipamiento}
+            variante="relleno"
+            className="h-13 shrink-0 justify-center gap-2 px-5 text-base font-semibold"
+          >
+            Continuar
+          </Boton>
+        )}
       </div>
     </>
   );

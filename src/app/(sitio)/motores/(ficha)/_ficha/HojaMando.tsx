@@ -3,18 +3,21 @@
 import Image from "next/image";
 import { ArrowRightIcon } from "@phosphor-icons/react/ssr";
 import BarraFicha from "@/ui/BarraFicha";
+import OpcionesActividad from "@/ui/OpcionesActividad";
 import PasosCotizacion from "@/ui/PasosCotizacion";
+import { actividadesDe } from "@/contenido/actividades";
 import {
   fotoLanchaDe,
   infoTipo,
-  ofrecidas,
-  rutaDe,
+  motorPara,
   rutaModelo,
+  usosDe,
   vecinosDe,
   type Control,
   type Motor,
   type TipoMotor,
 } from "@/contenido/motores";
+import { guardarActividad, useActividad } from "@/contenido/useActividad";
 import { useMotoresVivos } from "@/contenido/useMotoresVivos";
 import { ruta } from "@/ruta";
 import BannerFicha from "./BannerFicha";
@@ -44,11 +47,24 @@ export default function HojaMando({ motor: publicado }: { motor: Motor }) {
   const [motor] = useMotoresVivos([publicado]);
   const tipo = motor.tipo;
   const info = infoTipo[tipo];
-  const { anterior, siguiente } = vecinosDe(motor);
-  const modelos = [...ofrecidas(motor)].sort(
+  const elegida = useActividad();
+  const { anterior, siguiente } = vecinosDe(motor, elegida);
+
+  // la actividad solo cuenta si este motor se ofrece en ella
+  const actividades = actividadesDe(usosDe(motor));
+  const uso = actividades.find((a) => a.slug === elegida)?.slug ?? null;
+  const { variantes } = motorPara(motor, uso) ?? motor;
+  const modelos = [...variantes].sort(
     (a, b) => ORDEN.indexOf(a.control) - ORDEN.indexOf(b.control),
   );
-  const { altura, inclinacion } = modelos[0];
+
+  const elegirActividad = (slug: string | null) => {
+    guardarActividad(slug);
+    // si en esa actividad hay un solo modelo, abre su ficha
+    const suyos = motorPara(motor, slug)?.variantes ?? [];
+    if (suyos.length === 1)
+      window.location.assign(ruta(rutaModelo(motor, suyos[0])));
+  };
 
   return (
     <>
@@ -64,13 +80,13 @@ export default function HojaMando({ motor: publicado }: { motor: Motor }) {
           anterior={
             anterior && {
               texto: `${anterior.hp} HP`,
-              href: ruta(rutaDe(anterior)),
+              href: ruta(anterior.href),
             }
           }
           siguiente={
             siguiente && {
               texto: `${siguiente.hp} HP`,
-              href: ruta(rutaDe(siguiente)),
+              href: ruta(siguiente.href),
             }
           }
         />
@@ -88,17 +104,37 @@ export default function HojaMando({ motor: publicado }: { motor: Motor }) {
         <h1 className="mt-4 text-[32px] font-extrabold leading-[1.1] tracking-[-0.02em] text-guirose-marino lg:text-[44px]">
           Mercury {motor.linea} {motor.hp} HP
         </h1>
-        <p
+
+        {actividades.length > 1 && (
+          <>
+            <h2
+              id="pregunta-actividad"
+              className="mt-6 text-lg font-semibold text-guirose-marino lg:text-xl"
+            >
+              ¿Para qué usarás tu motor?
+            </h2>
+            <OpcionesActividad
+              actividades={actividades}
+              elegida={uso}
+              alElegir={elegirActividad}
+              titulo="pregunta-actividad"
+              tamano="hoja"
+              className="mt-3"
+            />
+          </>
+        )}
+
+        <h2
           id="pregunta-mando"
-          className="mt-2 text-lg text-guirose-texto lg:text-xl"
+          className="mt-6 text-lg font-semibold text-guirose-marino lg:mt-8 lg:text-xl"
         >
-          ¿Cómo vas a manejar tu motor? Mira las fotos y elige una opción.
-        </p>
+          ¿Cómo vas a manejar tu motor?
+        </h2>
 
         {/* cada tarjeta entera es el enlace a la hoja de ese modelo */}
         <ul
           aria-labelledby="pregunta-mando"
-          className="mt-6 grid gap-4 sm:grid-cols-2 lg:mt-8 lg:gap-6"
+          className="mt-4 grid gap-4 sm:grid-cols-2 lg:mt-5 lg:gap-6"
         >
           {modelos.map((v) => {
             const m = MANDO[v.control];
@@ -131,6 +167,10 @@ export default function HojaMando({ motor: publicado }: { motor: Motor }) {
                       <span className="mt-1 block text-[15px] leading-snug text-guirose-texto lg:text-[17px]">
                         {m.texto}
                       </span>
+                      <span className="mt-2 block text-sm font-semibold text-[#0059B8] lg:text-[15px]">
+                        {v.codigo} - Cola de {v.altura}″ - Elevación{" "}
+                        {v.inclinacion.toLowerCase()}
+                      </span>
                     </span>
                     <span className="flex h-12 shrink-0 items-center gap-2 rounded-xl bg-guirose-espuma px-4 text-base font-semibold text-guirose-accion transition-colors duration-150 group-hover:bg-guirose-accion group-hover:text-white lg:h-[52px] lg:px-5 lg:text-[17px]">
                       Elegir
@@ -145,9 +185,8 @@ export default function HojaMando({ motor: publicado }: { motor: Motor }) {
 
         <p className="mt-4 max-w-[760px] text-[15px] leading-relaxed text-[#4B5D70] lg:text-base">
           Al elegir el mando pasas a la página de tu modelo, con su ficha
-          técnica y el botón para continuar a equipamiento. Para pesca
-          artesanal, el {motor.hp} HP va con cola de {altura}″ y elevación{" "}
-          {inclinacion.toLowerCase()}. *Imágenes referenciales.
+          técnica y el botón para continuar a equipamiento. *Imágenes
+          referenciales.
         </p>
       </div>
 

@@ -31,8 +31,10 @@ export function guardarActividad(slug: string | null) {
 
 function suscribir(oyente: () => void) {
   oyentes.add(oyente);
+  window.addEventListener("pageshow", oyente);
   return () => {
     oyentes.delete(oyente);
+    window.removeEventListener("pageshow", oyente);
   };
 }
 

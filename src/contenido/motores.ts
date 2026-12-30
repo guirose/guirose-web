@@ -234,13 +234,24 @@ export const rangoAltura = (motor: Motor): string => {
 // peso del modelo
 export const pesoDe = (variante: Variante): string => `${kg(variante.peso)} kg`;
 
-export const vecinosDe = (
-  motor: Motor,
-): { anterior?: Motor; siguiente?: Motor } => {
-  const lista = motoresDe(motor.tipo).sort((a, b) => a.hp - b.hp);
-  const i = lista.findIndex((m) => m.hp === motor.hp);
-  return { anterior: lista[i - 1], siguiente: lista[i + 1] };
+// La potencia anterior y la siguiente, entre las de la actividad elegida
+export const vecinosDe = (motor: Motor, uso: string | null) => {
+  const lista = motoresDe(motor.tipo)
+    .flatMap((m) => {
+      const suyo = motorPara(m, uso);
+      return suyo ? [{ hp: m.hp, href: rutaPara(m, suyo) }] : [];
+    })
+    .sort((a, b) => a.hp - b.hp);
+  return {
+    anterior: lista.filter((v) => v.hp < motor.hp).at(-1),
+    siguiente: lista.find((v) => v.hp > motor.hp),
+  };
 };
+
+// Todos los rubros en los que se ofrece un motor
+export const usosDe = (motor: Motor): string[] => [
+  ...new Set(motor.variantes.flatMap((v) => v.usos)),
+];
 
 // buscar una variante por su codigo dentro de un tipo de motor
 export const buscarVariante = (

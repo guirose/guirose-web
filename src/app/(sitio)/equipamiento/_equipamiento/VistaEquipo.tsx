@@ -1,9 +1,16 @@
 "use client";
 
-import type { ReactNode } from "react";
-import { fotoDe, rutaDe, type Motor, type Variante } from "@/contenido/motores";
+import { useEffect, type ReactNode } from "react";
+import {
+  fotoDe,
+  rutaDe,
+  rutaModelo,
+  type Motor,
+  type Variante,
+} from "@/contenido/motores";
 import { useEquipoVivo } from "@/contenido/useEquipoVivo";
 import { useMotoresVivos } from "@/contenido/useMotoresVivos";
+import { useUsoDelModelo } from "@/cotizacion/useUsoDelModelo";
 import { ruta } from "@/ruta";
 import PasosCotizacion from "@/ui/PasosCotizacion";
 import ContinuarSinEquipo from "./ContinuarSinEquipo";
@@ -35,6 +42,12 @@ export default function VistaEquipo({
   const { tipo } = motor;
   const modelo = variante.codigo;
   const { equipo, estado } = useEquipoVivo(tipo, modelo);
+
+  const { falta } = useUsoDelModelo(tipo, modelo);
+  const hrefFicha = ruta(rutaModelo(motor, variante));
+  useEffect(() => {
+    if (falta) window.location.replace(hrefFicha);
+  }, [falta, hrefFicha]);
 
   const nombre = `Mercury ${motor.linea} ${motor.hp} HP`;
   const foto = fotoDe(motor, variante);
