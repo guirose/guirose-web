@@ -8,6 +8,7 @@ import PasosCotizacion from "@/ui/PasosCotizacion";
 import { actividadesDe } from "@/contenido/actividades";
 import { RUBRO_PESCA } from "@/contenido/fotosLancha.mjs";
 import {
+  fotoDe,
   fotoLanchaDe,
   infoTipo,
   motorPara,
