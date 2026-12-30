@@ -38,8 +38,14 @@ const LISTA = [
   },
 ];
 
-export const ACTIVIDADES: Actividad[] = LISTA.map((a) => ({
-  ...a,
-  foto: foto(a.slug),
-  activa: USOS.some((u) => u.slug === a.slug),
-}));
+export const ACTIVIDADES: Actividad[] = LISTA.map((a) => {
+  const rubro = USOS.find((u) => u.slug === a.slug);
+  return {
+    ...a,
+    nombre: rubro?.nombre ?? a.nombre,
+    foto: foto(a.slug),
+    activa: rubro !== undefined,
+  };
+});
+
+export const ACTIVAS = ACTIVIDADES.filter((a) => a.activa);

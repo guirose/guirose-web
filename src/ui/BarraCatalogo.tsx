@@ -55,7 +55,7 @@ export default function BarraCatalogo({ tipos, enlace: Enlace = "a" }: Props) {
                 {t.titulo}
               </span>
               <span className="text-xs lg:text-[13px]">
-                {t.cantidad} modelos
+                {t.cantidad} {t.cantidad === 1 ? "potencia" : "potencias"}
               </span>
             </Enlace>
 

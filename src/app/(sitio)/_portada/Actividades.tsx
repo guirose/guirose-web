@@ -3,6 +3,7 @@
 import { useState } from "react";
 import Image from "next/image";
 import type { Actividad } from "@/contenido/actividades";
+import { guardarActividad } from "@/contenido/useActividad"
 import Enlace from "@/ui/Enlace";
 import { BOTON_AMARILLO, MARGEN, TITULO } from "./clases";
 import Punto from "./Punto";
@@ -81,6 +82,9 @@ export default function Actividades({ actividades }: Props) {
       <div className="mt-11 flex flex-wrap items-center gap-x-6 gap-y-3.5 md:mt-[84px]">
         <Enlace
           href={actual.activa ? "/motores" : actual.asesor}
+          onClick={() => {
+            if (actual.activa) guardarActividad(actual.slug);
+          }}
           className={BOTON_AMARILLO}
         >
           {actual.activa

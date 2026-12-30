@@ -1,16 +1,23 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import Link from "next/link";
 import { PauseIcon, PlayIcon } from "@phosphor-icons/react/ssr";
 import AnimarAlVer from "@/ui/AnimarAlVer";
 import { useMovimientoReducido } from "@/ui/useMovimientoReducido";
+import { ACTIVAS } from "@/contenido/actividades";
 import {
+  TIPOS_MOTOR,
   fotosTarjeta,
   idDe,
   infoTipo,
   motoresDe,
+  motorPara,
+  rutaPara,
   type TipoMotor,
 } from "@/contenido/motores";
+import { enlaceAsesor } from "@/contenido/navegacion";
+import { useActividad } from "@/contenido/useActividad";
 import { useMotoresVivos } from "@/contenido/useMotoresVivos";
 import TarjetaPotencia from "./TarjetaPotencia";
 
@@ -19,12 +26,28 @@ const colorPastilla: Record<TipoMotor, string> = {
   "4-tiempos": "bg-guirose-accion",
 };
 
+const ENLACE =
+  "inline-flex min-h-11 items-center font-semibold text-guirose-accion underline underline-offset-4";
+
 const CAMBIO_MS = 5000; // cada cuánto cambian las fotos
 
 export default function ListaMotores({ tipo }: { tipo: TipoMotor }) {
   const info = infoTipo[tipo];
-  const lista = useMotoresVivos(motoresDe(tipo));
-  const alternan = lista.some((m) => fotosTarjeta(m).length > 1);
+  const motores = useMotoresVivos(motoresDe(tipo));
+  const uso = useActividad();
+  const actividad = ACTIVAS.find((a) => a.slug === uso);
+
+  // solo los motores de la actividad elegida, cada uno con sus modelos
+  const lista = motores.flatMap((m) => {
+    const motor = motorPara(m, uso);
+    return motor ? [{ motor, href: rutaPara(m, motor) }] : [];
+  });
+  const alternan = lista.some((x) => fotosTarjeta(x.motor).length > 1);
+
+  // si no hay ninguno, se ofrece ver el otro tipo
+  const otroTipo = TIPOS_MOTOR.find(
+    (t) => t !== tipo && motoresDe(t).some((m) => motorPara(m, uso)),
+  );
 
   // null: todavía no tocó el botón. Se respeta lo que pidió en su equipo
   const [elegido, setElegido] = useState<boolean | null>(null);
@@ -77,21 +100,72 @@ export default function ListaMotores({ tipo }: { tipo: TipoMotor }) {
         </div>
       </header>
 
-      <p className="mt-4 text-base font-semibold text-guirose-marino lg:mt-5 lg:text-lg">
-        <span className="lg:hidden">Toca</span>
-        <span className="hidden lg:inline">Elige</span> un motor para ver su
-        ficha.
+      <p
+        aria-live="polite"
+        className="mt-4 text-base font-semibold text-guirose-marino lg:mt-5 lg:text-lg"
+      >
+        {actividad ? (
+          `Motores para ${actividad.para}`
+        ) : (
+          <>
+            <span className="lg:hidden">Toca</span>
+            <span className="hidden lg:inline">Elige</span> un motor para ver su
+            ficha.
+          </>
+        )}
       </p>
 
-      <AnimarAlVer className="mt-4 grid grid-cols-2 gap-x-3 gap-y-4 sm:gap-x-5 md:grid-cols-3 lg:gap-y-5 xl:grid-cols-4">
-        {lista.map((m, i) => (
-          <TarjetaPotencia key={idDe(m)} motor={m} turno={turno} indice={i} />
+      {actividad && lista.length === 0 && (
+        <div className="mt-4 rounded-2xl bg-guirose-espuma px-5 py-5 text-base text-guirose-texto lg:text-lg">
+          <p>
+            Por ahora no hay motores {info.nombre} para {actividad.para} en la
+            web.
+          </p>
+          <p className="mt-2 flex flex-wrap gap-x-6">
+            {otroTipo && (
+              <Link
+                href={`/motores/${otroTipo}`}
+                scroll={false}
+                className={ENLACE}
+              >
+                Ver motores {infoTipo[otroTipo].nombre}
+              </Link>
+            )}
+            <a
+              href={enlaceAsesor(
+                `Hola, busco un motor ${info.nombre} para ${actividad.para}.`,
+              )}
+              target="_blank"
+              rel="noopener noreferrer"
+              className={ENLACE}
+            >
+              Escribir a un asesor
+            </a>
+          </p>
+        </div>
+      )}
+
+      {/* con otra "key" React arma la lista de nuevo y las tarjetas vuelven a entrar */}
+      <AnimarAlVer
+        key={uso ?? "todas"}
+        className="mt-4 grid grid-cols-2 gap-x-3 gap-y-4 sm:gap-x-5 md:grid-cols-3 lg:gap-y-5 xl:grid-cols-4"
+      >
+        {lista.map(({ motor, href }, i) => (
+          <TarjetaPotencia
+            key={idDe(motor)}
+            motor={motor}
+            href={href}
+            turno={turno}
+            indice={i}
+          />
         ))}
       </AnimarAlVer>
 
-      <p className="mt-6 text-sm text-guirose-texto">
-        *Imágenes referenciales.
-      </p>
+      {lista.length > 0 && (
+        <p className="mt-6 text-sm text-guirose-texto">
+          *Imágenes referenciales.
+        </p>
+      )}
     </section>
   );
 }

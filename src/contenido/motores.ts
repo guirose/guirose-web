@@ -17,6 +17,7 @@ export type Variante = {
   peso: number; // kg
   control: Control;
   inclinacion: Inclinacion;
+  usos: string[];
   foto?: string; // la propia del modelo o la de su mando
   fotoLancha?: string; // en la embarcación: siempre la de su mando
 };
@@ -101,6 +102,7 @@ function leerMotor(m: MotorCrudo): Motor {
       peso: x.peso,
       control: x.control,
       inclinacion: x.inclinacion,
+      usos: x.usos,
       ...(x.foto ? { foto: x.foto } : {}),
       ...(x.fotoLancha ? { fotoLancha: x.fotoLancha } : {}),
     };
@@ -276,6 +278,20 @@ export const tieneDosMandos = (motor: Motor): boolean =>
 export const rutaModelo = (motor: Motor, variante: Variante): string =>
   tieneDosMandos(motor)
     ? `${rutaDe(motor)}/${slugModelo(variante)}`
+    : rutaDe(motor);
+
+export function motorPara(motor: Motor, uso: string | null): Motor | undefined {
+  if (!uso) return motor;
+  const variantes = motor.variantes.filter((v) => v.usos.includes(uso));
+  if (variantes.length === 0) return undefined;
+  if (variantes.length === motor.variantes.length) return motor;
+  const foto = variantes.find((v) => v.foto)?.foto ?? motor.foto;
+  return { ...motor, variantes, foto};
+}
+
+export const rutaPara = (motor: Motor, filtrado: Motor): string =>
+  filtrado.variantes.length === 1
+    ? rutaModelo(motor, filtrado.variantes[0])
     : rutaDe(motor);
 
 export const buscarModelo = (

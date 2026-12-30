@@ -7,15 +7,14 @@ import {
   NOTA_DOS_MANDOS,
   fotosTarjeta,
   idDe,
-  rutaDe,
   type Motor,
 } from "@/contenido/motores";
 import { ruta } from "@/ruta";
 
-type Props = { motor: Motor; turno: number; indice: number };
+type Props = { motor: Motor; href: string; turno: number; indice: number };
 
 // La tarjeta de una potencia, con la foto de cada mando
-export default function TarjetaPotencia({ motor, turno, indice }: Props) {
+export default function TarjetaPotencia({ motor, href, turno, indice }: Props) {
   const todas = fotosTarjeta(motor);
   const segunda = todas[1]?.foto;
   const [carga, setCarga] = useState<{ foto: string; bien: boolean } | null>(
@@ -35,7 +34,7 @@ export default function TarjetaPotencia({ motor, turno, indice }: Props) {
       indice={indice}
       hp={motor.hp}
       linea={motor.linea}
-      hrefFicha={ruta(rutaDe(motor))}
+      hrefFicha={ruta(href)}
       etiqueta={`${nombre}, ${mandos}. Ver ficha`}
       visible={resultado?.bien ? turno : 0}
       fotos={fotos.map((f, i) => ({

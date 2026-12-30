@@ -12,6 +12,7 @@ const CONSULTA = `
   rango_rpm, relacion, aceite, orden, foto_popero, lancha_popero, foto_remoto, lancha_remoto,
   modelos (
     codigo, arranque, cola, mando, elevacion, peso_kg, disponibilidad, orden, foto,
+    modelo_usos (nivel, usos(slug)),
     ${COLUMNAS_EQUIPO}
   )`;
 
@@ -21,6 +22,12 @@ const INCLINACION = { manual: "Manual", electrica: "Eléctrica", gas: "Gas Asist
 const ARRANQUE = { M: "Manual", E: "Eléctrico" };
 
 const porOrden = (a, b) => a.orden - b.orden;
+
+const rubrosDe = (m) =>
+  m.modelo_usos
+    .filter((x) => x.nivel === "recomendado" && x.usos)
+    .map((x) => x.usos.slug)
+    .sort();
 
 // Arma el catálogo a partir de lo que devuelve Supabase y lanza un error si falta algo
 export function armarCatalogo(filas, filasUsos = []) {
@@ -33,7 +40,14 @@ export function armarCatalogo(filas, filasUsos = []) {
     (a, b) => a.tipo.localeCompare(b.tipo) || porOrden(a, b),
   )) {
     const nombre = `${mo.tipo} ${mo.hp} HP`;
-    const modelos = [...mo.modelos].sort(porOrden);
+    const modelos = [];
+    for (const m of [...mo.modelos].sort(porOrden)) {
+      if (rubrosDe(m).length > 0) modelos.push(m);
+      else
+        avisos.push(
+          `${mo.tipo} ${m.codigo}: no está en ningún rubro activo, no se muestra`,
+        );
+    }
 
     // un motor sin modelos ofrecidos no se muestra
     if (modelos.length === 0) {
@@ -67,6 +81,7 @@ export function armarCatalogo(filas, filasUsos = []) {
         peso: Number(m.peso_kg),
         control: CONTROL[m.mando],
         inclinacion: INCLINACION[m.elevacion],
+        usos: rubrosDe(m),
         ...(foto ? { foto } : {}),
         ...(fotoLancha ? { fotoLancha } : {}),
       };

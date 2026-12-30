@@ -8,8 +8,10 @@ import {
   TIPOS_MOTOR,
   idDe,
   infoTipo,
+  motorPara,
   motoresDe,
 } from "@/contenido/motores";
+import { useActividad } from "@/contenido/useActividad";
 
 function EnlaceBarra(props: ComponentProps<typeof Link>) {
   return <Link scroll={false} {...props} />;
@@ -17,11 +19,12 @@ function EnlaceBarra(props: ComponentProps<typeof Link>) {
 
 export default function BarraMotores() {
   const camino = usePathname();
+  const uso = useActividad();
   // /motores muestra 4 tiempos por defecto
   const tipoActivo = camino.includes("2-tiempos") ? "2-tiempos" : "4-tiempos";
 
   const tipos = TIPOS_MOTOR.map((tipo) => {
-    const lista = motoresDe(tipo);
+    const lista = motoresDe(tipo).filter((m) => motorPara(m, uso));
     return {
       id: tipo,
       titulo: infoTipo[tipo].nombre,

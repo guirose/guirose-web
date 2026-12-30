@@ -21,8 +21,11 @@
           "peso": 35,
           "control": "Mando popero",
           "inclinacion": "Manual",
+          "usos": [
+            "pesca-artesanal"
+          ],
           "foto": "motores/potencia-1-motor-9620cf166a1f.webp",
-          "fotoLancha": "motores/potencia-1-lancha-ad2ef8953a02.webp"
+          "fotoLancha": "motores/potencia-1-lancha-e057b3c89113.webp"
         },
         {
           "codigo": "15MXLH",
@@ -30,8 +33,11 @@
           "peso": 38,
           "control": "Mando popero",
           "inclinacion": "Manual",
+          "usos": [
+            "pesca-artesanal"
+          ],
           "foto": "motores/potencia-1-motor-9620cf166a1f.webp",
-          "fotoLancha": "motores/potencia-1-lancha-ad2ef8953a02.webp"
+          "fotoLancha": "motores/potencia-1-lancha-e057b3c89113.webp"
         }
       ]
     },
@@ -54,7 +60,11 @@
           "altura": 20,
           "peso": 48,
           "control": "Mando popero",
-          "inclinacion": "Manual"
+          "inclinacion": "Manual",
+          "usos": [
+            "pesca-artesanal"
+          ],
+          "fotoLancha": "motores/potencia-2-lancha-bf85e85404ca.webp"
         }
       ]
     },
@@ -77,7 +87,11 @@
           "altura": 25,
           "peso": 75,
           "control": "Mando popero",
-          "inclinacion": "Manual"
+          "inclinacion": "Manual",
+          "usos": [
+            "pesca-artesanal"
+          ],
+          "fotoLancha": "motores/potencia-3-lancha-9ad9bc0c62fd.webp"
         }
       ]
     },
@@ -101,32 +115,11 @@
           "altura": 20,
           "peso": 48.5,
           "control": "Mando popero",
-          "inclinacion": "Manual"
-        }
-      ]
-    },
-    {
-      "tipo": "4-tiempos",
-      "hp": 25,
-      "linea": "SeaPro",
-      "descripcion": "Motor comercial compacto de 4 tiempos para trabajar todos los días. Su relación de transmisión 2.17:1 mejora la tracción y la respuesta con carga, y su construcción resiste la corrosión del agua salada con poco mantenimiento.",
-      "datos": {
-        "tipoMotor": "4T / inyección / SOHC",
-        "cilindros": "3 en línea",
-        "valvulas": "6",
-        "cilindrada": "500 cc",
-        "arranque": "Manual",
-        "rango": "5,400 - 5,800 rpm",
-        "relacion": "2.17:1",
-        "aceite": "1,4 L"
-      },
-      "variantes": [
-        {
-          "codigo": "25MXLH",
-          "altura": 25,
-          "peso": 60.3,
-          "control": "Mando popero",
-          "inclinacion": "Manual"
+          "inclinacion": "Manual",
+          "usos": [
+            "pesca-artesanal"
+          ],
+          "fotoLancha": "motores/potencia-4-lancha-14db526cb1cb.webp"
         }
       ]
     },
@@ -145,6 +138,7 @@
         "relacion": "2.33:1",
         "aceite": "3,0 L"
       },
+      "foto": "motores/potencia-6-motor-5db0ec36b8a1.webp",
       "variantes": [
         {
           "codigo": "60EXLPT",
@@ -152,14 +146,22 @@
           "peso": 122,
           "control": "Control remoto",
           "inclinacion": "Eléctrica",
-          "foto": "motores/modelo-16-motor-7b1f6bbce6f8.webp"
+          "usos": [
+            "pesca-artesanal"
+          ],
+          "foto": "motores/modelo-16-motor-7b1f6bbce6f8.webp",
+          "fotoLancha": "motores/potencia-6-lancha-2b606cf3c355.webp"
         },
         {
           "codigo": "60EXLHPT",
           "altura": 25,
           "peso": 124,
           "control": "Mando popero",
-          "inclinacion": "Eléctrica"
+          "inclinacion": "Eléctrica",
+          "usos": [
+            "pesca-artesanal"
+          ],
+          "fotoLancha": "motores/potencia-6-lancha-47de4d643a0d.webp"
         }
       ]
     },
@@ -178,20 +180,31 @@
         "relacion": "2.38:1",
         "aceite": "5,2 L"
       },
+      "foto": "motores/potencia-7-motor-6f0d96cb8300.webp",
       "variantes": [
         {
           "codigo": "75ELPT",
           "altura": 20,
           "peso": 165,
           "control": "Control remoto",
-          "inclinacion": "Eléctrica"
+          "inclinacion": "Eléctrica",
+          "usos": [
+            "pesca-artesanal"
+          ],
+          "foto": "motores/potencia-7-motor-5145569de9c9.webp",
+          "fotoLancha": "motores/potencia-7-lancha-3fca035ae021.webp"
         },
         {
           "codigo": "75ELHPT",
           "altura": 20,
           "peso": 167,
           "control": "Mando popero",
-          "inclinacion": "Eléctrica"
+          "inclinacion": "Eléctrica",
+          "usos": [
+            "pesca-artesanal"
+          ],
+          "foto": "motores/potencia-7-motor-6f0d96cb8300.webp",
+          "fotoLancha": "motores/potencia-7-lancha-b308414f3460.webp"
         }
       ]
     },
@@ -209,20 +222,30 @@
         "relacion": "2.38:1",
         "aceite": "5,2 L"
       },
+      "foto": "motores/potencia-8-motor-cc4412916f69.webp",
       "variantes": [
         {
           "codigo": "90EXLPT",
           "altura": 25,
           "peso": 173,
           "control": "Control remoto",
-          "inclinacion": "Eléctrica"
+          "inclinacion": "Eléctrica",
+          "usos": [
+            "pesca-artesanal"
+          ],
+          "foto": "motores/potencia-8-motor-cc4412916f69.webp",
+          "fotoLancha": "motores/potencia-8-lancha-9b1523a97be8.webp"
         },
         {
           "codigo": "90EXLHPT",
           "altura": 25,
           "peso": 175,
           "control": "Mando popero",
-          "inclinacion": "Eléctrica"
+          "inclinacion": "Eléctrica",
+          "usos": [
+            "pesca-artesanal"
+          ],
+          "fotoLancha": "motores/potencia-8-lancha-bcf0da083b08.webp"
         }
       ]
     },
@@ -241,20 +264,30 @@
         "relacion": "2.38:1",
         "aceite": "5,2 L"
       },
+      "foto": "motores/potencia-9-motor-fcd7dd6a1249.webp",
       "variantes": [
         {
           "codigo": "115EXLPT",
           "altura": 25,
           "peso": 173,
           "control": "Control remoto",
-          "inclinacion": "Eléctrica"
+          "inclinacion": "Eléctrica",
+          "usos": [
+            "pesca-artesanal"
+          ],
+          "foto": "motores/potencia-9-motor-fcd7dd6a1249.webp",
+          "fotoLancha": "motores/potencia-9-lancha-3aec4a4c60a0.webp"
         },
         {
           "codigo": "115EXLHPT",
           "altura": 25,
           "peso": 175,
           "control": "Mando popero",
-          "inclinacion": "Eléctrica"
+          "inclinacion": "Eléctrica",
+          "usos": [
+            "pesca-artesanal"
+          ],
+          "fotoLancha": "motores/potencia-9-lancha-59cccec36d91.webp"
         }
       ]
     },
@@ -273,20 +306,31 @@
         "relacion": "2.08:1",
         "aceite": "6,0 L"
       },
+      "foto": "motores/potencia-10-motor-54bf8cf2fe2d.webp",
       "variantes": [
         {
           "codigo": "150EXLPT",
           "altura": 25,
           "peso": 210,
           "control": "Control remoto",
-          "inclinacion": "Eléctrica"
+          "inclinacion": "Eléctrica",
+          "usos": [
+            "pesca-artesanal"
+          ],
+          "foto": "motores/potencia-10-motor-2b2dffa15423.webp",
+          "fotoLancha": "motores/potencia-10-lancha-305ba77930dc.webp"
         },
         {
           "codigo": "150EXLHPT",
           "altura": 25,
           "peso": 213,
           "control": "Mando popero",
-          "inclinacion": "Eléctrica"
+          "inclinacion": "Eléctrica",
+          "usos": [
+            "pesca-artesanal"
+          ],
+          "foto": "motores/potencia-10-motor-54bf8cf2fe2d.webp",
+          "fotoLancha": "motores/potencia-10-lancha-adceb5c5c616.webp"
         }
       ]
     },
@@ -305,13 +349,19 @@
         "relacion": "1.85:1",
         "aceite": "6,6 L"
       },
+      "foto": "motores/potencia-11-motor-9ca32baf989e.webp",
       "variantes": [
         {
           "codigo": "200EXLPT",
           "altura": 25,
           "peso": 220,
           "control": "Control remoto",
-          "inclinacion": "Eléctrica"
+          "inclinacion": "Eléctrica",
+          "usos": [
+            "pesca-artesanal"
+          ],
+          "foto": "motores/potencia-11-motor-9ca32baf989e.webp",
+          "fotoLancha": "motores/potencia-11-lancha-ed152fcd0397.webp"
         }
       ]
     }
@@ -327,6 +377,7 @@
           "categoria": "incluido",
           "cantidad": 1,
           "familia": "helice",
+          "sistema": "propulsion",
           "ordenFamilia": 10,
           "nombre": "Hélice de aluminio",
           "variante": "3X9.3X9",
@@ -388,6 +439,7 @@
           "categoria": "incluido",
           "cantidad": 1,
           "familia": "helice",
+          "sistema": "propulsion",
           "ordenFamilia": 10,
           "nombre": "Hélice de aluminio",
           "variante": "3X9.3X9",
@@ -438,6 +490,7 @@
           "categoria": "incluido",
           "cantidad": 1,
           "familia": "helice",
+          "sistema": "propulsion",
           "ordenFamilia": 10,
           "nombre": "Hélice de aluminio",
           "variante": "3X9.9X11",
@@ -477,6 +530,7 @@
           "categoria": "incluido",
           "cantidad": 1,
           "familia": "helice",
+          "sistema": "propulsion",
           "ordenFamilia": 10,
           "nombre": "Hélice de aluminio",
           "variante": "3X10.5X12",
@@ -538,6 +592,7 @@
           "categoria": "incluido",
           "cantidad": 1,
           "familia": "helice",
+          "sistema": "propulsion",
           "ordenFamilia": 10,
           "nombre": "Hélice de aluminio",
           "variante": "3X9.3X9",
@@ -558,79 +613,18 @@
     },
     {
       "tipo": "4-tiempos",
-      "modelo": "25MXLH",
-      "items": [
-        {
-          "clave": "helice-3x9-5x11-aluminio",
-          "descripcion": "HELICE (3X9.5X11) ALUMINIO",
-          "categoria": "medida",
-          "cantidad": 1,
-          "grupo": "helice",
-          "familia": "helice",
-          "ordenFamilia": 10,
-          "nombre": "Hélice de aluminio",
-          "variante": "3X9.5X11",
-          "material": "aluminio"
-        },
-        {
-          "clave": "kit-de-manguera-de-combustible-8-ft",
-          "descripcion": "KIT DE MANGUERA DE COMBUSTIBLE (8 FT)",
-          "categoria": "incluido",
-          "cantidad": 1,
-          "familia": "manguera-combustible",
-          "sistema": "alimentacion",
-          "ordenFamilia": 10,
-          "nombre": "Kit de manguera de combustible",
-          "pies": 8
-        },
-        {
-          "clave": "tanque-de-combustible-6-gal-25-l",
-          "descripcion": "TANQUE DE COMBUSTIBLE (6 GAL / 25 L)",
-          "categoria": "incluido",
-          "cantidad": 1,
-          "familia": "tanque",
-          "sistema": "alimentacion",
-          "ordenFamilia": 40,
-          "nombre": "Tanque de combustible",
-          "variante": "6 gal / 25 L"
-        },
-        {
-          "clave": "tacometro-horometro-tiny-tacho",
-          "descripcion": "TACOMETRO / HOROMETRO [Tiny Tacho]",
-          "categoria": "opcional",
-          "cantidad": 1,
-          "familia": "tacometro",
-          "sistema": "electrico",
-          "ordenFamilia": 60,
-          "nombre": "Tiny Tacho (tacómetro y horómetro)",
-          "variante": "Tiny Tacho"
-        },
-        {
-          "clave": "filtro-de-combustible-separador-de-agua-externo-de-10-micrones",
-          "descripcion": "FILTRO DE COMBUSTIBLE SEPARADOR DE AGUA EXTERNO DE 10 MICRONES",
-          "categoria": "opcional",
-          "cantidad": 1,
-          "familia": "filtro",
-          "sistema": "alimentacion",
-          "ordenFamilia": 20,
-          "nombre": "Filtro de combustible separador de agua",
-          "variante": "Sin sensor"
-        }
-      ]
-    },
-    {
-      "tipo": "4-tiempos",
       "modelo": "60EXLPT",
       "items": [
         {
-          "clave": "kit-de-tacometro-smartcraft-sc1000-fondo-negro-7k",
-          "descripcion": "KIT DE TACÓMETRO SMARTCRAFT® SC1000 FONDO NEGRO 7K",
+          "clave": "tacometro-sc1000",
+          "descripcion": "TACOMETRO SC1000",
           "categoria": "incluido",
           "cantidad": 1,
           "familia": "tacometro",
           "sistema": "electrico",
           "ordenFamilia": 60,
           "nombre": "Tacómetro SmartCraft SC1000",
+          "foto": "accesorios/accesorio-43-6a1cc2f80e6c.webp",
           "variante": "SC1000"
         },
         {
@@ -653,8 +647,7 @@
           "familia": "filtro",
           "sistema": "alimentacion",
           "ordenFamilia": 20,
-          "nombre": "Filtro de combustible separador de agua",
-          "variante": "Sin sensor"
+          "nombre": "Filtro de combustible separador de agua"
         },
         {
           "clave": "kit-de-manguera-de-combustible-8-ft",
@@ -672,7 +665,7 @@
           "descripcion": "CONTROL REMOTO TIPO CONSOLA [GEN II]",
           "categoria": "obligatorio",
           "cantidad": 1,
-          "familia": "control-remoto",
+          "familia": "mando",
           "sistema": "control",
           "ordenFamilia": 10,
           "nombre": "Control remoto tipo consola Gen II",
@@ -770,6 +763,7 @@
           "cantidad": 1,
           "grupo": "helice",
           "familia": "helice",
+          "sistema": "propulsion",
           "ordenFamilia": 10,
           "nombre": "Hélice de aluminio",
           "variante": "3X14X11",
@@ -782,36 +776,11 @@
           "cantidad": 1,
           "grupo": "helice",
           "familia": "helice",
+          "sistema": "propulsion",
           "ordenFamilia": 10,
           "nombre": "Hélice de aluminio",
           "variante": "3X14X13",
           "material": "aluminio"
-        },
-        {
-          "clave": "cable-de-aceleracion-cambios-mercury-32ft-9-8m",
-          "descripcion": "CABLE DE ACELERACION/CAMBIOS MERCURY (32FT / 9.8M)",
-          "categoria": "medida",
-          "cantidad": 2,
-          "grupo": "cable",
-          "familia": "cable-aceleracion",
-          "sistema": "control",
-          "ordenFamilia": 20,
-          "nombre": "Cable de aceleración y cambios",
-          "marca": "Mercury",
-          "pies": 32
-        },
-        {
-          "clave": "cable-de-aceleracion-cambios-mercury-36ft-10-9m",
-          "descripcion": "CABLE DE ACELERACION/CAMBIOS MERCURY (36FT / 10.9M)",
-          "categoria": "medida",
-          "cantidad": 2,
-          "grupo": "cable",
-          "familia": "cable-aceleracion",
-          "sistema": "control",
-          "ordenFamilia": 20,
-          "nombre": "Cable de aceleración y cambios",
-          "marca": "Mercury",
-          "pies": 36
         },
         {
           "clave": "cable-de-aceleracion-cambios-mercury-40ft-12-2m",
@@ -987,6 +956,7 @@
           "cantidad": 1,
           "grupo": "helice",
           "familia": "helice",
+          "sistema": "propulsion",
           "ordenFamilia": 10,
           "nombre": "Hélice de aluminio",
           "variante": "3X14X11",
@@ -1013,6 +983,7 @@
           "sistema": "electrico",
           "ordenFamilia": 60,
           "nombre": "Tacómetro SmartCraft SC1000",
+          "foto": "accesorios/accesorio-43-6a1cc2f80e6c.webp",
           "variante": "SC1000"
         },
         {
@@ -1023,8 +994,7 @@
           "familia": "filtro",
           "sistema": "alimentacion",
           "ordenFamilia": 20,
-          "nombre": "Filtro de combustible separador de agua",
-          "variante": "Sin sensor"
+          "nombre": "Filtro de combustible separador de agua"
         },
         {
           "clave": "kit-de-manguera-de-combustible-8-ft",
@@ -1036,6 +1006,61 @@
           "ordenFamilia": 10,
           "nombre": "Kit de manguera de combustible",
           "pies": 8
+        },
+        {
+          "clave": "bateria-105a-17-placas-570-cca-bosch",
+          "descripcion": "BATERIA [105A/17 PLACAS/570 CCA] -BOSCH-",
+          "categoria": "opcional",
+          "cantidad": 1,
+          "grupo": "bateria",
+          "familia": "bateria",
+          "sistema": "electrico",
+          "ordenFamilia": 20,
+          "nombre": "Batería Bosch",
+          "variante": "105A / 17 placas / 570 CCA"
+        },
+        {
+          "clave": "bateria-70a-13-placas-600-cca-bosch",
+          "descripcion": "BATERIA [70A/13 PLACAS/600 CCA] -BOSCH-",
+          "categoria": "opcional",
+          "cantidad": 1,
+          "grupo": "bateria",
+          "familia": "bateria",
+          "sistema": "electrico",
+          "ordenFamilia": 20,
+          "nombre": "Batería Bosch",
+          "variante": "70A / 13 placas / 600 CCA"
+        },
+        {
+          "clave": "protector-de-terminal-de-bateria-pack-x-2-unid",
+          "descripcion": "PROTECTOR DE TERMINAL DE BATERIA (Pack x 2 unid.)",
+          "categoria": "opcional",
+          "cantidad": 1,
+          "familia": "protector-terminal",
+          "sistema": "electrico",
+          "ordenFamilia": 30,
+          "nombre": "Protector de terminal de batería"
+        },
+        {
+          "clave": "set-de-bornes-para-bateria-pack-x-2-unid",
+          "descripcion": "SET DE BORNES PARA BATERIA (Pack x 2 unid.)",
+          "categoria": "opcional",
+          "cantidad": 1,
+          "familia": "bornes",
+          "sistema": "electrico",
+          "ordenFamilia": 50,
+          "nombre": "Bornes de batería"
+        },
+        {
+          "clave": "manubrio-60hp",
+          "descripcion": "MANUBRIO [60HP]",
+          "categoria": "incluido",
+          "cantidad": 1,
+          "familia": "mando",
+          "sistema": "control",
+          "ordenFamilia": 10,
+          "nombre": "Mando popero",
+          "foto": "accesorios/accesorio-65-4d0e10d7da39.webp"
         }
       ]
     },
@@ -1044,14 +1069,15 @@
       "modelo": "75ELPT",
       "items": [
         {
-          "clave": "kit-de-tacometro-smartcraft-sc1000-fondo-negro-7k",
-          "descripcion": "KIT DE TACÓMETRO SMARTCRAFT® SC1000 FONDO NEGRO 7K",
+          "clave": "tacometro-sc1000",
+          "descripcion": "TACOMETRO SC1000",
           "categoria": "incluido",
           "cantidad": 1,
           "familia": "tacometro",
           "sistema": "electrico",
           "ordenFamilia": 60,
           "nombre": "Tacómetro SmartCraft SC1000",
+          "foto": "accesorios/accesorio-43-6a1cc2f80e6c.webp",
           "variante": "SC1000"
         },
         {
@@ -1074,15 +1100,14 @@
           "familia": "filtro",
           "sistema": "alimentacion",
           "ordenFamilia": 20,
-          "nombre": "Filtro de combustible separador de agua",
-          "variante": "Sin sensor"
+          "nombre": "Filtro de combustible separador de agua"
         },
         {
           "clave": "control-remoto-tipo-consola-gen-ii",
           "descripcion": "CONTROL REMOTO TIPO CONSOLA [GEN II]",
           "categoria": "obligatorio",
           "cantidad": 1,
-          "familia": "control-remoto",
+          "familia": "mando",
           "sistema": "control",
           "ordenFamilia": 10,
           "nombre": "Control remoto tipo consola Gen II",
@@ -1188,7 +1213,8 @@
           "categoria": "obligatorio",
           "cantidad": 1,
           "familia": "manguera-corrugada",
-          "ordenFamilia": 25,
+          "sistema": "control",
+          "ordenFamilia": 80,
           "nombre": "Set de manguera corrugada",
           "pies": 4.92
         },
@@ -1199,6 +1225,7 @@
           "cantidad": 1,
           "grupo": "helice",
           "familia": "helice",
+          "sistema": "propulsion",
           "ordenFamilia": 10,
           "nombre": "Hélice de aluminio",
           "variante": "3X16X11",
@@ -1211,36 +1238,11 @@
           "cantidad": 1,
           "grupo": "helice",
           "familia": "helice",
+          "sistema": "propulsion",
           "ordenFamilia": 10,
           "nombre": "Hélice de aluminio",
           "variante": "3X16X13",
           "material": "aluminio"
-        },
-        {
-          "clave": "cable-de-aceleracion-cambios-mercury-32ft-9-8m",
-          "descripcion": "CABLE DE ACELERACION/CAMBIOS MERCURY (32FT / 9.8M)",
-          "categoria": "medida",
-          "cantidad": 2,
-          "grupo": "cable",
-          "familia": "cable-aceleracion",
-          "sistema": "control",
-          "ordenFamilia": 20,
-          "nombre": "Cable de aceleración y cambios",
-          "marca": "Mercury",
-          "pies": 32
-        },
-        {
-          "clave": "cable-de-aceleracion-cambios-mercury-36ft-10-9m",
-          "descripcion": "CABLE DE ACELERACION/CAMBIOS MERCURY (36FT / 10.9M)",
-          "categoria": "medida",
-          "cantidad": 2,
-          "grupo": "cable",
-          "familia": "cable-aceleracion",
-          "sistema": "control",
-          "ordenFamilia": 20,
-          "nombre": "Cable de aceleración y cambios",
-          "marca": "Mercury",
-          "pies": 36
         },
         {
           "clave": "cable-de-aceleracion-cambios-mercury-40ft-12-2m",
@@ -1410,14 +1412,15 @@
       "modelo": "75ELHPT",
       "items": [
         {
-          "clave": "kit-de-tacometro-smartcraft-sc1000-fondo-negro-7k",
-          "descripcion": "KIT DE TACÓMETRO SMARTCRAFT® SC1000 FONDO NEGRO 7K",
+          "clave": "tacometro-sc1000",
+          "descripcion": "TACOMETRO SC1000",
           "categoria": "incluido",
           "cantidad": 1,
           "familia": "tacometro",
           "sistema": "electrico",
           "ordenFamilia": 60,
           "nombre": "Tacómetro SmartCraft SC1000",
+          "foto": "accesorios/accesorio-43-6a1cc2f80e6c.webp",
           "variante": "SC1000"
         },
         {
@@ -1463,28 +1466,62 @@
           "pies": 12
         },
         {
-          "clave": "helice-3x16x11-aluminio",
-          "descripcion": "HELICE (3X16X11) ALUMINIO",
-          "categoria": "medida",
-          "cantidad": 1,
-          "grupo": "helice",
-          "familia": "helice",
-          "ordenFamilia": 10,
-          "nombre": "Hélice de aluminio",
-          "variante": "3X16X11",
-          "material": "aluminio"
-        },
-        {
           "clave": "helice-3x16x13-aluminio",
           "descripcion": "HELICE (3X16X13) ALUMINIO",
           "categoria": "medida",
           "cantidad": 1,
           "grupo": "helice",
           "familia": "helice",
+          "sistema": "propulsion",
           "ordenFamilia": 10,
           "nombre": "Hélice de aluminio",
           "variante": "3X16X13",
           "material": "aluminio"
+        },
+        {
+          "clave": "filtro-de-combustible-separador-de-agua-externo-de-10-micrones",
+          "descripcion": "FILTRO DE COMBUSTIBLE SEPARADOR DE AGUA EXTERNO DE 10 MICRONES",
+          "categoria": "incluido",
+          "cantidad": 1,
+          "familia": "filtro",
+          "sistema": "alimentacion",
+          "ordenFamilia": 20,
+          "nombre": "Filtro de combustible separador de agua"
+        },
+        {
+          "clave": "set-de-cables-de-alimentacion-positivo-y-negativo",
+          "descripcion": "SET DE CABLES DE ALIMENTACIÓN POSITIVO Y NEGATIVO",
+          "categoria": "incluido",
+          "cantidad": 1,
+          "familia": "cable-bateria",
+          "sistema": "electrico",
+          "ordenFamilia": 10,
+          "nombre": "Cables de batería (+ y −)",
+          "variante": "4 AWG",
+          "pies": 12
+        },
+        {
+          "clave": "bateria-105a-17-placas-570-cca-bosch",
+          "descripcion": "BATERIA [105A/17 PLACAS/570 CCA] -BOSCH-",
+          "categoria": "opcional",
+          "cantidad": 1,
+          "grupo": "bateria",
+          "familia": "bateria",
+          "sistema": "electrico",
+          "ordenFamilia": 20,
+          "nombre": "Batería Bosch",
+          "variante": "105A / 17 placas / 570 CCA"
+        },
+        {
+          "clave": "mando-en-popa-adavanced-tiller-75hp-115hp",
+          "descripcion": "MANDO EN POPA ADAVANCED TILLER [75HP] [115HP]",
+          "categoria": "incluido",
+          "cantidad": 1,
+          "familia": "mando",
+          "sistema": "control",
+          "ordenFamilia": 10,
+          "nombre": "Mando popero",
+          "foto": "accesorios/accesorio-67-d8410069de20.webp"
         }
       ]
     },
@@ -1493,14 +1530,15 @@
       "modelo": "90EXLPT",
       "items": [
         {
-          "clave": "kit-de-tacometro-smartcraft-sc1000-fondo-negro-7k",
-          "descripcion": "KIT DE TACÓMETRO SMARTCRAFT® SC1000 FONDO NEGRO 7K",
+          "clave": "tacometro-sc1000",
+          "descripcion": "TACOMETRO SC1000",
           "categoria": "incluido",
           "cantidad": 1,
           "familia": "tacometro",
           "sistema": "electrico",
           "ordenFamilia": 60,
           "nombre": "Tacómetro SmartCraft SC1000",
+          "foto": "accesorios/accesorio-43-6a1cc2f80e6c.webp",
           "variante": "SC1000"
         },
         {
@@ -1523,15 +1561,14 @@
           "familia": "filtro",
           "sistema": "alimentacion",
           "ordenFamilia": 20,
-          "nombre": "Filtro de combustible separador de agua",
-          "variante": "Sin sensor"
+          "nombre": "Filtro de combustible separador de agua"
         },
         {
           "clave": "control-remoto-tipo-consola-gen-ii",
           "descripcion": "CONTROL REMOTO TIPO CONSOLA [GEN II]",
           "categoria": "obligatorio",
           "cantidad": 1,
-          "familia": "control-remoto",
+          "familia": "mando",
           "sistema": "control",
           "ordenFamilia": 10,
           "nombre": "Control remoto tipo consola Gen II",
@@ -1637,7 +1674,8 @@
           "categoria": "obligatorio",
           "cantidad": 1,
           "familia": "manguera-corrugada",
-          "ordenFamilia": 25,
+          "sistema": "control",
+          "ordenFamilia": 80,
           "nombre": "Set de manguera corrugada",
           "pies": 4.92
         },
@@ -1648,6 +1686,7 @@
           "cantidad": 1,
           "grupo": "helice",
           "familia": "helice",
+          "sistema": "propulsion",
           "ordenFamilia": 10,
           "nombre": "Hélice de aluminio",
           "variante": "3X16X11",
@@ -1660,36 +1699,11 @@
           "cantidad": 1,
           "grupo": "helice",
           "familia": "helice",
+          "sistema": "propulsion",
           "ordenFamilia": 10,
           "nombre": "Hélice de aluminio",
           "variante": "3X16X13",
           "material": "aluminio"
-        },
-        {
-          "clave": "cable-de-aceleracion-cambios-mercury-32ft-9-8m",
-          "descripcion": "CABLE DE ACELERACION/CAMBIOS MERCURY (32FT / 9.8M)",
-          "categoria": "medida",
-          "cantidad": 2,
-          "grupo": "cable",
-          "familia": "cable-aceleracion",
-          "sistema": "control",
-          "ordenFamilia": 20,
-          "nombre": "Cable de aceleración y cambios",
-          "marca": "Mercury",
-          "pies": 32
-        },
-        {
-          "clave": "cable-de-aceleracion-cambios-mercury-36ft-10-9m",
-          "descripcion": "CABLE DE ACELERACION/CAMBIOS MERCURY (36FT / 10.9M)",
-          "categoria": "medida",
-          "cantidad": 2,
-          "grupo": "cable",
-          "familia": "cable-aceleracion",
-          "sistema": "control",
-          "ordenFamilia": 20,
-          "nombre": "Cable de aceleración y cambios",
-          "marca": "Mercury",
-          "pies": 36
         },
         {
           "clave": "cable-de-aceleracion-cambios-mercury-40ft-12-2m",
@@ -1859,14 +1873,15 @@
       "modelo": "90EXLHPT",
       "items": [
         {
-          "clave": "kit-de-tacometro-smartcraft-sc1000-fondo-negro-7k",
-          "descripcion": "KIT DE TACÓMETRO SMARTCRAFT® SC1000 FONDO NEGRO 7K",
+          "clave": "tacometro-sc1000",
+          "descripcion": "TACOMETRO SC1000",
           "categoria": "incluido",
           "cantidad": 1,
           "familia": "tacometro",
           "sistema": "electrico",
           "ordenFamilia": 60,
           "nombre": "Tacómetro SmartCraft SC1000",
+          "foto": "accesorios/accesorio-43-6a1cc2f80e6c.webp",
           "variante": "SC1000"
         },
         {
@@ -1890,18 +1905,6 @@
           "nombre": "Manguera de combustible",
           "variante": "3/8″",
           "pies": 12
-        },
-        {
-          "clave": "helice-3x16x11-aluminio",
-          "descripcion": "HELICE (3X16X11) ALUMINIO",
-          "categoria": "medida",
-          "cantidad": 1,
-          "grupo": "helice",
-          "familia": "helice",
-          "ordenFamilia": 10,
-          "nombre": "Hélice de aluminio",
-          "variante": "3X16X11",
-          "material": "aluminio"
         },
         {
           "clave": "helice-3x16x13-aluminio",
@@ -1910,335 +1913,33 @@
           "cantidad": 1,
           "grupo": "helice",
           "familia": "helice",
+          "sistema": "propulsion",
           "ordenFamilia": 10,
           "nombre": "Hélice de aluminio",
           "variante": "3X16X13",
           "material": "aluminio"
-        }
-      ]
-    },
-    {
-      "tipo": "4-tiempos",
-      "modelo": "115EXLPT",
-      "items": [
+        },
         {
-          "clave": "kit-de-tacometro-smartcraft-sc1000-fondo-negro-7k",
-          "descripcion": "KIT DE TACÓMETRO SMARTCRAFT® SC1000 FONDO NEGRO 7K",
+          "clave": "mando-en-popa-adavanced-tiller-75hp-115hp",
+          "descripcion": "MANDO EN POPA ADAVANCED TILLER [75HP] [115HP]",
           "categoria": "incluido",
           "cantidad": 1,
-          "familia": "tacometro",
-          "sistema": "electrico",
-          "ordenFamilia": 60,
-          "nombre": "Tacómetro SmartCraft SC1000",
-          "variante": "SC1000"
-        },
-        {
-          "clave": "control-remoto-tipo-consola-gen-ii",
-          "descripcion": "CONTROL REMOTO TIPO CONSOLA [GEN II]",
-          "categoria": "obligatorio",
-          "cantidad": 1,
-          "familia": "control-remoto",
+          "familia": "mando",
           "sistema": "control",
           "ordenFamilia": 10,
-          "nombre": "Control remoto tipo consola Gen II",
-          "variante": "Gen II"
-        },
-        {
-          "clave": "base-p-interruptor-de-encendido-de-motor",
-          "descripcion": "BASE P/INTERRUPTOR DE ENCENDIDO DE MOTOR",
-          "categoria": "obligatorio",
-          "cantidad": 1,
-          "familia": "base-interruptor",
-          "sistema": "control",
-          "ordenFamilia": 50,
-          "nombre": "Base del interruptor de encendido"
-        },
-        {
-          "clave": "interruptor-de-parada-de-emergencia",
-          "descripcion": "INTERRUPTOR DE PARADA DE EMERGENCIA",
-          "categoria": "obligatorio",
-          "cantidad": 1,
-          "familia": "interruptor-parada",
-          "sistema": "control",
-          "ordenFamilia": 60,
-          "nombre": "Interruptor de parada de emergencia"
-        },
-        {
-          "clave": "caja-de-empalmes-5-entradas",
-          "descripcion": "CAJA DE EMPALMES (5 ENTRADAS)",
-          "categoria": "obligatorio",
-          "cantidad": 1,
-          "familia": "caja-empalmes",
-          "sistema": "electrico",
-          "ordenFamilia": 80,
-          "nombre": "Caja de empalmes de 5 entradas",
-          "variante": "5 entradas"
-        },
-        {
-          "clave": "interruptor-de-bateria-on-off",
-          "descripcion": "INTERRUPTOR DE BATERIA (ON/OFF)",
-          "categoria": "obligatorio",
-          "cantidad": 1,
-          "familia": "interruptor-bateria",
-          "sistema": "electrico",
-          "ordenFamilia": 40,
-          "nombre": "Interruptor de batería"
-        },
-        {
-          "clave": "set-de-bornes-para-bateria-pack-x-2-unid",
-          "descripcion": "SET DE BORNES PARA BATERIA (Pack x 2 unid.)",
-          "categoria": "obligatorio",
-          "cantidad": 1,
-          "familia": "bornes",
-          "sistema": "electrico",
-          "ordenFamilia": 50,
-          "nombre": "Bornes de batería"
-        },
-        {
-          "clave": "protector-de-terminal-de-bateria-pack-x-2-unid",
-          "descripcion": "PROTECTOR DE TERMINAL DE BATERIA (Pack x 2 unid.)",
-          "categoria": "obligatorio",
-          "cantidad": 1,
-          "familia": "protector-terminal",
-          "sistema": "electrico",
-          "ordenFamilia": 30,
-          "nombre": "Protector de terminal de batería"
+          "nombre": "Mando popero",
+          "foto": "accesorios/accesorio-67-d8410069de20.webp"
         },
         {
           "clave": "bateria-105a-17-placas-570-cca-bosch",
           "descripcion": "BATERIA [105A/17 PLACAS/570 CCA] -BOSCH-",
-          "categoria": "obligatorio",
+          "categoria": "opcional",
           "cantidad": 1,
           "familia": "bateria",
           "sistema": "electrico",
           "ordenFamilia": 20,
           "nombre": "Batería Bosch",
           "variante": "105A / 17 placas / 570 CCA"
-        },
-        {
-          "clave": "manguera-de-combustible-3-8-12-ft",
-          "descripcion": "MANGUERA DE COMBUSTIBLE 3/8\" (12 FT)",
-          "categoria": "obligatorio",
-          "cantidad": 1,
-          "familia": "manguera-combustible",
-          "sistema": "alimentacion",
-          "ordenFamilia": 10,
-          "nombre": "Manguera de combustible",
-          "variante": "3/8″",
-          "pies": 12
-        },
-        {
-          "clave": "set-de-manguera-corrugada",
-          "descripcion": "SET DE MANGUERA CORRUGADA",
-          "categoria": "obligatorio",
-          "cantidad": 1,
-          "familia": "manguera-corrugada",
-          "ordenFamilia": 25,
-          "nombre": "Set de manguera corrugada",
-          "pies": 4.92
-        },
-        {
-          "clave": "helice-3x16x11-aluminio",
-          "descripcion": "HELICE (3X16X11) ALUMINIO",
-          "categoria": "obligatorio",
-          "cantidad": 1,
-          "familia": "helice",
-          "ordenFamilia": 10,
-          "nombre": "Hélice de aluminio",
-          "variante": "3X16X11",
-          "material": "aluminio"
-        },
-        {
-          "clave": "cable-de-aceleracion-cambios-uflex-46ft-14-0m",
-          "descripcion": "CABLE DE ACELERACION/CAMBIOS UFLEX (46FT / 14.0M)",
-          "categoria": "obligatorio",
-          "cantidad": 2,
-          "familia": "cable-aceleracion",
-          "sistema": "control",
-          "ordenFamilia": 20,
-          "nombre": "Cable de aceleración y cambios",
-          "marca": "Uflex",
-          "pies": 46
-        },
-        {
-          "clave": "interruptores-de-encendido-de-motor-con-llave-p-instalacion-con-arnes-electrico-de-40ft-12-1m",
-          "descripcion": "INTERRUPTORES DE ENCENDIDO DE MOTOR CON LLAVE P/INSTALACIÓN CON ARNÉS ELECTRICO DE (40FT/12.1M)",
-          "categoria": "obligatorio",
-          "cantidad": 1,
-          "familia": "chapa",
-          "sistema": "control",
-          "ordenFamilia": 30,
-          "nombre": "Arnés de control",
-          "pies": 40
-        },
-        {
-          "clave": "extension-de-arnes-6ft-1-80m",
-          "descripcion": "EXTENSIÓN DE ARNES (6FT / 1.80M)",
-          "categoria": "medida",
-          "cantidad": "elige",
-          "grupo": "extension",
-          "familia": "extension",
-          "sistema": "control",
-          "ordenFamilia": 40,
-          "nombre": "Extensión de arnés",
-          "pies": 6
-        },
-        {
-          "clave": "extension-de-arnes-10ft-3-05m",
-          "descripcion": "EXTENSIÓN DE ARNES (10FT / 3.05M)",
-          "categoria": "medida",
-          "cantidad": "elige",
-          "grupo": "extension",
-          "familia": "extension",
-          "sistema": "control",
-          "ordenFamilia": 40,
-          "nombre": "Extensión de arnés",
-          "pies": 10
-        },
-        {
-          "clave": "extension-de-arnes-15ft-4-60m",
-          "descripcion": "EXTENSIÓN DE ARNES (15FT / 4.60M)",
-          "categoria": "medida",
-          "cantidad": "elige",
-          "grupo": "extension",
-          "familia": "extension",
-          "sistema": "control",
-          "ordenFamilia": 40,
-          "nombre": "Extensión de arnés",
-          "pies": 15
-        },
-        {
-          "clave": "extension-de-arnes-20ft-6-1m",
-          "descripcion": "EXTENSIÓN DE ARNES (20FT / 6.1M)",
-          "categoria": "medida",
-          "cantidad": "elige",
-          "grupo": "extension",
-          "familia": "extension",
-          "sistema": "control",
-          "ordenFamilia": 40,
-          "nombre": "Extensión de arnés",
-          "pies": 20
-        },
-        {
-          "clave": "extension-de-arnes-25ft-7-6m",
-          "descripcion": "EXTENSIÓN DE ARNES (25FT / 7.6M)",
-          "categoria": "medida",
-          "cantidad": "elige",
-          "grupo": "extension",
-          "familia": "extension",
-          "sistema": "control",
-          "ordenFamilia": 40,
-          "nombre": "Extensión de arnés",
-          "pies": 25
-        },
-        {
-          "clave": "extension-de-arnes-30ft-9-1m",
-          "descripcion": "EXTENSIÓN DE ARNES (30FT / 9.1M)",
-          "categoria": "medida",
-          "cantidad": "elige",
-          "grupo": "extension",
-          "familia": "extension",
-          "sistema": "control",
-          "ordenFamilia": 40,
-          "nombre": "Extensión de arnés",
-          "pies": 30
-        },
-        {
-          "clave": "set-de-manguera-corrugada-2",
-          "descripcion": "SET DE MANGUERA CORRUGADA",
-          "categoria": "obligatorio",
-          "cantidad": 1,
-          "familia": "manguera-corrugada",
-          "ordenFamilia": 25,
-          "nombre": "Set de manguera corrugada",
-          "pies": 4.92
-        }
-      ]
-    },
-    {
-      "tipo": "4-tiempos",
-      "modelo": "115EXLHPT",
-      "items": [
-        {
-          "clave": "kit-de-tacometro-smartcraft-sc1000-fondo-negro-7k",
-          "descripcion": "KIT DE TACÓMETRO SMARTCRAFT® SC1000 FONDO NEGRO 7K",
-          "categoria": "incluido",
-          "cantidad": 1,
-          "familia": "tacometro",
-          "sistema": "electrico",
-          "ordenFamilia": 60,
-          "nombre": "Tacómetro SmartCraft SC1000",
-          "variante": "SC1000"
-        },
-        {
-          "clave": "sensor-de-presion-de-agua",
-          "descripcion": "SENSOR DE PRESIÓN DE AGUA",
-          "categoria": "obligatorio",
-          "cantidad": 1,
-          "familia": "sensor-presion",
-          "sistema": "electrico",
-          "ordenFamilia": 90,
-          "nombre": "Sensor de presión de agua"
-        },
-        {
-          "clave": "set-de-bornes-para-bateria-pack-x-2-unid",
-          "descripcion": "SET DE BORNES PARA BATERIA (Pack x 2 unid.)",
-          "categoria": "obligatorio",
-          "cantidad": 1,
-          "familia": "bornes",
-          "sistema": "electrico",
-          "ordenFamilia": 50,
-          "nombre": "Bornes de batería"
-        },
-        {
-          "clave": "protector-de-terminal-de-bateria-pack-x-2-unid",
-          "descripcion": "PROTECTOR DE TERMINAL DE BATERIA (Pack x 2 unid.)",
-          "categoria": "obligatorio",
-          "cantidad": 1,
-          "familia": "protector-terminal",
-          "sistema": "electrico",
-          "ordenFamilia": 30,
-          "nombre": "Protector de terminal de batería"
-        },
-        {
-          "clave": "manguera-de-combustible-3-8-12-ft",
-          "descripcion": "MANGUERA DE COMBUSTIBLE 3/8\" (12 FT)",
-          "categoria": "obligatorio",
-          "cantidad": 1,
-          "familia": "manguera-combustible",
-          "sistema": "alimentacion",
-          "ordenFamilia": 10,
-          "nombre": "Manguera de combustible",
-          "variante": "3/8″",
-          "pies": 12
-        },
-        {
-          "clave": "helice-3x16x11-aluminio",
-          "descripcion": "HELICE (3X16X11) ALUMINIO",
-          "categoria": "obligatorio",
-          "cantidad": 1,
-          "familia": "helice",
-          "ordenFamilia": 10,
-          "nombre": "Hélice de aluminio",
-          "variante": "3X16X11",
-          "material": "aluminio"
-        }
-      ]
-    },
-    {
-      "tipo": "4-tiempos",
-      "modelo": "150EXLPT",
-      "items": [
-        {
-          "clave": "kit-de-tacometro-smartcraft-sc1000-fondo-negro-7k",
-          "descripcion": "KIT DE TACÓMETRO SMARTCRAFT® SC1000 FONDO NEGRO 7K",
-          "categoria": "incluido",
-          "cantidad": 1,
-          "familia": "tacometro",
-          "sistema": "electrico",
-          "ordenFamilia": 60,
-          "nombre": "Tacómetro SmartCraft SC1000",
-          "variante": "SC1000"
         },
         {
           "clave": "filtro-de-combustible-separador-de-agua-externo-de-10-micrones",
@@ -2248,15 +1949,500 @@
           "familia": "filtro",
           "sistema": "alimentacion",
           "ordenFamilia": 20,
-          "nombre": "Filtro de combustible separador de agua",
-          "variante": "Sin sensor"
+          "nombre": "Filtro de combustible separador de agua"
+        },
+        {
+          "clave": "set-de-cables-de-alimentacion-positivo-y-negativo",
+          "descripcion": "SET DE CABLES DE ALIMENTACIÓN POSITIVO Y NEGATIVO",
+          "categoria": "incluido",
+          "cantidad": 1,
+          "familia": "cable-bateria",
+          "sistema": "electrico",
+          "ordenFamilia": 10,
+          "nombre": "Cables de batería (+ y −)",
+          "variante": "4 AWG",
+          "pies": 12
+        },
+        {
+          "clave": "protector-de-terminal-de-bateria-pack-x-2-unid",
+          "descripcion": "PROTECTOR DE TERMINAL DE BATERIA (Pack x 2 unid.)",
+          "categoria": "obligatorio",
+          "cantidad": 1,
+          "familia": "protector-terminal",
+          "sistema": "electrico",
+          "ordenFamilia": 30,
+          "nombre": "Protector de terminal de batería"
+        },
+        {
+          "clave": "set-de-bornes-para-bateria-pack-x-2-unid",
+          "descripcion": "SET DE BORNES PARA BATERIA (Pack x 2 unid.)",
+          "categoria": "obligatorio",
+          "cantidad": 1,
+          "familia": "bornes",
+          "sistema": "electrico",
+          "ordenFamilia": 50,
+          "nombre": "Bornes de batería"
+        }
+      ]
+    },
+    {
+      "tipo": "4-tiempos",
+      "modelo": "115EXLPT",
+      "items": [
+        {
+          "clave": "tacometro-sc1000",
+          "descripcion": "TACOMETRO SC1000",
+          "categoria": "incluido",
+          "cantidad": 1,
+          "familia": "tacometro",
+          "sistema": "electrico",
+          "ordenFamilia": 60,
+          "nombre": "Tacómetro SmartCraft SC1000",
+          "foto": "accesorios/accesorio-43-6a1cc2f80e6c.webp",
+          "variante": "SC1000"
         },
         {
           "clave": "control-remoto-tipo-consola-gen-ii",
           "descripcion": "CONTROL REMOTO TIPO CONSOLA [GEN II]",
           "categoria": "obligatorio",
           "cantidad": 1,
-          "familia": "control-remoto",
+          "familia": "mando",
+          "sistema": "control",
+          "ordenFamilia": 10,
+          "nombre": "Control remoto tipo consola Gen II",
+          "variante": "Gen II"
+        },
+        {
+          "clave": "base-p-interruptor-de-encendido-de-motor",
+          "descripcion": "BASE P/INTERRUPTOR DE ENCENDIDO DE MOTOR",
+          "categoria": "obligatorio",
+          "cantidad": 1,
+          "familia": "base-interruptor",
+          "sistema": "control",
+          "ordenFamilia": 50,
+          "nombre": "Base del interruptor de encendido"
+        },
+        {
+          "clave": "interruptor-de-parada-de-emergencia",
+          "descripcion": "INTERRUPTOR DE PARADA DE EMERGENCIA",
+          "categoria": "obligatorio",
+          "cantidad": 1,
+          "familia": "interruptor-parada",
+          "sistema": "control",
+          "ordenFamilia": 60,
+          "nombre": "Interruptor de parada de emergencia"
+        },
+        {
+          "clave": "caja-de-empalmes-5-entradas",
+          "descripcion": "CAJA DE EMPALMES (5 ENTRADAS)",
+          "categoria": "obligatorio",
+          "cantidad": 1,
+          "familia": "caja-empalmes",
+          "sistema": "electrico",
+          "ordenFamilia": 80,
+          "nombre": "Caja de empalmes de 5 entradas",
+          "variante": "5 entradas"
+        },
+        {
+          "clave": "interruptor-de-bateria-on-off",
+          "descripcion": "INTERRUPTOR DE BATERIA (ON/OFF)",
+          "categoria": "obligatorio",
+          "cantidad": 1,
+          "familia": "interruptor-bateria",
+          "sistema": "electrico",
+          "ordenFamilia": 40,
+          "nombre": "Interruptor de batería"
+        },
+        {
+          "clave": "set-de-bornes-para-bateria-pack-x-2-unid",
+          "descripcion": "SET DE BORNES PARA BATERIA (Pack x 2 unid.)",
+          "categoria": "obligatorio",
+          "cantidad": 1,
+          "familia": "bornes",
+          "sistema": "electrico",
+          "ordenFamilia": 50,
+          "nombre": "Bornes de batería"
+        },
+        {
+          "clave": "protector-de-terminal-de-bateria-pack-x-2-unid",
+          "descripcion": "PROTECTOR DE TERMINAL DE BATERIA (Pack x 2 unid.)",
+          "categoria": "obligatorio",
+          "cantidad": 1,
+          "familia": "protector-terminal",
+          "sistema": "electrico",
+          "ordenFamilia": 30,
+          "nombre": "Protector de terminal de batería"
+        },
+        {
+          "clave": "bateria-105a-17-placas-570-cca-bosch",
+          "descripcion": "BATERIA [105A/17 PLACAS/570 CCA] -BOSCH-",
+          "categoria": "obligatorio",
+          "cantidad": 1,
+          "familia": "bateria",
+          "sistema": "electrico",
+          "ordenFamilia": 20,
+          "nombre": "Batería Bosch",
+          "variante": "105A / 17 placas / 570 CCA"
+        },
+        {
+          "clave": "manguera-de-combustible-3-8-12-ft",
+          "descripcion": "MANGUERA DE COMBUSTIBLE 3/8\" (12 FT)",
+          "categoria": "obligatorio",
+          "cantidad": 1,
+          "familia": "manguera-combustible",
+          "sistema": "alimentacion",
+          "ordenFamilia": 10,
+          "nombre": "Manguera de combustible",
+          "variante": "3/8″",
+          "pies": 12
+        },
+        {
+          "clave": "set-de-manguera-corrugada",
+          "descripcion": "SET DE MANGUERA CORRUGADA",
+          "categoria": "obligatorio",
+          "cantidad": 1,
+          "familia": "manguera-corrugada",
+          "sistema": "control",
+          "ordenFamilia": 80,
+          "nombre": "Set de manguera corrugada",
+          "pies": 4.92
+        },
+        {
+          "clave": "cable-de-aceleracion-cambios-mercury-40ft-12-2m",
+          "descripcion": "CABLE DE ACELERACION/CAMBIOS MERCURY (40FT / 12.2M)",
+          "categoria": "medida",
+          "cantidad": 2,
+          "grupo": "cable",
+          "familia": "cable-aceleracion",
+          "sistema": "control",
+          "ordenFamilia": 20,
+          "nombre": "Cable de aceleración y cambios",
+          "marca": "Mercury",
+          "pies": 40
+        },
+        {
+          "clave": "cable-de-aceleracion-cambios-uflex-42ft-12-8m",
+          "descripcion": "CABLE DE ACELERACION/CAMBIOS UFLEX (42FT / 12.8M)",
+          "categoria": "medida",
+          "cantidad": 2,
+          "grupo": "cable",
+          "familia": "cable-aceleracion",
+          "sistema": "control",
+          "ordenFamilia": 20,
+          "nombre": "Cable de aceleración y cambios",
+          "marca": "Uflex",
+          "pies": 42
+        },
+        {
+          "clave": "cable-de-aceleracion-cambios-uflex-44ft-13-4m",
+          "descripcion": "CABLE DE ACELERACION/CAMBIOS UFLEX (44FT / 13.4M)",
+          "categoria": "medida",
+          "cantidad": 2,
+          "grupo": "cable",
+          "familia": "cable-aceleracion",
+          "sistema": "control",
+          "ordenFamilia": 20,
+          "nombre": "Cable de aceleración y cambios",
+          "marca": "Uflex",
+          "pies": 44
+        },
+        {
+          "clave": "cable-de-aceleracion-cambios-uflex-46ft-14-0m",
+          "descripcion": "CABLE DE ACELERACION/CAMBIOS UFLEX (46FT / 14.0M)",
+          "categoria": "medida",
+          "cantidad": 2,
+          "grupo": "cable",
+          "familia": "cable-aceleracion",
+          "sistema": "control",
+          "ordenFamilia": 20,
+          "nombre": "Cable de aceleración y cambios",
+          "marca": "Uflex",
+          "pies": 46
+        },
+        {
+          "clave": "cable-de-aceleracion-cambios-uflex-48ft-14-6m",
+          "descripcion": "CABLE DE ACELERACION/CAMBIOS UFLEX (48FT / 14.6M)",
+          "categoria": "medida",
+          "cantidad": 2,
+          "grupo": "cable",
+          "familia": "cable-aceleracion",
+          "sistema": "control",
+          "ordenFamilia": 20,
+          "nombre": "Cable de aceleración y cambios",
+          "marca": "Uflex",
+          "pies": 48
+        },
+        {
+          "clave": "interruptores-de-encendido-de-motor-con-llave-p-instalacion-con-arnes-electrico-de-30ft-9-1m",
+          "descripcion": "INTERRUPTORES DE ENCENDIDO DE MOTOR CON LLAVE P/INSTALACIÓN CON ARNÉS ELECTRICO DE (30FT/9.1M)",
+          "categoria": "medida",
+          "cantidad": 1,
+          "grupo": "llave",
+          "familia": "chapa",
+          "sistema": "control",
+          "ordenFamilia": 30,
+          "nombre": "Arnés de control",
+          "pies": 30
+        },
+        {
+          "clave": "interruptores-de-encendido-de-motor-con-llave-p-instalacion-con-arnes-electrico-de-40ft-12-1m",
+          "descripcion": "INTERRUPTORES DE ENCENDIDO DE MOTOR CON LLAVE P/INSTALACIÓN CON ARNÉS ELECTRICO DE (40FT/12.1M)",
+          "categoria": "medida",
+          "cantidad": 1,
+          "grupo": "llave",
+          "familia": "chapa",
+          "sistema": "control",
+          "ordenFamilia": 30,
+          "nombre": "Arnés de control",
+          "pies": 40
+        },
+        {
+          "clave": "extension-de-arnes-6ft-1-80m",
+          "descripcion": "EXTENSIÓN DE ARNES (6FT / 1.80M)",
+          "categoria": "medida",
+          "cantidad": "elige",
+          "grupo": "extension",
+          "familia": "extension",
+          "sistema": "control",
+          "ordenFamilia": 40,
+          "nombre": "Extensión de arnés",
+          "pies": 6
+        },
+        {
+          "clave": "extension-de-arnes-10ft-3-05m",
+          "descripcion": "EXTENSIÓN DE ARNES (10FT / 3.05M)",
+          "categoria": "medida",
+          "cantidad": "elige",
+          "grupo": "extension",
+          "familia": "extension",
+          "sistema": "control",
+          "ordenFamilia": 40,
+          "nombre": "Extensión de arnés",
+          "pies": 10
+        },
+        {
+          "clave": "extension-de-arnes-15ft-4-60m",
+          "descripcion": "EXTENSIÓN DE ARNES (15FT / 4.60M)",
+          "categoria": "medida",
+          "cantidad": "elige",
+          "grupo": "extension",
+          "familia": "extension",
+          "sistema": "control",
+          "ordenFamilia": 40,
+          "nombre": "Extensión de arnés",
+          "pies": 15
+        },
+        {
+          "clave": "extension-de-arnes-20ft-6-1m",
+          "descripcion": "EXTENSIÓN DE ARNES (20FT / 6.1M)",
+          "categoria": "medida",
+          "cantidad": "elige",
+          "grupo": "extension",
+          "familia": "extension",
+          "sistema": "control",
+          "ordenFamilia": 40,
+          "nombre": "Extensión de arnés",
+          "pies": 20
+        },
+        {
+          "clave": "extension-de-arnes-25ft-7-6m",
+          "descripcion": "EXTENSIÓN DE ARNES (25FT / 7.6M)",
+          "categoria": "medida",
+          "cantidad": "elige",
+          "grupo": "extension",
+          "familia": "extension",
+          "sistema": "control",
+          "ordenFamilia": 40,
+          "nombre": "Extensión de arnés",
+          "pies": 25
+        },
+        {
+          "clave": "extension-de-arnes-30ft-9-1m",
+          "descripcion": "EXTENSIÓN DE ARNES (30FT / 9.1M)",
+          "categoria": "medida",
+          "cantidad": "elige",
+          "grupo": "extension",
+          "familia": "extension",
+          "sistema": "control",
+          "ordenFamilia": 40,
+          "nombre": "Extensión de arnés",
+          "pies": 30
+        },
+        {
+          "clave": "set-de-manguera-corrugada-2",
+          "descripcion": "SET DE MANGUERA CORRUGADA",
+          "categoria": "obligatorio",
+          "cantidad": 1,
+          "familia": "manguera-corrugada",
+          "sistema": "control",
+          "ordenFamilia": 80,
+          "nombre": "Set de manguera corrugada",
+          "pies": 4.92
+        },
+        {
+          "clave": "helice-3x16x13-aluminio",
+          "descripcion": "HELICE (3X16X13) ALUMINIO",
+          "categoria": "medida",
+          "cantidad": 1,
+          "grupo": "helice",
+          "familia": "helice",
+          "sistema": "propulsion",
+          "ordenFamilia": 10,
+          "nombre": "Hélice de aluminio",
+          "variante": "3X16X13",
+          "material": "aluminio"
+        },
+        {
+          "clave": "sensor-de-presion-de-agua",
+          "descripcion": "SENSOR DE PRESIÓN DE AGUA",
+          "categoria": "obligatorio",
+          "cantidad": 1,
+          "familia": "sensor-presion",
+          "sistema": "electrico",
+          "ordenFamilia": 90,
+          "nombre": "Sensor de presión de agua"
+        }
+      ]
+    },
+    {
+      "tipo": "4-tiempos",
+      "modelo": "115EXLHPT",
+      "items": [
+        {
+          "clave": "tacometro-sc1000",
+          "descripcion": "TACOMETRO SC1000",
+          "categoria": "incluido",
+          "cantidad": 1,
+          "familia": "tacometro",
+          "sistema": "electrico",
+          "ordenFamilia": 60,
+          "nombre": "Tacómetro SmartCraft SC1000",
+          "foto": "accesorios/accesorio-43-6a1cc2f80e6c.webp",
+          "variante": "SC1000"
+        },
+        {
+          "clave": "sensor-de-presion-de-agua",
+          "descripcion": "SENSOR DE PRESIÓN DE AGUA",
+          "categoria": "obligatorio",
+          "cantidad": 1,
+          "familia": "sensor-presion",
+          "sistema": "electrico",
+          "ordenFamilia": 90,
+          "nombre": "Sensor de presión de agua"
+        },
+        {
+          "clave": "set-de-bornes-para-bateria-pack-x-2-unid",
+          "descripcion": "SET DE BORNES PARA BATERIA (Pack x 2 unid.)",
+          "categoria": "obligatorio",
+          "cantidad": 1,
+          "familia": "bornes",
+          "sistema": "electrico",
+          "ordenFamilia": 50,
+          "nombre": "Bornes de batería"
+        },
+        {
+          "clave": "protector-de-terminal-de-bateria-pack-x-2-unid",
+          "descripcion": "PROTECTOR DE TERMINAL DE BATERIA (Pack x 2 unid.)",
+          "categoria": "obligatorio",
+          "cantidad": 1,
+          "familia": "protector-terminal",
+          "sistema": "electrico",
+          "ordenFamilia": 30,
+          "nombre": "Protector de terminal de batería"
+        },
+        {
+          "clave": "manguera-de-combustible-3-8-12-ft",
+          "descripcion": "MANGUERA DE COMBUSTIBLE 3/8\" (12 FT)",
+          "categoria": "obligatorio",
+          "cantidad": 1,
+          "familia": "manguera-combustible",
+          "sistema": "alimentacion",
+          "ordenFamilia": 10,
+          "nombre": "Manguera de combustible",
+          "variante": "3/8″",
+          "pies": 12
+        },
+        {
+          "clave": "mando-en-popa-adavanced-tiller-75hp-115hp",
+          "descripcion": "MANDO EN POPA ADAVANCED TILLER [75HP] [115HP]",
+          "categoria": "incluido",
+          "cantidad": 1,
+          "familia": "mando",
+          "sistema": "control",
+          "ordenFamilia": 10,
+          "nombre": "Mando popero",
+          "foto": "accesorios/accesorio-67-d8410069de20.webp"
+        },
+        {
+          "clave": "bateria-105a-17-placas-570-cca-bosch",
+          "descripcion": "BATERIA [105A/17 PLACAS/570 CCA] -BOSCH-",
+          "categoria": "opcional",
+          "cantidad": 1,
+          "familia": "bateria",
+          "sistema": "electrico",
+          "ordenFamilia": 20,
+          "nombre": "Batería Bosch",
+          "variante": "105A / 17 placas / 570 CCA"
+        },
+        {
+          "clave": "filtro-de-combustible-separador-de-agua-externo-de-10-micrones",
+          "descripcion": "FILTRO DE COMBUSTIBLE SEPARADOR DE AGUA EXTERNO DE 10 MICRONES",
+          "categoria": "incluido",
+          "cantidad": 1,
+          "familia": "filtro",
+          "sistema": "alimentacion",
+          "ordenFamilia": 20,
+          "nombre": "Filtro de combustible separador de agua"
+        },
+        {
+          "clave": "helice-3x16x13-aluminio",
+          "descripcion": "HELICE (3X16X13) ALUMINIO",
+          "categoria": "medida",
+          "cantidad": 1,
+          "grupo": "helice",
+          "familia": "helice",
+          "sistema": "propulsion",
+          "ordenFamilia": 10,
+          "nombre": "Hélice de aluminio",
+          "variante": "3X16X13",
+          "material": "aluminio"
+        },
+        {
+          "clave": "set-de-cables-de-alimentacion-positivo-y-negativo",
+          "descripcion": "SET DE CABLES DE ALIMENTACIÓN POSITIVO Y NEGATIVO",
+          "categoria": "incluido",
+          "cantidad": 1,
+          "familia": "cable-bateria",
+          "sistema": "electrico",
+          "ordenFamilia": 10,
+          "nombre": "Cables de batería (+ y −)",
+          "variante": "4 AWG",
+          "pies": 12
+        }
+      ]
+    },
+    {
+      "tipo": "4-tiempos",
+      "modelo": "150EXLPT",
+      "items": [
+        {
+          "clave": "tacometro-sc1000",
+          "descripcion": "TACOMETRO SC1000",
+          "categoria": "incluido",
+          "cantidad": 1,
+          "familia": "tacometro",
+          "sistema": "electrico",
+          "ordenFamilia": 60,
+          "nombre": "Tacómetro SmartCraft SC1000",
+          "foto": "accesorios/accesorio-43-6a1cc2f80e6c.webp",
+          "variante": "SC1000"
+        },
+        {
+          "clave": "control-remoto-tipo-consola-gen-ii",
+          "descripcion": "CONTROL REMOTO TIPO CONSOLA [GEN II]",
+          "categoria": "obligatorio",
+          "cantidad": 1,
+          "familia": "mando",
           "sistema": "control",
           "ordenFamilia": 10,
           "nombre": "Control remoto tipo consola Gen II",
@@ -2352,26 +2538,56 @@
           "categoria": "obligatorio",
           "cantidad": 1,
           "familia": "manguera-corrugada",
-          "ordenFamilia": 25,
+          "sistema": "control",
+          "ordenFamilia": 80,
           "nombre": "Set de manguera corrugada",
           "pies": 4.92
         },
         {
-          "clave": "helice-3x16x11-aluminio",
-          "descripcion": "HELICE (3X16X11) ALUMINIO",
-          "categoria": "obligatorio",
-          "cantidad": 1,
-          "familia": "helice",
-          "ordenFamilia": 10,
-          "nombre": "Hélice de aluminio",
-          "variante": "3X16X11",
-          "material": "aluminio"
+          "clave": "cable-de-aceleracion-cambios-mercury-40ft-12-2m",
+          "descripcion": "CABLE DE ACELERACION/CAMBIOS MERCURY (40FT / 12.2M)",
+          "categoria": "medida",
+          "cantidad": 2,
+          "grupo": "cable",
+          "familia": "cable-aceleracion",
+          "sistema": "control",
+          "ordenFamilia": 20,
+          "nombre": "Cable de aceleración y cambios",
+          "marca": "Mercury",
+          "pies": 40
+        },
+        {
+          "clave": "cable-de-aceleracion-cambios-uflex-42ft-12-8m",
+          "descripcion": "CABLE DE ACELERACION/CAMBIOS UFLEX (42FT / 12.8M)",
+          "categoria": "medida",
+          "cantidad": 2,
+          "grupo": "cable",
+          "familia": "cable-aceleracion",
+          "sistema": "control",
+          "ordenFamilia": 20,
+          "nombre": "Cable de aceleración y cambios",
+          "marca": "Uflex",
+          "pies": 42
+        },
+        {
+          "clave": "cable-de-aceleracion-cambios-uflex-44ft-13-4m",
+          "descripcion": "CABLE DE ACELERACION/CAMBIOS UFLEX (44FT / 13.4M)",
+          "categoria": "medida",
+          "cantidad": 2,
+          "grupo": "cable",
+          "familia": "cable-aceleracion",
+          "sistema": "control",
+          "ordenFamilia": 20,
+          "nombre": "Cable de aceleración y cambios",
+          "marca": "Uflex",
+          "pies": 44
         },
         {
           "clave": "cable-de-aceleracion-cambios-uflex-46ft-14-0m",
           "descripcion": "CABLE DE ACELERACION/CAMBIOS UFLEX (46FT / 14.0M)",
-          "categoria": "obligatorio",
+          "categoria": "medida",
           "cantidad": 2,
+          "grupo": "cable",
           "familia": "cable-aceleracion",
           "sistema": "control",
           "ordenFamilia": 20,
@@ -2380,10 +2596,36 @@
           "pies": 46
         },
         {
+          "clave": "cable-de-aceleracion-cambios-uflex-48ft-14-6m",
+          "descripcion": "CABLE DE ACELERACION/CAMBIOS UFLEX (48FT / 14.6M)",
+          "categoria": "medida",
+          "cantidad": 2,
+          "grupo": "cable",
+          "familia": "cable-aceleracion",
+          "sistema": "control",
+          "ordenFamilia": 20,
+          "nombre": "Cable de aceleración y cambios",
+          "marca": "Uflex",
+          "pies": 48
+        },
+        {
+          "clave": "interruptores-de-encendido-de-motor-con-llave-p-instalacion-con-arnes-electrico-de-30ft-9-1m",
+          "descripcion": "INTERRUPTORES DE ENCENDIDO DE MOTOR CON LLAVE P/INSTALACIÓN CON ARNÉS ELECTRICO DE (30FT/9.1M)",
+          "categoria": "medida",
+          "cantidad": 1,
+          "grupo": "llave",
+          "familia": "chapa",
+          "sistema": "control",
+          "ordenFamilia": 30,
+          "nombre": "Arnés de control",
+          "pies": 30
+        },
+        {
           "clave": "interruptores-de-encendido-de-motor-con-llave-p-instalacion-con-arnes-electrico-de-40ft-12-1m",
           "descripcion": "INTERRUPTORES DE ENCENDIDO DE MOTOR CON LLAVE P/INSTALACIÓN CON ARNÉS ELECTRICO DE (40FT/12.1M)",
-          "categoria": "obligatorio",
+          "categoria": "medida",
           "cantidad": 1,
+          "grupo": "llave",
           "familia": "chapa",
           "sistema": "control",
           "ordenFamilia": 30,
@@ -2463,14 +2705,49 @@
           "pies": 30
         },
         {
-          "clave": "set-de-manguera-corrugada-2",
-          "descripcion": "SET DE MANGUERA CORRUGADA",
+          "clave": "helice-3x16x13-aluminio",
+          "descripcion": "HELICE (3X16X13) ALUMINIO",
+          "categoria": "medida",
+          "cantidad": 1,
+          "grupo": "helice",
+          "familia": "helice",
+          "sistema": "propulsion",
+          "ordenFamilia": 10,
+          "nombre": "Hélice de aluminio",
+          "variante": "3X16X13",
+          "material": "aluminio"
+        },
+        {
+          "clave": "set-de-bornes-para-bateria-pack-x-2-unid",
+          "descripcion": "SET DE BORNES PARA BATERIA (Pack x 2 unid.)",
           "categoria": "obligatorio",
           "cantidad": 1,
-          "familia": "manguera-corrugada",
-          "ordenFamilia": 25,
-          "nombre": "Set de manguera corrugada",
-          "pies": 4.92
+          "familia": "bornes",
+          "sistema": "electrico",
+          "ordenFamilia": 50,
+          "nombre": "Bornes de batería"
+        },
+        {
+          "clave": "filtro-de-combustible-separador-de-agua-externo-de-10-micrones",
+          "descripcion": "FILTRO DE COMBUSTIBLE SEPARADOR DE AGUA EXTERNO DE 10 MICRONES",
+          "categoria": "incluido",
+          "cantidad": 1,
+          "familia": "filtro",
+          "sistema": "alimentacion",
+          "ordenFamilia": 20,
+          "nombre": "Filtro de combustible separador de agua"
+        },
+        {
+          "clave": "set-de-cables-de-alimentacion-positivo-y-negativo",
+          "descripcion": "SET DE CABLES DE ALIMENTACIÓN POSITIVO Y NEGATIVO",
+          "categoria": "incluido",
+          "cantidad": 1,
+          "familia": "cable-bateria",
+          "sistema": "electrico",
+          "ordenFamilia": 10,
+          "nombre": "Cables de batería (+ y −)",
+          "variante": "4 AWG",
+          "pies": 12
         }
       ]
     },
@@ -2483,7 +2760,7 @@
           "descripcion": "CONTROL REMOTO TIPO CONSOLA [GEN II]",
           "categoria": "obligatorio",
           "cantidad": 1,
-          "familia": "control-remoto",
+          "familia": "mando",
           "sistema": "control",
           "ordenFamilia": 10,
           "nombre": "Control remoto tipo consola Gen II",
@@ -2589,7 +2866,8 @@
           "categoria": "obligatorio",
           "cantidad": 1,
           "familia": "manguera-corrugada",
-          "ordenFamilia": 25,
+          "sistema": "control",
+          "ordenFamilia": 80,
           "nombre": "Set de manguera corrugada",
           "pies": 4.92
         },
@@ -2602,6 +2880,7 @@
           "sistema": "electrico",
           "ordenFamilia": 60,
           "nombre": "Tacómetro SmartCraft SC1000",
+          "foto": "accesorios/accesorio-43-6a1cc2f80e6c.webp",
           "variante": "SC1000"
         },
         {
@@ -2632,6 +2911,7 @@
           "categoria": "obligatorio",
           "cantidad": 1,
           "familia": "flo-torq",
+          "sistema": "propulsion",
           "ordenFamilia": 20,
           "nombre": "Flo-Torq SSR-HD (cubo de hélice)",
           "variante": "SSR-HD 1.25\""
@@ -2639,7 +2919,7 @@
         {
           "clave": "filtro-separador-de-agua-con-sensor-quicksilver",
           "descripcion": "FILTRO SEPARADOR DE AGUA CON SENSOR [QUICKSILVER]",
-          "categoria": "obligatorio",
+          "categoria": "opcional",
           "cantidad": 1,
           "familia": "filtro",
           "sistema": "alimentacion",
@@ -2650,7 +2930,7 @@
         {
           "clave": "filtro-de-combustible-completo-200-hp-mercury",
           "descripcion": "FILTRO DE COMBUSTIBLE COMPLETO 200 HP [MERCURY]",
-          "categoria": "obligatorio",
+          "categoria": "incluido",
           "cantidad": 1,
           "familia": "filtro",
           "sistema": "alimentacion",
@@ -2665,36 +2945,11 @@
           "cantidad": 1,
           "grupo": "helice",
           "familia": "helice",
+          "sistema": "propulsion",
           "ordenFamilia": 10,
           "nombre": "Hélice de acero inoxidable",
           "variante": "3X15.6X13",
           "material": "acero-inox"
-        },
-        {
-          "clave": "cable-de-aceleracion-cambios-mercury-32ft-9-8m",
-          "descripcion": "CABLE DE ACELERACION/CAMBIOS MERCURY (32FT / 9.8M)",
-          "categoria": "medida",
-          "cantidad": 2,
-          "grupo": "cable",
-          "familia": "cable-aceleracion",
-          "sistema": "control",
-          "ordenFamilia": 20,
-          "nombre": "Cable de aceleración y cambios",
-          "marca": "Mercury",
-          "pies": 32
-        },
-        {
-          "clave": "cable-de-aceleracion-cambios-mercury-36ft-10-9m",
-          "descripcion": "CABLE DE ACELERACION/CAMBIOS MERCURY (36FT / 10.9M)",
-          "categoria": "medida",
-          "cantidad": 2,
-          "grupo": "cable",
-          "familia": "cable-aceleracion",
-          "sistema": "control",
-          "ordenFamilia": 20,
-          "nombre": "Cable de aceleración y cambios",
-          "marca": "Mercury",
-          "pies": 36
         },
         {
           "clave": "cable-de-aceleracion-cambios-mercury-40ft-12-2m",
