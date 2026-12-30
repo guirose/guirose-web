@@ -1,14 +1,23 @@
 "use client";
 
-import { useEffect, useRef, useState, type DragEvent } from "react";
+import {
+  useEffect,
+  useId,
+  useRef,
+  useState,
+  type DragEvent,
+  type ReactNode,
+} from "react";
 import Image from "next/image";
 import { fotoStorage } from "@/contenido/fotos";
+import { RUBRO_PESCA } from "@/contenido/fotosLancha.mjs";
 import { REGLAS, type CualFoto, type LugarFoto } from "@/panel/fotosPotencia";
 import type { FotoDelModelo } from "@/panel/modelo";
 import { siglaTipo } from "@/panel/modelos";
 import {
   mandosDe,
   type FilaPotencia,
+  type FotoDeRubro,
   type Mando,
   type TipoPotencia,
 } from "@/panel/potencias";
@@ -60,11 +69,27 @@ const imagenDelSitio = (tipo: TipoPotencia, hp: number) =>
 
 // ---------- Panel de Potencias: dos fotos por cada mando ----------
 
+export type Pestanas = Partial<Record<Mando, number>>; // el rubro elegido
+
+function notaDeRubro(r: FotoDeRubro): string {
+  const uso =
+    r.modelos.length > 0
+      ? `La usa: ${r.modelos.join(", ")}.`
+      : "Ningún modelo de este mando se ofrece en este rubro.";
+  if (!r.activo)
+    return `${uso} El rubro está apagado: se verá cuando lo enciendas.`;
+  return r.foto === null && r.slug !== RUBRO_PESCA
+    ? `${uso} Mientras falte, la web muestra solo el motor.`
+    : uso;
+}
+
 type PropsPotencia = {
   fila: FilaPotencia;
   subiendo: LugarFoto | null;
   bloqueado: boolean;
   sinGuardar: boolean;
+  pestanas: Pestanas;
+  alCambiarPestana: (mando: Mando, rubro: number) => void;
   alSubir: (lugar: LugarFoto, archivo: File) => void;
   alQuitar: (lugar: LugarFoto) => void;
 };
@@ -74,32 +99,36 @@ export default function FotosPotencia({
   subiendo,
   bloqueado,
   sinGuardar,
+  pestanas,
+  alCambiarPestana,
   alSubir,
   alQuitar,
 }: PropsPotencia) {
   useFrenarSoltar();
 
   // Lo que comparten los dos recuadros de un mando
-  const recuadro = (mando: Mando, cual: CualFoto) => ({
-    cual,
-    grupo: NOMBRE_MANDO[mando],
-    cargada: fila.fotos[mando][cual === "motor" ? "foto" : "fotoLancha"],
-    enCurso: subiendo?.mando === mando && subiendo.cual === cual,
+  const recuadro = (lugar: LugarFoto) => ({
+    cual: lugar.cual,
+    grupo: NOMBRE_MANDO[lugar.mando],
+    enPareja: true,
+    enCurso: subiendo?.mando === lugar.mando && subiendo.cual === lugar.cual,
     inactivo: bloqueado || sinGuardar,
-    alSubir: (archivo: File) => alSubir({ mando, cual }, archivo),
-    alQuitar: () => alQuitar({ mando, cual }),
+    alSubir: (archivo: File) => alSubir(lugar, archivo),
+    alQuitar: () => alQuitar(lugar),
   });
 
   return (
     <Tarjeta
       titulo={`Fotos de ${fila.hp} HP`}
-      ayuda="Cada mando tiene sus dos fotos. Los modelos usan las de su mando, salvo que tengan una foto propia del motor."
+      ayuda="La foto en la embarcación cambia según el rubro: el cliente ve la de la actividad que eligió. Los modelos usan las fotos de su mando, salvo que tengan una propia del motor."
     >
       {mandosDe(fila).map((mando) => {
         const modelos = fila.modelos
           .filter((m) => m.mando === mando && m.estado !== "archivado")
           .map((m) => m.codigo);
-        const { foto, fotoLancha } = fila.fotos[mando];
+        const { foto, lanchas } = fila.fotos[mando];
+        const rubro =
+          lanchas.find((l) => l.id === pestanas[mando]) ?? lanchas[0];
         return (
           <section
             key={mando}
@@ -117,23 +146,91 @@ export default function FotosPotencia({
               </p>
             </div>
             <div className="grid gap-4 sm:grid-cols-2">
-              {/* al cambiar la foto, el casillero empieza de cero */}
               <Casillero
-                key={`motor-${foto}`}
-                {...recuadro(mando, "motor")}
+                {...recuadro({ mando, cual: "motor" })}
+                cargada={foto}
                 respaldo={imagenDelSitio(fila.tipo, fila.hp)}
                 textoRespaldo="La del sitio"
+                nota={
+                  lanchas.length > 1 ? "La misma para todos los rubros." : ""
+                }
               />
-              <Casillero
-                key={`lancha-${fotoLancha}`}
-                {...recuadro(mando, "lancha")}
-              />
+              {rubro && (
+                <Casillero
+                  {...recuadro({ mando, cual: "lancha", rubro })}
+                  cargada={rubro.foto}
+                  vacio={`Falta la foto de ${rubro.nombre.toLowerCase()}. Arrástrala aquí`}
+                  nota={notaDeRubro(rubro)}
+                  pestanas={
+                    <PestanasRubro
+                      lanchas={lanchas}
+                      elegido={rubro.id}
+                      bloqueado={bloqueado}
+                      alElegir={(id) => alCambiarPestana(mando, id)}
+                    />
+                  }
+                />
+              )}
             </div>
           </section>
         );
       })}
       <PieDeFotos sinGuardar={sinGuardar} />
     </Tarjeta>
+  );
+}
+
+type PropsPestanas = {
+  lanchas: FotoDeRubro[];
+  elegido: number;
+  bloqueado: boolean;
+  alElegir: (rubro: number) => void;
+};
+
+// Verde: tiene foto. Ámbar: falta. Gris: falta, pero el rubro está apagado
+function PestanasRubro({
+  lanchas,
+  elegido,
+  bloqueado,
+  alElegir,
+}: PropsPestanas) {
+  const grupo = useId();
+  return (
+    <div
+      role="radiogroup"
+      aria-label="Rubro de la foto"
+      className={`grid gap-1 rounded-xl bg-[#EAF1F8] p-1 ${
+        lanchas.length > 1 ? "grid-cols-2" : ""
+      }`}
+    >
+      {lanchas.map((l) => (
+        <label
+          key={l.id}
+          className="flex min-h-11 cursor-pointer touch-manipulation items-center justify-center gap-2 rounded-[9px] px-1.5 text-[13px] leading-tight font-medium text-[#3D4F63] transition-colors duration-150 select-none has-checked:bg-white has-checked:font-semibold has-checked:text-[#0059B8] has-checked:shadow-[0_1px_3px_rgba(8,43,76,0.18)] has-disabled:cursor-not-allowed has-focus-visible:outline-3 has-focus-visible:outline-guirose-azul"
+        >
+          <input
+            type="radio"
+            name={grupo}
+            checked={l.id === elegido}
+            disabled={bloqueado}
+            onChange={() => alElegir(l.id)}
+            className="sr-only"
+          />
+          <span
+            aria-hidden="true"
+            className={`size-[9px] shrink-0 rounded-full ${
+              l.foto
+                ? "bg-[#1A9A5B]"
+                : l.activo
+                  ? "bg-[#D98A00]"
+                  : "bg-[#A9B8C8]"
+            }`}
+          />
+          {l.nombre}
+          <span className="sr-only">{l.foto ? ", con foto" : ", falta"}</span>
+        </label>
+      ))}
+    </div>
   );
 }
 
@@ -167,7 +264,6 @@ export function FotoPropia({
     >
       <div className="sm:max-w-[380px]">
         <Casillero
-          key={foto.propia}
           cual="motor"
           grupo="Foto propia"
           titulo="El motor"
@@ -206,6 +302,10 @@ type PropsCasillero = {
   cargada: string | null; // la ruta guardada en la base
   respaldo?: string; // la dirección de la imagen que se usa si no hay una cargada
   textoRespaldo?: string;
+  vacio?: string; // lo que dice el recuadro cuando no hay foto
+  nota?: string;
+  pestanas?: ReactNode; // van en lugar de la etiqueta de estado
+  enPareja?: boolean;
   enCurso: boolean;
   inactivo: boolean;
   alSubir: (archivo: File) => void;
@@ -220,16 +320,21 @@ function Casillero({
   cargada,
   respaldo,
   textoRespaldo,
+  vacio = "Arrastra la foto aquí",
+  nota,
+  pestanas,
+  enPareja = false,
   enCurso,
   inactivo,
   alSubir,
   alQuitar,
 }: PropsCasillero) {
   const campo = useRef<HTMLInputElement>(null);
-  const [fallo, setFallo] = useState(false);
+  const [fallo, setFallo] = useState<string | null>(null);
   const [encima, setEncima] = useState(false);
 
-  const imagen = fallo ? undefined : (fotoStorage(cargada) ?? respaldo);
+  const direccion = fotoStorage(cargada) ?? respaldo;
+  const imagen = direccion === fallo ? undefined : direccion;
   const nombre = `${grupo}, ${titulo.toLowerCase()}`;
 
   function alArrastrar(e: DragEvent) {
@@ -266,6 +371,8 @@ function Casillero({
       onDragLeave={alSalir}
       onDrop={alSoltar}
       className={`flex flex-col gap-3 rounded-[14px] border p-4 transition-colors duration-150 ${
+        enPareja ? "sm:row-span-5 sm:grid sm:grid-rows-subgrid" : ""
+      } ${
         encima
           ? "border-guirose-accion bg-guirose-espuma ring-3 ring-guirose-azul/25"
           : cargada
@@ -273,14 +380,14 @@ function Casillero({
             : "border-dashed border-[#B9D3EE] bg-white"
       }`}
     >
-      <div className="flex flex-col items-start gap-1.5">
-        <h4 className="text-[16px] font-bold">{titulo}</h4>
+      <h4 className="text-[16px] font-bold">{titulo}</h4>
+      {pestanas ?? (
         <span
-          className={`inline-flex h-[26px] items-center rounded-full px-2.5 text-[13px] font-semibold ${etiqueta.color}`}
+          className={`inline-flex h-[26px] items-center self-start rounded-full px-2.5 text-[13px] font-semibold sm:justify-self-start ${etiqueta.color}`}
         >
           {etiqueta.texto}
         </span>
-      </div>
+      )}
 
       <div
         className={`relative aspect-4/3 overflow-hidden rounded-xl ${
@@ -296,12 +403,12 @@ function Casillero({
             fill
             draggable={false}
             sizes="(min-width: 640px) 360px, 90vw"
-            onError={() => setFallo(true)}
+            onError={() => setFallo(imagen)}
             className={cual === "motor" ? "object-contain p-3" : "object-cover"}
           />
         ) : (
-          <p className="absolute inset-0 grid place-items-center text-[14px] text-[#3D4F63]">
-            {cargada ? "No se pudo mostrar la foto" : "Arrastra la foto aquí"}
+          <p className="absolute inset-0 grid place-items-center px-5 text-center text-[14px] text-[#3D4F63]">
+            {cargada ? "No se pudo mostrar la foto" : vacio}
           </p>
         )}
         {encima && (
@@ -359,6 +466,7 @@ function Casillero({
         )}
       </div>
       <p className="text-[13px] leading-snug text-[#4B5D70]">
+        {nota && <span className="mb-1.5 block text-[#3D4F63]">{nota}</span>}
         {TEXTOS[cual].ayuda}
       </p>
     </div>

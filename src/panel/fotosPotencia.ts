@@ -1,8 +1,11 @@
+import { RUBRO_PESCA } from "@/contenido/fotosLancha.mjs";
 import { ErrorPanel } from "./acceso";
 import {
   actualizarPotencia,
   clientePotencias,
+  mensajeDeBase,
   type FilaPotencia,
+  type FotoDeRubro,
   type Mando,
   type ResultadoGuardado,
 } from "./potencias";
@@ -177,11 +180,47 @@ export async function subirCopia(inicio: string, copia: Blob): Promise<string> {
   return ruta;
 }
 
-// Un recuadro del panel de Potencias: de qué mando y cuál de las dos fotos
-export type LugarFoto = { mando: Mando; cual: CualFoto };
+export type LugarFoto =
+  | { mando: Mando; cual: "motor" }
+  | { mando: Mando; cual: "lancha"; rubro: FotoDeRubro };
 
 const columnaDe = ({ mando, cual }: LugarFoto) =>
   `${cual === "motor" ? "foto" : "lancha"}_${mando}`;
+
+// Solo guarda si nadie cambió esa foto antes
+async function guardarFotoDeRubro(
+  potencia: FilaPotencia,
+  mando: Mando,
+  rubro: FotoDeRubro,
+  ruta: string | null,
+): Promise<ResultadoGuardado> {
+  const tabla = clientePotencias().from("motor_fotos_rubro");
+  const lugar = { motor_id: potencia.id, uso_id: rubro.id, mando };
+
+  if (rubro.foto === null) {
+    const { error } = await tabla.insert({ ...lugar, foto: ruta });
+    if (error?.code === "23505") return "conflicto";
+    if (error) throw new ErrorPanel(mensajeDeBase(error));
+    return "guardado";
+  }
+
+  const antes = { ...lugar, foto: rubro.foto };
+  const { data, error } = ruta
+    ? await tabla.update({ foto: ruta }).match(antes).select("mando")
+    : await tabla.delete().match(antes).select("mando");
+  if (error) throw new ErrorPanel(mensajeDeBase(error));
+  return data.length === 0 ? "conflicto" : "guardado";
+}
+
+function guardarFoto(
+  potencia: FilaPotencia,
+  lugar: LugarFoto,
+  ruta: string | null,
+): Promise<ResultadoGuardado> {
+  if (lugar.cual === "lancha" && lugar.rubro.slug !== RUBRO_PESCA)
+    return guardarFotoDeRubro(potencia, lugar.mando, lugar.rubro, ruta);
+  return actualizarPotencia(potencia, { [columnaDe(lugar)]: ruta });
+}
 
 export async function subirFoto(
   potencia: FilaPotencia,
@@ -193,12 +232,12 @@ export async function subirFoto(
     lugar.cual,
     archivo,
   );
-  return actualizarPotencia(potencia, { [columnaDe(lugar)]: ruta });
+  return guardarFoto(potencia, lugar, ruta);
 }
 
 export function quitarFoto(
   potencia: FilaPotencia,
   lugar: LugarFoto,
 ): Promise<ResultadoGuardado> {
-  return actualizarPotencia(potencia, { [columnaDe(lugar)]: null });
+  return guardarFoto(potencia, lugar, null);
 }

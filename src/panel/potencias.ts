@@ -1,3 +1,4 @@
+import { RUBRO_PESCA } from "@/contenido/fotosLancha.mjs";
 import { ErrorPanel } from "./acceso";
 import type { EstadoModelo } from "./modelos";
 import { clientePanel } from "./supabase";
@@ -10,9 +11,17 @@ export type LineaPotencia = "SeaPro" | "FourStroke" | "TwoStroke";
 export type Mando = "popero" | "remoto";
 export const MANDOS: readonly Mando[] = ["popero", "remoto"];
 
-export type ParDeFotos = {
+type Rubro = { id: number; slug: string; nombre: string; activo: boolean };
+
+// La foto en la embarcación de un rubro
+export type FotoDeRubro = Rubro & {
+  foto: string | null;
+  modelos: string[]; // los que la usan
+};
+
+export type FotosDeMando = {
   foto: string | null; // foto 1: el motor con fondo transparente
-  fotoLancha: string | null; // foto 2: en la embarcación
+  lanchas: FotoDeRubro[]; // foto 2: en la embarcación, una por rubro
 };
 
 export type FilaPotencia = {
@@ -30,7 +39,7 @@ export type FilaPotencia = {
   aceite: string | null;
   orden: number;
   activo: boolean;
-  fotos: Record<Mando, ParDeFotos>;
+  fotos: Record<Mando, FotosDeMando>;
   actualizadoEn: string;
   modelos: ModeloDePotencia[];
 };
@@ -71,11 +80,13 @@ type FilaCruda = {
     activo: boolean;
     ofrecido: boolean;
     orden: number;
+    modelo_usos: { uso_id: number; nivel: string }[];
   }[];
+  motor_fotos_rubro: { uso_id: number; mando: Mando; foto: string }[];
 };
 
 const COLUMNAS =
-  "id, tipo, hp, linea, descripcion, datos_tipo, cilindros, valvulas, cilindrada, rango_rpm, relacion, aceite, orden, activo, foto_popero, lancha_popero, foto_remoto, lancha_remoto, actualizado_en, modelos(id, codigo, mando, activo, ofrecido, orden)";
+  "id, tipo, hp, linea, descripcion, datos_tipo, cilindros, valvulas, cilindrada, rango_rpm, relacion, aceite, orden, activo, foto_popero, lancha_popero, foto_remoto, lancha_remoto, actualizado_en, modelos(id, codigo, mando, activo, ofrecido, orden, modelo_usos(uso_id, nivel)), motor_fotos_rubro(uso_id, mando, foto)";
 
 export function clientePotencias() {
   const supabase = clientePanel();
@@ -86,7 +97,36 @@ export function clientePotencias() {
   return supabase;
 }
 
-function filaDe(c: FilaCruda): FilaPotencia {
+// Los rubros en los que se ofrece este mando, cada uno con su foto
+function lanchasDe(c: FilaCruda, mando: Mando, rubros: Rubro[]): FotoDeRubro[] {
+  const lista = rubros.map((r) => ({
+    ...r,
+    foto:
+      (r.slug === RUBRO_PESCA
+        ? c[`lancha_${mando}`]
+        : c.motor_fotos_rubro.find(
+            (f) => f.uso_id === r.id && f.mando === mando,
+          )?.foto) ?? null,
+    modelos: c.modelos
+      .filter(
+        (m) =>
+          m.activo &&
+          m.mando === mando &&
+          m.modelo_usos.some(
+            (u) => u.uso_id === r.id && u.nivel === "recomendado",
+          ),
+      )
+      .sort((a, b) => a.orden - b.orden)
+      .map((m) => m.codigo),
+  }));
+  const usadas = lista.filter((l) => l.foto !== null || l.modelos.length > 0);
+  // sin modelos todavía, se empieza por la de pesca
+  return usadas.length > 0
+    ? usadas
+    : lista.filter((l) => l.slug === RUBRO_PESCA);
+}
+
+function filaDe(c: FilaCruda, rubros: Rubro[]): FilaPotencia {
   return {
     id: c.id,
     tipo: c.tipo,
@@ -103,8 +143,8 @@ function filaDe(c: FilaCruda): FilaPotencia {
     orden: c.orden,
     activo: c.activo,
     fotos: {
-      popero: { foto: c.foto_popero, fotoLancha: c.lancha_popero },
-      remoto: { foto: c.foto_remoto, fotoLancha: c.lancha_remoto },
+      popero: { foto: c.foto_popero, lanchas: lanchasDe(c, "popero", rubros) },
+      remoto: { foto: c.foto_remoto, lanchas: lanchasDe(c, "remoto", rubros) },
     },
     actualizadoEn: c.actualizado_en,
     modelos: [...c.modelos]
@@ -118,34 +158,46 @@ function filaDe(c: FilaCruda): FilaPotencia {
   };
 }
 
+const pedirRubros = () =>
+  clientePotencias()
+    .from("usos")
+    .select("id, slug, nombre, activo")
+    .order("orden");
+
 export async function cargarPotencias(): Promise<FilaPotencia[]> {
-  const { data, error } = await clientePotencias()
-    .from("motores")
-    .select(COLUMNAS)
-    .order("tipo")
-    .order("hp");
-  if (error)
+  const [{ data, error }, rubros] = await Promise.all([
+    clientePotencias()
+      .from("motores")
+      .select(COLUMNAS)
+      .order("tipo")
+      .order("hp"),
+    pedirRubros(),
+  ]);
+  if (error || rubros.error)
     throw new ErrorPanel(
       "No se pudo cargar las potencias. Revisa tu conexión e inténtalo de nuevo.",
     );
-  return (data as unknown as FilaCruda[]).map(filaDe);
+  return (data as unknown as FilaCruda[]).map((c) => filaDe(c, rubros.data));
 }
 
 export async function cargarPotencia(
   id: number | null,
 ): Promise<FilaPotencia | null> {
   if (id === null) return null;
-  const { data, error } = await clientePotencias()
-    .from("motores")
-    .select(COLUMNAS)
-    .eq("id", id)
-    .maybeSingle();
-  if (error)
+  const [{ data, error }, rubros] = await Promise.all([
+    clientePotencias()
+      .from("motores")
+      .select(COLUMNAS)
+      .eq("id", id)
+      .maybeSingle(),
+    pedirRubros(),
+  ]);
+  if (error || rubros.error)
     throw new ErrorPanel(
       "No se pudo cargar la potencia. Revisa tu conexión e inténtalo de nuevo.",
     );
   if (!data) throw new ErrorPanel("No se encontró esa potencia.");
-  return filaDe(data as unknown as FilaCruda);
+  return filaDe(data as unknown as FilaCruda, rubros.data);
 }
 
 export function enLaWeb(p: FilaPotencia): number {
@@ -159,7 +211,7 @@ export function mandosDe(p: FilaPotencia): Mando[] {
     (mando) =>
       p.modelos.some((m) => m.mando === mando && m.estado !== "archivado") ||
       p.fotos[mando].foto !== null ||
-      p.fotos[mando].fotoLancha !== null,
+      p.fotos[mando].lanchas.some((l) => l.foto !== null),
   );
   return usados.length > 0 ? usados : [...MANDOS];
 }
@@ -170,7 +222,7 @@ export function cuantasFotos(p: FilaPotencia): {
 } {
   const rutas = mandosDe(p).flatMap((mando) => [
     p.fotos[mando].foto,
-    p.fotos[mando].fotoLancha,
+    ...p.fotos[mando].lanchas.filter((l) => l.activo).map((l) => l.foto),
   ]);
   return { cargadas: rutas.filter(Boolean).length, total: rutas.length };
 }

@@ -2,6 +2,7 @@
 
 import { useMemo, useState, type FormEvent } from "react";
 import Link from "next/link";
+import { RUBRO_PESCA } from "@/contenido/fotosLancha.mjs";
 import { mensajeDe } from "@/panel/acceso";
 import { quitarFoto, subirFoto, type LugarFoto } from "@/panel/fotosPotencia";
 import type { Aviso } from "@/panel/loteModelos";
@@ -20,6 +21,7 @@ import {
   type ErroresPotencia,
   type FilaPotencia,
   type LineaPotencia,
+  type Mando,
   type ResultadoGuardado,
   type TipoPotencia,
 } from "@/panel/potencias";
@@ -28,10 +30,12 @@ import DialogoConfirmar from "../DialogoConfirmar";
 import { Campo, CampoTexto, Tarjeta } from "../editar/piezasEditor";
 import { EtiquetaEstado } from "../modelos/piezas";
 import { BOTON_PRINCIPAL, BOTON_SECUNDARIO, CAMPO } from "../precios/clases";
-import FotosPotencia, { NOMBRE_MANDO } from "./FotosPotencia";
+import FotosPotencia, { NOMBRE_MANDO, type Pestanas } from "./FotosPotencia";
 
 type Props = {
   fila: FilaPotencia | null; // null = potencia nueva
+  pestanas: Pestanas; // el rubro que se está viendo en cada mando
+  alCambiarPestana: (mando: Mando, rubro: number) => void;
   alEmpezar: () => void;
   // Solo muestra un mensaje lo escrito en el formulario se queda
   alAviso: (aviso: Aviso) => void;
@@ -48,10 +52,33 @@ const LINEAS: LineaPotencia[] = ["SeaPro", "FourStroke", "TwoStroke"];
 const TIPOS: TipoPotencia[] = ["2-tiempos", "4-tiempos"];
 const SELECTOR = `${CAMPO} disabled:cursor-not-allowed disabled:bg-[#F4F6F8]`;
 
+// Un rubro apagado todavía no se ve en la web
+const apagado = (lugar: LugarFoto) =>
+  lugar.cual === "lancha" && !lugar.rubro.activo;
+
+function textoQuitar(lugar: LugarFoto): { titulo: string; texto: string } {
+  const mando = NOMBRE_MANDO[lugar.mando].toLowerCase();
+  if (lugar.cual === "motor")
+    return {
+      titulo: `¿Quitar la foto 1 de ${mando}?`,
+      texto:
+        "Los modelos con este mando volverán a usar la imagen que viene con el sitio, si existe.",
+    };
+  const { slug, nombre } = lugar.rubro;
+  return {
+    titulo: `¿Quitar la foto 2 de ${mando} en ${nombre.toLowerCase()}?`,
+    texto:
+      slug === RUBRO_PESCA
+        ? "La ficha mostrará solo la foto 1 y la pantalla de elegir mando usará la foto general."
+        : "En ese rubro, la web mostrará solo el motor hasta que subas otra.",
+  };
+}
 type Pregunta = { clase: "archivar" } | { clase: "quitar"; lugar: LugarFoto };
 
 export default function EditorPotencia({
   fila,
+  pestanas,
+  alCambiarPestana,
   alEmpezar,
   alAviso,
   alTerminar,
@@ -136,7 +163,9 @@ export default function EditorPotencia({
     setSubiendo(lugar);
     ejecutar(
       () => subirFoto(fila, lugar, archivo),
-      "Foto guardada. Ya se ve en la web.",
+      apagado(lugar)
+        ? "Foto guardada. Se verá en la web cuando enciendas su rubro."
+        : "Foto guardada. Ya se ve en la web.",
     );
   }
 
@@ -147,7 +176,9 @@ export default function EditorPotencia({
     else
       ejecutar(
         () => quitarFoto(fila, pregunta.lugar),
-        "Foto quitada. Ya no sale en la web.",
+        apagado(pregunta.lugar)
+          ? "Foto quitada."
+          : "Foto quitada. Ya no sale en la web.",
       );
   }
 
@@ -243,6 +274,8 @@ export default function EditorPotencia({
               subiendo={subiendo}
               bloqueado={ocupado}
               sinGuardar={sinGuardar}
+              pestanas={pestanas}
+              alCambiarPestana={alCambiarPestana}
               alSubir={subir}
               alQuitar={(lugar) => setPregunta({ clase: "quitar", lugar })}
             />
@@ -410,14 +443,12 @@ export default function EditorPotencia({
           titulo={
             pregunta.clase === "archivar"
               ? `¿Archivar ${fila.hp} HP de ${tituloTipo(fila.tipo)}?`
-              : `¿Quitar la foto ${pregunta.lugar.cual === "motor" ? "1" : "2"} de ${NOMBRE_MANDO[pregunta.lugar.mando].toLowerCase()}?`
+              : textoQuitar(pregunta.lugar).titulo
           }
           texto={
             pregunta.clase === "archivar"
               ? "Deja de salir en el catálogo. No se borra nada y se puede restaurar cuando quieras."
-              : pregunta.lugar.cual === "motor"
-                ? "Los modelos con este mando volverán a usar la imagen que viene con el sitio, si existe."
-                : "La ficha mostrará solo la foto 1 y la pantalla de elegir mando usará la foto general."
+              : textoQuitar(pregunta.lugar).texto
           }
           boton={pregunta.clase === "archivar" ? "Archivar" : "Quitar foto"}
           alCerrar={() => setPregunta(null)}

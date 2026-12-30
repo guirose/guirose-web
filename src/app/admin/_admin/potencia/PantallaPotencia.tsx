@@ -8,6 +8,7 @@ import { usePotencia } from "@/panel/usePotencia";
 import { AvisoResultado } from "../modelos/BarraLote";
 import { BOTON_SECUNDARIO } from "../precios/clases";
 import EditorPotencia from "./EditorPotencia";
+import type { Pestanas } from "./FotosPotencia";
 
 const ENLACE_VOLVER =
   "inline-flex min-h-11 items-center text-[15px] font-semibold text-guirose-accion hover:underline focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-guirose-azul";
@@ -63,6 +64,7 @@ function Cargador({
   alCrear: (id: number) => void;
 }) {
   const { carga, recargar, refrescar } = usePotencia(id);
+  const [pestanas, setPestanas] = useState<Pestanas>({});
 
   if (carga.paso === "cargando")
     return (
@@ -115,6 +117,10 @@ function Cargador({
       <EditorPotencia
         key={carga.version}
         fila={carga.fila}
+        pestanas={pestanas}
+        alCambiarPestana={(mando, rubro) =>
+          setPestanas((antes) => ({ ...antes, [mando]: rubro }))
+        }
         alEmpezar={() => alCambiarAviso(null)}
         alAviso={alCambiarAviso}
         alTerminar={terminar}
