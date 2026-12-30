@@ -1,7 +1,7 @@
 "use client";
 
 import { useSyncExternalStore } from "react";
-import { ahoraEnLima, estado, HORARIO, textoDelDia } from "@/contenido/horario";
+import { HORARIO_SIN_RELOJ, leerHorario } from "@/contenido/horario";
 
 function cadaMedioMinuto(avisar: () => void) {
   const reloj = window.setInterval(avisar, 30_000);
@@ -16,10 +16,8 @@ export default function Horario() {
     minutoActual,
     sinReloj,
   );
-  const ahora = minutosUtc === null ? null : ahoraEnLima(minutosUtc);
-  const { abierto, texto } = ahora
-    ? estado(ahora.hoy, ahora.minuto)
-    : { abierto: false, texto: "Atendemos de lunes a sábado" };
+  const { hoy, abierto, texto, dias } =
+    minutosUtc === null ? HORARIO_SIN_RELOJ : leerHorario(minutosUtc);
 
   return (
     <div className="mx-auto w-full max-w-[430px] rounded-lg bg-white px-5 py-[22px] text-guirose-marino shadow-[0_34px_70px_rgb(2_14_28/0.5)] lg:rotate-[1.4deg] xl:p-7">
@@ -38,8 +36,8 @@ export default function Horario() {
         {texto}
       </p>
       <ul className="-mx-2.5 mt-4">
-        {HORARIO.map(({ dia, cierra }, i) => {
-          const esHoy = i === ahora?.hoy;
+        {dias.map(({ dia, horas }, i) => {
+          const esHoy = i === hoy;
           return (
             <li
               key={dia}
@@ -51,13 +49,13 @@ export default function Horario() {
               <b className={esHoy ? "text-[#FFC533]" : "text-guirose-marino"}>
                 {dia}
               </b>
-              <span className="whitespace-nowrap">{textoDelDia(cierra)}</span>
+              <span className="whitespace-nowrap">{horas}</span>
             </li>
           );
         })}
       </ul>
       <p className="mt-3 text-sm leading-normal text-[#50667c]">
-        En feriados, confirma el horario por WhatsApp.
+        Los feriados no atendemos.
       </p>
     </div>
   );
