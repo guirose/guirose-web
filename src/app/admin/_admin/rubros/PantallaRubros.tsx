@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import Image from "next/image";
+import Link from "next/link";
 import { ACTIVIDADES } from "@/contenido/actividades";
 import { mensajeDe } from "@/panel/acceso";
 import type { Aviso } from "@/panel/loteModelos";
@@ -11,41 +12,17 @@ import DialogoConfirmar from "../DialogoConfirmar";
 import { AvisoResultado } from "../modelos/BarraLote";
 import { BOTON_SECUNDARIO } from "../precios/clases";
 import Interruptor from "./Interruptor";
-
-const DEMORA = "El cambio sale en la web en 5 a 15 minutos.";
+import {
+  CONFLICTO,
+  cuantos,
+  DEMORA,
+  notaDe,
+  preguntaDe,
+  resultadoDe,
+} from "./preguntas";
 
 const COLUMNAS =
-  "md:grid md:grid-cols-[minmax(200px,1.2fr)_minmax(170px,1fr)_minmax(230px,1.1fr)] md:items-center md:gap-5";
-
-const cuantos = (n: number) => `${n} ${n === 1 ? "modelo" : "modelos"}`;
-
-// Qué pasa en la web al encender o apagar un rubro
-function preguntaDe(r: FilaRubro) {
-  if (r.activo)
-    return {
-      titulo: `¿Apagar ${r.nombre}?`,
-      boton: "Apagar",
-      puntos: [
-        "En la portada, su tarjeta vuelve a decir «Te atiende un asesor».",
-        ...(r.soloAqui > 0
-          ? [
-              `${cuantos(r.soloAqui)} ${r.soloAqui === 1 ? "dejará" : "dejarán"} de verse en el catálogo, porque solo se ofrecen en este rubro.`,
-            ]
-          : []),
-        "Las cotizaciones que ya se hicieron no cambian.",
-      ],
-    };
-  return {
-    titulo: `¿Activar ${r.nombre}?`,
-    boton: "Activar",
-    puntos: [
-      "En la portada, su tarjeta dirá «Cotiza en la web».",
-      r.enLaWeb === r.modelos
-        ? `El catálogo mostrará sus ${cuantos(r.modelos)}.`
-        : `El catálogo mostrará solo los modelos que ya están en la web: hoy ${r.enLaWeb} de ${r.modelos}.`,
-    ],
-  };
-}
+  "md:grid md:grid-cols-[minmax(200px,1.2fr)_minmax(170px,1fr)_minmax(230px,1.1fr)_60px] md:items-center md:gap-5";
 
 export default function PantallaRubros() {
   const { carga, recargar, refrescar } = useRubros();
@@ -59,14 +36,7 @@ export default function PantallaRubros() {
     try {
       const resultado = await cambiarRubroActivo(r, !r.activo);
       const actualizo = await refrescar();
-      const lineas =
-        resultado === "conflicto"
-          ? [
-              "Otra persona cambió este rubro antes que tú, así que no se guardó nada. Revisa y vuelve a intentar.",
-            ]
-          : [
-              `${r.nombre} ${r.activo ? "quedó apagado" : "ya está activo"}. ${DEMORA}`,
-            ];
+      const lineas = [resultado === "conflicto" ? CONFLICTO : resultadoDe(r)];
       if (!actualizo)
         lineas.push(
           "No se pudo actualizar la pantalla. Recarga la página para verla al día.",
@@ -159,19 +129,12 @@ type PropsFila = {
 function Fila({ r, unico, ocupado, alTocar }: PropsFila) {
   const foto = ACTIVIDADES.find((a) => a.slug === r.slug)?.foto;
   const vacio = !r.activo && r.enLaWeb === 0;
-  const nota = unico
-    ? "Es el único activo: no se puede apagar"
-    : vacio
-      ? "Primero muestra en la web uno de sus modelos"
-      : r.activo
-        ? "Activo"
-        : "Apagado";
 
   return (
     <li
-      className={`flex flex-col gap-3.5 rounded-[14px] border border-guirose-espuma-fuerte bg-white p-4 md:rounded-none md:border-0 md:border-t md:border-[#EDF3F9] md:px-[22px] md:py-[18px] ${COLUMNAS}`}
+      className={`relative flex flex-col gap-3.5 rounded-[14px] border border-guirose-espuma-fuerte bg-white p-4 md:rounded-none md:border-0 md:border-t md:border-[#EDF3F9] md:px-[22px] md:py-[18px] ${COLUMNAS}`}
     >
-      <div className="flex items-center gap-3.5">
+      <div className="flex items-center gap-3.5 pr-16 md:pr-0">
         {foto && (
           <Image
             src={foto}
@@ -200,8 +163,19 @@ function Fila({ r, unico, ocupado, alTocar }: PropsFila) {
           disabled={ocupado || unico || vacio}
           alTocar={alTocar}
         />
-        <span className="text-[13px] leading-snug text-[#4B5D70]">{nota}</span>
+        <span className="text-[13px] leading-snug text-[#4B5D70]">
+          {notaDe(r, unico)}
+        </span>
       </div>
+
+      {/* en celular queda arriba, al lado del nombre */}
+      <Link
+        href={`/admin/rubro?id=${r.id}`}
+        aria-label={`Editar ${r.nombre}`}
+        className="absolute top-5 right-4 inline-flex min-h-11 items-center text-[14px] font-semibold text-guirose-accion underline underline-offset-4 md:static focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-guirose-azul"
+      >
+        Editar
+      </Link>
     </li>
   );
 }

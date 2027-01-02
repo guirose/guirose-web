@@ -82,7 +82,9 @@ export function etiquetaModelo(fila: FilaModelo): string {
 }
 
 // Lo que falta, escrito para leerse: ["código ERP", "equipamiento"]
-export function nombresDeFaltas(fila: FilaModelo): string[] {
+export function nombresDeFaltas(
+  fila: Pick<FilaModelo, "motivos" | "otros">,
+): string[] {
   const conocidos = ORDEN_MOTIVOS.filter((m) => fila.motivos.includes(m)).map(
     (m) => NOMBRE_MOTIVO[m],
   );
